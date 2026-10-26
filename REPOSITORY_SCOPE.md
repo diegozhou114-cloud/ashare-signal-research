@@ -1,8 +1,19 @@
-# Repository scope
+# 私有仓库范围
 
-Private backup of the A-share main-board research system.
+这是A股主板量化研究系统的私有备份仓库。
 
-Included: source code, v3 model artifacts, validation reports, tests, and paper-trading ledgers.
-Excluded: raw market-data caches, invalid legacy models, logs, credentials, real positions, and scheduled-task state.
+## 包含
 
-The model is research-only. It excludes ChiNext, STAR Market, Beijing Stock Exchange, B-shares, and risk-warning names. It does not connect to brokers or place orders.
+- 源码、测试、模型文件、验证报告、纸面计划账本；
+- 每次模型优化的状态、变更和Git提交历史；
+- 数据日期、样本外结果和正式交易进度。
+
+## 不包含
+
+- 原始行情缓存；
+- 运行日志和临时文件；
+- 已作废旧模型；
+- GitHub Token、密码或其他凭据；
+- 真实账户持仓和账户信息。
+
+模型目前仅用于研究和纸面验证，排除创业板、科创板、北交所、B股和ST/退市风险名称。不连接券商，不操控同花顺，不自动下单。

@@ -91,5 +91,6 @@ sh600000,100,10.00,2026-10-20
 - `reports/snapshots/`：每次盘口与信号快照，支持后续前向验证。
 - `models/lightgbm.txt` / `bundle.joblib`：模型与特征列表。仅加载本项目生成的可信joblib，切勿打开来历不明的pickle/joblib文件。
 - `reports_v3/README.md`、`fix_log.md`、`validation.json`：v3修复记录、完整覆盖绩效与未解决边界。
+- `MODEL_STATUS.md`、`CHANGELOG.md`：当前模型状态、测试结果、正式交易进度和每次优化记录。
 
 **未建立任何自动定时任务。**应用关闭后不会持续盯盘。若需要固定时间更新，应单独设置Minis调度，并在回报中标明失败/数据过期，不把旧报告当新信号。
