@@ -1,0 +1,119 @@
+{
+  "version": "v3",
+  "model": "LightGBM 3.3.5",
+  "trained_asof": "2026-10-23",
+  "train_rows": 439167,
+  "features": 66,
+  "feature_version": "price_volume_66_hfq_v2",
+  "universe_planned": 600,
+  "universe_eligible": 589,
+  "excluded_quality": [
+    "sz000564"
+  ],
+  "data_status": {
+    "history_gate": true,
+    "pit_history_complete": false,
+    "source": "Sina raw OHLC x HFQ factor",
+    "amount": "conservative raw low*shares lower bound, not actual turnover",
+    "cutoff": "2026-10-25"
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "train_start": "2022-01-26",
+      "train_end": "2025-03-14",
+      "last_train_label_end": "2025-03-24",
+      "test_start": "2025-03-25",
+      "test_end": "2025-09-23",
+      "test_rows": 73623,
+      "train_rows": 429553
+    },
+    {
+      "fold": 2,
+      "train_start": "2022-08-05",
+      "train_end": "2025-09-15",
+      "last_train_label_end": "2025-09-23",
+      "test_start": "2025-09-24",
+      "test_end": "2026-04-08",
+      "test_rows": 73702,
+      "train_rows": 433397
+    },
+    {
+      "fold": 3,
+      "train_start": "2023-02-15",
+      "train_end": "2026-03-30",
+      "last_train_label_end": "2026-04-08",
+      "test_start": "2026-04-09",
+      "test_end": "2026-10-15",
+      "test_rows": 73908,
+      "train_rows": 436806
+    }
+  ],
+  "metrics": {
+    "lightgbm": {
+      "sessions": 384,
+      "start": "2025-03-25",
+      "end": "2026-10-23",
+      "cumulative_return": 0.38218922425780755,
+      "annualized_return": 0.2366517708518685,
+      "max_drawdown": -0.19748241467901761,
+      "sharpe": 1.142730538893182,
+      "final_cash": 33818.61,
+      "orders": 2413,
+      "benchmark_same_cost": {
+        "sessions": 384,
+        "start": "2025-03-25",
+        "end": "2026-10-23",
+        "cumulative_return": 0.158593611488957,
+        "annualized_return": 0.10142468017438167,
+        "max_drawdown": -0.11599956265187972,
+        "sharpe": 0.9063968467825851,
+        "final_cash": 361846.41,
+        "orders": 44564
+      }
+    },
+    "linear": {
+      "sessions": 384,
+      "start": "2025-03-25",
+      "end": "2026-10-23",
+      "cumulative_return": 0.5345085684371653,
+      "annualized_return": 0.3244707291242037,
+      "max_drawdown": -0.29759248961879026,
+      "sharpe": 1.3177291349302784,
+      "final_cash": 18357.78,
+      "orders": 2351,
+      "benchmark_same_cost": {
+        "sessions": 384,
+        "start": "2025-03-25",
+        "end": "2026-10-23",
+        "cumulative_return": 0.158593611488957,
+        "annualized_return": 0.10142468017438167,
+        "max_drawdown": -0.11599956265187972,
+        "sharpe": 0.9063968467825851,
+        "final_cash": 361846.41,
+        "orders": 44564
+      }
+    }
+  },
+  "mean_rank_ic": {
+    "lightgbm": 0.027778834225608083,
+    "linear": 0.0376153736622353
+  },
+  "gate": {
+    "statistical_gate_passed": false,
+    "live_trading_approved": false,
+    "execution_mode": "paper_only",
+    "blocking_reasons": [
+      "未跑赢线性多因子基线"
+    ],
+    "qualification": "即使统计门槛通过，仍需PIT成分、历史ST和前向验证；本项目不自动下单"
+  },
+  "limitations": [
+    "当前冻结股票池不是历史PIT成分",
+    "历史ST状态未取得，未知状态大跳空按保守4.8%阻断",
+    "复权用供应商历史因子并以合成总回报股数记账，不是实际分红到账",
+    "免费原始日线不含真实成交额，流动性容量用最低价×股数下界",
+    "无逐笔成交/集合竞价/排队与真实账户结算",
+    "现行信号仍仅研究，不得直接委托"
+  ]
+}
