@@ -6,6 +6,7 @@ from datetime import datetime
 from concurrent.futures import ThreadPoolExecutor,as_completed
 import pandas as pd
 import joblib
+from calendar_v3 import is_session,previous_session
 from data_v3 import D,ROOT,get_history
 from feature_engine import make_features,FEATURE_VERSION
 from forward_snapshot_v3 import append_snapshot
@@ -21,7 +22,13 @@ def run(refresh=True,workers=2):
    try:bars[s]=f.result()
    except Exception as e:errors[s]=str(e)[:180]
  if 'sh000300' not in bars:raise RuntimeError('基准历史缺失，阻断每日评分')
- asof=bars['sh000300'].date.max();eligible=[];rows=[]
+ asof=bars['sh000300'].date.max()
+ today=pd.Timestamp(datetime.now().date())
+ expected=previous_session(today) if today.year==2026 else asof
+ if asof!=expected:
+  status={'updated_at':datetime.now().isoformat(),'status':'BLOCKED_STALE_OR_MISSING_SESSION','asof':str(asof.date()),'expected':str(expected.date()),'eligible':0,'planned':len(u),'errors':errors,'message':'最新基准不是最近已完成交易日，不更新排名'}
+  (ROOT/'reports_v3/daily_status.json').write_text(json.dumps(status,ensure_ascii=False,indent=2));print(json.dumps(status,ensure_ascii=False));return status
+ eligible=[];rows=[]
  for s in u.symbol.tolist():
   b=bars.get(s)
   if b is None or len(b)<260 or b.date.max()!=asof:continue

@@ -9,7 +9,7 @@ from data_sources import ROOT,CN
 import requests
 import sys
 sys.path.insert(0,str(ROOT))
-from calendar_v3 import is_session
+from calendar_v3 import is_session,previous_session
 D=ROOT/'data_v3';D.mkdir(exist_ok=True)
 
 def _get(url,params=None):
@@ -22,9 +22,10 @@ def atomic_text(p,text):
 def latest_completed_day():
     now=datetime.now(CN)
     d=pd.Timestamp(now.date())
-    # 早盘阶段不下载当天未完成日线；收盘后才允许使用当天日线。
-    if now.hour*60+now.minute<15*60+15:return d-pd.Timedelta(days=1)
-    if d.year==2026 and not is_session(d):return d-pd.Timedelta(days=1)
+    # 早盘阶段不下载当天未完成日线；收盘后只允许已知交易日。
+    if now.hour*60+now.minute<15*60+15:
+        return previous_session(d) if d.year==2026 else d-pd.Timedelta(days=1)
+    if d.year==2026 and not is_session(d):return previous_session(d)
     return d
 
 def assemble(raw,factors,cutoff=None):
