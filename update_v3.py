@@ -24,7 +24,9 @@ def run(refresh=True,workers=2):
  if 'sh000300' not in bars:raise RuntimeError('基准历史缺失，阻断每日评分')
  asof=bars['sh000300'].date.max()
  today=pd.Timestamp(datetime.now().date())
- expected=previous_session(today) if today.year==2026 else asof
+ now_min=datetime.now().hour*60+datetime.now().minute
+ if today.year==2026 and now_min>=15*60+15 and is_session(today):expected=today
+ else:expected=previous_session(today) if today.year==2026 else asof
  if asof!=expected:
   status={'updated_at':datetime.now().isoformat(),'status':'BLOCKED_STALE_OR_MISSING_SESSION','asof':str(asof.date()),'expected':str(expected.date()),'eligible':0,'planned':len(u),'errors':errors,'message':'最新基准不是最近已完成交易日，不更新排名'}
   (ROOT/'reports_v3/daily_status.json').write_text(json.dumps(status,ensure_ascii=False,indent=2));print(json.dumps(status,ensure_ascii=False));return status
