@@ -16,6 +16,7 @@ def run():
  try:
   if not is_session(today):result.update({'status':'NON_TRADING_DAY','message':'今天不是已知交易日'});return save(result,out)
   if now.hour*60+now.minute<9*60+35:result.update({'status':'TOO_EARLY','message':'尚未到开盘后5分钟'});return save(result,out)
+  if now.hour*60+now.minute>9*60+40:result.update({'status':'MISSED_WINDOW','message':'已超过开盘后5分钟窗口，不补造计划'});return save(result,out)
   v=json.loads((out/'validation.json').read_text());gate=v.get('gate',{});rank=pd.read_csv(out/'latest_ranking.csv');u=pd.read_csv(D/'frozen_universe.csv',dtype={'symbol':str});names=dict(zip(u.symbol,u.name));prev=previous_session(today);asof=pd.Timestamp(rank.date.max()).normalize()
   if asof!=prev:result.update({'status':'STALE_MODEL','message':f'模型最新日期{asof.date()}不是上一交易日{prev.date()}'});return save(result,out)
   syms=rank.head(20).symbol.astype(str).tolist();q=quotes(syms);rows=[]
