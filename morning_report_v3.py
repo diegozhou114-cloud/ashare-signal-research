@@ -23,9 +23,10 @@ def report():
         v=json.loads((out/'validation.json').read_text());daily=json.loads((out/'daily_status.json').read_text()) if (out/'daily_status.json').exists() else {}
         rank=pd.read_csv(out/'latest_ranking.csv');u=pd.read_csv(D/'frozen_universe.csv',dtype={'symbol':str});names=dict(zip(u.symbol,u.name))
         asof=pd.Timestamp(rank.date.max()).normalize();prev=previous_session(today)
-        if asof!=prev:
-            result.update({'status':'BLOCKED_STALE_DATA','message':f'最新评分日期{asof.date()}不是上一交易日{prev.date()}，不生成机会名单。','asof':str(asof.date()),'expected':str(prev.date())})
+        if daily.get('status') not in ('OK_PAPER_ONLY','OK') or str(daily.get('asof'))!=str(prev.date()):
+            result.update({'status':'BLOCKED_STALE_DATA','message':f"早盘数据状态{daily.get('status')}或日期{daily.get('asof')}不是上一交易日{prev.date()}，不生成机会名单。",'asof':daily.get('asof'),'expected':str(prev.date())})
             (out/'morning_report.json').write_text(json.dumps(result,ensure_ascii=False,indent=2));return result
+        if asof!=prev:result.update({'status':'BLOCKED_STALE_DATA','message':f'最新评分日期{asof.date()}不是上一交易日{prev.date()}，不生成机会名单。','asof':str(asof.date()),'expected':str(prev.date())})
         gate=v.get('gate',{});coverage=v.get('data_status',{});gate_ok=bool(gate.get('statistical_gate_passed')) and bool(gate.get('live_trading_approved'))
         # 候选来自上一交易日收盘后冻结模型排名；不使用今日价格、今日成交量或未来信息。
         rows=[]
