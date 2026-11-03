@@ -1,4 +1,4 @@
-"""只读原始日线多源路由；新浪(股)→腾讯未复权(手)→东财未复权(手)。"""
+"""原始日线路由；AKShare为额外客户端，不算独立于其底层平台的数据源。"""
 from datetime import datetime
 import json,math
 import pandas as pd
@@ -15,7 +15,7 @@ def request(url,params=None):
     r=requests.get(url,params=params,headers={'User-Agent':'Mozilla/5.0','Referer':'https://finance.sina.com.cn/'},timeout=(3,8))
     r.raise_for_status();return r
 
-def normalize(rows,source,expected):
+def normalize(rows,source,expected,require_latest=True):
     """拒绝非法OHLC/重复日；仅保留expected及以前，不补造尚未发布数据。"""
     b=pd.DataFrame(rows)
     cols=['day','open','high','low','close','volume']
@@ -27,7 +27,7 @@ def normalize(rows,source,expected):
     if (b[['open','high','low','close']]<=0).any().any() or (b.volume<0).any():raise ValueError('原始价格/成交量非法')
     if ((b.high+1e-6<b[['open','close','low']].max(axis=1))|(b.low-1e-6>b[['open','close','high']].min(axis=1))).any():raise ValueError('OHLC关系错误')
     b=b[b.day<=pd.Timestamp(expected)].sort_values('day')
-    if b.empty or b.day.max()!=pd.Timestamp(expected):raise ValueError(f'日线未到期望日{pd.Timestamp(expected).date()}；实际{b.day.max()}')
+    if b.empty or (require_latest and b.day.max()!=pd.Timestamp(expected)):raise ValueError(f'日线未到期望日{pd.Timestamp(expected).date()}；实际{b.day.max()}')
     b['source']=source
     return b.reset_index(drop=True)
 
@@ -55,13 +55,20 @@ def eastmoney(symbol,count,expected):
         f=x.split(',');rows.append({'day':f[0],'open':f[1],'close':f[2],'high':f[3],'low':f[4],'volume':float(f[5])*100,'amount_actual':float(f[6])})
     return normalize(rows,'eastmoney_raw',expected)
 
-PROVIDERS={'sina':sina,'tencent':tencent,'eastmoney':eastmoney}
-def fetch_raw(symbol,expected,count=35,order=('sina','tencent','eastmoney')):
+def akshare(symbol,count,expected):
+    from akshare_source import history
+    start=pd.Timestamp(expected)-pd.Timedelta(days=max(60,count*2))
+    b=history(symbol,start,expected)
+    # 历史采集允许退市/停牌后无新行情；日更新仍严格要求达到期望日。
+    return normalize(b.tail(count),b.source.iloc[0],expected)
+
+PROVIDERS={'sina':sina,'tencent':tencent,'eastmoney':eastmoney,'akshare':akshare}
+def fetch_raw(symbol,expected,count=35,order=('sina','tencent','eastmoney','akshare')):
     attempts=[]
     for name in order:
         try:
             b=PROVIDERS[name](symbol,count,expected)
-            attempts.append({'provider':name,'ok':True,'last':str(b.day.max().date()),'rows':len(b)})
+            attempts.append({'provider':name,'source':str(b.source.iloc[0]),'ok':True,'last':str(b.day.max().date()),'rows':len(b)})
             return b,attempts
         except Exception as e:attempts.append({'provider':name,'ok':False,'error':str(e)[:180]})
     raise SourceUnavailable(attempts)

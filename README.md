@@ -1,4 +1,37 @@
-# 沪深主板量化研究：v3冻结模型 / v3.1多源数据链
+# 沪深主板量化研究：v3冻结模型 / v3.2 AKShare数据接入
+
+## 当前入口（2026-11-03）
+
+- 新增`akshare_ingest.py`，可独立下载未复权日线、当前上市/退市名单、深市历史简称变更、交易日历、风险警示公告和停牌参考资料。原始采集结果位于被Git忽略的`data_akshare/`，可提交的来源摘要位于`reports_v3/akshare_connection.json`。
+- 现行`source_router_v3.py`增加AKShare回退客户端；股票仍为东财未复权原价，沪深300明确使用腾讯指数接口。AKShare和直接访问东财/腾讯共享底层来源，不算新的独立交叉佐证。
+- 各行历史来源、手/股单位、请求截止日、失败和查询超时均记录；日更新仍要求命中目标日。参考表只是访问时点快照，不能当成完整历史股票池。公告仅是待核对证据，不自动将“申请撤销”或空查询结果认作正常状态。
+- 本会话确认的主板范围、1/3/5日研究持有期和总资产50%超短线资金上限见`docs/SESSION_CONTEXT.md`。当前接入只新增数据能力；旧模型和旧验证报告不代表已按这些新研究约束重新回测。
+- 本机真实采集抽样与回归结果见`MODEL_STATUS.md`。完整历史ST/PIT状态仍未解决，模型状态继续为`PAPER_ONLY_BLOCKED`。
+- Git仓库按设计没有历史行情和冻结股票池缓存。新克隆不能直接恢复旧服务器的完整评分任务；先用以下入口采集和质检，不能把抽样数据替代原有600只冻结池后沿用旧验证结论。
+
+```sh
+# Python 3.12；仅数据采集不需要安装LightGBM
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python -r requirements-data.txt
+.venv/bin/python akshare_ingest.py --references \
+  --symbols sh600000,sh600200,sz000004,sh600117,sh000300 \
+  --start 2021-01-01 --end 2024-12-31 --announcements \
+  --suspensions 2024-04-26 --timeout 30
+```
+
+各次运行独立保存快照、查询范围、行数和文件指纹。参数日期晚于最近已完成交易日时，在摘要中记录实际截断日。默认不采全市场、不训练、不生成排名。旧更新路径使用新浪历史HFQ乘数和原有流动性下界；新增的真实成交额只进入独立数据缓存及来源回执，尚未改变模型特征口径。
+
+若需在Apple Silicon上运行完整旧模型回归，LightGBM 3.3.5需本地无OpenMP构建。本次验证使用：
+
+```sh
+uv pip install --python .venv/bin/python 'cmake>=3.20,<4' wheel setuptools
+PATH="$PWD/.venv/bin:$PATH" uv pip install --python .venv/bin/python \
+  --no-deps 'lightgbm==3.3.5' --config-settings=--build-option=--nomp
+uv pip install --python .venv/bin/python -r requirements.txt
+.venv/bin/python test_release_v31.py
+```
+
+以下v3.1和v2记录保留作为历史说明，不表示新克隆中存在旧数据缓存、旧调度环境或账户持仓。
 
 ## 当前入口（2026-11-02）
 
