@@ -89,6 +89,8 @@ def run(symbols=(), start='2021-01-01', end=None, references=False,
             atomic_text(directory / f'{name}.csv', text)
             record = {'ok': True, 'rows': len(frame), 'file': f'{name}.csv',
                       'sha256': hashlib.sha256(text.encode()).hexdigest()}
+            if 'source_query' in frame.attrs:
+                record['source_query'] = frame.attrs['source_query']
             if name.startswith('bars_'):
                 record.update({'source': str(frame.source.iloc[0]),
                                'first': str(frame.day.min().date()), 'last': str(frame.day.max().date()),

@@ -3,7 +3,9 @@ import html
 import importlib
 import math
 import re
+import unicodedata
 import pandas as pd
+import requests
 from data_sources import is_main
 
 
@@ -62,10 +64,13 @@ REFERENCE_CALLS = {
     'sz_delisted': ('stock_info_sz_delist', {}),
     'sz_name_changes': ('stock_info_sz_change_name', {'symbol': '简称变更'}),
     'calendar': ('tool_trade_date_hist_sina', {}),
+    'sh_delisted_raw': (None, {}),
 }
 
 
 def reference(name):
+    if name == 'sh_delisted_raw':
+        return sh_delisted_raw()
     function, kwargs = REFERENCE_CALLS[name]
     frame = getattr(client(), function)(**kwargs)
     if frame.empty:
@@ -73,11 +78,35 @@ def reference(name):
     return frame
 
 
+def sh_delisted_raw():
+    """补存AKShare所用上交所原始字段；公司代码不能代替A股证券代码。"""
+    url = 'https://query.sse.com.cn/commonQuery.do'
+    params = {'sqlId': 'COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L', 'isPagination': 'true',
+              'STOCK_TYPE': '1', 'COMPANY_STATUS': '3', 'type': 'inParams',
+              'pageHelp.cacheSize': '1', 'pageHelp.beginPage': '1',
+              'pageHelp.pageSize': '500', 'pageHelp.pageNo': '1', 'pageHelp.endPage': '1'}
+    response = requests.get(url, params=params, headers={'User-Agent': 'Mozilla/5.0',
+                            'Referer': 'https://www.sse.com.cn/assortment/stock/list/delisting/'},
+                            timeout=(5, 20))
+    response.raise_for_status()
+    payload = response.json()
+    frame = pd.DataFrame(payload['result'])
+    total = int(payload['pageHelp']['total'])
+    if frame.empty or len(frame) != total:
+        raise ValueError('上交所退市原始表为空或分页未完整返回')
+    needed = {'A_STOCK_CODE', 'COMPANY_CODE', 'STOCK_TYPE', 'LIST_BOARD', 'LIST_DATE', 'DELIST_DATE'}
+    if not needed.issubset(frame.columns):
+        raise ValueError('上交所退市原始字段缺失')
+    frame.attrs['source_query'] = {'url': url, 'params': params, 'returned_total': total,
+                                   'source': 'sse_official_via_akshare_upstream'}
+    return frame
+
+
 def name_state(name):
     """仅识别简称证据，不宣称所有历史变更已覆盖或可交易。"""
     if pd.isna(name) or not str(name).strip():
         return 'unknown'
-    value = re.sub(r'\s+', '', str(name)).upper()
+    value = re.sub(r'\s+', '', unicodedata.normalize('NFKC', str(name))).upper()
     if '退' in value:
         return 'exit_name'
     return 'risk_warning_name' if re.match(r'^(?:S|G)?\*?ST', value) else 'normal_name'

@@ -1,5 +1,19 @@
 # 沪深主板量化研究：v3冻结模型 / v3.2 AKShare数据接入
 
+## 历史参考资料核查（2026-11-04）
+
+新增`reference_audit.py`，读取已采集、指纹一致的参考快照，保留当前及退市证券、历史简称独有的旧代码，并生成指定日期的身份/名称证据。沪市退市表补存上交所原始A股证券代码、股票类型和日期，避免用公司代码混合A/B股记录；仍不将退市日期当作最后交易日。
+
+```sh
+.venv/bin/python akshare_ingest.py --references --timeout 40
+# 将目录替换为上一步输出的cache_directory
+.venv/bin/python reference_audit.py \
+  --snapshot data_akshare/20261104T160654_22caca \
+  --dates 2021-01-04,2022-05-05,2022-05-06,2023-06-28,2024-04-26,2024-12-31,2026-11-03
+```
+
+本次形成3,489个证券身份候选、4,811条深市主板名称事件，7个核查日共24,423行证据；`sz000022`、`sz000043`的上市/退市身份仍待补。名称表连续不证明事件完整，所有逐日证据的`backtest_eligible`均为false，不能将`normal_name`视为已核实历史非ST。完整结果见`reports_v3/reference_audit.json`及[核查说明](docs/reference-audit-2026-11-04.md)。新克隆仍需自行采集原始快照，Git不包含完整数据缓存。11月3日行情抽样摘要另存为`reports_v3/akshare_connection_2026-11-03.json`；`akshare_connection.json`表示最近一次采集。
+
 ## 当前入口（2026-11-03）
 
 - 新增`akshare_ingest.py`，可独立下载未复权日线、当前上市/退市名单、深市历史简称变更、交易日历、风险警示公告和停牌参考资料。原始采集结果位于被Git忽略的`data_akshare/`，可提交的来源摘要位于`reports_v3/akshare_connection.json`。
