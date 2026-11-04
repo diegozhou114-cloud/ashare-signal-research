@@ -1,0 +1,216 @@
+{
+  "generated_at": "2026-11-04T16:10:13.176096+08:00",
+  "status": "REFERENCE_AUDIT_ONLY_BLOCKED",
+  "input_run_id": "20261104T160654_22caca",
+  "input_retrieved_at": "2026-11-04T16:06:54.477761+08:00",
+  "input_tables": {
+    "sh_listed": {
+      "ok": true,
+      "rows": 1700,
+      "file": "sh_listed.csv",
+      "sha256": "2fceb476c4d942684653b4310e8242ac5f105ca6f59cd9a9fc27904e99b0fe5c"
+    },
+    "sz_listed": {
+      "ok": true,
+      "rows": 2906,
+      "file": "sz_listed.csv",
+      "sha256": "bf0d0d5771b97ee181bbef9a495066f5771c880d9ce2ca1d3b82eb610df7b412"
+    },
+    "sh_delisted_raw": {
+      "ok": true,
+      "rows": 145,
+      "file": "sh_delisted_raw.csv",
+      "sha256": "ec7f992b25ebf18663d10d62c0594cd3896ca2c2a2432808af219b046aee76db",
+      "source_query": {
+        "url": "https://query.sse.com.cn/commonQuery.do",
+        "params": {
+          "sqlId": "COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L",
+          "isPagination": "true",
+          "STOCK_TYPE": "1",
+          "COMPANY_STATUS": "3",
+          "type": "inParams",
+          "pageHelp.cacheSize": "1",
+          "pageHelp.beginPage": "1",
+          "pageHelp.pageSize": "500",
+          "pageHelp.pageNo": "1",
+          "pageHelp.endPage": "1"
+        },
+        "returned_total": 145,
+        "source": "sse_official_via_akshare_upstream"
+      }
+    },
+    "sz_delisted": {
+      "ok": true,
+      "rows": 212,
+      "file": "sz_delisted.csv",
+      "sha256": "6b71c907f9d351f1451bbc3bb52be1c3f96ab748ff573ce9ca98088587c653f1"
+    },
+    "sz_name_changes": {
+      "ok": true,
+      "rows": 7501,
+      "file": "sz_name_changes.csv",
+      "sha256": "4ea73377f5790a7785f97baa3fd7df0b6f86ff05a9c70c2565b22597c9a64dec",
+      "derived_rows": 4811
+    }
+  },
+  "master_rows": 3489,
+  "unique_symbols": 3489,
+  "by_source": {
+    "sh_listed": 1700,
+    "sz_listed": 1495,
+    "sz_delisted": 147,
+    "sh_delisted_raw": 145,
+    "sz_name_changes_only": 2
+  },
+  "identity_issue_rows": 2,
+  "unresolved_identity_symbols": [
+    "sz000022",
+    "sz000043"
+  ],
+  "name_events": 4811,
+  "name_symbols": 1632,
+  "name_chain_issue_events": 0,
+  "daily": {
+    "2021-01-04": {
+      "rows": 3489,
+      "listing_evidence": {
+        "within_reported_interval": 3034,
+        "before_reported_listing": 336,
+        "on_or_after_reported_delisting": 117,
+        "ambiguous_identity": 2
+      },
+      "name_evidence": {
+        "unknown": 1985,
+        "normal_name": 1350,
+        "risk_warning_name": 132,
+        "exit_name": 22
+      },
+      "backtest_eligible": 0
+    },
+    "2022-05-05": {
+      "rows": 3489,
+      "listing_evidence": {
+        "within_reported_interval": 3152,
+        "before_reported_listing": 196,
+        "on_or_after_reported_delisting": 139,
+        "ambiguous_identity": 2
+      },
+      "name_evidence": {
+        "unknown": 1946,
+        "normal_name": 1411,
+        "risk_warning_name": 101,
+        "exit_name": 31
+      },
+      "backtest_eligible": 0
+    },
+    "2022-05-06": {
+      "rows": 3489,
+      "listing_evidence": {
+        "within_reported_interval": 3153,
+        "before_reported_listing": 195,
+        "on_or_after_reported_delisting": 139,
+        "ambiguous_identity": 2
+      },
+      "name_evidence": {
+        "unknown": 1946,
+        "normal_name": 1395,
+        "risk_warning_name": 117,
+        "exit_name": 31
+      },
+      "backtest_eligible": 0
+    },
+    "2023-06-28": {
+      "rows": 3489,
+      "listing_evidence": {
+        "within_reported_interval": 3199,
+        "on_or_after_reported_delisting": 182,
+        "before_reported_listing": 106,
+        "ambiguous_identity": 2
+      },
+      "name_evidence": {
+        "unknown": 1896,
+        "normal_name": 1450,
+        "risk_warning_name": 92,
+        "exit_name": 51
+      },
+      "backtest_eligible": 0
+    },
+    "2024-04-26": {
+      "rows": 3489,
+      "listing_evidence": {
+        "within_reported_interval": 3199,
+        "on_or_after_reported_delisting": 214,
+        "before_reported_listing": 74,
+        "ambiguous_identity": 2
+      },
+      "name_evidence": {
+        "unknown": 1886,
+        "normal_name": 1455,
+        "risk_warning_name": 96,
+        "exit_name": 52
+      },
+      "backtest_eligible": 0
+    },
+    "2024-12-31": {
+      "rows": 3489,
+      "listing_evidence": {
+        "within_reported_interval": 3175,
+        "on_or_after_reported_delisting": 251,
+        "before_reported_listing": 61,
+        "ambiguous_identity": 2
+      },
+      "name_evidence": {
+        "unknown": 1883,
+        "normal_name": 1437,
+        "risk_warning_name": 114,
+        "exit_name": 55
+      },
+      "backtest_eligible": 0
+    },
+    "2026-11-03": {
+      "rows": 3489,
+      "listing_evidence": {
+        "within_reported_interval": 3195,
+        "on_or_after_reported_delisting": 292,
+        "ambiguous_identity": 2
+      },
+      "name_evidence": {
+        "unknown": 1858,
+        "normal_name": 1432,
+        "risk_warning_name": 136,
+        "exit_name": 63
+      },
+      "backtest_eligible": 0
+    }
+  },
+  "outputs": {
+    "security_master": {
+      "file": "security_master.csv",
+      "rows": 3489,
+      "sha256": "e3edde833a9e39ebaf376850f1a2b5f4af3172c53bc8bacbd88712f412fc4122"
+    },
+    "name_events": {
+      "file": "name_events.csv",
+      "rows": 4811,
+      "sha256": "727f501b65777409f6b41f096d62d480db240d6b51de720fc14e481f5a335ea9"
+    },
+    "daily_evidence": {
+      "file": "daily_evidence.csv",
+      "rows": 24423,
+      "sha256": "8bf9014aa116e8f235f8ca79e89e1a1632cf9ec80a7630ed69528b1f6f05ee7c"
+    }
+  },
+  "cache_directory": "data_akshare/reference_audit_20261104T161013_98b7de",
+  "historical_universe_complete": false,
+  "historical_st_complete": false,
+  "model_changed": false,
+  "metrics_recomputed": false,
+  "live_trading_approved": false,
+  "limitations": [
+    "主数据仅为四类身份来源与简称记录旧代码的并集，未证明全部历史证券、变码或重新上市已覆盖",
+    "退市日期不是最后交易日；来源日期和历史身份尚未逐一核实",
+    "简称链连续不证明事件完整；未见风险名不等于历史非ST",
+    "简称表是事后检索证据，尚未核实当时公告披露时间",
+    "沪市简称历史尚未重建；逐日结果仅用于核查，全部禁止进入合格回测池"
+  ]
+}

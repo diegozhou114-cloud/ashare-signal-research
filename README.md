@@ -1,4 +1,51 @@
-# 沪深主板量化研究：v3冻结模型 / v3.1多源数据链
+# 沪深主板量化研究：v3冻结模型 / v3.2 AKShare数据接入
+
+## 历史参考资料核查（2026-11-04）
+
+新增`reference_audit.py`，读取已采集、指纹一致的参考快照，保留当前及退市证券、历史简称独有的旧代码，并生成指定日期的身份/名称证据。沪市退市表补存上交所原始A股证券代码、股票类型和日期，避免用公司代码混合A/B股记录；仍不将退市日期当作最后交易日。
+
+```sh
+.venv/bin/python akshare_ingest.py --references --timeout 40
+# 将目录替换为上一步输出的cache_directory
+.venv/bin/python reference_audit.py \
+  --snapshot data_akshare/20261104T160654_22caca \
+  --dates 2021-01-04,2022-05-05,2022-05-06,2023-06-28,2024-04-26,2024-12-31,2026-11-03
+```
+
+本次形成3,489个证券身份候选、4,811条深市主板名称事件，7个核查日共24,423行证据；`sz000022`、`sz000043`的上市/退市身份仍待补。名称表连续不证明事件完整，所有逐日证据的`backtest_eligible`均为false，不能将`normal_name`视为已核实历史非ST。完整结果见`reports_v3/reference_audit.json`及[核查说明](docs/reference-audit-2026-11-04.md)。新克隆仍需自行采集原始快照，Git不包含完整数据缓存。11月3日行情抽样摘要另存为`reports_v3/akshare_connection_2026-11-03.json`；`akshare_connection.json`表示最近一次采集。
+
+## 当前入口（2026-11-03）
+
+- 新增`akshare_ingest.py`，可独立下载未复权日线、当前上市/退市名单、深市历史简称变更、交易日历、风险警示公告和停牌参考资料。原始采集结果位于被Git忽略的`data_akshare/`，可提交的来源摘要位于`reports_v3/akshare_connection.json`。
+- 现行`source_router_v3.py`增加AKShare回退客户端；股票仍为东财未复权原价，沪深300明确使用腾讯指数接口。AKShare和直接访问东财/腾讯共享底层来源，不算新的独立交叉佐证。
+- 各行历史来源、手/股单位、请求截止日、失败和查询超时均记录；日更新仍要求命中目标日。参考表只是访问时点快照，不能当成完整历史股票池。公告仅是待核对证据，不自动将“申请撤销”或空查询结果认作正常状态。
+- 本会话确认的主板范围、1/3/5日研究持有期和总资产50%超短线资金上限见`docs/SESSION_CONTEXT.md`。当前接入只新增数据能力；旧模型和旧验证报告不代表已按这些新研究约束重新回测。
+- 本机真实采集抽样与回归结果见`MODEL_STATUS.md`。完整历史ST/PIT状态仍未解决，模型状态继续为`PAPER_ONLY_BLOCKED`。
+- Git仓库按设计没有历史行情和冻结股票池缓存。新克隆不能直接恢复旧服务器的完整评分任务；先用以下入口采集和质检，不能把抽样数据替代原有600只冻结池后沿用旧验证结论。
+
+```sh
+# Python 3.12；仅数据采集不需要安装LightGBM
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python -r requirements-data.txt
+.venv/bin/python akshare_ingest.py --references \
+  --symbols sh600000,sh600200,sz000004,sh600117,sh000300 \
+  --start 2021-01-01 --end 2024-12-31 --announcements \
+  --suspensions 2024-04-26 --timeout 30
+```
+
+各次运行独立保存快照、查询范围、行数和文件指纹。参数日期晚于最近已完成交易日时，在摘要中记录实际截断日。默认不采全市场、不训练、不生成排名。旧更新路径使用新浪历史HFQ乘数和原有流动性下界；新增的真实成交额只进入独立数据缓存及来源回执，尚未改变模型特征口径。
+
+若需在Apple Silicon上运行完整旧模型回归，LightGBM 3.3.5需本地无OpenMP构建。本次验证使用：
+
+```sh
+uv pip install --python .venv/bin/python 'cmake>=3.20,<4' wheel setuptools
+PATH="$PWD/.venv/bin:$PATH" uv pip install --python .venv/bin/python \
+  --no-deps 'lightgbm==3.3.5' --config-settings=--build-option=--nomp
+uv pip install --python .venv/bin/python -r requirements.txt
+.venv/bin/python test_release_v31.py
+```
+
+以下v3.1和v2记录保留作为历史说明，不表示新克隆中存在旧数据缓存、旧调度环境或账户持仓。
 
 ## 当前入口（2026-11-02）
 

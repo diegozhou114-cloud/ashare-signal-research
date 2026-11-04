@@ -1,0 +1,79 @@
+{
+  "run_id": "20261104T160654_22caca",
+  "retrieved_at": "2026-11-04T16:06:54.477761+08:00",
+  "akshare_version": "1.18.91",
+  "symbols": [],
+  "start": "2021-01-01",
+  "requested_end": "2026-11-04",
+  "effective_end": "2026-11-04",
+  "tasks": {
+    "sh_listed": {
+      "ok": true,
+      "rows": 1700,
+      "file": "sh_listed.csv",
+      "sha256": "2fceb476c4d942684653b4310e8242ac5f105ca6f59cd9a9fc27904e99b0fe5c"
+    },
+    "sz_listed": {
+      "ok": true,
+      "rows": 2906,
+      "file": "sz_listed.csv",
+      "sha256": "bf0d0d5771b97ee181bbef9a495066f5771c880d9ce2ca1d3b82eb610df7b412"
+    },
+    "sh_delisted": {
+      "ok": true,
+      "rows": 158,
+      "file": "sh_delisted.csv",
+      "sha256": "daf5ca28c4b031561ef24aac3e4d6d939f6c1f92cbed208cc0f1d7ec0d255639"
+    },
+    "sz_delisted": {
+      "ok": true,
+      "rows": 212,
+      "file": "sz_delisted.csv",
+      "sha256": "6b71c907f9d351f1451bbc3bb52be1c3f96ab748ff573ce9ca98088587c653f1"
+    },
+    "sz_name_changes": {
+      "ok": true,
+      "rows": 7501,
+      "file": "sz_name_changes.csv",
+      "sha256": "4ea73377f5790a7785f97baa3fd7df0b6f86ff05a9c70c2565b22597c9a64dec",
+      "derived_rows": 4811
+    },
+    "calendar": {
+      "ok": true,
+      "rows": 8797,
+      "file": "calendar.csv",
+      "sha256": "1d5ff82a6718fc4e19b95c98456813043b30aeaa1b452d591376b1d427c2b60d"
+    },
+    "sh_delisted_raw": {
+      "ok": true,
+      "rows": 145,
+      "file": "sh_delisted_raw.csv",
+      "sha256": "ec7f992b25ebf18663d10d62c0594cd3896ca2c2a2432808af219b046aee76db",
+      "source_query": {
+        "url": "https://query.sse.com.cn/commonQuery.do",
+        "params": {
+          "sqlId": "COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L",
+          "isPagination": "true",
+          "STOCK_TYPE": "1",
+          "COMPANY_STATUS": "3",
+          "type": "inParams",
+          "pageHelp.cacheSize": "1",
+          "pageHelp.beginPage": "1",
+          "pageHelp.pageSize": "500",
+          "pageHelp.pageNo": "1",
+          "pageHelp.endPage": "1"
+        },
+        "returned_total": 145,
+        "source": "sse_official_via_akshare_upstream"
+      }
+    }
+  },
+  "historical_universe_complete": false,
+  "historical_st_complete": false,
+  "model_changed": false,
+  "live_trading_approved": false,
+  "note": "参考快照不是历史股票池；公告空表不代表无ST；未知状态不生成交易资格",
+  "status": "COLLECTED_RESEARCH_ONLY",
+  "errors": 0,
+  "cache_directory": "data_akshare/20261104T160654_22caca"
+}

@@ -1,5 +1,15 @@
 {
   "version": "v3",
+  "data_source_integration": {
+    "version": "v3.2-akshare",
+    "date": "2026-11-03",
+    "connection_report": "akshare_connection_2026-11-03.json",
+    "model_retrained": false,
+    "metrics_recomputed": false,
+    "historical_universe_complete": false,
+    "historical_st_complete": false,
+    "qualification": "仅接入数据与参考证据；旧指标未按新增数据或50%资金上限重新计算"
+  },
   "model": "LightGBM 3.3.5",
   "trained_asof": "2026-10-23",
   "train_rows": 439167,
@@ -180,5 +190,22 @@
     "model_sha256": "a4da94dfb2471fee6c15a5373a7dc9edac56a9d67b4482b0b2c1567d868a9d37",
     "pit_history_complete": false
   },
-  "benchmark_above_ma60": false
+  "benchmark_above_ma60": false,
+  "reference_history_audit": {
+    "version": "v3.2.1",
+    "date": "2026-11-04",
+    "report": "reference_audit.json",
+    "master_candidates": 3489,
+    "unresolved_identity_symbols": [
+      "sz000022",
+      "sz000043"
+    ],
+    "sz_main_name_events": 4811,
+    "audited_dates": 7,
+    "historical_universe_complete": false,
+    "historical_st_complete": false,
+    "model_retrained": false,
+    "metrics_recomputed": false,
+    "qualification": "仅证券身份/逐日名称证据；全部派生backtest_eligible=false，不能据此认定历史非ST"
+  }
 }

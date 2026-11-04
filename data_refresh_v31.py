@@ -28,8 +28,13 @@ def update_one(symbol,expected,receipt_dir):
     historical=old[['date','raw_open','raw_high','raw_low','raw_close','volume_shares']].rename(columns={'date':'day','raw_open':'open','raw_high':'high','raw_low':'low','raw_close':'close','volume_shares':'volume'})
     merged=pd.concat([historical,raw[['day','open','high','low','close','volume']]],ignore_index=True).drop_duplicates('day',keep='last').sort_values('day').tail(1500)
     b=assemble(merged.to_dict('records'),factors,expected)
+    provenance=old[['date']].assign(data_source=old.get('data_source','unknown_cached_raw_x_sina_hfq_factor'))
+    incoming=raw[['day','source']].rename(columns={'day':'date','source':'data_source'}).copy()
+    incoming['data_source']=incoming.data_source+'_x_sina_hfq_factor'
+    provenance=pd.concat([provenance,incoming]).drop_duplicates('date',keep='last').set_index('date').data_source
+    b['data_source']=b.date.map(provenance)
     if b.date.max()!=expected:raise ValueError('组装后日期错误')
-    receipt={'symbol':symbol,'at':stamp(),'expected':str(expected.date()),'provider':attempts[-1]['provider'],'attempts':attempts,'overlap_checked':overlap,'factor_refreshed':True,'factor_sha256':hashlib.sha256(json.dumps(factors,sort_keys=True).encode()).hexdigest(),'volume_unit':'shares raw input; lots normalized cache','amount_kind':'ohlc_volume_lower_bound','bars':len(b),'last':str(b.date.max().date())}
+    receipt={'symbol':symbol,'at':stamp(),'expected':str(expected.date()),'provider':attempts[-1]['provider'],'source':str(raw.source.iloc[0]),'attempts':attempts,'overlap_checked':overlap,'factor_refreshed':True,'factor_sha256':hashlib.sha256(json.dumps(factors,sort_keys=True).encode()).hexdigest(),'volume_unit':'shares raw input; lots normalized cache','amount_kind':'ohlc_volume_lower_bound','bars':len(b),'last':str(b.date.max().date())}
     atomic_text(receipt_dir/f'{symbol}.json',json.dumps({'receipt':receipt,'raw_increment':json.loads(raw.to_json(orient='records',date_format='iso')),'factor_data':factors},ensure_ascii=False))
     atomic_text(p,b.to_csv(index=False))
     return b,receipt
@@ -60,7 +65,7 @@ def run(workers=4,cached=False):
         else:
             try:_,preflight=fetch_raw('sh000300',expected)
             except SourceUnavailable as e:
-                return write_status(dict(base,status='WAITING_SOURCE_PUBLICATION',updated_at=stamp(),source_attempts=e.attempts,message='三源均未给出期望日基准；保留旧排名，等待有限重试'))
+                return write_status(dict(base,status='WAITING_SOURCE_PUBLICATION',updated_at=stamp(),source_attempts=e.attempts,message='配置的数据源均未给出期望日基准；保留旧排名，等待有限重试'))
             bench,_=update_one('sh000300',expected,receipt_dir)
         if bench.date.max()!=expected:return write_status(dict(base,status='BLOCKED_STALE_BENCHMARK',updated_at=stamp(),asof=str(bench.date.max().date())))
         bars={'sh000300':bench};receipts=[];errors={}
