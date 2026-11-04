@@ -1,0 +1,37 @@
+{
+  "python": "3.12.14",
+  "platform": "macOS-15.7.5-arm64-arm-64bit",
+  "packages": {
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.5.2",
+    "lightgbm": "3.3.5",
+    "akshare": "1.18.91",
+    "joblib": "1.4.2"
+  },
+  "model_pipeline_config": {
+    "project": "沪深主板量价多因子研究 v2后复权纠错版",
+    "max_symbols": 600,
+    "history_bars": 1500,
+    "workers": 2,
+    "minimum_history": 260,
+    "horizon": 5,
+    "top_k": 20,
+    "min_daily_turnover_cny": 30000000,
+    "max_position_weight": 0.05,
+    "buy_cost": 0.0013,
+    "sell_cost": 0.0018,
+    "max_quote_age_seconds": 180,
+    "minimum_oos_days": 120,
+    "minimum_net_excess": 0.0,
+    "seed": 20261022,
+    "execution_mode": "paper_only",
+    "notes": "沪深主板，仅做多；不连接券商、不自动下单；免费网页接口非官方授权API，无稳定性保证。"
+  },
+  "config_sha256": "6f8e4a72662ebb85116f04b2fd6e3427e7dfd509e872ec2c1b55c52b193ec2b3",
+  "user_capital_assumption_cny": 200000,
+  "user_latest_exposure_instruction": 1.0,
+  "previous_exposure_test": 0.5,
+  "known_actual_capital": null,
+  "audit_script_sha256": "13a537d5048720216cd9566466264b323f2eb9ad8b46374d2e9400760882412f"
+}

@@ -1,0 +1,82 @@
+{
+  "registered_before_results": true,
+  "snapshot": "data_research/iteration_v1",
+  "cutoff": "2026-10-23",
+  "purpose": "User requested 100% short-term account stress test; diagnostic only; no long-term/value sleeve",
+  "seed": 20261104,
+  "base_families": [
+    "strength",
+    "pullback",
+    "breakout",
+    "ridge"
+  ],
+  "horizons": [
+    1,
+    3,
+    5
+  ],
+  "rules": {
+    "strength": "mean of same-date percentile ranks of 5- and 20-bar adjusted close returns; benchmark subtraction is a common constant within date",
+    "pullback": "ret60>0 and close>MA60 and ret3<0; score=rank(ret60)-rank(ret3)",
+    "breakout": "close>prior20high and volume>prior20mean_volume; score=rank(close/prior20high-1)+rank(volume/prior20mean_volume)",
+    "ridge": "existing 66 causal features; train-only median imputation, standardization, Ridge alpha1000; daily forward-return rank target",
+    "lightgbm_h5": "existing model parameters, independently refit on same pre-2024 training segment; challenger only",
+    "control": "equal-weight top20 from deterministic SHA256(seed,signal-date,symbol) ordering of the same liquid universe; one control per horizon"
+  },
+  "train": [
+    "2021-01-01",
+    "2023-12-31"
+  ],
+  "periods": {
+    "calibration_observation": [
+      "2024-01-01",
+      "2024-06-30"
+    ],
+    "selection_validation": [
+      "2024-07-01",
+      "2024-12-31"
+    ],
+    "observed_replay": [
+      "2025-01-01",
+      "2026-10-23"
+    ]
+  },
+  "gap_sessions": 6,
+  "base_execution": {
+    "initial_cash": 200000,
+    "gross_exposure": 1.0,
+    "max_position_weight": 0.05,
+    "top_k": 20,
+    "slippage_bps": 5,
+    "commission_rate": 0.0003,
+    "min_commission": 5,
+    "transfer_rate": 1e-05,
+    "max_participation": 0.01
+  },
+  "capital_is_assumption": true,
+  "sensitivity": {
+    "capital_cny": [
+      50000,
+      100000,
+      200000,
+      500000,
+      1000000
+    ],
+    "slippage_bps": [
+      5,
+      10,
+      20
+    ]
+  },
+  "bootstrap": {
+    "unit": "common trading-date moving blocks of 20 sessions; closed batches grouped by entry date",
+    "replicates": 1000,
+    "seed": 20261104
+  },
+  "selection": "Among 12 base configs with >=30 entry dates and >=100 closed batches, prefer largest mean net batch return only if its date-block 95% lower bound>0. Otherwise retain no candidate. This is a diagnostic screen, not multiple-testing-adjusted proof or model promotion.",
+  "second_stage": "Defer probability filter until first-round ledger and data qualifications audited; do not fit profit labels from theoretical future opens while ignoring blocked exits.",
+  "results_directory": "results_100pct",
+  "publish_directory": "reports_v3/iteration_v2_100pct",
+  "supersedes_exposure_only": "User instruction 2026-11-04 supersedes prior 50% account cap for short-term testing; 20w remains an assumption",
+  "includes_replay_inspected_before_registration": true
+}

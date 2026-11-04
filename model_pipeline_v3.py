@@ -41,11 +41,12 @@ def fit(kind,p,fc,cfg):
  p=p[p.liq_ok&p.target.notna()];m=model(kind,cfg);m.fit(p[fc].astype('float32'),p.target);return m,len(p)
 
 def walk(panel,fc,cfg):
- ds=np.array(sorted(panel.loc[panel.target.notna(),'date'].unique()));start=max(600,len(ds)-378);out=[];audit=[]
+ # 预测日期及候选只依赖信号时点数据；未来标签缺失不能缩短测试时钟或删股。
+ ds=np.array(sorted(panel.date.unique()));start=max(600,len(ds)-378);out=[];audit=[]
  for fold,a in enumerate(range(start,len(ds),126),1):
   d0=pd.Timestamp(ds[a]);d1=pd.Timestamp(ds[min(a+125,len(ds)-1)])
   tr=panel[(panel.date<d0)&(panel.label_end<d0)];tr=tr[tr.date.isin(sorted(tr.date.unique())[-756:])]
-  te=panel[(panel.date>=d0)&(panel.date<=d1)&panel.liq_ok&panel.target.notna()].copy()
+  te=panel[(panel.date>=d0)&(panel.date<=d1)&panel.liq_ok].copy()
   if tr.date.nunique()<400 or te.empty:continue
   assert tr.label_end.max()<d0
   info={'fold':fold,'train_start':str(tr.date.min().date()),'train_end':str(tr.date.max().date()),'last_train_label_end':str(tr.label_end.max().date()),'test_start':str(d0.date()),'test_end':str(d1.date()),'test_rows':len(te)}
