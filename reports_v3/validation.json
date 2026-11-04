@@ -207,5 +207,24 @@
     "model_retrained": false,
     "metrics_recomputed": false,
     "qualification": "仅证券身份/逐日名称证据；全部派生backtest_eligible=false，不能据此认定历史非ST"
+  },
+  "backtest_validity": {
+    "status": "REQUIRES_CORRECTED_REPLAY",
+    "audited_on": "2026-11-04",
+    "affected_fields": [
+      "metrics",
+      "mean_rank_ic",
+      "folds"
+    ],
+    "findings": [
+      "开盘仓位使用当日收盘估值",
+      "测试时钟和候选以未来标签完整性筛选"
+    ],
+    "legacy_values_preserved": true,
+    "corrected_market_replay_completed": false,
+    "current_net_trade_win_rate": null,
+    "new_model_win_rate": null,
+    "win_rate_improvement_proven": false,
+    "research_report": "../docs/model-iteration-research-2026-11-04.md"
   }
 }

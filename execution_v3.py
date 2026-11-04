@@ -350,15 +350,16 @@ def _is_blocked(f,date,side,prev_date,c):
     return ''
 
 
-def _mark_account(account, prepared, date, previous):
+def _mark_account(account, prepared, date, previous, side='close'):
     for s,p in list(account.positions.items()):
         f=prepared[s];fac=_factor_at(f,date)
         if fac is not None:
             account.rebase(s,fac)
-        raw_close=_raw_at(f,date,'close')
-        if raw_close is None:
-            raw_close=p.mark
-        p.mark=float(raw_close)
+        # 开盘下单只能使用当日开盘；缺少当日开盘时沿用已调整的上一估值。
+        # 不能通过_raw_at的asof回退取更早的开盘，更不能读取当日收盘。
+        mark=_raw_at(f,date,side) if side=='close' or date in f.index else None
+        if mark is not None:
+            p.mark=float(mark)
     return account.value()
 
 
@@ -383,7 +384,7 @@ def _run_account(pred, prepared, sessions, config, portfolio):
     for i,d in enumerate(sessions):
         prev=sessions[i-1] if i else None
         # 标记/复权调整后才交易；开盘缺失或供应商无历史状态时冻结。
-        nav_before=_mark_account(account,prepared,d,prev)
+        nav_before=_mark_account(account,prepared,d,prev,side='open')
         if d in exec_to_signal:
             sd=exec_to_signal[d];day=pred[pred.date==sd]
             selected=_target_symbols(day,c['weighting'],c['top_k'])
@@ -424,8 +425,8 @@ def _run_account(pred, prepared, sessions, config, portfolio):
                 elif req>0:
                     rec=account.trade(s,'buy',req,raw,_factor_at(f,d) or 1.,d,available_capacity.get(s,0.));rec['portfolio']=portfolio;orders.append(rec)
                     available_capacity[s]=max(0.,available_capacity.get(s,0.)-rec.get('filled_qty',0.))
-            nav=_mark_account(account,prepared,d,prev)
-        else: nav=nav_before
+        # 当日收盘仅在所有开盘委托完成后用于日终净值，非调仓日也要估值。
+        nav=_mark_account(account,prepared,d,prev)
         records.append({'date':d,'portfolio':portfolio,'cash':account.cash,'equity':nav,'nav':nav/c['initial_cash'],'holdings':len(account.positions)})
     return pd.DataFrame(records),pd.DataFrame(orders)
 

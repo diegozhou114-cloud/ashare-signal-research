@@ -1,0 +1,69 @@
+{
+  "version": "iteration-research-v1",
+  "registered_on": "2026-11-04",
+  "status": "RESEARCH_DESIGN_ONLY_DATA_AND_REPLAY_PENDING",
+  "artifacts": {"new_models_and_backtests": "独立版本目录，保存数据/代码/配置指纹", "overwrite_frozen_model": false},
+  "objective": "提高独立样本中完整交易扣费后盈利的频率，同时维持正净期望、可接受回撤和足够样本",
+  "win_rate_unit": "按实际到期退出、费用齐全的入场批次统计；部分卖出合并到原批次，不用订单数替代交易数",
+  "unclosed_positions": "单独报告到期未平仓与未到期批次、估值及最坏情景，不丢弃或当作盈利",
+  "universe": {
+    "market": "沪深主板普通A股",
+    "exclude": ["创业板", "科创板", "北交所", "B股", "ETF", "当时ST/*ST及退市整理"],
+    "require_historical_identity_and_status": true,
+    "unknown_status_is_eligible": false
+  },
+  "portfolio": {
+    "max_new_buy_exposure_fraction_of_total_nav": 0.5,
+    "enforce_after_costs_and_including_blocked_holdings": true,
+    "allow_cash": true,
+    "capital_scenarios_cny": [50000, 100000, 200000, 500000, 1000000],
+    "capital_scenarios_are_user_preferences": false,
+    "actual_capital_cny": null,
+    "maximum_acceptable_drawdown": null,
+    "single_name_limit": null
+  },
+  "clock": {
+    "signal": "t日收盘后",
+    "entry_attempt": "t+1交易日开盘",
+    "holding_sessions": [1, 3, 5],
+    "scheduled_exit": "入场交易日之后第h个交易日开盘；受阻每日重试，不假定已成交",
+    "same_name_reselection": "首轮固定批次到期退出，不以重复入选无限延长持仓",
+    "intraday_stops_from_daily_high_low": false
+  },
+  "first_round": {
+    "families": ["短期相对强度", "强趋势短期回撤", "放量突破", "Ridge量价排序"],
+    "horizons": [1, 3, 5],
+    "base_configurations": 12,
+    "lightgbm": "纠错重放作参考；基础研究后单独作挑战者，不根据旧存档收益直接决定优劣",
+    "random_seed": 20261104,
+    "register_failed_and_abandoned_trials": true
+  },
+  "time_split": {
+    "fit": ["2021-01-01", "2023-12-31"],
+    "probability_calibration": ["2024-01-01", "2024-06-30"],
+    "selection_validation": ["2024-07-01", "2024-12-31"],
+    "already_observed_historical_replay": ["2025-01-01", "2026-10-23"],
+    "already_observed_replay_is_untouched_test": false,
+    "shared_boundary_gap_sessions": 6,
+    "require_label_end_before_next_partition": true,
+    "random_row_split": false,
+    "forward_start": "数据、代码、参数及选择规则冻结之后尚未出现的新交易日",
+    "label_availability_filters_prediction_candidates": false
+  },
+  "second_round": {
+    "trade_filter": "用严格按时间生成的样本外候选评分训练简单逻辑回归，按时间校准盈利概率，并估计盈利/亏损幅度",
+    "selection": "预期净收益为正且有余量；入选数量可以为0",
+    "probability_checks": ["分箱可靠性及各箱样本量", "Brier分数", "log loss", "覆盖率", "市场状态分层"],
+    "brier_alone_proves_calibration": false,
+    "market_inputs": "信号日已完成的指数趋势与波动；全市场广度须先验证PIT覆盖"
+  },
+  "evaluation": {
+    "baselines": ["空仓", "相同50%仓位的规则及Ridge", "同K同持有期等权候选", "宽基指数50%加现金理论基线；另列可交易ETF版本及适用费用"],
+    "metrics": ["完整交易净胜率", "平均净盈利/净亏损", "每笔净期望", "profit factor", "账户净收益", "最大回撤和持续时间", "尾部损失", "成交阻断", "到期未平仓", "换手及费用", "暴露及被动超限", "交易批次和独立入场日数量"],
+    "comparison_uncertainty": "共同日历上的日期区块重采样，保留同日股票相关性和重叠持有期；报告胜率增量及净期望区间",
+    "slippage_bps_each_side": [5, 10, 20],
+    "fees": "保留最低佣金、适用历史印花税及过户费；按实际资金和整手重新核算，未知费率明示为假设",
+    "selection_is_one_metric": false,
+    "promotion": "通过既有数据/模型/前向纸面验证门槛后才可人工复核；本契约不连接券商或自动替换冻结模型"
+  }
+}
