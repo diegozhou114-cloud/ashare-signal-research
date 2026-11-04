@@ -1,7 +1,7 @@
 {
   "version": "iteration-research-v1",
   "registered_on": "2026-11-04",
-  "status": "BASE_ROUND_EXECUTED_DIAGNOSTIC_ONLY_NO_QUALIFIED_UPGRADE",
+  "status": "TIME_RANGE_PHASE_EXECUTED_DIAGNOSTIC_ONLY_NO_QUALIFIED_UPGRADE",
   "artifacts": {
     "new_models_and_backtests": "独立版本目录，保存数据/代码/配置指纹",
     "overwrite_frozen_model": false
@@ -109,9 +109,9 @@
   "evaluation": {
     "baselines": [
       "空仓",
-      "相同50%仓位的规则及Ridge",
-      "同K同持有期等权候选",
-      "宽基指数50%加现金理论基线；另列可交易ETF版本及适用费用"
+      "相同100%仓位上限的规则及Ridge",
+      "同K同持有期同执行的固定种子候选控制",
+      "宽基指数理论基线及另列可交易ETF版本属于待执行项目，不冒充已完成"
     ],
     "metrics": [
       "完整交易净胜率",
@@ -139,7 +139,36 @@
   },
   "executed_specs": [
     "research/run_spec_v1.json",
-    "research/run_spec_v2_100pct.json"
+    "research/run_spec_v2_100pct.json",
+    "research/expansion_v3.json",
+    "research/time_extension_v4.json",
+    "research/time_annual_checks_v4.json",
+    "research/time_market_gate_v4.json"
   ],
-  "strict_historical_status_gate_passed": false
+  "strict_historical_status_gate_passed": false,
+  "latest_executed_phase": {
+    "objective": "expand historical testing years, not individual holding sessions or stock count",
+    "spec": "research/time_extension_v4.json",
+    "evaluation_range": [
+      "2013-01-04",
+      "2026-10-23"
+    ],
+    "data_range": [
+      "2010-01-04",
+      "2026-10-23"
+    ],
+    "holding_sessions": [
+      3,
+      5
+    ],
+    "capital_assumption_cny": 200000,
+    "gross_exposure_cap": 1.0,
+    "windows": 28,
+    "fitted_models": 140,
+    "account_runs": 154,
+    "evidence_summary": "reports_v3/time_extension_v4/evidence_summary.json",
+    "strict_historical_status_gate_passed": false,
+    "historical_test_is_untouched": false,
+    "production_promotion": false
+  }
 }

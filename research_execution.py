@@ -142,6 +142,13 @@ def simulate_batches(pred, prepared, sessions, horizon, config=None, mode='stric
                  marked_pnl=b['exit_proceeds']+value-b['entry_cost'],
                  zero_recovery_pnl=b['exit_proceeds']-b['entry_cost'])
     e, o, t = pd.DataFrame(equity), pd.DataFrame(orders), pd.DataFrame(batches)
+    if o.empty:
+        o=pd.DataFrame(columns=['date','symbol','side','requested_qty','filled_qty','status','reason',
+                                'notional','commission','transfer_fee','stamp_tax','batch_id'])
+    if t.empty:
+        t=pd.DataFrame(columns=['batch_id','symbol','signal_date','entry_date','due_date','exit_date',
+                                'entry_cost','exit_proceeds','closed','pnl','net_return'])
+        t['closed']=pd.Series(dtype=bool)
     m = batch_metrics(e, o, t, c['gross_exposure'])
     m.update(max_exposure_immediately_after_buy=max_buy_exposure, mode=mode,
              pit_qualified=False, config=c, horizon=horizon)

@@ -18,8 +18,8 @@ def audit(path):
         e = pd.read_csv(f, parse_dates=['date'])
         o = pd.read_csv(path/(stem+'__orders.csv'), parse_dates=['date'])
         t = pd.read_csv(path/(stem+'__batches.csv'), parse_dates=['entry_date','signal_date','due_date','exit_date'])
-        closed = t[t.closed]
-        opened = t[~t.closed]
+        closed = t[t.closed] if len(t) else t
+        opened = t[~t.closed] if len(t) else t
         initial = float(stem.split('__')[-2]) if stem.startswith('sensitivity__') else 200000.
         fees = sum(o[c].fillna(0).sum() for c in ['commission','transfer_fee','stamp_tax'])
         buy = o.loc[o.side == 'buy','notional'].fillna(0).sum()
@@ -47,8 +47,9 @@ def audit(path):
             current = current+1 if down else 0
             longest = max(longest,current)
         durations[stem] = longest
+        by_batch={key:g for key,g in filled.groupby('batch_id')}
         for b in t.itertuples():
-            orders = filled[filled.batch_id == b.batch_id]
+            orders = by_batch[b.batch_id]
             buys = orders[orders.side == 'buy']
             exits = orders[orders.side == 'sell']
             assert len(buys) == 1 and buys.date.iloc[0] == b.entry_date

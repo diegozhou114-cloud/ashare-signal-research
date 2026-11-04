@@ -1,0 +1,41 @@
+{
+  "registered_before_gate_results": true,
+  "history": "2013-01-04 to2026-10-23",
+  "source_spec": "research/time_extension_v4.json",
+  "models": [
+    "linear_full66_h3",
+    "linear_full66_h5",
+    "lightgbm_full66_h5",
+    "control_h5"
+  ],
+  "rule": "signal-date benchmark close>60-session MA; otherwise score=NaN, preserve full dates and fixed batch exits",
+  "threshold_search": false,
+  "capital_assumption_cny": 200000,
+  "gross_exposure_cap": 1.0,
+  "allow_cash": true,
+  "top_k": 20,
+  "max_position_weight": 0.05,
+  "slippage_bps_each_side": [
+    5,
+    10,
+    20
+  ],
+  "annual_reset_years": [
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "annual_reset_slippage_bps": 5,
+  "evaluation": "paired calendar bootstrap and annual accounts; already-inspected exploratory history; no production promotion"
+}

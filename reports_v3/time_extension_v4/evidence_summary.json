@@ -1,0 +1,507 @@
+{
+  "version": "v3.4-time-range-diagnostic",
+  "date": "2026-11-04",
+  "status": "DIAGNOSTIC_ONLY_PIT_ST_BLOCKED",
+  "user_clarification": "Expand years of backtest history, not individual holding sessions or stock count",
+  "report": "docs/time-range-validation-2026-11-04.md",
+  "capital_assumption_cny": 200000,
+  "gross_exposure_cap": 1.0,
+  "data_range": [
+    "2010-01-04",
+    "2026-10-23"
+  ],
+  "evaluation_range": [
+    "2013-01-04",
+    "2026-10-23"
+  ],
+  "stocks": 599,
+  "stock_bars": 2016000,
+  "index_bars": 4079,
+  "total_bars": 2020079,
+  "overlapping_stock_bars_cross_checked": 866659,
+  "distinct_half_year_windows": 28,
+  "horizon_fold_records": 56,
+  "fitted_model_versions": 140,
+  "latest_models_manifest": "models_research/time_extension_v4/manifest.json",
+  "snapshot_fingerprint": "4eb8ade4aa4ec1f76f4b22c1448339345b5bd7cd26e123ae554b8ecd74f89c39",
+  "frozen_universe_sha256": "f5e57de5e25bdbc3c62efcf9b46147087047dad78fe892e0a595e19ae8c9ceb9",
+  "continuous_5bps": [
+    {
+      "id": "linear_full66_h3__5bps",
+      "metrics": {
+        "closed_batches": 21457,
+        "entry_dates": 1117,
+        "win_rate": 0.4900498671762129,
+        "mean_net_return": 0.0018738259627966748,
+        "cumulative_return": 3.5157671000000006,
+        "max_drawdown": -0.4448126503848929,
+        "mean_exposure": 0.9437954088744099,
+        "open_batches": 20,
+        "overdue_batches": 0
+      }
+    },
+    {
+      "id": "linear_full66_h3_k10__5bps",
+      "metrics": {
+        "closed_batches": 10744,
+        "entry_dates": 1117,
+        "win_rate": 0.49655621742367834,
+        "mean_net_return": 0.00221539906385139,
+        "cumulative_return": 5.7155074,
+        "max_drawdown": -0.5320564346403471,
+        "mean_exposure": 0.9596382190173605,
+        "open_batches": 10,
+        "overdue_batches": 0
+      }
+    },
+    {
+      "id": "linear_core14_h3__5bps",
+      "metrics": {
+        "closed_batches": 15973,
+        "entry_dates": 1089,
+        "win_rate": 0.4031177612220622,
+        "mean_net_return": -0.004466082037990113,
+        "cumulative_return": -0.9603882,
+        "max_drawdown": -0.9804343268257366,
+        "mean_exposure": 0.6528449221834214,
+        "open_batches": 0,
+        "overdue_batches": 0
+      }
+    },
+    {
+      "id": "control_h3__5bps",
+      "metrics": {
+        "closed_batches": 17497,
+        "entry_dates": 1117,
+        "win_rate": 0.42967365834142995,
+        "mean_net_return": -0.0032807150508169566,
+        "cumulative_return": -0.92041395,
+        "max_drawdown": -0.956296935812293,
+        "mean_exposure": 0.6952716063396301,
+        "open_batches": 6,
+        "overdue_batches": 0
+      }
+    },
+    {
+      "id": "linear_full66_h5__5bps",
+      "metrics": {
+        "closed_batches": 12838,
+        "entry_dates": 669,
+        "win_rate": 0.5014799813054993,
+        "mean_net_return": 0.0038722907397009377,
+        "cumulative_return": 5.521537855891717,
+        "max_drawdown": -0.5076763640771775,
+        "mean_exposure": 0.9496519862257188,
+        "open_batches": 20,
+        "overdue_batches": 0
+      }
+    },
+    {
+      "id": "linear_full66_h5_k10__5bps",
+      "metrics": {
+        "closed_batches": 6360,
+        "entry_dates": 669,
+        "win_rate": 0.5059748427672957,
+        "mean_net_return": 0.0043284211536303374,
+        "cumulative_return": 7.4320907,
+        "max_drawdown": -0.5508926496591706,
+        "mean_exposure": 0.9590496935753601,
+        "open_batches": 10,
+        "overdue_batches": 0
+      }
+    },
+    {
+      "id": "linear_core14_h5__5bps",
+      "metrics": {
+        "closed_batches": 12602,
+        "entry_dates": 670,
+        "win_rate": 0.4681796540231709,
+        "mean_net_return": -0.0006678429921344091,
+        "cumulative_return": -0.46803045,
+        "max_drawdown": -0.7787478398172618,
+        "mean_exposure": 0.8804336571916289,
+        "open_batches": 13,
+        "overdue_batches": 0
+      }
+    },
+    {
+      "id": "lightgbm_full66_h5__5bps",
+      "metrics": {
+        "closed_batches": 13101,
+        "entry_dates": 669,
+        "win_rate": 0.5152278452026563,
+        "mean_net_return": 0.005067802832435352,
+        "cumulative_return": 12.915070725588617,
+        "max_drawdown": -0.4245145528288574,
+        "mean_exposure": 0.9665498537676989,
+        "open_batches": 20,
+        "overdue_batches": 0
+      }
+    },
+    {
+      "id": "lightgbm_full66_h5_k10__5bps",
+      "metrics": {
+        "closed_batches": 6531,
+        "entry_dates": 669,
+        "win_rate": 0.5195222783647221,
+        "mean_net_return": 0.006643277719694282,
+        "cumulative_return": 25.0021635,
+        "max_drawdown": -0.37346832259732254,
+        "mean_exposure": 0.9743455027532769,
+        "open_batches": 10,
+        "overdue_batches": 0
+      }
+    },
+    {
+      "id": "control_h5__5bps",
+      "metrics": {
+        "closed_batches": 12858,
+        "entry_dates": 670,
+        "win_rate": 0.4716907761704775,
+        "mean_net_return": 0.0007369071019661439,
+        "cumulative_return": 0.01310179999999983,
+        "max_drawdown": -0.723138405223773,
+        "mean_exposure": 0.9021608831030705,
+        "open_batches": 19,
+        "overdue_batches": 0
+      }
+    }
+  ],
+  "gate_continuous_5bps": [
+    {
+      "id": "gate_linear_full66_h3__5bps",
+      "metrics": {
+        "closed_batches": 11265,
+        "entry_dates": 594,
+        "win_rate": 0.4758988015978695,
+        "mean_net_return": 0.0011117413922490573,
+        "cumulative_return": 0.5772220499999998,
+        "max_drawdown": -0.42183442194910803,
+        "mean_exposure": 0.48292699525195354,
+        "open_batches": 0,
+        "overdue_batches": 0
+      }
+    },
+    {
+      "id": "gate_linear_full66_h5__5bps",
+      "metrics": {
+        "closed_batches": 6788,
+        "entry_dates": 353,
+        "win_rate": 0.48998232174425455,
+        "mean_net_return": 0.0043320501116166695,
+        "cumulative_return": 2.579469,
+        "max_drawdown": -0.24304878927095896,
+        "mean_exposure": 0.4901637400941676,
+        "open_batches": 0,
+        "overdue_batches": 0
+      }
+    },
+    {
+      "id": "gate_lightgbm_full66_h5__5bps",
+      "metrics": {
+        "closed_batches": 6908,
+        "entry_dates": 353,
+        "win_rate": 0.5134626519976838,
+        "mean_net_return": 0.005444462020951874,
+        "cumulative_return": 3.9734032500000005,
+        "max_drawdown": -0.2608831979148889,
+        "mean_exposure": 0.5018615824973535,
+        "open_batches": 0,
+        "overdue_batches": 0
+      }
+    },
+    {
+      "id": "gate_control_h5__5bps",
+      "metrics": {
+        "closed_batches": 6885,
+        "entry_dates": 353,
+        "win_rate": 0.4662309368191721,
+        "mean_net_return": 0.0025020607225305943,
+        "cumulative_return": 0.8760857999999998,
+        "max_drawdown": -0.3945181997633055,
+        "mean_exposure": 0.4908764755704501,
+        "open_batches": 0,
+        "overdue_batches": 0
+      }
+    }
+  ],
+  "recent_independent_annual": [
+    {
+      "model": "linear_full66_h3",
+      "year": 2025,
+      "metrics": {
+        "closed_batches": 1571,
+        "entry_dates": 81,
+        "win_rate": 0.4614894971355824,
+        "mean_net_return": 0.0009465425325365269,
+        "cumulative_return": 0.07038769999999994,
+        "max_drawdown": -0.06130726302292122,
+        "mean_exposure": 0.9038464849772613,
+        "open_batches": 20,
+        "overdue_batches": 0
+      }
+    },
+    {
+      "model": "linear_full66_h3",
+      "year": 2026,
+      "metrics": {
+        "closed_batches": 1149,
+        "entry_dates": 64,
+        "win_rate": 0.4081810269799826,
+        "mean_net_return": -0.006924949222223959,
+        "cumulative_return": -0.30008615000000005,
+        "max_drawdown": -0.36327260979946485,
+        "mean_exposure": 0.793655514425655,
+        "open_batches": 14,
+        "overdue_batches": 0
+      }
+    },
+    {
+      "model": "linear_full66_h5",
+      "year": 2025,
+      "metrics": {
+        "closed_batches": 944,
+        "entry_dates": 49,
+        "win_rate": 0.4978813559322034,
+        "mean_net_return": 0.00287338641117218,
+        "cumulative_return": 0.1289456,
+        "max_drawdown": -0.05784938764854386,
+        "mean_exposure": 0.9040365066940822,
+        "open_batches": 19,
+        "overdue_batches": 0
+      }
+    },
+    {
+      "model": "linear_full66_h5",
+      "year": 2026,
+      "metrics": {
+        "closed_batches": 678,
+        "entry_dates": 39,
+        "win_rate": 0.41002949852507375,
+        "mean_net_return": -0.008269068848443743,
+        "cumulative_return": -0.21899690000000005,
+        "max_drawdown": -0.31124227935625215,
+        "mean_exposure": 0.7653456729222282,
+        "open_batches": 14,
+        "overdue_batches": 0
+      }
+    },
+    {
+      "model": "linear_core14_h5",
+      "year": 2025,
+      "metrics": {
+        "closed_batches": 896,
+        "entry_dates": 49,
+        "win_rate": 0.44308035714285715,
+        "mean_net_return": -0.0021052703330177234,
+        "cumulative_return": -0.09212964999999995,
+        "max_drawdown": -0.1040480065946745,
+        "mean_exposure": 0.8473461317941848,
+        "open_batches": 19,
+        "overdue_batches": 0
+      }
+    },
+    {
+      "model": "linear_core14_h5",
+      "year": 2026,
+      "metrics": {
+        "closed_batches": 673,
+        "entry_dates": 39,
+        "win_rate": 0.3610698365527489,
+        "mean_net_return": -0.015436698708923514,
+        "cumulative_return": -0.37239959999999994,
+        "max_drawdown": -0.38530917874037773,
+        "mean_exposure": 0.7737351255125587,
+        "open_batches": 14,
+        "overdue_batches": 0
+      }
+    },
+    {
+      "model": "lightgbm_full66_h5",
+      "year": 2025,
+      "metrics": {
+        "closed_batches": 939,
+        "entry_dates": 49,
+        "win_rate": 0.4845580404685836,
+        "mean_net_return": 0.0014567944988595238,
+        "cumulative_return": 0.051420800000000044,
+        "max_drawdown": -0.0564256866467312,
+        "mean_exposure": 0.8939254693234231,
+        "open_batches": 19,
+        "overdue_batches": 0
+      }
+    },
+    {
+      "model": "lightgbm_full66_h5",
+      "year": 2026,
+      "metrics": {
+        "closed_batches": 661,
+        "entry_dates": 39,
+        "win_rate": 0.45385779122541603,
+        "mean_net_return": -0.003020828958773263,
+        "cumulative_return": -0.113508440024782,
+        "max_drawdown": -0.25126748434817725,
+        "mean_exposure": 0.7398122398282048,
+        "open_batches": 13,
+        "overdue_batches": 0
+      }
+    }
+  ],
+  "lgbm_vs_ridge_pointwise_intervals": {
+    "vs_full66_ridge": {
+      "successful_replicates": 1000,
+      "block_sessions": 20,
+      "win_rate_95pct": [
+        0.4959771977439672,
+        0.5347722316044867
+      ],
+      "mean_net_return_95pct": [
+        0.0020934055161484434,
+        0.007826517334338524
+      ],
+      "win_rate_delta_95pct": [
+        0.00438672477072947,
+        0.024661382693986832
+      ],
+      "mean_net_return_delta_95pct": [
+        5.292574363726111e-06,
+        0.002381318670104977
+      ]
+    },
+    "vs_control": {
+      "successful_replicates": 1000,
+      "block_sessions": 20,
+      "win_rate_95pct": [
+        0.4959771977439672,
+        0.5347722316044867
+      ],
+      "mean_net_return_95pct": [
+        0.0020934055161484434,
+        0.007826517334338524
+      ],
+      "win_rate_delta_95pct": [
+        0.026748059272071103,
+        0.05923386782628087
+      ],
+      "mean_net_return_delta_95pct": [
+        0.0021963042489600753,
+        0.006402468681404202
+      ]
+    },
+    "vs_ridge_block_10": {
+      "block_sessions": 10,
+      "win_rate_delta_95pct": [
+        0.0018617016444327007,
+        0.025581679774214452
+      ],
+      "mean_net_return_delta_95pct": [
+        -0.00031803340808194574,
+        0.0024045304136795028
+      ]
+    },
+    "vs_ridge_block_40": {
+      "block_sessions": 40,
+      "win_rate_delta_95pct": [
+        0.004418118135346752,
+        0.024147527660445908
+      ],
+      "mean_net_return_delta_95pct": [
+        -6.073607425531804e-05,
+        0.002475361667323716
+      ]
+    }
+  },
+  "lgbm_k10_vs_k20": {
+    "successful_replicates": 1000,
+    "block_sessions": 20,
+    "win_rate_95pct": [
+      0.4990717232261875,
+      0.5403203154180864
+    ],
+    "mean_net_return_95pct": [
+      0.003736225883165537,
+      0.009821007471365757
+    ],
+    "win_rate_delta_95pct": [
+      -0.004282177135111526,
+      0.012085007550537171
+    ],
+    "mean_net_return_delta_95pct": [
+      0.0006027070088686856,
+      0.002713116145586915
+    ]
+  },
+  "gate_vs_ungated_lgbm": {
+    "successful_replicates": 1000,
+    "block_sessions": 20,
+    "win_rate_95pct": [
+      0.4857654379143922,
+      0.5371691825354135
+    ],
+    "mean_net_return_95pct": [
+      0.001836525477595055,
+      0.008562918602135938
+    ],
+    "win_rate_delta_95pct": [
+      -0.021644843314707465,
+      0.0161059043630279
+    ],
+    "mean_net_return_delta_95pct": [
+      -0.002379984686536385,
+      0.00264837456568061
+    ]
+  },
+  "account_runs_audited": 154,
+  "output_hashes_verified": 607,
+  "max_cash_nav_reconciliation_error_cny": 2.6700945454649627e-07,
+  "tests": {
+    "tested_at": "2026-11-04T19:09:26.024179+08:00",
+    "tests_run": 68,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": true,
+    "seconds": 1.139,
+    "network_requests": 0,
+    "model_hash_before": "a4da94dfb2471fee6c15a5373a7dc9edac56a9d67b4482b0b2c1567d868a9d37",
+    "model_hash_after": "a4da94dfb2471fee6c15a5373a7dc9edac56a9d67b4482b0b2c1567d868a9d37",
+    "model_unchanged": true,
+    "model_retrained": false,
+    "trading_enabled": false,
+    "modules": [
+      "test_source_refresh_v31",
+      "test_safety",
+      "test_execution_v3",
+      "test_calendar_v3",
+      "test_akshare_source",
+      "test_reference_audit",
+      "test_research_causality",
+      "test_research_iteration",
+      "test_expanded_research"
+    ]
+  },
+  "research_priority": "LightGBM66 h5 K20 for further validation; MA60 optional exposure/risk variant only",
+  "qualified_historical_backtest": false,
+  "future_win_rate_improvement_proven": false,
+  "live_trading_approved": false,
+  "limitations": [
+    "2026 current-cap selected survivor universe, not historical PIT",
+    "incomplete historical ST and real corporate-action settlement",
+    "uniform transfer_rate0.00001 is NOT a verified annual historical fee schedule",
+    "already-inspected exploratory history; no multiple-testing adjusted inference",
+    "recent2026 independent accounts lose money",
+    "free data not verified for every source event; three seasoned adjusted jumps remain flagged"
+  ],
+  "collector_reproducibility_fix": {
+    "original_snapshot_collector_sha256": "f1d7acbd65a083e47ffffc53ec676f49600cc6102b65ca7e2b0e12f75d999c6e",
+    "archived_original": "research/archive/time_extension_v4/extend_research_history.py",
+    "current_collector_sha256": "174f897df95b38489af687ba3ad756418d0ebe8cf2a17999ba2a9cb1da5baa3c",
+    "change": "Download/persist benchmark explicitly on a fresh run; original index was collected separately. No existing bars, scores or backtests were changed."
+  },
+  "reports": {
+    "rolling": "reports_v3/time_extension_v4/summary.json",
+    "annual": "reports_v3/time_extension_v4/annual_summary.json",
+    "market_gate": "reports_v3/time_extension_v4/market_gate_summary.json"
+  },
+  "supplemental_prior_stock_expansion": "reports_v3/expansion_v3/summary.json"
+}

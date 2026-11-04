@@ -228,6 +228,185 @@
     "research_report": "../docs/model-iteration-research-2026-11-04.md"
   },
   "current_short_term_research": {
+    "version": "v3.4-time-range-diagnostic",
+    "date": "2026-11-04",
+    "status": "DIAGNOSTIC_ONLY_PIT_ST_BLOCKED",
+    "capital_assumption_cny": 200000,
+    "gross_exposure_cap": 1.0,
+    "data_range": [
+      "2010-01-04",
+      "2026-10-23"
+    ],
+    "evaluation_range": [
+      "2013-01-04",
+      "2026-10-23"
+    ],
+    "stocks": 599,
+    "stock_bars": 2016000,
+    "index_bars": 4079,
+    "total_bars": 2020079,
+    "distinct_half_year_windows": 28,
+    "horizon_fold_records": 56,
+    "fitted_model_versions": 140,
+    "snapshot_fingerprint": "4eb8ade4aa4ec1f76f4b22c1448339345b5bd7cd26e123ae554b8ecd74f89c39",
+    "account_runs_audited": 154,
+    "output_hashes_verified": 607,
+    "qualified_historical_backtest": false,
+    "future_win_rate_improvement_proven": false,
+    "live_trading_approved": false,
+    "report": "docs/time-range-validation-2026-11-04.md",
+    "evidence_summary": "reports_v3/time_extension_v4/evidence_summary.json",
+    "results": {
+      "rolling": "reports_v3/time_extension_v4/summary.json",
+      "annual": "reports_v3/time_extension_v4/annual_summary.json",
+      "market_gate": "reports_v3/time_extension_v4/market_gate_summary.json"
+    },
+    "model_manifest": "models_research/time_extension_v4/manifest.json",
+    "tests_passed": 68,
+    "actual_capital_cny": null,
+    "holding_sessions": [
+      3,
+      5
+    ],
+    "current_exposure_instruction": "short-term only; 100% cap; allow cash; no leverage",
+    "frozen_production_model_changed": false,
+    "historical_st_complete": false,
+    "pit_complete": false,
+    "all_market_metrics_are_diagnostic": true,
+    "research_priority": "LightGBM66 h5 K20 for further validation; MA60 optional exposure/risk variant only",
+    "recent_independent_annual": [
+      {
+        "model": "linear_full66_h3",
+        "year": 2025,
+        "metrics": {
+          "closed_batches": 1571,
+          "entry_dates": 81,
+          "win_rate": 0.4614894971355824,
+          "mean_net_return": 0.0009465425325365269,
+          "cumulative_return": 0.07038769999999994,
+          "max_drawdown": -0.06130726302292122,
+          "mean_exposure": 0.9038464849772613,
+          "open_batches": 20,
+          "overdue_batches": 0
+        }
+      },
+      {
+        "model": "linear_full66_h3",
+        "year": 2026,
+        "metrics": {
+          "closed_batches": 1149,
+          "entry_dates": 64,
+          "win_rate": 0.4081810269799826,
+          "mean_net_return": -0.006924949222223959,
+          "cumulative_return": -0.30008615000000005,
+          "max_drawdown": -0.36327260979946485,
+          "mean_exposure": 0.793655514425655,
+          "open_batches": 14,
+          "overdue_batches": 0
+        }
+      },
+      {
+        "model": "linear_full66_h5",
+        "year": 2025,
+        "metrics": {
+          "closed_batches": 944,
+          "entry_dates": 49,
+          "win_rate": 0.4978813559322034,
+          "mean_net_return": 0.00287338641117218,
+          "cumulative_return": 0.1289456,
+          "max_drawdown": -0.05784938764854386,
+          "mean_exposure": 0.9040365066940822,
+          "open_batches": 19,
+          "overdue_batches": 0
+        }
+      },
+      {
+        "model": "linear_full66_h5",
+        "year": 2026,
+        "metrics": {
+          "closed_batches": 678,
+          "entry_dates": 39,
+          "win_rate": 0.41002949852507375,
+          "mean_net_return": -0.008269068848443743,
+          "cumulative_return": -0.21899690000000005,
+          "max_drawdown": -0.31124227935625215,
+          "mean_exposure": 0.7653456729222282,
+          "open_batches": 14,
+          "overdue_batches": 0
+        }
+      },
+      {
+        "model": "linear_core14_h5",
+        "year": 2025,
+        "metrics": {
+          "closed_batches": 896,
+          "entry_dates": 49,
+          "win_rate": 0.44308035714285715,
+          "mean_net_return": -0.0021052703330177234,
+          "cumulative_return": -0.09212964999999995,
+          "max_drawdown": -0.1040480065946745,
+          "mean_exposure": 0.8473461317941848,
+          "open_batches": 19,
+          "overdue_batches": 0
+        }
+      },
+      {
+        "model": "linear_core14_h5",
+        "year": 2026,
+        "metrics": {
+          "closed_batches": 673,
+          "entry_dates": 39,
+          "win_rate": 0.3610698365527489,
+          "mean_net_return": -0.015436698708923514,
+          "cumulative_return": -0.37239959999999994,
+          "max_drawdown": -0.38530917874037773,
+          "mean_exposure": 0.7737351255125587,
+          "open_batches": 14,
+          "overdue_batches": 0
+        }
+      },
+      {
+        "model": "lightgbm_full66_h5",
+        "year": 2025,
+        "metrics": {
+          "closed_batches": 939,
+          "entry_dates": 49,
+          "win_rate": 0.4845580404685836,
+          "mean_net_return": 0.0014567944988595238,
+          "cumulative_return": 0.051420800000000044,
+          "max_drawdown": -0.0564256866467312,
+          "mean_exposure": 0.8939254693234231,
+          "open_batches": 19,
+          "overdue_batches": 0
+        }
+      },
+      {
+        "model": "lightgbm_full66_h5",
+        "year": 2026,
+        "metrics": {
+          "closed_batches": 661,
+          "entry_dates": 39,
+          "win_rate": 0.45385779122541603,
+          "mean_net_return": -0.003020828958773263,
+          "cumulative_return": -0.113508440024782,
+          "max_drawdown": -0.25126748434817725,
+          "mean_exposure": 0.7398122398282048,
+          "open_batches": 13,
+          "overdue_batches": 0
+        }
+      }
+    ],
+    "limitations": [
+      "2026 current-cap selected survivor universe, not historical PIT",
+      "incomplete historical ST and real corporate-action settlement",
+      "uniform transfer_rate0.00001 is NOT a verified annual historical fee schedule",
+      "already-inspected exploratory history; no multiple-testing adjusted inference",
+      "recent2026 independent accounts lose money",
+      "free data not verified for every source event; three seasoned adjusted jumps remain flagged"
+    ],
+    "jev_review": "unavailable"
+  },
+  "prior_short_term_research_v331": {
     "version": "v3.3.1-diagnostic-100pct",
     "date": "2026-11-04",
     "status": "DIAGNOSTIC_ONLY_PIT_ST_BLOCKED",

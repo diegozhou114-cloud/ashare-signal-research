@@ -1,0 +1,7 @@
+# 实际执行的源码快照
+
+expansion_v3保存附加股票扩展实验执行时的六个源码文件；与其summary.json的source_sha256逐一对应。后续run_expanded_research.py被通用化，不能用新文件冒充旧实验源码。execution_v3.py.gz解压后的字节对应原指纹，压缩保存避免修改原文件末尾空行。
+
+time_extension_v4保存原行情采集器，对应data_manifest.json的collector_sha256。指数当时单独采集；仓库根目录的新采集器已补上显式指数下载，并由离线全新目录案例验证。旧行情及回测未改。
+
+这些文件用于核对历史指纹，不是新的策略、默认执行入口或独立可运行项目。

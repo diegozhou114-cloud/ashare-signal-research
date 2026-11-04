@@ -1,0 +1,129 @@
+{
+  "registered_before_expanded_results": true,
+  "status": "TIME_RANGE_EXPANSION_USER_CLARIFIED_EXPLORATORY",
+  "capital_assumption_cny": 200000,
+  "gross_exposure": 1.0,
+  "seed": 20261104,
+  "data": {
+    "base_snapshot": "data_research/iteration_v1",
+    "expanded_snapshot": "data_research/time_extension_v4",
+    "universe": "original600 only; prior quality exclusion sz000564; no newly sampled stocks",
+    "start": "2010-01-01",
+    "cutoff": "2026-10-23",
+    "provider": "AKShare Eastmoney raw + Sina HFQ factors; AKShare Tencent CSI300",
+    "historical_st_and_pit_complete": false
+  },
+  "rolling": {
+    "start": "2013-01-01",
+    "end": "2026-10-23",
+    "refit": "calendar half-year boundaries",
+    "training_sessions": 504,
+    "minimum_eligible_train_dates": 350,
+    "gap_sessions": 6,
+    "horizons": [
+      3,
+      5
+    ],
+    "models": [
+      "linear",
+      "lightgbm"
+    ],
+    "feature_sets": {
+      "full66": "existing causal feature set",
+      "core14": [
+        "ret_1",
+        "ret_3",
+        "ret_5",
+        "ret_20",
+        "ret_60",
+        "ma_20",
+        "ma_60",
+        "vol_20",
+        "vol_60",
+        "volratio_5",
+        "volratio_20",
+        "range_20",
+        "close_location",
+        "atr14"
+      ]
+    },
+    "model_parameters": "unchanged existing Ridge alpha1000 and 100-tree LightGBM; no tuning grid",
+    "variants": [
+      "linear_full66_h3",
+      "linear_core14_h3",
+      "linear_full66_h5",
+      "linear_core14_h5",
+      "lightgbm_full66_h5"
+    ]
+  },
+  "execution": {
+    "top_k": 20,
+    "max_position_weight": 0.05,
+    "slippage_bps": [
+      5,
+      10,
+      20
+    ],
+    "commission_rate": 0.0003,
+    "min_commission": 5,
+    "transfer_rate": 1e-05,
+    "max_participation": 0.01,
+    "alternative_k": 10,
+    "alternative_k_max_position_weight": 0.1,
+    "alternative_k_note": "same100% budget implies10% per slot; concentration is a research assumption, not user-approved live risk",
+    "holding_rule": "fixed maturity and daily blocked-exit retry, no forced final liquidation"
+  },
+  "diagnostic_meta_filter": {
+    "base_models": [
+      "linear_full66_h5",
+      "lightgbm_full66_h5"
+    ],
+    "fit_entries": [
+      "2023-07-01",
+      "2024-06-30"
+    ],
+    "calibration_entries": [
+      "2024-07-01",
+      "2024-12-31"
+    ],
+    "evaluation": [
+      "2025-01-01",
+      "2026-10-23"
+    ],
+    "training_data": "closed actual base-account net-PnL batches from temporally out-of-fit base predictions; maturity and six-session entry purge at each boundary",
+    "classifier": "train-only median+standardization, LogisticRegression C1; separate time-ordered Platt logistic calibration C1 on logit probability",
+    "features": [
+      "score_pct",
+      "ret_3",
+      "ret_20",
+      "vol_20",
+      "ma_60",
+      "benchmark_ma60",
+      "benchmark_vol20"
+    ],
+    "decision": "calibrated_p*training_mean_positive_return+(1-calibrated_p)*training_mean_negative_return>0; keep original ranking, empty slots cash; no threshold search",
+    "qualified_profit_probability_model": false,
+    "purpose": "diagnostic only; incomplete historical ST/equity labels cannot qualify this layer",
+    "enabled": false
+  },
+  "evaluation": {
+    "accuracy": [
+      "daily Spearman rankIC with label coverage",
+      "closed net trade win rate",
+      "probability Brier/log-loss/reliability bins and coverage"
+    ],
+    "risk": [
+      "net expectancy",
+      "payoff ratio",
+      "fees",
+      "drawdown",
+      "open/overdue batches",
+      "market regimes using signal-date benchmarkMA60"
+    ],
+    "cohorts": "entry year, entry half-year, signal-date market trend; continuous account across windows",
+    "uncertainty": "paired common-date moving-block bootstrap,1000 replicates;20 sessions primary,10/40-session sensitivity for full66 h5 comparisons",
+    "selection": "report all trials; no production promotion from already-inspected biased historical universe"
+  },
+  "purpose": "Expand years of historical testing, not holding duration:3/5 are holding days;2013-2026 is evaluation span",
+  "prior_stock_expansion_is_primary_evidence": false
+}
