@@ -1,0 +1,38 @@
+{
+  "name": "asr",
+  "phase": "v9-source-recovery-and-physical-settlement-bridge",
+  "registered_on": "2026-11-05",
+  "base_commit": "6c8ad871718b5d3ccc34e8363df886e0da3f7d29",
+  "goal": "Continue source qualification and implement a physical-share bridge before alpha tuning",
+  "data_scope": "Fixed v8 original599 and registered1000 availability-selected universe; all original v8 outcomes retained",
+  "source_probe": {
+    "provider": "Baostock official public API",
+    "connections": 1,
+    "lock": "asr_v8/.baostock.lock",
+    "max_attempts": 1,
+    "timeout_seconds": 20,
+    "symbol": "sh600004",
+    "on_failure": "Stop network recovery for this run; no parallel access or alternate identity/network"
+  },
+  "inputs": {
+    "summary_sha256": "bb165fc4f9c4df27afdd9ddfde88ef21a2af8ac084761643f938cebdaaea4ed1",
+    "subset_spec_sha256": "7ec3b3f243aca435340087e31e1dea2a2ef8838333a49b29a85fd18fe16cdd37",
+    "v8_results": "data_research/asr_v8/results_source_complete_subset"
+  },
+  "exposure_registry": {
+    "accounts": "all12 v8 accounts, no PnL selection",
+    "events": "all normalized Sina factor changes and all existing cninfo candidate events, plus held positions overdue at cutoff",
+    "boundary": "record close entitlement: entry_date<=record_date<exit_date; factor-only proxy entry_date<ex_date<=exit_date is a warning, not complete event evidence",
+    "priority": "missing/unsupported primary evidence then chronological date/symbol; never net_return or winners"
+  },
+  "bridge": {
+    "scope": "Versioned adapter for DailyNetCashLedger with raw prices, physical lots, daily-net tax positions, conservative pay-date close, T+1, actual cash availability and supported fee schedule",
+    "validation": "All14 existing primary-verified cash events, chronological, both asr/Ridge v8 selected exposures where available; source-independent fixtures for skipped events, T+1, cash/rounding and unsupported-event rejection",
+    "model_accounts": "Full selected model replay requires complete event coverage/PIT/fees and must fail closed while missing; no unqualified real-settlement win rate",
+    "reference": "Original synthetic-HFQ fills/metrics stay immutable; differences in fixed exposure scenarios are accounting diagnostics, not new strategy performance"
+  },
+  "no_model_retraining": true,
+  "no_factor_or_parameter_changes": true,
+  "no_live_trading": true,
+  "new_qualified_win_rate": null
+}
