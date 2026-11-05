@@ -1,0 +1,39 @@
+{
+  "name": "asr",
+  "phase": "asr-v6-data-qualification",
+  "registered_on": "2026-11-05",
+  "base_commit": "f50679a50bcffe205ab4f498113377c33c99fa9d",
+  "purpose": "Supplement historical ST, security identity/PIT evidence and physical cash/share settlement; no alpha search or claimed win-rate improvement",
+  "historical_data_already_observed": true,
+  "data_cutoff": "2026-10-23",
+  "start": "2013-01-01",
+  "cohort": "unchanged original599 plus named risk/delisting/identity controls, never substitute failures",
+  "controls": ["sz000004", "sz000022", "sz000043", "sz000792", "sh600733", "sh600087", "sh601313"],
+  "sources": {
+    "st": "Baostock0.9.4 raw daily date/code/open/close/volume/tradestatus/isST; no aliases without primary identity evidence",
+    "identity": "Existing hash-checked exchange listed/delisted master and SZSE name events; retain all3489 candidates and ambiguity",
+    "corporate_actions": "AKShare CNInfo historical dividends, raw HTTP receipts; Sina samples and primary implementation announcements for verification"
+  },
+  "collection": {"workers": 2, "timeout_seconds_per_request": 45, "attempts": 2, "resume_only_hash_checked_success": true, "empty_is_successful_coverage": false},
+  "qualification": [
+    "isST must be explicit0/1; empty/invalid remains unknown, no forward-fill",
+    "Join by symbol/date; raw price disagreement quarantines row; volume disagreement recorded, not silently rewritten",
+    "Historical ST source reconstruction is not proof of original publication time",
+    "Reported listing interval is not proven full historical universe; current cohort bias remains",
+    "No-bar gaps do not establish suspension; delisting date is not last trading day",
+    "Current names and future name events cannot establish earlier normal status",
+    "Global strict qualification remains blocked while PIT/rights/fees are unresolved"
+  ],
+  "settlement": {
+    "new_ledger_only": true,
+    "prices": "raw prices and physical share lots; never create shares from HFQ changes",
+    "cash": "record-date close entitlement, ex-date receivable, actual payment-date cash; no auto reinvestment",
+    "shares": "explicit verified bonus/transfer quantity and tradable date only; no fractional-share or rights assumptions",
+    "tax": "explicit holding-period FIFO tax liability, separate actual tax debit receipts; do not invent broker debit date",
+    "unknown_events": "reject unsupported/unverified events; preserve them in data gap registry",
+    "validation": "primary-document-backed cash event scenarios and offline boundary tests; no claim full ASR performance replay or actual brokerage reconciliation"
+  },
+  "baseline": {"preserve_asr_v5_predictions": true, "production_bundle_sha256": "a4da94dfb2471fee6c15a5373a7dc9edac56a9d67b4482b0b2c1567d868a9d37", "no_model_retraining": true},
+  "outputs": "Versioned per-call receipts, row/year coverage and conflicts, identity evidence, candidate actions, verified event ledger, tests and mandatory model records",
+  "live_trading_approved": false
+}
