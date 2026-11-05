@@ -1,0 +1,140 @@
+"""Offline boundaries: missing evidence, historical identity, causality and cache parity."""
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import numpy as np
+import pandas as pd
+
+from asr_universe_v8 import FIELDS, normalize, checked_query
+from asr_replay_v8 import feature_rows, feature_job, top_predictions, paired_bootstrap, load_spec
+from asr_reference_ingest import sha
+from feature_engine import make_features
+
+
+def fixture(n=360):
+    dates=pd.bdate_range('2020-01-01',periods=n)
+    rng=np.random.default_rng(83);c=10*np.exp(rng.normal(0,.01,n).cumsum())
+    b=pd.DataFrame(dict(date=dates,open=c*.999,high=c*1.02,low=c*.98,close=c,
+        volume=np.full(n,10000000.),amount=c*10000000.,candidate_interval=True,
+        source_row_valid=True,is_st=False,is_suspended=False))
+    return b,dates
+
+
+class TestEvidence(unittest.TestCase):
+    def setUp(self):
+        self.identity=dict(symbol='sh600036',candidate_from='2020-01-02',candidate_until_exclusive='2020-01-06')
+        self.raw=dict(fields=FIELDS.split(','),rows=[['2020-01-02','sh.600036','10','11','9','10','9','1000','10000','1','0'],
+            ['2020-01-03','sh.600036','10','11','9','10','10','1000','10000','1',''],
+            ['2020-01-06','sh.600036','10','11','9','10','10','1000','10000','1','1']])
+        self.factors=dict(fields=['code','dividOperateDate','backAdjustFactor'],
+                          rows=[['sh.600036','2020-01-03','2']])
+
+    def test_no_future_factor_backfill(self):
+        b=normalize(self.raw,self.factors,self.identity)
+        self.assertTrue(pd.isna(b.adjust_factor.iloc[0]));self.assertEqual(b.close.iloc[1],20)
+
+    def test_unknown_st_stays_unknown(self):
+        b=normalize(self.raw,self.factors,self.identity)
+        self.assertTrue(pd.isna(b.is_st.iloc[1]));self.assertEqual(b.is_st.iloc[2],True)
+
+    def test_identity_end_exclusive_and_no_pit_promotion(self):
+        b=normalize(self.raw,self.factors,self.identity)
+        self.assertEqual(b.candidate_interval.tolist(),[True,True,False])
+        self.assertTrue(pd.isna(b.pit_eligible.iloc[0]));self.assertIs(b.pit_eligible.iloc[2],False)
+
+    def test_duplicate_dates_rejected(self):
+        self.raw['rows'].append(self.raw['rows'][0])
+        with self.assertRaises(ValueError):normalize(self.raw,self.factors,self.identity)
+
+    def test_wrong_code_rejected(self):
+        self.raw['rows'][0][1]='sh.600000'
+        with self.assertRaises(ValueError):normalize(self.raw,self.factors,self.identity)
+
+    def test_invalid_status_rejected(self):
+        self.raw['rows'][0][-1]='normal'
+        with self.assertRaises(ValueError):normalize(self.raw,self.factors,self.identity)
+
+    def test_empty_factors_not_assumed_one(self):
+        self.factors['rows']=[]
+        with self.assertRaises(ValueError):normalize(self.raw,self.factors,self.identity)
+
+    def test_volume_unit_anomaly_preserved_and_invalid(self):
+        self.raw['rows'][1][7]='100000'
+        b=normalize(self.raw,self.factors,self.identity)
+        self.assertFalse(b.source_row_valid.iloc[1]);self.assertEqual(len(b),3)
+
+    def test_query_error_cannot_be_empty_success(self):
+        class Query:
+            error_code='10001001';error_msg='not logged in'
+        with self.assertRaises(ValueError):checked_query(Query())
+
+
+class TestFeatures(unittest.TestCase):
+    def test_exact_original66_float32(self):
+        b,cal=fixture();x,cols=feature_rows(b,'sh600036',cal,load_spec())
+        expected=make_features(b).astype('float32');expected.index=b.date
+        pd.testing.assert_frame_equal(x.set_index('date')[cols],expected.loc[x.date],check_names=False)
+        self.assertEqual(len(cols),66)
+
+    def test_future_perturbation_cannot_change_past_scores_input(self):
+        b,cal=fixture();x,cols=feature_rows(b,'sh600036',cal,load_spec())
+        altered=b.copy();altered.loc[300:,['open','high','low','close','amount']]*=5
+        y,_=feature_rows(altered,'sh600036',cal,load_spec())
+        pd.testing.assert_frame_equal(x.loc[x.date<cal[300],['date']+cols],y.loc[y.date<cal[300],['date']+cols])
+
+    def test_future_label_missing_keeps_last_signal(self):
+        b,cal=fixture();x,_=feature_rows(b,'sh600036',cal,load_spec())
+        self.assertEqual(x.date.max(),cal[-1]);self.assertTrue(pd.isna(x.forward_ret.iloc[-1]))
+
+    def test_unknown_st_and_suspension_not_scored(self):
+        b,cal=fixture();b['is_st']=b.is_st.astype(object);b.loc[250:,'is_st']=None
+        x,_=feature_rows(b,'sh600036',cal,load_spec());self.assertTrue(x.empty)
+        b['is_st']=False;b['is_suspended']=True
+        x,_=feature_rows(b,'sh600036',cal,load_spec());self.assertTrue(x.empty)
+
+    def test_alias_backfill_cannot_create_age_or_change_features(self):
+        b,cal=fixture(600);b.loc[:349,'candidate_interval']=False
+        x,_=feature_rows(b,'sz001872',cal,load_spec());self.assertTrue(x.empty)
+
+    def test_current_name_absent_from_eligibility(self):
+        b,cal=fixture();b['current_name']='ST today only'
+        x,_=feature_rows(b,'sh600036',cal,load_spec());self.assertGreater(len(x),0)
+
+    def test_source_quality_excluded(self):
+        b,cal=fixture();b['source_row_valid']=False
+        x,_=feature_rows(b,'sh600036',cal,load_spec());self.assertTrue(x.empty)
+
+    def test_deterministic_ties_and_original_subset(self):
+        _,cal=fixture();p=pd.DataFrame(dict(date=[cal[0]]*3,symbol=['sh600003','sh600001','sh600002'],asr=[1.,1.,2.]))
+        x=top_predictions(p,'asr',cal,{'sh600001','sh600002'})
+        self.assertEqual(x.symbol.tolist(),['sh600002','sh600001'])
+
+    def test_bootstrap_preserves_paired_equality(self):
+        _,cal=fixture();t=pd.DataFrame(dict(entry_date=cal[::5],closed=True,net_return=np.tile([.1,-.1],36)))
+        x=paired_bootstrap(t,t,cal,repeats=50)
+        self.assertEqual(x['left_minus_right_win_rate'],0.);self.assertEqual(x['ci95'],[0.,0.])
+
+    def test_cache_tampering_rejected_and_warm_cache_identical(self):
+        b,cal=fixture()
+        with tempfile.TemporaryDirectory() as directory, patch('asr_replay_v8.DATA',Path(directory)):
+            root=Path(directory);source=root/'bars.parquet';b.to_parquet(source,index=False)
+            record=dict(symbol='sh600036',bars=dict(file=source.name,sha256=sha(source)))
+            args=(record,cal,load_spec());cold=feature_job(args);warm=feature_job(args)
+            self.assertFalse(cold['cached']);self.assertTrue(warm['cached'])
+            self.assertEqual(cold['sha256'],warm['sha256'])
+            (root/cold['file']).write_bytes(b'changed')
+            with self.assertRaises(ValueError):feature_job(args)
+
+    def test_changed_source_cannot_reuse_cache(self):
+        b,cal=fixture()
+        with tempfile.TemporaryDirectory() as directory, patch('asr_replay_v8.DATA',Path(directory)):
+            root=Path(directory);source=root/'bars.parquet';b.to_parquet(source,index=False)
+            record=dict(symbol='sh600036',bars=dict(file=source.name,sha256=sha(source)))
+            source.write_bytes(b'changed')
+            with self.assertRaises(ValueError):feature_job((record,cal,load_spec()))
+
+
+if __name__=='__main__':unittest.main()

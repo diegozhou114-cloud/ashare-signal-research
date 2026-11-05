@@ -1,0 +1,80 @@
+"""Independent persisted selection, calendar, membership and ledger audit for v8."""
+import json
+
+import numpy as np
+import pandas as pd
+
+from asr_reference_ingest import ROOT, dump, sha
+from asr_universe_v8 import DATA, SPEC, load_spec
+from audit_research_run import audit
+
+
+def run():
+    pub=ROOT/'reports_v3/asr_v8';out=DATA/'results'
+    value=json.loads((pub/'summary.json').read_text());spec=load_spec()
+    assert value['spec_sha256']==sha(SPEC)
+    assert value['manifest_sha256']==sha(DATA/'manifest.json')
+    assert value['model_retrained'] is False and value['qualification']['live_trading_approved'] is False
+    assert value['qualification']['qualified_live_win_rate'] is None
+    for name,digest in value['source_sha256'].items():assert sha(ROOT/name)==digest,name
+    assert sha(ROOT/'models_v3/bundle.joblib')==value['frozen_model_sha256']
+    old=ROOT/'data_research/time_extension_v4'
+    prior=json.loads((old/'results/metadata.json').read_text())
+    for fold in value['model_folds']:
+        path=ROOT/fold['file'];assert sha(path)==fold['sha256']
+        assert fold['sha256']==prior['all_output_sha256']['models/'+path.name]
+        assert fold['last_train_label']<fold['test_start'] and fold['train_end']<fold['test_start']
+    dates=pd.DatetimeIndex(pd.read_csv(old/'bars/sh000300.csv',parse_dates=['date']).date)
+    dates=dates[(dates>=spec['evaluation_start'])&(dates<=spec['cutoff'])]
+    signals=dates[::5]
+    original=set(pd.read_csv(old/'frozen_universe.csv').symbol)-set(spec['excluded_quality'])
+    intervals=pd.read_csv(ROOT/spec['identity_intervals'],dtype=str).fillna('').set_index('symbol')
+    p=pd.read_parquet(out/'predictions.parquet')
+    assert not p.duplicated(['date','symbol']).any()
+    selected_rows=0;batch_rows=0;alias_exposures=[]
+    manifest=json.loads((DATA/'manifest.json').read_text())
+    bars={v['symbol']:v['bars'] for v in manifest['results'] if v['ok']}
+    for cohort in ['original599','expanded']:
+        for model in ['asr','ridge']:
+            candidates=p[p.date.isin(signals)]
+            if cohort=='original599':candidates=candidates[candidates.symbol.isin(original)]
+            candidates=candidates[np.isfinite(candidates[model])]
+            expected=candidates.sort_values(['date',model,'symbol'],ascending=[True,False,True]).groupby('date',sort=False).head(20)
+            saved=pd.read_csv(out/(cohort+'__'+model+'__selection.csv'),parse_dates=['date'])
+            assert list(zip(saved.date,saved.symbol))==list(zip(expected.date,expected.symbol))
+            assert np.allclose(saved.score,expected[model],rtol=1e-12,atol=1e-12)
+            selected_rows+=len(saved)
+            for symbol,g in saved.groupby('symbol'):
+                identity=intervals.loc[symbol]
+                assert g.date.ge(identity.candidate_from).all()
+                if identity.candidate_until_exclusive:assert g.date.lt(identity.candidate_until_exclusive).all()
+                record=bars[symbol];path=DATA/record['file'];assert sha(path)==record['sha256']
+                b=pd.read_parquet(path).set_index('date').loc[g.date]
+                assert b.is_st.eq(False).all() and b.is_suspended.eq(False).all()
+                assert b.source_row_valid.all() and b.candidate_interval.all()
+            for slip in [5,10,20]:
+                stem=cohort+'__'+model+'__'+str(slip)+'bps'
+                t=pd.read_csv(out/(stem+'__batches.csv'),parse_dates=['signal_date','entry_date','due_date','exit_date'])
+                batch_rows+=len(t)
+                for b in t.itertuples():
+                    i=dates.get_loc(b.entry_date)
+                    assert dates[i-1]==b.signal_date
+                    if pd.notna(b.due_date):assert dates.get_loc(b.due_date)==i+5
+                # Flag carried old aliases explicitly; synthetic v3 cannot transfer them as real shares.
+                for old_code,new_code,boundary in [('sz000022','sz001872','2018-12-26'),('sz000043','sz001914','2019-12-16')]:
+                    carried=t[t.symbol.eq(old_code)&t.entry_date.lt(boundary)&
+                              (t.exit_date.isna()|t.exit_date.ge(boundary))]
+                    if len(carried):alias_exposures.append(dict(run=stem,old_symbol=old_code,new_symbol=new_code,
+                        boundary=boundary,carried_batches=len(carried)))
+    result=dict(status='PASS_DIAGNOSTIC_AUDIT_NOT_QUALIFICATION',selected_rows=selected_rows,batch_rows=batch_rows,
+        historical_fold_files=len(value['model_folds']),alias_transition_exposures=alias_exposures,
+        ledger=audit(out),source_sha256=sha(ROOT/'audit_asr_v8.py'),
+        checks=['original fold hashes and label maturity','top20 rebuilt from all persisted scores without future labels',
+                'same original/expanded calendar phase','actual signal and entry eligibility evidence',
+                'exclusive code boundaries','T+1 and five-session maturity','old alias transition exposure disclosure'])
+    dump(pub/'independent_audit.json',result)
+    print(json.dumps(result,ensure_ascii=False))
+    return result
+
+
+if __name__=='__main__':run()
