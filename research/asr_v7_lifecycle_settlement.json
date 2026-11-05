@@ -1,0 +1,30 @@
+{
+  "name": "asr",
+  "phase": "asr-v7-lifecycle-settlement",
+  "registered_on": "2026-11-05",
+  "base_commit": "33bb202dda2b03dab847a7af53edab9febf47e6b",
+  "start": "2013-01-01",
+  "cutoff": "2026-10-23",
+  "goal": "Execute historical-universe and settlement evidence work before any alpha change or full ASR replay",
+  "lifecycle": {
+    "scope": "All3489 exchange-master candidates including delisted; add provider-discovered main-board historical securities; no current-cap selection",
+    "sources": "Hash-checked exchange master, primary stock-code change disclosures, serialized Baostock stock_basic and historical year-end query_all_stock snapshots",
+    "snapshot_dates": "Last observed benchmark session of each year2013..2026; exact dates from immutable benchmark calendar",
+    "rules": ["A missing/failed query is not empty membership", "Code aliases require primary effective-date evidence", "One economic lineage cannot appear twice on a date", "Provider names observed today cannot establish historical risk states", "Publish candidate membership separately from price/status/liquidity qualification", "Keep unresolved history, source disagreements and missing bars visible"],
+    "output": "Dated code-lineage intervals, every-session candidate counts and source cross-checks; no unsupported full PIT certification"
+  },
+  "settlement": {
+    "exposure_priority": "Union of original ASR5bp and Ridge5bp continuous baseline holding intervals; then unmatched/multiple/cash-ratio conflict events; no selection on PnL or win/loss",
+    "primary_rules": "Chinese tax authorities/CSDC/exchanges for holding-period,FIFO,bonus/transfer tradability,rounding and historical transfer/stamp fees; unresolved rules fail closed",
+    "implementation": "New versioned settlement module or additive helpers; preserve original v6 ledger/source and all old predictions/results",
+    "event_validation": "Primary implementation notices with all dates/units; parser candidates never automatically treated as reviewed announcements",
+    "timing": "No dividend cash available before conservative pay-date close; no invented broker tax debit dates or subscription orders",
+    "unknown_events": "Reject unknown coverage and unsupported rights/fractional allocations rather than zeroing their effect"
+  },
+  "collection": {"baostock_workers": 1, "http_workers": 2, "timeout_seconds": 45, "attempts": 2, "max_primary_document_requests": 80, "immutable_attempts": true},
+  "verification": "Offline causal/boundary tests, primary-backed scenarios and independent old-artifact/hash/accounting audit; publish failures and coverage denominators",
+  "no_model_retraining": true,
+  "no_factor_or_parameter_changes": true,
+  "new_win_rate": null,
+  "live_trading_approved": false
+}
