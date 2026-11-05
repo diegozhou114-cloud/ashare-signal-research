@@ -1,0 +1,15 @@
+{
+  "name": "asr",
+  "registered_on": "2026-11-05",
+  "purpose": "Diagnose failed/empty Baostock responses with serialized anonymous sessions; no model or metric selection",
+  "selection": "Exactly failed ST requests from the first completed604-request ST phase; no replacing symbols or retrying successful rows",
+  "workers": 1,
+  "attempts": 2,
+  "timeout_seconds_per_attempt": 45,
+  "pause_seconds_between_attempts_and_symbols": 1,
+  "execution_condition": "Initial collector has moved to corporate-actions phase, so no other ST session is active",
+  "evidence": "Keep initial collector source and all receipts; use separate recovery directory with unique attempt filenames and checkpoint manifest; never overwrite initial failures",
+  "empty_is_coverage": false,
+  "conclusions": "Successful serial retry is evidence of recovery, not proof that concurrency alone caused failure; unresolved remains unknown",
+  "model_retraining": false
+}
