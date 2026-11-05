@@ -1,0 +1,49 @@
+{
+  "name": "asr",
+  "status": "PARTIAL_PHYSICAL_BRIDGE_FULL_MODEL_BLOCKED",
+  "spec_sha256": "8c61906b7bb414e09eeb8dbce6ae1d69b5bc593905d912d135cba51739f9e7dd",
+  "source_sha256": {
+    "asr_settlement_v9.py": "f7d811ec483e77eb94e12bed1f0dc50ad7eec3c0090eb3309f049acbd8fbcd6e",
+    "settlement_bridge_v9.py": "ef1d4ab7fff6811cb0509406e19980e4575d562514ca96971bd12a8308e5aed7",
+    "settlement_v7.py": "f6f5d19d0bb2570d4e56fa1bef2c5e78b4c61e54c9cb4a26b6875cab26834659"
+  },
+  "inputs_sha256": {
+    "reports_v3/asr_v8/source_complete_subset/summary.json": "bb165fc4f9c4df27afdd9ddfde88ef21a2af8ac084761643f938cebdaaea4ed1",
+    "data_research/asr_v6/qualified/corporate_action_candidates.csv": "6233704b2df6a1b4786e5691b6c4308d6617d66b6a05114df472008507f3d451",
+    "data_research/asr_v8/subset_manifest.json": "2b9118be05a772f9c18b0e09a7aea561c9bcfa85681c3ec9273eaec4e34f525d"
+  },
+  "v8_accounts": 12,
+  "holding_event_rows": 3230,
+  "unique_observed_events": 584,
+  "primary_verified_observed_events": 13,
+  "unverified_observed_events": 571,
+  "proxy_only_exposure_rows": 331,
+  "primary_catalog_events": 14,
+  "physical_exposure_fixtures": 24,
+  "skipped": [],
+  "qualification": {
+    "complete_event_coverage": false,
+    "strict_pit": false,
+    "exit_risk_coverage": false,
+    "all_action_types_supported": false,
+    "historical_fees_verified": false
+  },
+  "full_model_block_reason": "Full physical model replay blocked: complete_event_coverage,strict_pit,exit_risk_coverage,all_action_types_supported,historical_fees_verified",
+  "model_retrained": false,
+  "factors_changed": false,
+  "new_qualified_win_rate": null,
+  "live_trading_approved": false,
+  "selection": "All12 frozen v8 accounts; primary-event standalone exposures from all four5bps accounts, not PnL-selected",
+  "limits": [
+    "Event/factor observations are a lower bound on missing coverage, not a complete action catalog",
+    "Standalone exposure fixtures are not resizable200k strategies or continuous FIFO tax accounts",
+    "200k standalone fixtures preserve original buy quantities; unaffordable compounded-account exposures are skipped explicitly",
+    "Reference synthetic PnL cannot identify full-strategy real-cash performance"
+  ],
+  "output_sha256": {
+    "data_research/asr_v9/settlement/physical_exposure_fixtures.json": "74c0d2ea8d6460e2d08743702ca1a4aba8bed11f349af83defa7297dc5155e17",
+    "data_research/asr_v9/settlement/holding_event_exposures.csv": "0f770bc9bc6f372bf0c93afc5e7370dc6bf40b82a6730e1dc7603473b212bab4",
+    "reports_v3/asr_v9/event_priority.csv": "ded2749739c7a1281b104f2ba9f7b55dd8e8e1ae915f194b1a978fc3774ec23b",
+    "reports_v3/asr_v9/overdue_positions.csv": "dbcc99fa9393dbd382b872aa5d66560aee51330603deb014472b7bb892b19d73"
+  }
+}
