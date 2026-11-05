@@ -1,0 +1,126 @@
+{
+  "name": "asr",
+  "version": "asr-v5-diagnostic",
+  "registered_on": "2026-11-05",
+  "status": "REGISTERED_BEFORE_NEW_MODEL_RESULTS",
+  "historical_results_already_observed": true,
+  "untouched_final_test": false,
+  "base_commit": "dd3c29b8106dfe84657e5cc20f0420d5a9552470",
+  "data": {
+    "base": "data_research/time_extension_v4",
+    "output": "data_research/asr_v5",
+    "snapshot_fingerprint": "4eb8ade4aa4ec1f76f4b22c1448339345b5bd7cd26e123ae554b8ecd74f89c39",
+    "stock_count": 599,
+    "original_cohort_only": true,
+    "cutoff": "2026-10-23",
+    "amount": "join preserved AKShare normalized_raw by symbol/date, require positive finite, validate volume and raw OHLC; mask amount outside low*shares..high*shares by0.5% or100CNY tolerance; keep all bars and test candidates",
+    "historical_st_complete": false,
+    "pit_complete": false
+  },
+  "rolling": {
+    "start": "2013-01-01",
+    "end": "2026-10-23",
+    "training_sessions": 504,
+    "minimum_eligible_train_dates": 350,
+    "gap_sessions": 6,
+    "horizon": 5,
+    "refit": "half-year calendar boundaries",
+    "minimum_history": 250,
+    "candidate_and_label_rules": "identical to ASR v3.4; future label availability cannot filter candidates"
+  },
+  "baseline": {
+    "name": "asr_current66",
+    "source_predictions": "data_research/time_extension_v4/results/lightgbm_full66_h5_scores.pkl",
+    "verify_original_output_sha256": true,
+    "model": "existing100-tree LightGBM full66 rolling workflow",
+    "frozen_production_bundle_replay_is_out_of_sample": false
+  },
+  "challengers": {
+    "asr_residual72": {
+      "kind": "lightgbm",
+      "features": "base66 + residual6"
+    },
+    "asr_components72": {
+      "kind": "lightgbm",
+      "features": "base66 + components6"
+    },
+    "asr_liquidity72": {
+      "kind": "lightgbm",
+      "features": "base66 + liquidity6"
+    },
+    "qlib158_lgbm_adapted": {
+      "kind": "lightgbm",
+      "features": "158 Qlib Alpha158 formulas, local pandas port; same ASR target/model parameters/eligibility/execution, not original Qlib pipeline"
+    },
+    "qlib158_ridge_adapted": {
+      "kind": "linear",
+      "features": "same158 formulas; existing ASR Ridge alpha1000"
+    }
+  },
+  "factors": {
+    "residual6": [
+      "beta60: prior-session60-calendar-session covariance(stock_return,index_return)/variance(index_return),minimum40 valid pairs",
+      "negative residual sum3",
+      "negative residual sum5",
+      "residual std20",
+      "negative residual / prior residual std20 * log(actual_amount/prior20bar mean amount)",
+      "negative residual sum3 * log(actual_amount/prior20bar mean amount)"
+    ],
+    "components6": [
+      "sum log adjusted_open/previous_adjusted_close over5",
+      "sum log adjusted_close/adjusted_open over5",
+      "same overnight sum20",
+      "same intraday sum20",
+      "overnight5-intraday5",
+      "overnight20-intraday20"
+    ],
+    "liquidity6": [
+      "mean20 abs(adjusted_daily_return)/actual_amount *1e8",
+      "log(mean20 actual_amount)",
+      "log(actual_amount/prior20bar mean actual_amount)",
+      "std20 actual_amount/mean20 actual_amount",
+      "adjusted_close/(actual_amount/volume_shares*adjust_factor)-1",
+      "negative daily return*log amount surprise"
+    ]
+  },
+  "training": "existing Ridge and100-tree LightGBM params; no grid, no early stopping on evaluation, no ensemble or probability threshold search",
+  "execution": {
+    "initial_cash": 200000,
+    "gross_exposure": 1.0,
+    "top_k": 20,
+    "max_position_weight": 0.05,
+    "holding_sessions": 5,
+    "slippage_bps_each_side": [
+      5,
+      10,
+      20
+    ],
+    "commission_rate": 0.0003,
+    "min_commission": 5,
+    "transfer_rate": 1e-05,
+    "historical_transfer_schedule_verified": false,
+    "mode": "diagnostic",
+    "capacity": "unchanged conservative amount_lower for identical execution; actual amount only new features"
+  },
+  "evaluation": {
+    "continuous_accounts": "all7 strategies x3 costs=21",
+    "annual_accounts": "all7 x2013..2026 independent200000CNY,5bps=98; do not compound independent returns",
+    "expected_total_account_runs": 119,
+    "controls": [
+      "asr_current66",
+      "same seed20261104 random candidate h5"
+    ],
+    "paired_bootstrap": "1000 paired common-calendar20-session blocks; no IID trade binomial; pointwise intervals explicitly not multiple-testing corrected",
+    "reported_recent_years": [
+      2025,
+      2026
+    ],
+    "primary": "closed net batch win-rate delta versus current ASR",
+    "joint": "net expectancy,account return,drawdown,coverage,blocked exits,terminal holdings,costs",
+    "selection": "report every run; no automatic promotion; no claim new unseen performance from already-inspected history"
+  },
+  "forward": "after algorithm/data/execution freeze; future not-yet-occurred sessions only; requires fresh daily risk/identity coverage, currently blocked; do not fabricate past signals",
+  "github_stars": "timestamped retained-star counts, not net historical growth or financial performance",
+  "production_bundle_changed": false,
+  "live_trading_approved": false
+}
