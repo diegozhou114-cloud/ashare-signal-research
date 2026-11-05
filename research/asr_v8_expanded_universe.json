@@ -10,38 +10,56 @@
   "cutoff": "2026-10-23",
   "universe": "All 3490 v7 historical SH/SZ main-board A-share identity candidates, without current-cap/top-N restriction; retain delisted names and all failures",
   "identity_intervals": "reports_v3/asr_v7/identity_intervals.csv",
-  "excluded_quality": ["sz000564"],
+  "excluded_quality": [
+    "sz000564"
+  ],
   "alias_policy": "Apply primary-backed code start/end boundaries before feature calculation; do not use new-code backfilled pre-boundary prices or double-count old/new codes",
   "source": "Eastmoney raw+actual amount when available; existing Sina raw HTTP fallback joined to Baostock actual amount and daily ST/trade status; Baostock full raw final fallback. All use Baostock dated factors. Preserve HTTP/structured responses and partial coverage. Persistent isolated connections without inter-worker logout",
   "acquisition_amendment_before_results": "Initial all-Baostock 73-code probe archived, no model results produced. Full raw BS4079 rows8.49-13.38sec vs Eastmoney4076 rows0.40sec; use compact ST queries and HTTP raw. This changes acquisition, not models/evaluation rules",
   "acquisition_amendment2_before_results": "Eastmoney subsequent connections closed; register existing Sina raw fallback with compact Baostock amount/status, measured2.29sec for4079 rows. Preserve accepted earlier full-Baostock receipts; no metrics examined",
-  "accepted_prior_collection_spec_sha256": ["3f45d33ed480fa27ea5c6107eef2430ad46c75e2b2b6651d036762ebc34079e6"],
-  "accepted_prior_collector_sha256": ["f5869c33e919ed6487263168e2b789e5bed0befe681b41b31e085a44ffee8a55"],
-  "data_workers": 4,
+  "accepted_prior_collection_spec_sha256": [
+    "3f45d33ed480fa27ea5c6107eef2430ad46c75e2b2b6651d036762ebc34079e6",
+    "a29b741b6c15edbeae186b49db88b91ca6bf2cff3881ca7d8a8a5c59012a5be4"
+  ],
+  "accepted_prior_collector_sha256": [
+    "f5869c33e919ed6487263168e2b789e5bed0befe681b41b31e085a44ffee8a55"
+  ],
+  "data_workers": 1,
   "compute_workers": 4,
   "retries": 2,
   "source_timeout_seconds": 20,
   "score_policy": "Original causal66, age>=250 observed bars, trailing20 actual amount>=30000000, positive volume, historical isST==0 and tradestatus==1, inside reconstructed identity interval; no future-label filtering",
   "factor_policy": "Dated backward asof factor only; no backwards filling or factor=1 default when missing; preserve factor receipts and check against provider HFQ samples",
   "clock": "Fixed benchmark sessions 2013-01-04..2026-10-23, signal every fifth session anchored at first; no phase changes at fold boundaries",
-  "models": ["lightgbm_full66_h5", "linear_full66_h5"],
+  "models": [
+    "lightgbm_full66_h5",
+    "linear_full66_h5"
+  ],
   "model_policy": "Reuse all 28 historical fitted half-year models per algorithm, validate original output hashes and label maturity before each fold; never run a later production model on older dates",
-  "comparisons": ["original599 on common new source and eligibility rules", "expanded historical candidates on same source/rules and frozen fold weights"],
+  "comparisons": [
+    "original599 on common new source and eligibility rules",
+    "expanded historical candidates on same source/rules and frozen fold weights"
+  ],
   "execution": {
     "initial_cash": 200000,
     "gross_exposure": 1.0,
     "top_k": 20,
     "max_position_weight": 0.05,
     "horizon": 5,
-    "slippage_bps": [5, 10, 20],
+    "slippage_bps": [
+      5,
+      10,
+      20
+    ],
     "commission_rate": 0.0003,
     "min_commission": 5,
-    "transfer_rate": 0.00001,
+    "transfer_rate": 1e-05,
     "max_participation": 0.01,
     "mode": "diagnostic",
     "settlement": "Unchanged v3 synthetic HFQ ledger, explicitly NOT full v7 real cash settlement; strict qualification remains blocked"
   },
   "evaluation": "Report all 12 runs, net closed-batch win rate, expectancy, payoff, return, drawdown, overdue holdings, yearly cohorts; primary5bps paired common-entry-date moving-block bootstrap1000 replicates,20 sessions; record coverage and all failures",
   "speed": "Parquet source/feature cache keyed by input, spec and source hashes; bounded process computation and batch prediction with single native threads; measure cold/warm screening and numerical/ranking parity on identical inputs",
-  "promotion": "No automatic model promotion or new-factor tuning; already-inspected history remains development diagnostic; incomplete PIT/exit-risk/company actions/fees mean no qualified live win rate"
+  "promotion": "No automatic model promotion or new-factor tuning; already-inspected history remains development diagnostic; incomplete PIT/exit-risk/company actions/fees mean no qualified live win rate",
+  "acquisition_amendment3_before_results": "Four concurrent source workers plus a disjoint Shenzhen prefetch caused clustered socket connection timeouts. Stopped both collectors; preserve all receipts and resume with ONE persistent connection. Computation remains four processes. No model outcomes inspected."
 }
