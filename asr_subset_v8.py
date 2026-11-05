@@ -21,6 +21,10 @@ def checked(path, expected):
 
 
 def merge_factors(b, factors, identity):
+    b=b.copy()
+    shares=b.volume_shares if 'volume_shares' in b else b.volume
+    b['volume_shares']=shares
+    b['volume']=shares/100  # Frozen causal66 models used lots, not shares.
     f=pd.DataFrame(factors).rename(columns={'d':'date','f':'adjust_factor'})
     f['date']=pd.to_datetime(f.date);f['adjust_factor']=pd.to_numeric(f.adjust_factor,errors='raise')
     f=f.sort_values('date')
@@ -34,14 +38,14 @@ def merge_factors(b, factors, identity):
     valid=(b.raw_low.gt(0)&b.raw_high.ge(b.raw_low)&
         b.raw_open.between(b.raw_low-.0001,b.raw_high+.0001)&
         b.raw_close.between(b.raw_low-.0001,b.raw_high+.0001)&b.adjust_factor.gt(0)&
-        b.volume.ge(0)&b.amount.ge(0)&
-        (~b.volume.gt(0)|b.amount.between(b.raw_low*b.volume*.99,b.raw_high*b.volume*1.01)))
+        b.volume_shares.ge(0)&b.amount.ge(0)&
+        (~b.volume_shares.gt(0)|b.amount.between(b.raw_low*b.volume_shares*.99,b.raw_high*b.volume_shares*1.01)))
     b['source_row_valid']=valid & b.get('source_row_valid',True)
     return b
 
 
 def one(row):
-    symbol=row['symbol'];root=DATA/'subset_input'/symbol;root.mkdir(parents=True,exist_ok=True)
+    symbol=row['symbol'];root=DATA/'subset_input_units_v2'/symbol;root.mkdir(parents=True,exist_ok=True)
     status=root/'status.json'
     if status.exists():
         saved=json.loads(status.read_text())

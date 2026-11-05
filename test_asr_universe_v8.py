@@ -13,6 +13,7 @@ from asr_universe_v8 import FIELDS, normalize, checked_query, source_lock, conne
 from asr_subset_v8 import merge_factors
 from asr_replay_v8 import feature_rows, feature_job, top_predictions, paired_bootstrap, load_spec
 from asr_reference_ingest import sha
+from asr_screen_v8 import checked_feature_records, ROOT, SPEC
 from feature_engine import make_features
 
 
@@ -113,6 +114,20 @@ class TestEvidence(unittest.TestCase):
         factors[1]['f']='30';y=merge_factors(b,factors,identity)
         pd.testing.assert_frame_equal(x.iloc[:300],y.iloc[:300])
 
+    def test_legacy_lots_do_not_fail_actual_amount_share_bounds(self):
+        b,cal=fixture();b['volume_shares']=b.volume;b['volume']=b.volume/100
+        original_volume=b.volume.copy()
+        for c in ['open','high','low','close']:b['raw_'+c]=b[c]
+        identity=dict(candidate_from=str(cal[0].date()),candidate_until_exclusive='')
+        x=merge_factors(b,[dict(d='1900-01-01',f='1')],identity)
+        self.assertTrue(x.source_row_valid.all())
+        pd.testing.assert_series_equal(x.volume,original_volume)
+
+    def test_empty_accounts_have_no_bootstrap_win_rate(self):
+        _,cal=fixture();t=pd.DataFrame(columns=['entry_date','closed','net_return']);t['closed']=pd.Series(dtype=bool)
+        result=paired_bootstrap(t,t,cal,repeats=10)
+        self.assertIsNone(result['left_minus_right_win_rate']);self.assertIsNone(result['ci95'])
+
 
 class TestFeatures(unittest.TestCase):
     def test_exact_original66_float32(self):
@@ -120,6 +135,13 @@ class TestFeatures(unittest.TestCase):
         expected=make_features(b).astype('float32');expected.index=b.date
         pd.testing.assert_frame_equal(x.set_index('date')[cols],expected.loc[x.date],check_names=False)
         self.assertEqual(len(cols),66)
+
+    def test_physical_share_input_matches_legacy_lot_feature_input(self):
+        b,cal=fixture();shares=np.random.default_rng(12).integers(10000000,50000000,len(b))
+        b['volume_shares']=shares;b['volume']=shares/100
+        x,cols=feature_rows(b,'sh600036',cal,load_spec())
+        expected=make_features(b).astype('float32');expected.index=b.date
+        pd.testing.assert_frame_equal(x.set_index('date')[cols],expected.loc[x.date],check_names=False)
 
     def test_future_perturbation_cannot_change_past_scores_input(self):
         b,cal=fixture();x,cols=feature_rows(b,'sh600036',cal,load_spec())
@@ -177,6 +199,22 @@ class TestFeatures(unittest.TestCase):
             record=dict(symbol='sh600036',bars=dict(file=source.name,sha256=sha(source)))
             source.write_bytes(b'changed')
             with self.assertRaises(ValueError):feature_job((record,cal,load_spec()))
+
+    def test_screen_rejects_swapped_collection_bars_and_missing_members(self):
+        with tempfile.TemporaryDirectory() as directory,patch('asr_screen_v8.DATA',Path(directory)):
+            root=Path(directory);source=root/'collection.json';source.write_text('{}')
+            cache=root/'cache.parquet';cache.write_bytes(b'fixture')
+            keys=dict(bars='registered-bars',spec=sha(SPEC),features=sha(ROOT/'feature_engine.py'),
+                      pipeline=sha(ROOT/'asr_replay_v8.py'))
+            record=dict(symbol='sh600036',file=cache.name,sha256=sha(cache),input_hashes=keys)
+            collection=dict(requested=1,results=[dict(symbol='sh600036',ok=True,bars=dict(sha256='registered-bars'))])
+            manifest=dict(spec_sha256=sha(SPEC),universe_requested=1,
+                          collection_manifest_sha256=sha(source),results=[record])
+            self.assertEqual(checked_feature_records(manifest,collection,source),[record])
+            keys['bars']='different-bars'
+            with self.assertRaises(ValueError):checked_feature_records(manifest,collection,source)
+            keys['bars']='registered-bars';manifest['results']=[]
+            with self.assertRaises(ValueError):checked_feature_records(manifest,collection,source)
 
 
 if __name__=='__main__':unittest.main()

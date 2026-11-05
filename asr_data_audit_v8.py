@@ -29,6 +29,7 @@ def run():
         if prior.exists():
             assert sha(prior)==original['files'][prior.name]
             a=pd.read_csv(prior,parse_dates=['date'])
+            a['volume']=a.volume_shares
             compare=['raw_open','raw_high','raw_low','raw_close','volume']
             x=a[['date']+compare].merge(b[['date']+compare],on='date',suffixes=('_old','_new'),validate='one_to_one')
             bad=np.zeros(len(x),dtype=bool)

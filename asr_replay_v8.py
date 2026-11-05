@@ -40,6 +40,8 @@ def calendar():
 def feature_rows(b, symbol, sessions, spec):
     """Features only see inside-boundary observations; labels never select candidates."""
     b = b[b.candidate_interval].reset_index(drop=True)
+    b=b.copy()
+    b['volume']=(b.volume_shares if 'volume_shares' in b else b.volume)/100
     x = make_features(b)
     columns = x.columns.tolist()
     amount = b.amount.rolling(20).mean()
@@ -112,10 +114,12 @@ def build_features(manifest, sessions):
     with ProcessPoolExecutor(max_workers=spec['compute_workers']) as pool:
         result = list(pool.map(feature_job, [(v, sessions, spec) for v in records], chunksize=8))
     elapsed = time.monotonic()-started
+    manifest_path=DATA/('subset_manifest.json' if manifest.get('scope')==
+                       'SOURCE_COMPLETE_INTERIM_SUBSET_NOT_FULL_MARKET' else 'manifest.json')
     dump(DATA/'feature_manifest.json', dict(spec_sha256=sha(SPEC), seconds=elapsed,
          cached=sum(x['cached'] for x in result), symbols=len(result), results=result,
          universe_requested=manifest.get('requested'),
-         collection_manifest_sha256=sha(DATA/'manifest.json') if (DATA/'manifest.json').exists() else None))
+         collection_manifest_sha256=sha(manifest_path) if manifest_path.exists() else None))
     print('FEATURES', len(result), 'rows', sum(x['rows'] for x in result), 'seconds', elapsed, flush=True)
     return result, elapsed
 
@@ -178,8 +182,8 @@ def paired_bootstrap(left, right, sessions, seed=20261105, repeats=1000):
         x, y=a[indices].sum(axis=0), b[indices].sum(axis=0)
         if x[1] and y[1]:differences.append(x[0]/x[1]-y[0]/y[1])
     x,y=a.sum(axis=0),b.sum(axis=0)
-    return dict(left_minus_right_win_rate=float(x[0]/x[1]-y[0]/y[1]),
-                ci95=np.quantile(differences,[.025,.975]).tolist(), repetitions=len(differences),
+    return dict(left_minus_right_win_rate=float(x[0]/x[1]-y[0]/y[1]) if x[1] and y[1] else None,
+                ci95=np.quantile(differences,[.025,.975]).tolist() if differences else None, repetitions=len(differences),
                 block_sessions=block, note='Diagnostic closed batches; same calendar blocks, not independent stocks')
 
 
@@ -238,6 +242,8 @@ def run(source_complete_subset=False):
     t=time.monotonic();panel=pd.concat([pd.read_parquet(DATA/r['file']) for r in records],ignore_index=True)
     read_seconds=time.monotonic()-t
     columns=records[0]['features']
+    if not panel.symbol.isin(original).any():
+        raise ValueError('No scoreable original baseline: check source coverage and share/lot units before comparison')
     cov=coverage(manifest,panel,original,sessions)
     speed=speed_benchmark(panel,columns,sessions)
     speed.update(feature_build_or_cache_seconds=feature_seconds,feature_cache_read_seconds=read_seconds,
@@ -259,6 +265,7 @@ def run(source_complete_subset=False):
             config={k:v for k,v in spec['execution'].items() if k not in ['horizon','slippage_bps','mode','settlement']}
             config['slippage_bps']=slip
             metrics,e,o,b=simulate_batches(p,prepared,sessions,5,config,mode='diagnostic')
+            b['entry_date']=pd.to_datetime(b.entry_date)
             ident=cohort+'__'+name+'__'+str(slip)+'bps'
             for suffix,x in [('equity',e),('orders',o),('batches',b)]:x.to_csv(out/(ident+'__'+suffix+'.csv'),index=False)
             runs.append(dict(id=ident,cohort=cohort,name=name,slippage_bps=slip,metrics=metrics))
