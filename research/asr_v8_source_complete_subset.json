@@ -1,0 +1,22 @@
+{
+  "name": "asr",
+  "scope": "SOURCE_COMPLETE_INTERIM_SUBSET_NOT_FULL_MARKET",
+  "registered_before_results": true,
+  "root_spec_sha256": "a440565f55d50eb76a6ba664f948ce185c88a5b02e018ad1910fd7aa74148af9",
+  "membership_file": "research/asr_v8_subset_codes.csv",
+  "membership_sha256": "06f571989dfb38624a859c58c1b2560c73ae1a5cabc82abde36c581ab220053c",
+  "candidates": 1000,
+  "original_codes": 599,
+  "extra_complete_codes": 401,
+  "prices": "Original599 preserved v4 raw OHLC and v5 validated actual amount with v6 status tables; other completed v8 raw OHLC/actual amount/status",
+  "adjustment": "Common Sina dated HFQ convention: original599 preserved v4 receipt factors, extra codes retrieve same public Sina HFQ endpoint; no future factor backfill or default1",
+  "quality": "Retain masked actual amount rows; v6 price or status/name conflicts are unknown/ineligible, never converted to normal; primary v7 identity envelope and code boundaries apply",
+  "models": "Same56 half-year fitted asr/Ridge weights, unchanged causal66 float32; no refitting or parameter/factor changes",
+  "evaluation": "Same2013-2026 sessions,K20,h5,200k,100% ceiling,5/10/20bps; twelve diagnostic accounts plus annual cohorts and primary5bps paired20-session bootstrap",
+  "failure": "Every registered code retains success/failure; missing new factor catalog excludes data but is disclosed; no replacement stocks based on outcomes",
+  "limitations": [
+    "This source-complete pool is availability-selected, not representative all-market evidence",
+    "Already-observed historical development only",
+    "Synthetic HFQ ledger, incomplete PIT/rights/tax/fees; no live win rate or promotion"
+  ]
+}

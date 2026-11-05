@@ -21,12 +21,14 @@
     "3f45d33ed480fa27ea5c6107eef2430ad46c75e2b2b6651d036762ebc34079e6",
     "a29b741b6c15edbeae186b49db88b91ca6bf2cff3881ca7d8a8a5c59012a5be4",
     "03571012d237b1848758656afbf3c7bcb124a9e159e2b0a566dd4091a8e6ea88",
-    "282e428056b267783227ac3298f2b73e4ba24b7bd42691714d447e17230c8a7a"
+    "282e428056b267783227ac3298f2b73e4ba24b7bd42691714d447e17230c8a7a",
+    "08beee90f54f12fa156f32894f4a9cebd47725f041fe322f103b50525d187124"
   ],
   "accepted_prior_collector_sha256": [
     "f5869c33e919ed6487263168e2b789e5bed0befe681b41b31e085a44ffee8a55",
     "d9b5d72cf873115e840d83c4ac1cbeff38386df538692941fe5337399f5fc57f",
-    "c3b838bd126a6c45139b43d88de81954429aa46fb064a055b478664088f5e11a"
+    "c3b838bd126a6c45139b43d88de81954429aa46fb064a055b478664088f5e11a",
+    "d24db97833cedb5979d2442e2bc8722f9902c5e6c87f30912464c03fcee9f64a"
   ],
   "data_workers": 1,
   "compute_workers": 4,
@@ -67,5 +69,6 @@
   "promotion": "No automatic model promotion or new-factor tuning; already-inspected history remains development diagnostic; incomplete PIT/exit-risk/company actions/fees mean no qualified live win rate",
   "acquisition_amendment3_before_results": "Four concurrent source workers plus a disjoint Shenzhen prefetch caused clustered socket connection timeouts. Stopped both collectors; preserve all receipts and resume with ONE persistent connection. Computation remains four processes. No model outcomes inspected.",
   "acquisition_amendment4_before_results": "AKShare Sina compressed data controls sh600036/sz000001/sz001872 take0.25-0.30sec and include actual amount matching BS to rounding (<1CNY on controls); raw sample bytes retained. Use static AKShare decoder, not stock_zh_a_daily outer-merge ffill or same-OHLC dedup. Thus BS only needs compact status, not large amount payload. No model outcomes inspected.",
-  "acquisition_amendment5_before_results": "Separate four-thread HTTPS price prefetch from single-connection BS risk/factor completion. Retain price successes while BS login times out; resume from checksummed raw price cache. Abort BS collection after three consecutive final source failures instead of hammering an unavailable source. No model outcomes inspected."
+  "acquisition_amendment5_before_results": "Separate four-thread HTTPS price prefetch from single-connection BS risk/factor completion. Retain price successes while BS login times out; resume from checksummed raw price cache. Abort BS collection after three consecutive final source failures instead of hammering an unavailable source. No model outcomes inspected.",
+  "acquisition_amendment6_before_results": "Official https://www.baostock.com/blacklist states concurrent connections forbidden and daily50k limit. Enforce single connection with nonblocking inter-process lock, execute serially without a process pool, and apply circuit breaker to connection failures only. Prior concurrency was an execution error; login still times out, actual blacklist status/release not verified. No model outcomes inspected."
 }
