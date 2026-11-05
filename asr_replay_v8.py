@@ -84,7 +84,10 @@ def feature_job(args):
     return dict(symbol=record['symbol'], file=str(target.relative_to(DATA)), cached=cached, **saved)
 
 
-def verified_manifest():
+def verified_manifest(source_complete_subset=False):
+    if source_complete_subset:
+        from asr_subset_v8 import verified_subset
+        return verified_subset()
     m = json.loads((DATA/'manifest.json').read_text())
     if not m['complete'] or m['requested'] != 3490 or m['spec_sha256'] != sha(SPEC):
         raise ValueError('Incomplete/changed full-universe collection manifest')
@@ -190,16 +193,18 @@ def coverage(manifest, features, original, sessions):
     latest={s for s in features.loc[features.date.eq(sessions[-1]),'symbol']}
     any_scores=set(features.symbol)
     for v in manifest['results']:
+        dates=pd.read_parquet(DATA/v['bars']['file'],columns=['date']).date if v['ok'] else pd.Series(dtype='datetime64[ns]')
         rows.append(dict(symbol=v['symbol'], downloaded=v['ok'], skipped=v.get('skipped',False),
-            original=v['symbol'] in original, rows=v.get('rows',0), first=v.get('first'),last=v.get('last'),
+            original=v['symbol'] in original, rows=v.get('rows',0),
+            first=str(dates.min().date()) if len(dates) else None,last=str(dates.max().date()) if len(dates) else None,
             st_rows=v.get('st_rows'),unknown_st_rows=v.get('unknown_st_rows'),
             invalid_rows=v.get('invalid_rows'),scoreable_any=v['symbol'] in any_scores,
             scoreable_at_cutoff=v['symbol'] in latest,
             reason=v.get('reason','') if v.get('skipped') else
-                   ('' if v['ok'] else v['attempts'][-1]['error'])))
+                   ('' if v['ok'] else v.get('error',v.get('attempts',[{}])[-1].get('error','')))))
     pd.DataFrame(rows).to_csv(PUBLISH/'coverage_by_symbol.csv',index=False)
     return dict(requested=manifest['requested'], downloaded=manifest['successful'],
-        failed=manifest['failed'], skipped=manifest['skipped'], bars=manifest['bars'],
+        failed=manifest['failed'], skipped=manifest.get('skipped',0), bars=manifest.get('bars',sum(v.get('rows',0) for v in manifest['results'])),
         original_codes=len(original), downloaded_original=sum(v['ok'] and v['symbol'] in original for v in manifest['results']),
         scoreable_ever=len(any_scores), scoreable_at_cutoff=len(latest),
         first_signal=counts.iloc[0].to_dict(),last_cutoff=counts.iloc[-1].to_dict(),
@@ -221,10 +226,13 @@ def speed_benchmark(features, columns, sessions):
                 speedup=single/batched,max_abs_score_error=float(np.max(np.abs(one-batch))),ranking_equal=True)
 
 
-def run():
-    started=time.monotonic();spec=load_spec();sessions=calendar();manifest=verified_manifest()
+def run(source_complete_subset=False):
+    global PUBLISH
+    if source_complete_subset:PUBLISH=ROOT/'reports_v3/asr_v8/source_complete_subset'
+    started=time.monotonic();spec=load_spec();sessions=calendar();manifest=verified_manifest(source_complete_subset)
+    manifest_path=DATA/('subset_manifest.json' if source_complete_subset else 'manifest.json')
     PUBLISH.mkdir(parents=True,exist_ok=True)
-    out=DATA/'results';out.mkdir(exist_ok=False)
+    out=DATA/('results_source_complete_subset' if source_complete_subset else 'results');out.mkdir(exist_ok=False)
     original=set(pd.read_csv(OLD/'frozen_universe.csv').symbol)-set(spec['excluded_quality'])
     records,feature_seconds=build_features(manifest,sessions)
     t=time.monotonic();panel=pd.concat([pd.read_parquet(DATA/r['file']) for r in records],ignore_index=True)
@@ -280,13 +288,15 @@ def run():
             ic=p.groupby('date').apply(lambda g:g[name].corr(g.forward_ret,method='spearman') if g.forward_ret.notna().sum()>2 else np.nan,include_groups=False)
             accuracy.append(dict(cohort=cohort,name=name,signal_dates=len(ic),
                 mean_scheduled_rank_ic=float(ic.mean()),prediction_rows=len(p),future_label_rows=int(p.forward_ret.notna().sum())))
-    result=dict(name='asr',status='DIAGNOSTIC_ONLY_EXPANDED_UNIVERSE_PIT_SETTLEMENT_BLOCKED',
-        spec_sha256=sha(SPEC),manifest_sha256=sha(DATA/'manifest.json'),coverage=cov,
+    result=dict(name='asr',status='DIAGNOSTIC_ONLY_SOURCE_COMPLETE_SUBSET_NOT_FULL_MARKET' if source_complete_subset else 'DIAGNOSTIC_ONLY_EXPANDED_UNIVERSE_PIT_SETTLEMENT_BLOCKED',
+        spec_sha256=sha(SPEC),manifest_sha256=sha(manifest_path),coverage=cov,
+        full_market_comparison=not source_complete_subset,
+        subset_spec_sha256=sha(ROOT/'research/asr_v8_source_complete_subset.json') if source_complete_subset else None,
         feature_version='unchanged causal66; no factors added',model_retrained=False,
         versions={name:version(name) for name in ['numpy','pandas','pyarrow','joblib','scikit-learn','lightgbm','baostock','akshare','mini-racer']},
         model_policy='original historical fold weights applied to both universes, not a retrained all-market model',
         model_folds=folds,runs=runs,comparisons=comparisons,accuracy=accuracy,speed=speed,
-        source_sha256={p:sha(ROOT/p) for p in ['asr_universe_v8.py','asr_replay_v8.py','feature_engine.py','research_execution.py','execution_v3.py']},
+        source_sha256={p:sha(ROOT/p) for p in ['asr_universe_v8.py','asr_replay_v8.py','feature_engine.py','research_execution.py','execution_v3.py']+(['asr_subset_v8.py'] if source_complete_subset else [])},
         frozen_model_sha256=sha(ROOT/'models_v3/bundle.joblib'),
         qualification=dict(strict_pit_qualified=False,real_cash_settlement=False,live_trading_approved=False,
             qualified_live_win_rate=None,limitations=[
@@ -308,4 +318,5 @@ def run():
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.parse_args();run()
+    parser=argparse.ArgumentParser();parser.add_argument('--source-complete-subset',action='store_true')
+    run(parser.parse_args().source_complete_subset)

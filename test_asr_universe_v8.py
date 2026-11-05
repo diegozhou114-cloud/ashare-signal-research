@@ -1,5 +1,6 @@
 """Offline boundaries: missing evidence, historical identity, causality and cache parity."""
 import json
+import gzip
 from pathlib import Path
 import tempfile
 import unittest
@@ -8,7 +9,8 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-from asr_universe_v8 import FIELDS, normalize, checked_query
+from asr_universe_v8 import FIELDS, normalize, checked_query, source_lock, connection_failure, cached_price, collect
+from asr_subset_v8 import merge_factors
 from asr_replay_v8 import feature_rows, feature_job, top_predictions, paired_bootstrap, load_spec
 from asr_reference_ingest import sha
 from feature_engine import make_features
@@ -70,6 +72,46 @@ class TestEvidence(unittest.TestCase):
         class Query:
             error_code='10001001';error_msg='not logged in'
         with self.assertRaises(ValueError):checked_query(Query())
+
+    def test_source_lock_rejects_concurrent_collector_and_releases(self):
+        with tempfile.TemporaryDirectory() as directory:
+            lock=Path(directory)/'source.lock'
+            with source_lock(lock):
+                with self.assertRaises(RuntimeError):
+                    with source_lock(lock):self.fail('Concurrent source lock granted')
+            with source_lock(lock):pass
+
+    def test_only_connection_failure_triggers_source_circuit(self):
+        self.assertTrue(connection_failure(dict(ok=False,attempts=[dict(error='Incomplete Baostock page')])))
+        self.assertFalse(connection_failure(dict(ok=False,attempts=[dict(error='No dated adjustment basis')])))
+        self.assertFalse(connection_failure(dict(ok=False,skipped=True)))
+
+    def test_parallel_source_configuration_is_rejected(self):
+        with patch('asr_universe_v8.load_spec',return_value=dict(data_workers=2)):
+            with self.assertRaises(ValueError):collect()
+
+    def test_price_cache_date_and_content_are_checked(self):
+        with tempfile.TemporaryDirectory() as directory,patch('asr_universe_v8.DATA',Path(directory)):
+            root=Path(directory);(root/'price_cache').mkdir()
+            spec=load_spec();raw=root/'raw.gz'
+            raw.write_bytes(gzip.compress(json.dumps(dict(symbol='sh600036',end=spec['cutoff'])).encode()))
+            status=root/'price_cache/sh600036.json'
+            value=dict(ok=True,start=spec['data_start'],end=spec['cutoff'],receipts=[],raw=dict(file='raw.gz',sha256=sha(raw)))
+            status.write_text(json.dumps(value));self.assertIsNotNone(cached_price('sh600036'))
+            value['end']='2000-01-01';status.write_text(json.dumps(value))
+            with self.assertRaises(ValueError):cached_price('sh600036')
+            value['end']=spec['cutoff'];status.write_text(json.dumps(value));raw.write_bytes(b'changed')
+            with self.assertRaises(ValueError):cached_price('sh600036')
+
+    def test_common_factor_catalog_does_not_backfill_future(self):
+        b,cal=fixture()
+        for c in ['open','high','low','close']:b['raw_'+c]=b[c]
+        identity=dict(candidate_from=str(cal[0].date()),candidate_until_exclusive='')
+        factors=[dict(d=str(cal[10].date()),f='2'),dict(d=str(cal[300].date()),f='3')]
+        x=merge_factors(b,factors,identity)
+        self.assertTrue(x.adjust_factor.iloc[:10].isna().all())
+        factors[1]['f']='30';y=merge_factors(b,factors,identity)
+        pd.testing.assert_frame_equal(x.iloc[:300],y.iloc[:300])
 
 
 class TestFeatures(unittest.TestCase):

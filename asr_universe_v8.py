@@ -1,10 +1,11 @@
 """Versioned full-main-board collection; never changes the old 600-stock snapshot."""
 import argparse
-from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
-from contextlib import redirect_stdout
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextlib import contextmanager, redirect_stdout
 from datetime import datetime, timezone
 import gzip
 import hashlib
+import fcntl
 import io
 import json
 import socket
@@ -333,7 +334,29 @@ def collect_one(identity):
     return base
 
 
+@contextmanager
+def source_lock(path=None):
+    path=Path(path) if path is not None else DATA/'.baostock.lock'
+    path.parent.mkdir(parents=True,exist_ok=True)
+    with path.open('a') as handle:
+        try:fcntl.flock(handle,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError as exc:raise RuntimeError('Another Baostock collector is active; concurrent connections forbidden') from exc
+        try:yield
+        finally:fcntl.flock(handle,fcntl.LOCK_UN)
+
+
+def connection_failure(value):
+    if value.get('ok') or value.get('skipped'):return False
+    error=value.get('attempts',[{}])[-1].get('error','')
+    return 'Incomplete Baostock page' in error or error.startswith('Login:')
+
+
 def collect(symbols=None):
+    if load_spec()['data_workers'] != 1:raise ValueError('Baostock requires a single serialized connection')
+    with source_lock():return _collect(symbols)
+
+
+def _collect(symbols=None):
     spec = load_spec()
     for name in ['status', 'raw']:
         (DATA/name).mkdir(parents=True, exist_ok=True)
@@ -345,19 +368,16 @@ def collect(symbols=None):
     results = []
     started = time.monotonic()
     consecutive_failures=0;aborted=False
-    with ProcessPoolExecutor(max_workers=spec['data_workers']) as pool:
-        pending = {pool.submit(collect_one, row):row['symbol'] for row in identities.to_dict('records')}
-        for future in as_completed(pending):
-            value = future.result()
-            results.append(value)
-            consecutive_failures=consecutive_failures+1 if not value.get('ok') and not value.get('skipped') else 0
-            if len(results)%50 == 0 or not value.get('ok'):
-                print('COLLECT', len(results), '/', len(identities), value['symbol'], value.get('ok'),
-                      'elapsed', round(time.monotonic()-started, 1), flush=True)
-            if consecutive_failures>=3:
-                aborted=True
-                for job in pending:job.cancel()
-                break
+    for identity in identities.to_dict('records'):
+        value=collect_one(identity)
+        results.append(value)
+        consecutive_failures=consecutive_failures+1 if connection_failure(value) else 0
+        if len(results)%50 == 0 or not value.get('ok'):
+            print('COLLECT', len(results), '/', len(identities), value['symbol'], value.get('ok'),
+                  'elapsed', round(time.monotonic()-started, 1), flush=True)
+        if consecutive_failures>=3:
+            aborted=True
+            break
     result = dict(spec_sha256=sha(SPEC), collector_sha256=sha(Path(__file__)),
         identity_sha256=sha(ROOT/spec['identity_intervals']), requested=len(identities),
         successful=sum(x['ok'] for x in results), skipped=sum(x.get('skipped',False) for x in results),

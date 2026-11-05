@@ -9,11 +9,14 @@ from asr_universe_v8 import DATA, SPEC, load_spec
 from audit_research_run import audit
 
 
-def run():
+def run(source_complete_subset=False):
     pub=ROOT/'reports_v3/asr_v8';out=DATA/'results'
+    if source_complete_subset:
+        pub=pub/'source_complete_subset';out=DATA/'results_source_complete_subset'
     value=json.loads((pub/'summary.json').read_text());spec=load_spec()
     assert value['spec_sha256']==sha(SPEC)
-    assert value['manifest_sha256']==sha(DATA/'manifest.json')
+    manifest_path=DATA/('subset_manifest.json' if source_complete_subset else 'manifest.json')
+    assert value['manifest_sha256']==sha(manifest_path)
     assert value['model_retrained'] is False and value['qualification']['live_trading_approved'] is False
     assert value['qualification']['qualified_live_win_rate'] is None
     for name,digest in value['source_sha256'].items():assert sha(ROOT/name)==digest,name
@@ -32,7 +35,7 @@ def run():
     p=pd.read_parquet(out/'predictions.parquet')
     assert not p.duplicated(['date','symbol']).any()
     selected_rows=0;batch_rows=0;alias_exposures=[]
-    manifest=json.loads((DATA/'manifest.json').read_text())
+    manifest=json.loads(manifest_path.read_text())
     bars={v['symbol']:v['bars'] for v in manifest['results'] if v['ok']}
     for cohort in ['original599','expanded']:
         for model in ['asr','ridge']:
@@ -77,4 +80,7 @@ def run():
     return result
 
 
-if __name__=='__main__':run()
+if __name__=='__main__':
+    import argparse
+    p=argparse.ArgumentParser();p.add_argument('--source-complete-subset',action='store_true')
+    run(p.parse_args().source_complete_subset)
