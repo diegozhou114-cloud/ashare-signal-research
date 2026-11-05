@@ -1,0 +1,53 @@
+{
+  "scope": "Single mainland natural-person securities account and custodian; source receipt must be verified before scenarios",
+  "rules": [
+    {
+      "name": "tax2012_sz",
+      "rule": "Effective2013-01-01: FIFO after settlement; tax acquisitions/disposals are daily settled net changes, separate by custody. Broker debit time requires receipts.",
+      "url": "https://www.chinaclear.cn/old_files/1354262427811.pdf",
+      "sha256": "6ed1598a2bf5d841d95a149b88543eaf8f8375f8acb53e8d8369fb329016b5ae",
+      "file": "data_research/asr_v7/primary/tax2012_sz__f848af63c9d1.pdf",
+      "reviewed_pages": [
+        1,
+        2,
+        3
+      ],
+      "reviewed_on": "2026-11-05"
+    },
+    {
+      "name": "fee2015_qa",
+      "rule": "Effective2015-08-01: SH/SZ A-share transfer fee both sides turnover0.02 per mille; SH earlier face-value basis unsupported.",
+      "url": "https://www.chinaclear.cn/zdjs/gszb/201507/c0fea37f8d154509b588903e05c965b0.shtml",
+      "sha256": "25a7ed84bbd0ea1f980d710fd16fcc24a1758d5f669d29afccd2c8fb42ed3b91",
+      "file": "data_research/asr_v7/primary/fee2015_qa__58f2cf386a33.html",
+      "reviewed_pages": [],
+      "reviewed_on": "2026-11-05"
+    },
+    {
+      "name": "fee2022",
+      "rule": "Effective2022-04-29: SH/SZ A-share transfer fee both sides turnover0.01 per mille.",
+      "url": "https://www.chinaclear.cn/zdjs/gszb/202204/837e3c5031104aa099d6597ba381342a.shtml",
+      "sha256": "dc581a20c55baa89c7d29a4b0c412be0f08b3de7c0ce58895afdd7b2b57f7d07",
+      "file": "data_research/asr_v7/primary/fee2022__ad65999783d3.html",
+      "reviewed_pages": [],
+      "reviewed_on": "2026-11-05"
+    },
+    {
+      "name": "fee2026_sh",
+      "rule": "Current2026 SH fee table p3 confirms A-share transfer0.01 per mille both sides. Current table is not proof of earlier effective dates or individual commission contract.",
+      "url": "https://www.chinaclear.cn/zdjs/fbzyls/202512/922adc26c2ff4865930c7fb77688bb8a/files/上海市场证券登记结算业务收费及代收税费一览表.pdf",
+      "sha256": "84a99e563cb8e84e264c88e3bea2df5f4ac50b1e95330417ec30e2b2566d862f",
+      "file": "data_research/asr_v7/primary/fee2026_sh__a0c4867d4388.pdf",
+      "reviewed_pages": [
+        3
+      ],
+      "reviewed_on": "2026-11-05"
+    }
+  ],
+  "assumptions": [
+    "Tax20% only for disposal within28 calendar days, exact natural-month/year boundary unsupported",
+    "Per-claim cent HALF_UP is an explicit simulation convention, not verified broker rounding",
+    "Commission and historical stamp tax remain scenario assumptions, no broker debit date invented",
+    "No bonus/rights/fractional allocations, pre2015 withholding or full corporate-action coverage"
+  ]
+}
