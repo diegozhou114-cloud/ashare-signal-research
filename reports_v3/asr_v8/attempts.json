@@ -1,0 +1,27 @@
+{
+  "valid_replay_implementation_commit": "8946dfb24b69f149366a7e5e89872a14fd920cf4",
+  "valid_import_manifest_sha256": "2b9118be05a772f9c18b0e09a7aea561c9bcfa85681c3ec9273eaec4e34f525d",
+  "invalid_attempt": {
+    "status": "INVALID_NOT_FOR_MODEL_COMPARISON",
+    "reason": "Legacy volume in lots was treated as shares for actual-amount validation; original599 all rejected, no valid paired comparison produced",
+    "source_commit": "c9fd54e",
+    "directory": "data_research/asr_v8/results_source_complete_subset_attempt1_invalid_units",
+    "all_output_sha256": {
+      "original599__asr__5bps__orders.csv": "52f5af0283d4731ead8f9fc4323eed08f1ffaeeff1f5cbaa9c6963feecd21390",
+      "original599__asr__5bps__batches.csv": "6d6c7021b4e865e9c8881d2990c632117e8846001aaa1307c09aa12052387693",
+      "predictions.parquet": "125214b803cda6ef3cec7591c8ede1cdef337d456253f3a4ddf3d4704b6e8b55",
+      "original599__asr__selection.csv": "cff1ea0b9b52423e21ead5fcad001546e95d7cfa3f808880892219c092b5b13a",
+      "INVALID.md": "662ed01bde37041013ddf9ae7b9120af031d83c0a815b84f73ce788a8ae20bc2",
+      "original599__asr__5bps__equity.csv": "7bdb37502239457e7e3bc1c3085bbb089325d9664cefef7c5070c6e5fde850bf"
+    }
+  },
+  "audit_corrections": {
+    "strategy_or_predictions_changed": false,
+    "issues": [
+      "CSV float32 score round-trip needed original dtype restoration",
+      "Different Ridge BLAS batch lengths cause float32 rounding; audit now requires dtype-epsilon precision plus exact full ranking"
+    ],
+    "max_ridge_screen_difference": 4.470348358154297e-08
+  },
+  "all_failed_source_attempts_retained": true
+}

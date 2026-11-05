@@ -1,5 +1,13 @@
 # asr：A股主板短线量化研究
 
+最新进展为 **asr v8 扩大股票池并同步验证原模型**：目标3,490个历史主板代码，价格覆盖3,412只；完整状态尚未齐，已完成事前固定的原599＋新增401只中间池，以及asr／Ridge同步12组回放。
+
+**扩池没有证明提高胜率。** 相同5bp成本下，asr从原599的51.50%变为中间1000的50.82%；2026扩池asr连续账户收益−37.00%。1,000只是来源可得性中间样本，不能称为全市场或实盘胜率。完整PIT／实际权益结算继续阻断，冻结生产模型未替换。
+
+[本轮结果与局限](docs/asr-v8-expanded-universe-2026-11-05.md) · [全部12组账户](reports_v3/asr_v8/source_complete_subset/all_accounts.csv) · [独立审计](reports_v3/asr_v8/source_complete_subset/independent_audit.json) · [全量入口阻断](reports_v3/asr_v8/full_market_gate.json)。139项离线测试通过；缓存筛选入口`asr_screen_v8.py --source-complete-subset --model asr`约5秒，只输出2026-10-23历史快照。原始缓存不在Git，新克隆须先具备报告列出的数据与历史模型。
+
+## 上一轮 v7 历史身份与结算
+
 最新进展为 **asr v7 历史身份与日终净额结算**：3,490 个身份候选、3,350 日区间统计、两条公告核实的换码链；优先核验原模型持仓的 13 个权益差异事件，新增实股 T+1／税务日终净额 FIFO 账本。14 个现金事件、28 组会计演算及 109 项离线回归通过，原模型／行情／回测输出保持指纹。
 
 **完整 PIT 与真实结算资格仍未通过，没有新的合格胜率。** 487 个原持仓潜在事件中仍有 474 个待原文核验，全市场行情／历史风险、送转／配股及部分历史税费仍有缺口。[本轮报告](docs/asr-v7-lifecycle-settlement-2026-11-05.md) · [独立审计](reports_v3/asr_v7/integrity_audit.json) · [模型状态](MODEL_STATUS.md)。

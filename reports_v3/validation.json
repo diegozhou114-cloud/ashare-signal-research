@@ -1959,5 +1959,79 @@
       "Natural-month/year tax boundaries; broker rounding and cash-debit receipts"
     ],
     "implementation_commit": "2207a43b9e7780d6a60cd302bf817ddc78e767db"
+  },
+  "asr_v8_expanded_universe": {
+    "date": "2026-11-05",
+    "status": "DIAGNOSTIC_INTERIM1000_COMPLETE_FULL3490_SOURCE_BLOCKED",
+    "report": "docs/asr-v8-expanded-universe-2026-11-05.md",
+    "replay_implementation_commit": "8946dfb24b69f149366a7e5e89872a14fd920cf4",
+    "scope": "SOURCE_COMPLETE_INTERIM_SUBSET_NOT_FULL_MARKET",
+    "universe_candidates": 3490,
+    "price_covered": 3412,
+    "price_rows": 10421875,
+    "interim_codes": 1000,
+    "interim_original_codes": 599,
+    "interim_cutoff_scoreable": 875,
+    "account_runs": 12,
+    "model_retrained": false,
+    "factors_changed": false,
+    "full_market_replay_completed": false,
+    "qualified_live_win_rate": null,
+    "win_rate_improvement_proven": false,
+    "live_trading_approved": false,
+    "diagnostic_asr_win_rate_original599": 0.5149973422431467,
+    "diagnostic_asr_win_rate_interim1000": 0.5081851648782016,
+    "comparison_95ci": {
+      "original599_asr_minus_ridge": {
+        "left_minus_right_win_rate": 0.014031867615819982,
+        "ci95": [
+          0.0031509785086984154,
+          0.02472221561309933
+        ],
+        "repetitions": 1000,
+        "block_sessions": 20,
+        "note": "Diagnostic closed batches; same calendar blocks, not independent stocks"
+      },
+      "expanded_asr_minus_ridge": {
+        "left_minus_right_win_rate": 0.009633759350051951,
+        "ci95": [
+          -0.0007472695132253457,
+          0.02128333010753757
+        ],
+        "repetitions": 1000,
+        "block_sessions": 20,
+        "note": "Diagnostic closed batches; same calendar blocks, not independent stocks"
+      },
+      "asr_expanded_minus_original": {
+        "left_minus_right_win_rate": -0.0068121773649451045,
+        "ci95": [
+          -0.0146664236753376,
+          0.0010030862428245491
+        ],
+        "repetitions": 1000,
+        "block_sessions": 20,
+        "note": "Diagnostic closed batches; same calendar blocks, not independent stocks"
+      },
+      "ridge_expanded_minus_original": {
+        "left_minus_right_win_rate": -0.002414069099177074,
+        "ci95": [
+          -0.008975159694961921,
+          0.004456022469714212
+        ],
+        "repetitions": 1000,
+        "block_sessions": 20,
+        "note": "Diagnostic closed batches; same calendar blocks, not independent stocks"
+      }
+    },
+    "summary": "reports_v3/asr_v8/source_complete_subset/summary.json",
+    "independent_audit": "reports_v3/asr_v8/source_complete_subset/independent_audit.json",
+    "tests": 139,
+    "jev_review": "UNAVAILABLE",
+    "remaining": [
+      "serial historical ST/trade status/factor coverage for all candidates",
+      "complete contemporaneous PIT/exit-risk evidence",
+      "real cash/company actions/historical fees",
+      "new forward validation"
+    ]
   }
 }

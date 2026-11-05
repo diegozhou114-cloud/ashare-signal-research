@@ -1,5 +1,6 @@
 """Offline boundaries: missing evidence, historical identity, causality and cache parity."""
 import json
+from io import StringIO
 import gzip
 from pathlib import Path
 import tempfile
@@ -14,6 +15,7 @@ from asr_subset_v8 import merge_factors
 from asr_replay_v8 import feature_rows, feature_job, top_predictions, paired_bootstrap, load_spec
 from asr_reference_ingest import sha
 from asr_screen_v8 import checked_feature_records, ROOT, SPEC
+from audit_asr_v8 import assert_scores
 from feature_engine import make_features
 
 
@@ -215,6 +217,15 @@ class TestFeatures(unittest.TestCase):
             with self.assertRaises(ValueError):checked_feature_records(manifest,collection,source)
             keys['bars']='registered-bars';manifest['results']=[]
             with self.assertRaises(ValueError):checked_feature_records(manifest,collection,source)
+
+    def test_csv_float32_scores_restore_original_precision_without_accepting_changed_scores(self):
+        expected=pd.Series([.123456789,-.098765432],dtype='float32')
+        saved=pd.read_csv(StringIO(expected.to_csv(index=False,header=['score']))).score
+        assert_scores(saved,expected)
+        with self.assertRaises(AssertionError):assert_scores(saved+.001,expected)
+        perturbed=pd.Series(np.nextafter(expected.to_numpy(),np.float32(np.inf)))
+        assert_scores(perturbed,expected,batch_prediction=True)
+        with self.assertRaises(AssertionError):assert_scores(saved+.001,expected,batch_prediction=True)
 
 
 if __name__=='__main__':unittest.main()
