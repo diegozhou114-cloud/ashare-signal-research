@@ -21,11 +21,11 @@ V8=DATA/'results_source_complete_subset'
 
 def holding_exposures(events,batches,cutoff):
     x=events.merge(batches[['symbol','batch_id','entry_date','exit_date']],on='symbol')
-    entry=pd.to_datetime(x.entry_date);exit=pd.to_datetime(x.exit_date).fillna(pd.Timestamp(cutoff))
+    entry=pd.to_datetime(x.entry_date);exit=pd.to_datetime(x.exit_date)
     record=pd.to_datetime(x.record_date)
     ex=pd.to_datetime(x.ex_date)
-    exact=record.notna() & entry.le(record) & exit.gt(record)
-    proxy=record.isna() & entry.lt(ex) & exit.ge(ex)
+    exact=record.notna() & record.le(cutoff) & entry.le(record) & (exit.isna()|exit.gt(record))
+    proxy=record.isna() & ex.le(cutoff) & entry.lt(ex) & (exit.isna()|exit.ge(ex))
     x=x[exact|proxy].copy()
     x['entitlement_evidence']=np.where(pd.to_datetime(x.record_date).notna(),'candidate_record_close','factor_proxy_only')
     return x

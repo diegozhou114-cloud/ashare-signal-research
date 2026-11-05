@@ -91,5 +91,12 @@ class TestHoldingEvidence(unittest.TestCase):
         self.assertEqual(x.entitlement_evidence.tolist(),['factor_proxy_only'])
         self.assertFalse(x.primary_event_verified.any())
 
+    def test_open_position_keeps_cutoff_record_entitlement_but_not_future_events(self):
+        e=pd.DataFrame([dict(symbol='sh600036',record_date=d,ex_date=x) for d,x in
+                        [('2024-06-07','2024-06-11'),('2024-06-11','2024-06-12')]])
+        b=pd.DataFrame([dict(symbol='sh600036',batch_id=1,entry_date='2024-06-03',exit_date=None)])
+        x=holding_exposures(e,b,'2024-06-07')
+        self.assertEqual(x.record_date.tolist(),['2024-06-07'])
+
 
 if __name__=='__main__':unittest.main()
