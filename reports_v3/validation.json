@@ -1847,5 +1847,69 @@
     "jev_review": "unavailable",
     "implementation_commit": "62a2739c02c1be47ed5ae094ce9945d3f3578598"
   },
-  "asr_name": "asr"
+  "asr_name": "asr",
+  "asr_v6_data_settlement": {
+    "version": "asr-v6-data-qualification",
+    "date": "2026-11-05",
+    "status": "PAPER_ONLY_BLOCKED",
+    "data_start": "2013-01-01",
+    "data_cutoff": "2026-10-23",
+    "registered_commit": "f838052",
+    "recovery_registered_commit": "a245f29",
+    "report": "docs/asr-v6-data-settlement-2026-11-05.md",
+    "evidence_summary": "reports_v3/asr_v6/evidence_summary.json",
+    "evidence_summary_sha256": "141c9f6d237007213440a5885141de3a9f94bdf6bba5351aa8395bc1a0763b4f",
+    "data_qualification": "reports_v3/asr_v6/data_qualification.json",
+    "requested_symbols": 604,
+    "original_cohort": 599,
+    "st_success_symbols": 603,
+    "original_cohort_st_success_symbols": 599,
+    "corporate_action_success_symbols": 595,
+    "original_cohort_bar_rows": 1734749,
+    "st_known_on_original_bars": 1734747,
+    "st_unknown_on_original_bars": 2,
+    "st_days_on_original_bars": 16492,
+    "reconstructed_eligible_rows": 1418723,
+    "strict_eligible_rows": 0,
+    "security_identity_candidates": 3489,
+    "historical_universe_complete": false,
+    "historical_st_complete": false,
+    "primary_verified_cash_events": 1,
+    "full_settlement_supported": false,
+    "model_retrained": false,
+    "metrics_recomputed": false,
+    "new_asr_win_rate": null,
+    "actual_brokerage_reconciliation": false,
+    "live_trading_approved": false,
+    "tests": {
+      "tests_run": 87,
+      "passed": true,
+      "network_requests": 0,
+      "new_boundary_tests": 12,
+      "mandatory_individual_suites": {
+        "execution": 5,
+        "calendar": 3,
+        "safety": 4
+      },
+      "mandatory_individual_suites_already_in_full_count": true
+    },
+    "integrity_audit": {
+      "status": "PASSED",
+      "qualified_output_hashes_checked": 609,
+      "original_bar_files_unchanged": 600,
+      "old_v5_outputs_unchanged": 504,
+      "production_bundle_unchanged": true
+    },
+    "settlement_scope": "Primary verified cash-only events after2015-09-08; mainland natural person; transfers within28 calendar days; pay-date close conservative cash availability; explicit tax debit receipts only",
+    "limitations": [
+      "Current-cap survivor cohort remains;3489 security candidates are not full historical PIT",
+      "Pre2016 explicit negative ST flags retained but not validated as normal",
+      "One ST source remains empty, nine corporate-action queries fail; unknown never means no event",
+      "47 unmatched,27 multiple and212 cash-ratio mismatch factor cases overlap;7319 factor events lack primary verification",
+      "One event arithmetic scenario is not full ASR replay or real broker reconciliation",
+      "Bonus/rights/long tax periods/old tax and annual fee schedules unresolved",
+      "Initial80 failed first-attempt ST JSONs overwritten on second-attempt success; error text/logs survive; later collector fix does not reconstruct missing receipts"
+    ],
+    "jev_review": "unavailable"
+  }
 }

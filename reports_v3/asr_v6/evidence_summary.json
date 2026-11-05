@@ -1,0 +1,84 @@
+{
+  "name": "asr",
+  "phase": "asr-v6-data-qualification",
+  "status": "PAPER_ONLY_BLOCKED",
+  "registered_commit": "f838052",
+  "recovery_registered_commit": "a245f29",
+  "data_start": "2013-01-01",
+  "data_cutoff": "2026-10-23",
+  "requested_symbols": 604,
+  "original_cohort_symbols": 599,
+  "initial_request_count": 1208,
+  "initial_status_counts": {
+    "st": {
+      "success": 588,
+      "failed": 16
+    },
+    "actions": {
+      "success": 595,
+      "failed": 9
+    }
+  },
+  "serial_recovery": {
+    "attempted_symbols": 16,
+    "recovered_symbols": 15,
+    "unresolved": [
+      "sh601313"
+    ],
+    "cause": "Serial recovery observed; concurrency is plausible but not proven sole cause"
+  },
+  "effective_st_symbols": 603,
+  "effective_action_symbols": 595,
+  "source_receipts": {
+    "initial_collection_sha256": "3b393536029abc4679c1c2cfe3d68e02115ada879895c5a340513ac3edc905dd",
+    "recovery_manifest_sha256": "081ff4da718818f2ef06c2c8b139714d002c3f3c985f70364ab81ad4521a864b",
+    "raw_http_files": 613,
+    "initial_collector_sha256": "b86d2592fd52866c6ce773946925913d9ab3002fd99118b3d5e4d9f7222b1ef9",
+    "initial_collector_archive": "research/archive/asr_v6_data_initial/asr_reference_ingest.py",
+    "initial_evidence_limitation": "80 ST requests succeeded on attempt2. Initial collector kept attempt1 error text/logs but overwrote its structured error JSON when promoting success. Not all first-attempt structured error receipts survive. Future collector uses unique immutable attempt files; tests cover retry/resume/timeout. Initial dataset remains unchanged."
+  },
+  "st_bar_evidence": {
+    "original_cohort_bar_rows": 1734749,
+    "original_cohort_st_known": 1734747,
+    "original_cohort_st_unknown": 2,
+    "original_cohort_st_days": 16492,
+    "original_cohort_reconstructed_eligible": 1418723
+  },
+  "data_qualification_sha256": "2737b4cfff5d4abbec987ebb992fb634be458a94a5972b94289aef316da6bddb",
+  "settlement_scenario_sha256": "9ddbb90846f483c01a0ee5a19f0df4c0ab33818c63167e1ff61abc69d580e79b",
+  "integrity_audit_sha256": "30e73ce818a068bef7493fdf410dc17bdac749f2dfdf5591bb74ff79dfa297a5",
+  "action_candidates": 10619,
+  "action_candidates_in_evaluation_window": 7304,
+  "primary_verified_actions": 1,
+  "factor_changes": 7320,
+  "factor_gap_counts": {
+    "primary_event_not_verified": 7319,
+    "candidate_schema_incomplete_or_unsupported": 1645,
+    "cash_only_factor_ratio_disagreement": 212,
+    "no_candidate_event": 47,
+    "multiple_candidate_events": 27
+  },
+  "source_sha256": {
+    "asr_reference_ingest.py": "add7f66d4dc3ed0af67dc4bff3bf8945cc17bd9bfe9fc3663b4cb845404459d4",
+    "asr_st_recovery.py": "9ad6227013a2b14a2dc018893285694c5ef0df70c0455893392062bd4e571345",
+    "asr_data_qualification.py": "8b1d837be6d3d80eef3d39a9258563e8def4d18f7bdd5270048d772f36513e3c",
+    "cash_settlement.py": "2e0966cfd2a5bb6bda3205614d83a91836760562bf5f928b69be905fca23b13d",
+    "asr_settlement_scenario.py": "a0ace3751f66c81f37e6b76e971a15abe82520d219e45f74d42ec102160349ec",
+    "audit_asr_data_settlement.py": "61c38e99ebd0a6832f0f4b2dfcc816e9558a43422752f6cba783cd2d96102bb7",
+    "test_asr_data_settlement.py": "69126de92e46238aa0bf40e0783c8e4d3554717ff32a08deada7960533076d15"
+  },
+  "outcomes": {
+    "model_retrained": false,
+    "new_asr_win_rate": null,
+    "full_asr_replay": false,
+    "strict_pit_qualification": false,
+    "actual_brokerage_reconciliation": false,
+    "live_trading_approved": false
+  },
+  "next_gates": [
+    "Resolve historical security identity/stock-code changes and full main-board universe instead of today selected survivors",
+    "Verify pre2016 negative ST and risk/delisting phase histories",
+    "Resolve47 unmatched,27 ambiguous and212 cash-factor-disagreement cases; primary-verify further events",
+    "Verify bonus/rights/tax/fee calendar rules before replaying all ASR trades with physical settlement"
+  ]
+}

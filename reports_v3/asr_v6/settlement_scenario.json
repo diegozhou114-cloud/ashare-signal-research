@@ -1,0 +1,263 @@
+{
+  "name": "asr",
+  "status": "PARTIAL_PRIMARY_BACKED_SETTLEMENT",
+  "scenario_count": 1,
+  "scenario_selection": "Known cash event chosen to verify accounting; not an ASR signal or return benchmark",
+  "source_sha256": "a0ace3751f66c81f37e6b76e971a15abe82520d219e45f74d42ec102160349ec",
+  "ledger_sha256": "2e0966cfd2a5bb6bda3205614d83a91836760562bf5f928b69be905fca23b13d",
+  "primary_sha256": "967e9d3dc72e8348417ab3b722174ce3b354b8fd85291a85fc4d2282b3aa42ae",
+  "verified_event_manifest_sha256": "eb5955c8a2af5f0e871ec8e8d5c2a16a70129d77069808d358d12b14a09d9c9a",
+  "raw_bar_sha256": "fe4c97e64a179d15987e0f34c66f2184754bd47f9677b6b87f6fc7747f8c0ec5",
+  "scenarios": [
+    {
+      "name": "assumed_fee_scenario",
+      "initial_cash_cny": 200000,
+      "buy_date": "2024-07-08",
+      "sell_date": "2024-07-15",
+      "quantity": 1000,
+      "buy_raw_price": "33.85",
+      "sell_raw_price": "34.00",
+      "fees_cny": "38.04",
+      "gross_dividend_cny": "1972.00",
+      "reserved_tax_cny": "394.40",
+      "net_dividend_cny": "1577.60",
+      "final_snapshot": {
+        "date": "2024-07-15",
+        "cash": "202083.96",
+        "available_cash": "201689.56",
+        "physical_shares": {
+          "sh600036": 0
+        },
+        "stock_value": "0.00",
+        "dividend_receivable": "0",
+        "dividend_tax_reserve": "394.40",
+        "tax_reserve_is_upper_bound": false,
+        "nav_cny": "201689.56",
+        "dividend_credit_timing": "pay_date_close_conservative_not_verified_intraday",
+        "no_tax_debit_date_invented": true
+      },
+      "synthetic_extra_quantity_on_ex_date": 60.29106029104787,
+      "old_synthetic_final_equity": 202160.21,
+      "old_minus_new_net_equity": 470.6499999999942,
+      "snapshots": [
+        {
+          "date": "2024-07-08",
+          "cash": "166139.50",
+          "available_cash": "166139.50",
+          "physical_shares": {
+            "sh600036": 1000
+          },
+          "stock_value": "33990.00",
+          "dividend_receivable": "0",
+          "dividend_tax_reserve": "0",
+          "tax_reserve_is_upper_bound": false,
+          "nav_cny": "200129.50",
+          "dividend_credit_timing": "pay_date_close_conservative_not_verified_intraday",
+          "no_tax_debit_date_invented": true
+        },
+        {
+          "date": "2024-07-09",
+          "cash": "166139.50",
+          "available_cash": "166139.50",
+          "physical_shares": {
+            "sh600036": 1000
+          },
+          "stock_value": "34470.00",
+          "dividend_receivable": "0",
+          "dividend_tax_reserve": "0",
+          "tax_reserve_is_upper_bound": false,
+          "nav_cny": "200609.50",
+          "dividend_credit_timing": "pay_date_close_conservative_not_verified_intraday",
+          "no_tax_debit_date_invented": true
+        },
+        {
+          "date": "2024-07-10",
+          "cash": "166139.50",
+          "available_cash": "166139.50",
+          "physical_shares": {
+            "sh600036": 1000
+          },
+          "stock_value": "34680.00",
+          "dividend_receivable": "0",
+          "dividend_tax_reserve": "0",
+          "tax_reserve_is_upper_bound": false,
+          "nav_cny": "200819.50",
+          "dividend_credit_timing": "pay_date_close_conservative_not_verified_intraday",
+          "no_tax_debit_date_invented": true
+        },
+        {
+          "date": "2024-07-11",
+          "cash": "168111.50",
+          "available_cash": "167717.10",
+          "physical_shares": {
+            "sh600036": 1000
+          },
+          "stock_value": "32900.00",
+          "dividend_receivable": "0",
+          "dividend_tax_reserve": "394.40",
+          "tax_reserve_is_upper_bound": false,
+          "nav_cny": "200617.10",
+          "dividend_credit_timing": "pay_date_close_conservative_not_verified_intraday",
+          "no_tax_debit_date_invented": true
+        },
+        {
+          "date": "2024-07-12",
+          "cash": "168111.50",
+          "available_cash": "167717.10",
+          "physical_shares": {
+            "sh600036": 1000
+          },
+          "stock_value": "34000.00",
+          "dividend_receivable": "0",
+          "dividend_tax_reserve": "394.40",
+          "tax_reserve_is_upper_bound": false,
+          "nav_cny": "201717.10",
+          "dividend_credit_timing": "pay_date_close_conservative_not_verified_intraday",
+          "no_tax_debit_date_invented": true
+        },
+        {
+          "date": "2024-07-15",
+          "cash": "202083.96",
+          "available_cash": "201689.56",
+          "physical_shares": {
+            "sh600036": 0
+          },
+          "stock_value": "0.00",
+          "dividend_receivable": "0",
+          "dividend_tax_reserve": "394.40",
+          "tax_reserve_is_upper_bound": false,
+          "nav_cny": "201689.56",
+          "dividend_credit_timing": "pay_date_close_conservative_not_verified_intraday",
+          "no_tax_debit_date_invented": true
+        }
+      ],
+      "events": [
+        {
+          "date": "2024-07-08",
+          "kind": "buy",
+          "cash_delta": "-33860.50",
+          "symbol": "sh600036",
+          "quantity": 1000,
+          "price": "33.85",
+          "fees": "10.50"
+        },
+        {
+          "date": "2024-07-11",
+          "kind": "dividend_receivable",
+          "cash_delta": "0.00",
+          "event_id": "cmb-2023-annual-a-20240711",
+          "gross": "1972.00"
+        },
+        {
+          "date": "2024-07-11",
+          "kind": "cash_dividend",
+          "cash_delta": "1972.00",
+          "event_id": "cmb-2023-annual-a-20240711",
+          "scheduled_date": "2024-07-11",
+          "credit_timing": "conservative_session_close"
+        },
+        {
+          "date": "2024-07-15",
+          "kind": "sell",
+          "cash_delta": "33972.46",
+          "symbol": "sh600036",
+          "quantity": 1000,
+          "price": "34.0",
+          "fees": "27.54"
+        }
+      ],
+      "old_synthetic_snapshots": [
+        {
+          "date": "2024-07-08",
+          "synthetic_quantity": 1000.0,
+          "synthetic_cash": 166139.5,
+          "synthetic_equity": 200129.5
+        },
+        {
+          "date": "2024-07-09",
+          "synthetic_quantity": 1000.0,
+          "synthetic_cash": 166139.5,
+          "synthetic_equity": 200609.5
+        },
+        {
+          "date": "2024-07-10",
+          "synthetic_quantity": 1000.0,
+          "synthetic_cash": 166139.5,
+          "synthetic_equity": 200819.5
+        },
+        {
+          "date": "2024-07-11",
+          "synthetic_quantity": 1060.2910602910479,
+          "synthetic_cash": 166139.5,
+          "synthetic_equity": 201023.07588357548
+        },
+        {
+          "date": "2024-07-12",
+          "synthetic_quantity": 1060.2910602910479,
+          "synthetic_cash": 166139.5,
+          "synthetic_equity": 202189.39604989561
+        },
+        {
+          "date": "2024-07-15",
+          "synthetic_quantity": 0,
+          "synthetic_cash": 202160.21,
+          "synthetic_equity": 202160.21
+        }
+      ],
+      "old_synthetic_orders": [
+        {
+          "date": "2024-07-08",
+          "symbol": "sh600036",
+          "side": "buy",
+          "requested_qty": 1000.0,
+          "filled_qty": 1000.0,
+          "raw_price": 33.85,
+          "execution_price": 33.85,
+          "status": "filled",
+          "reason": "",
+          "notional": 33850.0,
+          "commission": 10.16,
+          "transfer_fee": 0.34,
+          "stamp_tax": 0.0,
+          "cash_after": 166139.5
+        },
+        {
+          "date": "2024-07-15",
+          "symbol": "sh600036",
+          "side": "sell",
+          "requested_qty": 1060.2910602910479,
+          "filled_qty": 1060.2910602910479,
+          "raw_price": 34.0,
+          "execution_price": 34.0,
+          "status": "filled",
+          "reason": "",
+          "notional": 36049.9,
+          "commission": 10.81,
+          "transfer_fee": 0.36,
+          "stamp_tax": 18.02,
+          "cash_after": 202160.21
+        }
+      ],
+      "independent_cash_share_tax_checks_passed": true,
+      "actual_brokerage_reconciliation": false
+    }
+  ],
+  "assumptions": [
+    "Mainland natural person cash-only dividend",
+    "1000-share forced event fixture, not target exposure",
+    "Zero slippage to isolate event arithmetic",
+    "Assumed commission0.03%, minimum5CNY; transfer0.001%; sale stamp0.05%; not verified broker rates",
+    "No tax debit date invented; liability reserved, no receipt supplied",
+    "No full ASR replay; no new win rate"
+  ],
+  "payment_timing": "Official payment date is verified, intraday time is unknown; credit conservatively at session close, never available to that open",
+  "assumed_fee_rates": {
+    "commission_rate": 0.0003,
+    "min_commission_cny": 5,
+    "transfer_rate": 1e-05,
+    "sell_stamp_tax_rate": 0.0005
+  },
+  "full_settlement_supported": false,
+  "strict_pit_qualified": false,
+  "live_trading_approved": false
+}
