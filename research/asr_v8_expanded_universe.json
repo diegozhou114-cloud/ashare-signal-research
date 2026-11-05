@@ -14,15 +14,17 @@
     "sz000564"
   ],
   "alias_policy": "Apply primary-backed code start/end boundaries before feature calculation; do not use new-code backfilled pre-boundary prices or double-count old/new codes",
-  "source": "Eastmoney raw+actual amount when available; existing Sina raw HTTP fallback joined to Baostock actual amount and daily ST/trade status; Baostock full raw final fallback. All use Baostock dated factors. Preserve HTTP/structured responses and partial coverage. Persistent isolated connections without inter-worker logout",
+  "source": "AKShare Sina compressed daily-history decoder: raw OHLC/shares/actual amount without its forward-fill/dedup transforms; Baostock compact daily ST/trade status and dated factors. Existing Eastmoney/Sina basic/Baostock full-raw fallbacks retained. One persistent BS connection.",
   "acquisition_amendment_before_results": "Initial all-Baostock 73-code probe archived, no model results produced. Full raw BS4079 rows8.49-13.38sec vs Eastmoney4076 rows0.40sec; use compact ST queries and HTTP raw. This changes acquisition, not models/evaluation rules",
   "acquisition_amendment2_before_results": "Eastmoney subsequent connections closed; register existing Sina raw fallback with compact Baostock amount/status, measured2.29sec for4079 rows. Preserve accepted earlier full-Baostock receipts; no metrics examined",
   "accepted_prior_collection_spec_sha256": [
     "3f45d33ed480fa27ea5c6107eef2430ad46c75e2b2b6651d036762ebc34079e6",
-    "a29b741b6c15edbeae186b49db88b91ca6bf2cff3881ca7d8a8a5c59012a5be4"
+    "a29b741b6c15edbeae186b49db88b91ca6bf2cff3881ca7d8a8a5c59012a5be4",
+    "03571012d237b1848758656afbf3c7bcb124a9e159e2b0a566dd4091a8e6ea88"
   ],
   "accepted_prior_collector_sha256": [
-    "f5869c33e919ed6487263168e2b789e5bed0befe681b41b31e085a44ffee8a55"
+    "f5869c33e919ed6487263168e2b789e5bed0befe681b41b31e085a44ffee8a55",
+    "d9b5d72cf873115e840d83c4ac1cbeff38386df538692941fe5337399f5fc57f"
   ],
   "data_workers": 1,
   "compute_workers": 4,
@@ -61,5 +63,6 @@
   "evaluation": "Report all 12 runs, net closed-batch win rate, expectancy, payoff, return, drawdown, overdue holdings, yearly cohorts; primary5bps paired common-entry-date moving-block bootstrap1000 replicates,20 sessions; record coverage and all failures",
   "speed": "Parquet source/feature cache keyed by input, spec and source hashes; bounded process computation and batch prediction with single native threads; measure cold/warm screening and numerical/ranking parity on identical inputs",
   "promotion": "No automatic model promotion or new-factor tuning; already-inspected history remains development diagnostic; incomplete PIT/exit-risk/company actions/fees mean no qualified live win rate",
-  "acquisition_amendment3_before_results": "Four concurrent source workers plus a disjoint Shenzhen prefetch caused clustered socket connection timeouts. Stopped both collectors; preserve all receipts and resume with ONE persistent connection. Computation remains four processes. No model outcomes inspected."
+  "acquisition_amendment3_before_results": "Four concurrent source workers plus a disjoint Shenzhen prefetch caused clustered socket connection timeouts. Stopped both collectors; preserve all receipts and resume with ONE persistent connection. Computation remains four processes. No model outcomes inspected.",
+  "acquisition_amendment4_before_results": "AKShare Sina compressed data controls sh600036/sz000001/sz001872 take0.25-0.30sec and include actual amount matching BS to rounding (<1CNY on controls); raw sample bytes retained. Use static AKShare decoder, not stock_zh_a_daily outer-merge ffill or same-OHLC dedup. Thus BS only needs compact status, not large amount payload. No model outcomes inspected."
 }
