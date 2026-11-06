@@ -3,15 +3,20 @@ from contextlib import redirect_stdout
 import io
 import json
 import socket
+import uuid
 
 import numpy as np
 import pandas as pd
 
 from asr_reference_ingest import ROOT, dump, sha
-from asr_universe_v8 import DATA, checked_query, load_spec, receipt
+from asr_universe_v8 import DATA, checked_query, load_spec, receipt, source_lock
 
 
 def run():
+    with source_lock():return _run()
+
+
+def _run():
     spec=load_spec();manifest=json.loads((DATA/'manifest.json').read_text())
     assert manifest['complete'] and manifest['requested']==3490
     old=ROOT/'data_research/time_extension_v4'
@@ -48,7 +53,7 @@ def run():
     import baostock as bs
     import baostock.common.context as context
     socket.setdefaulttimeout(20);log=io.StringIO();controls=[]
-    directory=DATA/'hfq_controls';directory.mkdir(exist_ok=False)
+    directory=DATA/'hfq_controls'/uuid.uuid4().hex[:12];directory.mkdir(parents=True,exist_ok=False)
     try:
         with redirect_stdout(log):
             login=bs.login()
