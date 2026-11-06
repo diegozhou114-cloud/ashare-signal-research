@@ -1,0 +1,65 @@
+{
+  "status": "PASS_DIAGNOSTIC_AUDIT_NOT_QUALIFICATION",
+  "selected_rows": 53600,
+  "batch_rows": 147444,
+  "unique_stock_entry_dates_checked": 36893,
+  "screen_models_checked": 2,
+  "screen_parity": {
+    "asr": {
+      "max_abs_score_error": 9.985502008591496e-17,
+      "tolerance": 2.220446049250313e-16,
+      "ranking_equal": true
+    },
+    "ridge": {
+      "max_abs_score_error": 4.470348358154297e-08,
+      "tolerance": 1.1920928955078125e-07,
+      "ranking_equal": true
+    }
+  },
+  "historical_fold_files": 56,
+  "alias_transition_exposures": [],
+  "ledger": {
+    "status": "PASS",
+    "account_runs_checked": 12,
+    "max_cash_nav_reconciliation_error_cny": 1.1920928955078125e-07,
+    "output_hashes_verified": 41,
+    "auditor_sha256": "0e6ca6c6895346ebf42cbb5b9df90360cb3bc42ba9110bd0e5c6aa3583512e98",
+    "maximum_drawdown_duration_sessions_by_run": {
+      "expanded__asr__10bps": 1828,
+      "expanded__asr__20bps": 2759,
+      "expanded__asr__5bps": 1828,
+      "expanded__ridge__10bps": 2759,
+      "expanded__ridge__20bps": 2759,
+      "expanded__ridge__5bps": 2759,
+      "original599__asr__10bps": 745,
+      "original599__asr__20bps": 1382,
+      "original599__asr__5bps": 530,
+      "original599__ridge__10bps": 1441,
+      "original599__ridge__20bps": 2759,
+      "original599__ridge__5bps": 638
+    },
+    "checks": [
+      "cash vs order notional/taxes/fees",
+      "NAV vs closed and open batch PnL",
+      "daily cash receipts",
+      "no cash overdraft",
+      "round lot purchases",
+      "T+1 exits",
+      "fixed maturity not extended",
+      "one entry cost per batch",
+      "output fingerprints"
+    ]
+  },
+  "source_sha256": "972e98b34f19b1f91340fcbce2508de8f541e53c2878597cdadbaf4df4f4e746",
+  "checks": [
+    "original fold hashes and label maturity",
+    "top20 rebuilt from all persisted scores without future labels",
+    "same original/expanded calendar phase",
+    "actual signal and entry eligibility evidence",
+    "exclusive code boundaries",
+    "T+1 and five-session maturity",
+    "old alias transition exposure disclosure",
+    "every filled entry has explicit non-ST, non-suspended, valid in-boundary source row",
+    "screen scores and full ranking match persisted historical predictions at original numeric precision"
+  ]
+}

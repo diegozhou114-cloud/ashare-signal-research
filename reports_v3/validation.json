@@ -2056,5 +2056,147 @@
     "jev_review": "UNAVAILABLE",
     "summary_sha256": "b7f2a04579ef4a68f8b512e400fe6585a690506b3a9b474912f8e514a791b8a3",
     "audit_sha256": "1f86a6936b8dcb399ca4d0883cae8fb49c91791eeaf23f23c5c3eaddc6a54a81"
-  }
+  },
+  "asr_full_market_validation": {
+    "name": "asr",
+    "date": "2026-11-06",
+    "status": "PAPER_ONLY_BLOCKED_FULL_REGISTERED_UNIVERSE_DIAGNOSTIC_COMPLETE",
+    "report": "docs/asr-full-market-validation-2026-11-06.md",
+    "full_registered_universe_outcomes_complete": true,
+    "full_market_replay_completed": true,
+    "all_historical_securities_coverage_proven": false,
+    "coverage": {
+      "requested": 3490,
+      "downloaded": 3414,
+      "failed": [
+        "sz001381"
+      ],
+      "skipped": 75,
+      "bars": 10423413,
+      "original_codes": 599,
+      "downloaded_original": 599,
+      "scoreable_ever": 3375,
+      "scoreable_at_cutoff": 2860,
+      "first_signal": {
+        "scoreable": 1039,
+        "original_scoreable": 300
+      },
+      "last_cutoff": {
+        "scoreable": 2860,
+        "original_scoreable": 589
+      },
+      "candidate_codes_at_cutoff": 3194,
+      "scheduled_signal_dates": 670,
+      "historical_st_complete": false,
+      "strict_pit_qualified": false
+    },
+    "account_runs": 12,
+    "model_folds": 56,
+    "factors_changed": false,
+    "model_retrained": false,
+    "model_parameters_changed": false,
+    "comparisons": {
+      "original599_asr_minus_ridge": {
+        "left_minus_right_win_rate": 0.013077357643902165,
+        "ci95": [
+          0.0024194699678932756,
+          0.023572743378783494
+        ],
+        "repetitions": 1000,
+        "block_sessions": 20,
+        "note": "Diagnostic closed batches; same calendar blocks, not independent stocks"
+      },
+      "expanded_asr_minus_ridge": {
+        "left_minus_right_win_rate": 0.00654775598417584,
+        "ci95": [
+          -0.006542826798366058,
+          0.020316450525067604
+        ],
+        "repetitions": 1000,
+        "block_sessions": 20,
+        "note": "Diagnostic closed batches; same calendar blocks, not independent stocks"
+      },
+      "asr_expanded_minus_original": {
+        "left_minus_right_win_rate": -0.017494187407569695,
+        "ci95": [
+          -0.0322364801998544,
+          -0.0035436901345639784
+        ],
+        "repetitions": 1000,
+        "block_sessions": 20,
+        "note": "Diagnostic closed batches; same calendar blocks, not independent stocks"
+      },
+      "ridge_expanded_minus_original": {
+        "left_minus_right_win_rate": -0.01096458574784337,
+        "ci95": [
+          -0.024138792630179262,
+          0.0018568540986171574
+        ],
+        "repetitions": 1000,
+        "block_sessions": 20,
+        "note": "Diagnostic closed batches; same calendar blocks, not independent stocks"
+      }
+    },
+    "year2026_5bps": [
+      {
+        "cohort": "original599",
+        "name": "asr",
+        "year": 2026,
+        "closed": 738,
+        "win_rate": 0.4281842818428184,
+        "mean_net_return": -0.0053410808899402,
+        "account_year_return": -0.2377534420840642,
+        "open_batches": 20
+      },
+      {
+        "cohort": "original599",
+        "name": "ridge",
+        "year": 2026,
+        "closed": 737,
+        "win_rate": 0.3989145183175034,
+        "mean_net_return": -0.007557607971152,
+        "account_year_return": -0.2576330825117846,
+        "open_batches": 20
+      },
+      {
+        "cohort": "expanded",
+        "name": "asr",
+        "year": 2026,
+        "closed": 521,
+        "win_rate": 0.3550863723608445,
+        "mean_net_return": -0.0198052027641287,
+        "account_year_return": -0.3575375771839597,
+        "open_batches": 13
+      },
+      {
+        "cohort": "expanded",
+        "name": "ridge",
+        "year": 2026,
+        "closed": 586,
+        "win_rate": 0.3754266211604095,
+        "mean_net_return": -0.0062477634352031,
+        "account_year_return": -0.1615452214919499,
+        "open_batches": 17
+      }
+    ],
+    "prior_interim_outputs_unchanged": 41,
+    "strict_pit_qualified": false,
+    "real_cash_settlement": false,
+    "qualified_live_win_rate": null,
+    "model_improvement_proven": false,
+    "live_trading_approved": false,
+    "jev_review": "UNAVAILABLE_NOT_RUN",
+    "evidence": "reports_v3/asr_v9/full_market_completion.json",
+    "evidence_sha256": "878e7366dbc2cc646317dd88b3195e66520941bdb3f5e6e2eb10d2c042939e1e",
+    "summary": "reports_v3/asr_v8/summary.json",
+    "independent_audit": "reports_v3/asr_v8/independent_audit.json",
+    "diagnostic_win_rate_5bps": {
+      "original599__asr__5bps": 0.5142726996659581,
+      "original599__ridge__5bps": 0.501195342022056,
+      "expanded__asr__5bps": 0.4967785122583884,
+      "expanded__ridge__5bps": 0.4902307562742126
+    },
+    "tests_passed": 150
+  },
+  "latest_research": "asr_full_market_validation"
 }

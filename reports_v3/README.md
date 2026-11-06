@@ -1,6 +1,10 @@
 # 沪深主板量化研究报告
 
-最新入口为[长历史研究](../docs/time-range-validation-2026-11-04.md)、[机器证据](time_extension_v4/evidence_summary.json)与[模型状态](../MODEL_STATUS.md)。原池599股行情2010—2026，滚动评估2013—2026，28个半年窗口；20万元情景、100%短线仓位上限，3／5日单笔持仓。
+最新入口为[2026-11-06全候选范围验证](../docs/asr-full-market-validation-2026-11-06.md)、[当前完成证据](asr_v9/full_market_completion.json)、[全部12组账户](asr_v8/all_accounts.csv)与[独立审计](asr_v8/independent_audit.json)。3490个候选均有结果，3414只取得来源，截止日2860只可评分；原66因子／56历史权重冻结，未重训。扩展池asr5bp闭合净胜率49.68%，2026为35.51%、账户当年−35.75%；10个到期未平真实回收未知。完整PIT与实股结算仍阻断，150项离线测试通过。
+
+asr_v8/source_complete_subset保留原1000只中间池；asr_v9/settlement_bridge.json和settlement_audit.json是该旧中间池24组局部实股事件演算，不能当作新全量池真实结算。asr_v8/full_market_gate.json保留的是历史未完成阻断，当前完成关系见full_market_completion.json；严格交易资格继续阻断。原始来源／历史权重及完整账本不随Git分发。
+
+以下为此前[长历史研究](../docs/time-range-validation-2026-11-04.md)、[机器证据](time_extension_v4/evidence_summary.json)与[模型状态](../MODEL_STATUS.md)。原池599股行情2010—2026，滚动评估2013—2026，28个半年窗口；20万元情景、100%短线仓位上限，3／5日单笔持仓。
 
 time_extension_v4保存30组连续账户、56组逐年账户、68组MA60过滤账户及三份审计；154个账户、607个输出指纹均通过内部勾稽，68项离线测试通过。5日LightGBM K20净胜率51.52%，Ridge50.15%；2026独立年度仍亏11.35%，MA60主要降低平均仓位与回撤，未证明提高胜率。
 

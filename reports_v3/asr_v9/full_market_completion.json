@@ -1,0 +1,588 @@
+{
+  "name": "asr",
+  "date": "2026-11-06",
+  "observed_at": "2026-11-06T03:38:15.678394+00:00",
+  "status": "PAPER_ONLY_BLOCKED_FULL_REGISTERED_UNIVERSE_DIAGNOSTIC_COMPLETE",
+  "report": "docs/asr-full-market-validation-2026-11-06.md",
+  "preregistration_commit": "42522db",
+  "full_registered_universe_outcomes_complete": true,
+  "full_market_replay_completed": true,
+  "all_historical_securities_coverage_proven": false,
+  "coverage": {
+    "requested": 3490,
+    "downloaded": 3414,
+    "failed": [
+      "sz001381"
+    ],
+    "skipped": 75,
+    "bars": 10423413,
+    "original_codes": 599,
+    "downloaded_original": 599,
+    "scoreable_ever": 3375,
+    "scoreable_at_cutoff": 2860,
+    "first_signal": {
+      "scoreable": 1039,
+      "original_scoreable": 300
+    },
+    "last_cutoff": {
+      "scoreable": 2860,
+      "original_scoreable": 589
+    },
+    "candidate_codes_at_cutoff": 3194,
+    "scheduled_signal_dates": 670,
+    "historical_st_complete": false,
+    "strict_pit_qualified": false
+  },
+  "source_quality": {
+    "status": "SOURCE_AUDIT_DIAGNOSTIC_NOT_PIT_CERTIFICATION",
+    "symbols": 3414,
+    "rows": 10423413,
+    "valid_rows": 10418752,
+    "missing_st": 1,
+    "missing_factors": 4386,
+    "st_rows": 405153,
+    "legacy_raw_overlap_rows": 2015976,
+    "legacy_price_conflict_rows": 145,
+    "legacy_volume_conflict_rows": 2,
+    "price_sources": {
+      "akshare_sina_encoded_raw": 2879,
+      "sina_raw+baostock_amount": 442,
+      "baostock_raw_fallback": 92,
+      "eastmoney_raw": 1
+    },
+    "hfq_controls": [
+      {
+        "symbol": "sh600036",
+        "rows": 6,
+        "passed": true,
+        "maximum_price_error": 7.105427357601002e-15,
+        "receipt": {
+          "file": "hfq_controls/66159eda5ad2/sh600036.json.gz",
+          "sha256": "9132aa9700932bcac75a3e9a1d6f611bb78368b5cb532a8954d6bc950eb0ffc1"
+        }
+      },
+      {
+        "symbol": "sz001872",
+        "rows": 8,
+        "passed": true,
+        "maximum_price_error": 7.105427357601002e-15,
+        "receipt": {
+          "file": "hfq_controls/66159eda5ad2/sz001872.json.gz",
+          "sha256": "1b792c4675aa25f40dab0ff787ff08bb6363a4ba2a2d1ca2139842aed040e91a"
+        }
+      },
+      {
+        "symbol": "sh600270",
+        "rows": 6,
+        "passed": true,
+        "maximum_price_error": 1.4210854715202004e-14,
+        "receipt": {
+          "file": "hfq_controls/66159eda5ad2/sh600270.json.gz",
+          "sha256": "6cfc9f4d2a8b67038add69c944833cd52d5e2b45a3fd1e13e759c1d2537a4cdb"
+        }
+      }
+    ],
+    "control_passed": true,
+    "spec_sha256": "a440565f55d50eb76a6ba664f948ce185c88a5b02e018ad1910fd7aa74148af9",
+    "manifest_sha256": "3cb5aaa0d945474bd70477821e5c90be45bc760db05bf27e39ca7c2096ac4812",
+    "source_sha256": "a44b53fabe2af9184ebe5bb96b652b7afc7a91147a79e94218f398a8e469df2b",
+    "note": "Cross-source differences are retained, not resolved by model performance. No historical rows are silently overwritten"
+  },
+  "account_runs": 12,
+  "model_folds": 56,
+  "factors_changed": false,
+  "model_retrained": false,
+  "model_parameters_changed": false,
+  "frozen_production_model_sha256": "a4da94dfb2471fee6c15a5373a7dc9edac56a9d67b4482b0b2c1567d868a9d37",
+  "diagnostic_5bps": [
+    {
+      "id": "original599__asr__5bps",
+      "cohort": "original599",
+      "name": "asr",
+      "slippage_bps": 5,
+      "metrics": {
+        "closed_batches": 13172,
+        "entry_dates": 669,
+        "win_rate": 0.5142726996659581,
+        "mean_net_return": 0.004741703072519737,
+        "mean_win": 0.04474841993771589,
+        "mean_loss": -0.03761614313642661,
+        "payoff_ratio": 1.1896068072535204,
+        "profit_factor": 1.1313550983051752,
+        "cumulative_return": 11.119384996714878,
+        "max_drawdown": -0.42610159803546654,
+        "tail_5pct_net_return": -0.0844533530680752,
+        "open_batches": 20,
+        "overdue_batches": 0,
+        "open_marked_pnl": -47398.40065702441,
+        "open_zero_recovery_pnl": -2408823.9499999997,
+        "blocked_orders": 1322,
+        "blocked_reasons": {
+          "missing_current_bar": 1069,
+          "below_lot_or_capacity": 138,
+          "limit_or_unknown_gap": 92,
+          "suspended": 12,
+          "missing_signal_bar": 11
+        },
+        "fees_cny": 1299642.6999999997,
+        "slippage_cny": 925917.960999266,
+        "traded_notional_cny": 1851834886.05,
+        "mean_exposure": 0.9658400162445219,
+        "max_close_exposure": 0.9999982344928595,
+        "passive_over_limit_days": 0,
+        "max_exposure_immediately_after_buy": 0.9999981770185812,
+        "mode": "diagnostic",
+        "pit_qualified": false,
+        "config": {
+          "initial_cash": 200000.0,
+          "rebalance_every": 5,
+          "top_k": 20,
+          "weighting": "topscore",
+          "gross_exposure": 1.0,
+          "max_position_weight": 0.05,
+          "max_participation": 0.01,
+          "slippage_bps": 5,
+          "commission_rate": 0.0003,
+          "min_commission": 5,
+          "transfer_rate": 1e-05,
+          "lot_size": 100
+        },
+        "horizon": 5
+      }
+    },
+    {
+      "id": "original599__ridge__5bps",
+      "cohort": "original599",
+      "name": "ridge",
+      "slippage_bps": 5,
+      "metrics": {
+        "closed_batches": 12967,
+        "entry_dates": 669,
+        "win_rate": 0.501195342022056,
+        "mean_net_return": 0.0035435195719599804,
+        "mean_win": 0.04400281867418169,
+        "mean_loss": -0.03710969391989822,
+        "payoff_ratio": 1.185749975981003,
+        "profit_factor": 1.1249031226067396,
+        "cumulative_return": 4.9229918596839415,
+        "max_drawdown": -0.47623260386655475,
+        "tail_5pct_net_return": -0.08058955410395377,
+        "open_batches": 20,
+        "overdue_batches": 0,
+        "open_marked_pnl": 6690.711936788335,
+        "open_zero_recovery_pnl": -1101242.46,
+        "blocked_orders": 2156,
+        "blocked_reasons": {
+          "missing_current_bar": 1664,
+          "below_lot_or_capacity": 298,
+          "limit_or_unknown_gap": 142,
+          "suspended": 37,
+          "missing_signal_bar": 15
+        },
+        "fees_cny": 602455.99,
+        "slippage_cny": 425121.11616483197,
+        "traded_notional_cny": 850241787.9100001,
+        "mean_exposure": 0.9452363255022127,
+        "max_close_exposure": 0.9999921677836002,
+        "passive_over_limit_days": 0,
+        "max_exposure_immediately_after_buy": 0.9999919066521396,
+        "mode": "diagnostic",
+        "pit_qualified": false,
+        "config": {
+          "initial_cash": 200000.0,
+          "rebalance_every": 5,
+          "top_k": 20,
+          "weighting": "topscore",
+          "gross_exposure": 1.0,
+          "max_position_weight": 0.05,
+          "max_participation": 0.01,
+          "slippage_bps": 5,
+          "commission_rate": 0.0003,
+          "min_commission": 5,
+          "transfer_rate": 1e-05,
+          "lot_size": 100
+        },
+        "horizon": 5
+      }
+    },
+    {
+      "id": "expanded__asr__5bps",
+      "cohort": "expanded",
+      "name": "asr",
+      "slippage_bps": 5,
+      "metrics": {
+        "closed_batches": 11951,
+        "entry_dates": 669,
+        "win_rate": 0.4967785122583884,
+        "mean_net_return": 0.0030271946804815895,
+        "mean_win": 0.05405335759772254,
+        "mean_loss": -0.04734565687250469,
+        "payoff_ratio": 1.1416751011244972,
+        "profit_factor": 1.0406888192690156,
+        "cumulative_return": 2.1152637,
+        "max_drawdown": -0.5633577244499204,
+        "tail_5pct_net_return": -0.10508373337297655,
+        "open_batches": 22,
+        "overdue_batches": 10,
+        "open_marked_pnl": -32668.71000000003,
+        "open_zero_recovery_pnl": -655201.7100000001,
+        "blocked_orders": 14253,
+        "blocked_reasons": {
+          "missing_current_bar": 12633,
+          "below_lot_or_capacity": 1195,
+          "limit_or_unknown_gap": 264,
+          "suspended": 121,
+          "missing_signal_bar": 40
+        },
+        "fees_cny": 707537.8699999999,
+        "slippage_cny": 461378.0500270419,
+        "traded_notional_cny": 922755621.8900001,
+        "mean_exposure": 0.9799640176475811,
+        "max_close_exposure": 0.9999961331571818,
+        "passive_over_limit_days": 0,
+        "max_exposure_immediately_after_buy": 0.9999959442398646,
+        "mode": "diagnostic",
+        "pit_qualified": false,
+        "config": {
+          "initial_cash": 200000.0,
+          "rebalance_every": 5,
+          "top_k": 20,
+          "weighting": "topscore",
+          "gross_exposure": 1.0,
+          "max_position_weight": 0.05,
+          "max_participation": 0.01,
+          "slippage_bps": 5,
+          "commission_rate": 0.0003,
+          "min_commission": 5,
+          "transfer_rate": 1e-05,
+          "lot_size": 100
+        },
+        "horizon": 5
+      }
+    },
+    {
+      "id": "expanded__ridge__5bps",
+      "cohort": "expanded",
+      "name": "ridge",
+      "slippage_bps": 5,
+      "metrics": {
+        "closed_batches": 11874,
+        "entry_dates": 669,
+        "win_rate": 0.4902307562742126,
+        "mean_net_return": 0.0017897185853976033,
+        "mean_win": 0.05378941319576846,
+        "mean_loss": -0.048216926438056674,
+        "payoff_ratio": 1.115571173224213,
+        "profit_factor": 1.037653754233967,
+        "cumulative_return": 0.9235551999999998,
+        "max_drawdown": -0.6577924063375775,
+        "tail_5pct_net_return": -0.10976293289518205,
+        "open_batches": 24,
+        "overdue_batches": 8,
+        "open_marked_pnl": -7176.329999999998,
+        "open_zero_recovery_pnl": -391602.32999999996,
+        "blocked_orders": 13096,
+        "blocked_reasons": {
+          "missing_current_bar": 11434,
+          "below_lot_or_capacity": 1060,
+          "limit_or_unknown_gap": 492,
+          "suspended": 83,
+          "missing_signal_bar": 27
+        },
+        "fees_cny": 320665.82,
+        "slippage_cny": 204157.74659402724,
+        "traded_notional_cny": 408315338.52,
+        "mean_exposure": 0.9691664046969046,
+        "max_close_exposure": 0.9999994729324149,
+        "passive_over_limit_days": 0,
+        "max_exposure_immediately_after_buy": 0.9999994600046116,
+        "mode": "diagnostic",
+        "pit_qualified": false,
+        "config": {
+          "initial_cash": 200000.0,
+          "rebalance_every": 5,
+          "top_k": 20,
+          "weighting": "topscore",
+          "gross_exposure": 1.0,
+          "max_position_weight": 0.05,
+          "max_participation": 0.01,
+          "slippage_bps": 5,
+          "commission_rate": 0.0003,
+          "min_commission": 5,
+          "transfer_rate": 1e-05,
+          "lot_size": 100
+        },
+        "horizon": 5
+      }
+    }
+  ],
+  "comparisons": {
+    "original599_asr_minus_ridge": {
+      "left_minus_right_win_rate": 0.013077357643902165,
+      "ci95": [
+        0.0024194699678932756,
+        0.023572743378783494
+      ],
+      "repetitions": 1000,
+      "block_sessions": 20,
+      "note": "Diagnostic closed batches; same calendar blocks, not independent stocks"
+    },
+    "expanded_asr_minus_ridge": {
+      "left_minus_right_win_rate": 0.00654775598417584,
+      "ci95": [
+        -0.006542826798366058,
+        0.020316450525067604
+      ],
+      "repetitions": 1000,
+      "block_sessions": 20,
+      "note": "Diagnostic closed batches; same calendar blocks, not independent stocks"
+    },
+    "asr_expanded_minus_original": {
+      "left_minus_right_win_rate": -0.017494187407569695,
+      "ci95": [
+        -0.0322364801998544,
+        -0.0035436901345639784
+      ],
+      "repetitions": 1000,
+      "block_sessions": 20,
+      "note": "Diagnostic closed batches; same calendar blocks, not independent stocks"
+    },
+    "ridge_expanded_minus_original": {
+      "left_minus_right_win_rate": -0.01096458574784337,
+      "ci95": [
+        -0.024138792630179262,
+        0.0018568540986171574
+      ],
+      "repetitions": 1000,
+      "block_sessions": 20,
+      "note": "Diagnostic closed batches; same calendar blocks, not independent stocks"
+    }
+  },
+  "year2026_5bps": [
+    {
+      "cohort": "original599",
+      "name": "asr",
+      "year": 2026,
+      "closed": 738,
+      "win_rate": 0.4281842818428184,
+      "mean_net_return": -0.0053410808899402,
+      "account_year_return": -0.2377534420840642,
+      "open_batches": 20
+    },
+    {
+      "cohort": "original599",
+      "name": "ridge",
+      "year": 2026,
+      "closed": 737,
+      "win_rate": 0.3989145183175034,
+      "mean_net_return": -0.007557607971152,
+      "account_year_return": -0.2576330825117846,
+      "open_batches": 20
+    },
+    {
+      "cohort": "expanded",
+      "name": "asr",
+      "year": 2026,
+      "closed": 521,
+      "win_rate": 0.3550863723608445,
+      "mean_net_return": -0.0198052027641287,
+      "account_year_return": -0.3575375771839597,
+      "open_batches": 13
+    },
+    {
+      "cohort": "expanded",
+      "name": "ridge",
+      "year": 2026,
+      "closed": 586,
+      "win_rate": 0.3754266211604095,
+      "mean_net_return": -0.0062477634352031,
+      "account_year_return": -0.1615452214919499,
+      "open_batches": 17
+    }
+  ],
+  "overdue_stress_5bps": [
+    {
+      "account": "original599__asr__5bps",
+      "open_batches": 20,
+      "overdue_batches": 0,
+      "overdue_last_mark_cny": 0.0,
+      "ending_synthetic_equity_cny": 2423876.9993429757,
+      "overdue_fraction_of_synthetic_equity": 0.0,
+      "ending_equity_if_only_overdue_zero_recovery_cny": 2423876.9993429757,
+      "entire_period_return_if_only_overdue_zero_recovery": 11.119384996714878,
+      "recovery_value_unknown": true,
+      "stress_is_not_recovered_value": true
+    },
+    {
+      "account": "original599__ridge__5bps",
+      "open_batches": 20,
+      "overdue_batches": 0,
+      "overdue_last_mark_cny": 0.0,
+      "ending_synthetic_equity_cny": 1184598.3719367883,
+      "overdue_fraction_of_synthetic_equity": 0.0,
+      "ending_equity_if_only_overdue_zero_recovery_cny": 1184598.3719367883,
+      "entire_period_return_if_only_overdue_zero_recovery": 4.9229918596839415,
+      "recovery_value_unknown": true,
+      "stress_is_not_recovered_value": true
+    },
+    {
+      "account": "expanded__asr__5bps",
+      "open_batches": 22,
+      "overdue_batches": 10,
+      "overdue_last_mark_cny": 329176.0,
+      "ending_synthetic_equity_cny": 623052.74,
+      "overdue_fraction_of_synthetic_equity": 0.5283276661298368,
+      "ending_equity_if_only_overdue_zero_recovery_cny": 293876.74,
+      "entire_period_return_if_only_overdue_zero_recovery": 0.46938369999999985,
+      "recovery_value_unknown": true,
+      "stress_is_not_recovered_value": true
+    },
+    {
+      "account": "expanded__ridge__5bps",
+      "open_batches": 24,
+      "overdue_batches": 8,
+      "overdue_last_mark_cny": 141842.0,
+      "ending_synthetic_equity_cny": 384711.04,
+      "overdue_fraction_of_synthetic_equity": 0.3686975034561005,
+      "ending_equity_if_only_overdue_zero_recovery_cny": 242869.03999999998,
+      "entire_period_return_if_only_overdue_zero_recovery": 0.2143451999999999,
+      "recovery_value_unknown": true,
+      "stress_is_not_recovered_value": true
+    }
+  ],
+  "screen_candidate_count": 2860,
+  "tests": {
+    "tested_at": "2026-11-06T10:52:10.293404+08:00",
+    "tests_run": 150,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": true,
+    "seconds": 2.276,
+    "network_requests": 0,
+    "model_hash_before": "a4da94dfb2471fee6c15a5373a7dc9edac56a9d67b4482b0b2c1567d868a9d37",
+    "model_hash_after": "a4da94dfb2471fee6c15a5373a7dc9edac56a9d67b4482b0b2c1567d868a9d37",
+    "model_unchanged": true,
+    "model_retrained": false,
+    "trading_enabled": false,
+    "modules": [
+      "test_source_refresh_v31",
+      "test_safety",
+      "test_execution_v3",
+      "test_calendar_v3",
+      "test_akshare_source",
+      "test_reference_audit",
+      "test_research_causality",
+      "test_research_iteration",
+      "test_expanded_research",
+      "test_asr_research",
+      "test_asr_data_settlement",
+      "test_asr_lifecycle_settlement",
+      "test_asr_universe_v8",
+      "test_settlement_bridge_v9"
+    ]
+  },
+  "independent_selection_and_ledger_audit": {
+    "status": "PASS_DIAGNOSTIC_AUDIT_NOT_QUALIFICATION",
+    "selected_rows": 53600,
+    "batch_rows": 147444,
+    "unique_stock_entry_dates_checked": 36893,
+    "screen_models_checked": 2,
+    "screen_parity": {
+      "asr": {
+        "max_abs_score_error": 9.985502008591496e-17,
+        "tolerance": 2.220446049250313e-16,
+        "ranking_equal": true
+      },
+      "ridge": {
+        "max_abs_score_error": 4.470348358154297e-08,
+        "tolerance": 1.1920928955078125e-07,
+        "ranking_equal": true
+      }
+    },
+    "historical_fold_files": 56,
+    "alias_transition_exposures": [],
+    "ledger": {
+      "status": "PASS",
+      "account_runs_checked": 12,
+      "max_cash_nav_reconciliation_error_cny": 1.1920928955078125e-07,
+      "output_hashes_verified": 41,
+      "auditor_sha256": "0e6ca6c6895346ebf42cbb5b9df90360cb3bc42ba9110bd0e5c6aa3583512e98",
+      "maximum_drawdown_duration_sessions_by_run": {
+        "expanded__asr__10bps": 1828,
+        "expanded__asr__20bps": 2759,
+        "expanded__asr__5bps": 1828,
+        "expanded__ridge__10bps": 2759,
+        "expanded__ridge__20bps": 2759,
+        "expanded__ridge__5bps": 2759,
+        "original599__asr__10bps": 745,
+        "original599__asr__20bps": 1382,
+        "original599__asr__5bps": 530,
+        "original599__ridge__10bps": 1441,
+        "original599__ridge__20bps": 2759,
+        "original599__ridge__5bps": 638
+      },
+      "checks": [
+        "cash vs order notional/taxes/fees",
+        "NAV vs closed and open batch PnL",
+        "daily cash receipts",
+        "no cash overdraft",
+        "round lot purchases",
+        "T+1 exits",
+        "fixed maturity not extended",
+        "one entry cost per batch",
+        "output fingerprints"
+      ]
+    },
+    "source_sha256": "972e98b34f19b1f91340fcbce2508de8f541e53c2878597cdadbaf4df4f4e746",
+    "checks": [
+      "original fold hashes and label maturity",
+      "top20 rebuilt from all persisted scores without future labels",
+      "same original/expanded calendar phase",
+      "actual signal and entry eligibility evidence",
+      "exclusive code boundaries",
+      "T+1 and five-session maturity",
+      "old alias transition exposure disclosure",
+      "every filled entry has explicit non-ST, non-suspended, valid in-boundary source row",
+      "screen scores and full ranking match persisted historical predictions at original numeric precision"
+    ]
+  },
+  "prior_interim_outputs_unchanged": 41,
+  "existing_physical_fixtures_reaudited": 24,
+  "physical_fixtures_scope": "Prior1000 interim subset; NOT full registered-universe settlement",
+  "strict_pit_qualified": false,
+  "real_cash_settlement": false,
+  "qualified_live_win_rate": null,
+  "model_improvement_proven": false,
+  "live_trading_approved": false,
+  "source_checkpoint_observed_at": "2026-11-06T03:29:05.894280+00:00",
+  "old_gate_is_historical": true,
+  "old_incomplete_gate": "reports_v3/asr_v8/full_market_gate.json",
+  "old_incomplete_gate_sha256": "ba7d577f4e5a64f2adc610403b63cfdb05ddae71c2c6756f3ca10bc6e4a31f94",
+  "original_shared_feature_manifest_backup": "data_research/asr_v9/pre_full_replay_20261106/feature_manifest.json",
+  "original_shared_feature_manifest_backup_sha256": "672f001f4382f96f166493dd5e21e6c316b1c4b75789d515a056a51ca1b6a6f1",
+  "next_steps": [
+    "先固定本轮失败清单：补齐10个asr到期未平批次的退市整理、停牌、收购换股／现金对价和实际退出证据，未知回收继续未知；不能事后删除这些持仓。同步核对新旧来源145行收盘价／2行成交量差异和缺因子记录，按来源证据决策，不按盈亏选源。",
+    "将实际现金与权益账本推广到完整扩展池。v9已核验的24组事件来自此前1000只中间池，不是本轮全市场实股结算；新账户须重新盘点全部持仓事件，补送转、配股、换码和历史税费后，再事前登记统一真实结算回放。",
+    "数据与执行口径确定后，再登记一次训练迁移实验：按历史可得身份与风险筛选扩展池训练，固定滚动窗口／标签成熟隔离，同步比较当前asr、扩池训练asr与Ridge。当前冻结模型在原599池训练，这轮仅检验向扩展池迁移，不能据此推断新训练算法一定更好。",
+    "新增因子仅提出有文献根据的少量假设，预先固定方向、预算、成本和淘汰规则；2013—2026已反复观察，属于开发诊断。保留规则冻结后的未来模拟记录，至少跨多个行情阶段后评估；优先看净期望、回撤和退出可用性，同时报告净胜率，不承诺提高。"
+  ],
+  "jev_review": "UNAVAILABLE_NOT_RUN",
+  "evidence_sha256": {
+    "reports_v3/asr_v8/summary.json": "864a219c37a82876b5aa1d492dc6f83b3439351a5b522ade98f10ffec829fe00",
+    "reports_v3/asr_v8/data_quality.json": "1e085a6658abb9f38d530205e1a6a464678a3bf114b1b66c47fb8292bf248ea9",
+    "reports_v3/asr_v8/independent_audit.json": "ecc262eefc566587b2b2c720477dfd75dcaa17d7a7dde354e41e58217041e8c6",
+    "reports_v3/asr_v8/all_accounts.csv": "bb16d5185c23321040445ae46c2892c0f1f26abbc322893c13b3b5c44033981f",
+    "reports_v3/asr_v8/yearly_5bps.csv": "7eddcbc8f6da72ce3346686e765d2abac64bd54f1780c3cd45376d6396a85b22",
+    "reports_v3/asr_v8/overdue_positions_5bps.csv": "8ab5ad9eef7819027e9962a8e67267e595a04ff6cb88cdd1ffee81de98bd94a5",
+    "reports_v3/asr_v8/overdue_stress_5bps.json": "299a20ede73344f89bdfe9f081d86bc053b151a062a0ebccebba7dc0a5425fec",
+    "reports_v3/asr_v8/coverage_by_date.csv": "5ba0f453f36cad5ca95c962ba1e51bd36c7a3c7d68a3e130b96d7166fd5f00cf",
+    "reports_v3/asr_v8/coverage_by_symbol.csv": "f5ac7da7dbc6abadbd2b52a342f93d8cb28f7e41a1413b7eeea63329b244f9b2",
+    "reports_v3/asr_v8/screen_asr_2026-10-23.csv": "cfe48683c1c710e33338ef08bef1dcc99c144a5f7151e6e66a0809c85c82887c",
+    "reports_v3/asr_v8/screen_ridge_2026-10-23.csv": "3edc1b04768f434025b238f41978957a67414dbad2ff2bce7965a029ea3eea60",
+    "reports_v3/asr_v9/source_checkpoint.json": "f602db6dd232c7b368ec24059434aebd1cd1afdd24a26a1c7045f7ffb02379ee",
+    "reports_v3/asr_v7/integrity_audit.json": "cd2148ad78c546bab47bc35eddcbb1a42206a67fbe4578e081b6822ba8a6c252",
+    "reports_v3/asr_v9/settlement_audit.json": "1f86a6936b8dcb399ca4d0883cae8fb49c91791eeaf23f23c5c3eaddc6a54a81",
+    "reports_v3/test_results_source_v31.json": "131d20ea8dc699bc7e50419c5b223768928898c8ab3ec5092f0c6b1a1b9ce22b"
+  }
+}

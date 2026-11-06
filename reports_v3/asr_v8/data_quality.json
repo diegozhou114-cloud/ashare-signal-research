@@ -1,0 +1,55 @@
+{
+  "status": "SOURCE_AUDIT_DIAGNOSTIC_NOT_PIT_CERTIFICATION",
+  "symbols": 3414,
+  "rows": 10423413,
+  "valid_rows": 10418752,
+  "missing_st": 1,
+  "missing_factors": 4386,
+  "st_rows": 405153,
+  "legacy_raw_overlap_rows": 2015976,
+  "legacy_price_conflict_rows": 145,
+  "legacy_volume_conflict_rows": 2,
+  "price_sources": {
+    "akshare_sina_encoded_raw": 2879,
+    "sina_raw+baostock_amount": 442,
+    "baostock_raw_fallback": 92,
+    "eastmoney_raw": 1
+  },
+  "hfq_controls": [
+    {
+      "symbol": "sh600036",
+      "rows": 6,
+      "passed": true,
+      "maximum_price_error": 7.105427357601002e-15,
+      "receipt": {
+        "file": "hfq_controls/66159eda5ad2/sh600036.json.gz",
+        "sha256": "9132aa9700932bcac75a3e9a1d6f611bb78368b5cb532a8954d6bc950eb0ffc1"
+      }
+    },
+    {
+      "symbol": "sz001872",
+      "rows": 8,
+      "passed": true,
+      "maximum_price_error": 7.105427357601002e-15,
+      "receipt": {
+        "file": "hfq_controls/66159eda5ad2/sz001872.json.gz",
+        "sha256": "1b792c4675aa25f40dab0ff787ff08bb6363a4ba2a2d1ca2139842aed040e91a"
+      }
+    },
+    {
+      "symbol": "sh600270",
+      "rows": 6,
+      "passed": true,
+      "maximum_price_error": 1.4210854715202004e-14,
+      "receipt": {
+        "file": "hfq_controls/66159eda5ad2/sh600270.json.gz",
+        "sha256": "6cfc9f4d2a8b67038add69c944833cd52d5e2b45a3fd1e13e759c1d2537a4cdb"
+      }
+    }
+  ],
+  "control_passed": true,
+  "spec_sha256": "a440565f55d50eb76a6ba664f948ce185c88a5b02e018ad1910fd7aa74148af9",
+  "manifest_sha256": "3cb5aaa0d945474bd70477821e5c90be45bc760db05bf27e39ca7c2096ac4812",
+  "source_sha256": "a44b53fabe2af9184ebe5bb96b652b7afc7a91147a79e94218f398a8e469df2b",
+  "note": "Cross-source differences are retained, not resolved by model performance. No historical rows are silently overwritten"
+}
