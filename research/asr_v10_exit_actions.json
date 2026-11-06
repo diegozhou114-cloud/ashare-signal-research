@@ -1,0 +1,44 @@
+{
+  "name": "asr",
+  "phase": "v10-exit-and-corporate-action-evidence",
+  "date": "2026-11-06",
+  "base_commit": "b7fe39c7a46a5f74db06c6d9fe3f06fed8163666",
+  "inputs": {
+    "summary": "reports_v3/asr_v8/summary.json",
+    "summary_sha256": "864a219c37a82876b5aa1d492dc6f83b3439351a5b522ade98f10ffec829fe00",
+    "source_manifest_sha256": "3cb5aaa0d945474bd70477821e5c90be45bc760db05bf27e39ca7c2096ac4812"
+  },
+  "scope": "All12 frozen full-universe replay accounts; all overdue positions all costs; all observed action/factor holding exposures; priority primary notices for every overdue symbol, chronological and no PnL selection",
+  "overdue_symbols": [
+    "sh600087",
+    "sh600225",
+    "sh600270",
+    "sh600297",
+    "sh600321",
+    "sh600466",
+    "sh600636",
+    "sh600856",
+    "sh603003",
+    "sz000861",
+    "sz000979",
+    "sz000982"
+  ],
+  "priority_5bps_asr_batches": 10,
+  "all_cost_overdue_batches": 50,
+  "evidence_cutoff": "2026-10-23",
+  "retrieved_on": "2026-11-06",
+  "future_disclosures_policy": "After-cutoff observations may be documented separately; never treated as known at signal or used to revise original metrics",
+  "primary_collection": {
+    "serial_http": true,
+    "timeout_seconds": 20,
+    "attempts": 2,
+    "maximum_requests": 360,
+    "max_documents": 140,
+    "failures_retained": true,
+    "no_baostock_queries": true
+  },
+  "verification": "URL and content hash, page and exact quote, entity/effective dates; termination is not recovery; proposals not execution; do not infer physical quantity from HFQ synthetic shares",
+  "outputs": "Independent v10 directories, immutable old source/models/12 account outputs. No model retraining, factor changes, parameter tuning, new market metrics or live orders",
+  "new_qualified_win_rate": null,
+  "qualification": "PAPER_ONLY_BLOCKED until complete PIT/exit/action/fees verified"
+}
