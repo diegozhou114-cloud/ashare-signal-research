@@ -1,6 +1,8 @@
 # 沪深主板量化研究报告
 
-最新入口为[2026-11-06全候选范围验证](../docs/asr-full-market-validation-2026-11-06.md)、[当前完成证据](asr_v9/full_market_completion.json)、[全部12组账户](asr_v8/all_accounts.csv)与[独立审计](asr_v8/independent_audit.json)。3490个候选均有结果，3414只取得来源，截止日2860只可评分；原66因子／56历史权重冻结，未重训。扩展池asr5bp闭合净胜率49.68%，2026为35.51%、账户当年−35.75%；10个到期未平真实回收未知。完整PIT与实股结算仍阻断，150项离线测试通过。
+最新入口为[asr v10退出与权益证据](../docs/asr-exit-action-evidence-2026-11-06.md)、[本轮摘要](asr_v10/summary.json)、[原文审计](asr_v10/evidence_audit.json)。全12账户／50到期未平批次／12证券已纳入；旧扩展池有95组已公告整理期内入场记录，旧49.68%不能当作完整风险排除后的胜率。732持仓相关权益事件中19原文核验、713待核验、22缺登记日；实际回收和完整实股结算仍未知，未产生新胜率。158项离线测试通过，原账户／模型与旧完成关系保留。
+
+上一轮冻结结果为[2026-11-06全候选范围验证](../docs/asr-full-market-validation-2026-11-06.md)、[当前完成证据](asr_v9/full_market_completion.json)、[全部12组账户](asr_v8/all_accounts.csv)与[独立审计](asr_v8/independent_audit.json)。3490个候选均有结果，3414只取得来源，截止日2860只可评分；原66因子／56历史权重冻结，未重训。扩展池asr5bp闭合净胜率49.68%，2026为35.51%、账户当年−35.75%；10个到期未平真实回收未知。完整PIT与实股结算仍阻断，150项离线测试通过。
 
 asr_v8/source_complete_subset保留原1000只中间池；asr_v9/settlement_bridge.json和settlement_audit.json是该旧中间池24组局部实股事件演算，不能当作新全量池真实结算。asr_v8/full_market_gate.json保留的是历史未完成阻断，当前完成关系见full_market_completion.json；严格交易资格继续阻断。原始来源／历史权重及完整账本不随Git分发。
 
