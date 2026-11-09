@@ -1,0 +1,572 @@
+{
+  "name": "asr",
+  "status": "FIXED_PHYSICAL_EXCHANGE_FIXTURE_ONLY",
+  "spec_sha256": "1284fddd073506ff1f98a2d1e76542a8c9f0ee5c86a0bfa73c7b211dcbe72fee",
+  "source_sha256": "f283d9ef0dd9689a8b151b7dcf56734ac6c2f17f741331d89ddf8fef589d98de",
+  "input_sha256": {
+    "data_research/asr_v8/raw/sh600270/7c1a9eff896f/bars.parquet": "4b45cbb31161aa346522bf5b37f56d2e33210f632e5e57db6496cc5257fe2e50",
+    "data_research/asr_v8/raw/sh601598/4d78f19d4d37/bars.parquet": "2d917edba2fdac65151c63a3199b8199a83dece746b5dc559ca1fc5bdd855716"
+  },
+  "event": {
+    "old_symbol": "sh600270",
+    "new_symbol": "sh601598",
+    "record_date": "2018-12-27",
+    "exchange_ratio": "3.8225",
+    "first_listing_date": "2019-01-18",
+    "cash_option_price": "16.68",
+    "cash_option_automatic_entitlement": false,
+    "cash_option_requires_prior_opposition_and_continuous_holding": true,
+    "actual_account_allocation_unknown": true,
+    "fraction_policy": "Issuer ranks all investor fractional remainders and randomizes ties; never assume round or floor equals actual allocation",
+    "primary_refs": [
+      {
+        "announcement_id": "1205685377",
+        "url": "https://static.cninfo.com.cn/finalpage/2018-12-24/1205685377.PDF",
+        "published_date": "2018-12-24",
+        "sha256": "b74f23bdae4c93ba4f09e581fb8a92cdfc80d64dcf3989f2f9d166ee25bb9c38",
+        "page": 1,
+        "quote_normalized_whitespace": "股东（包括登记在册的现金选择权提供方）持有的本公司股票将按照1:3.8225的比例转换为中国外运的A股股票，即换股股东所持有的每股外运发展股票可以换得3.8225股中国外运本次发行的A股股票。按上述比例换股后，外运发"
+      },
+      {
+        "announcement_id": "1205769860",
+        "url": "https://static.cninfo.com.cn/finalpage/2019-01-15/1205769860.PDF",
+        "published_date": "2019-01-15",
+        "sha256": "16c55affabc360a8006162f29fd8cf5e28a8f99e2c52f19d5e547eda7775bf82",
+        "page": 23,
+        "quote_normalized_whitespace": "并外运发展，无募集资金。根据本次换股吸收合并的安排，外运发展换股基准日为2018年12月27日，并按照2018年12月27日收市后登记在册的外运发展全体股东名册，以1:3.8225的比例将外运发展股票转换为中国外运发行的A股股票，即每"
+      },
+      {
+        "announcement_id": "1205769860",
+        "url": "https://static.cninfo.com.cn/finalpage/2019-01-15/1205769860.PDF",
+        "published_date": "2019-01-15",
+        "sha256": "16c55affabc360a8006162f29fd8cf5e28a8f99e2c52f19d5e547eda7775bf82",
+        "page": 2,
+        "quote_normalized_whitespace": "1特别提示本公司股票将于2019年1月18日在上海证券交易所上市交易,公司股票简称为“中国外运”，股票代码为“601598”，公司A股总股本为5,255,916,875股，其中本次上市"
+      },
+      {
+        "announcement_id": "1205650899",
+        "url": "https://static.cninfo.com.cn/finalpage/2018-12-05/1205650899.PDF",
+        "published_date": "2018-12-05",
+        "sha256": "7ed194097f219ef817f08c6e6c443d32e17c21c5f30bfa271e5d04c1d1c94dd9",
+        "page": 3,
+        "quote_normalized_whitespace": "申报的基本情况（一）异议股东有权行使现金选择权的异议股东是指同时满足以下条件的公司股东：（1）在公司于2018年5月31日召开的2017年度股东大会上就《关于中国外运股份有限公司以换股方式吸收合并中外运空运发展股份有"
+      },
+      {
+        "announcement_id": "1205650899",
+        "url": "https://static.cninfo.com.cn/finalpage/2018-12-05/1205650899.PDF",
+        "published_date": "2018-12-05",
+        "sha256": "7ed194097f219ef817f08c6e6c443d32e17c21c5f30bfa271e5d04c1d1c94dd9",
+        "page": 5,
+        "quote_normalized_whitespace": "司。（八）行权价格公司异议股东现金选择权的行权价格为：人民币16.68元/股。（九）行权对价的支付在公司向投资者充分揭示风险后，如投资者仍确认需要行权，在有效申报经"
+      },
+      {
+        "announcement_id": "1205672607",
+        "url": "https://static.cninfo.com.cn/finalpage/2018-12-17/1205672607.PDF",
+        "published_date": "2018-12-17",
+        "sha256": "5b0357fe6a6612d5619f2696b5c3e29dbcc0cc862bc16bdf29e8c5264a8b1ecc",
+        "page": 1,
+        "quote_normalized_whitespace": "议股东现金选择权申报结果公告如下：在上述现金选择权申报期内，没有异议股东申报行使现金选择权。特此公告。中外运空运发展股份有限公司董事会二〇一八年十二月十七日"
+      }
+    ],
+    "last_trading_date": "2018-12-12",
+    "primary_verified": true
+  },
+  "fixtures": [
+    {
+      "old_quantity": 400,
+      "new_quantity": 1529,
+      "slippage_bps": 5,
+      "receipts": [
+        {
+          "date": "2018-12-12",
+          "kind": "buy",
+          "cash_delta": "-8273.30",
+          "symbol": "sh600270",
+          "quantity": 400,
+          "price": "20.670330",
+          "fees": "5.17"
+        },
+        {
+          "date": "2018-12-12",
+          "kind": "daily_net_tax_position",
+          "cash_delta": "0.00",
+          "symbol": "sh600270",
+          "net_quantity": 400
+        },
+        {
+          "date": "2019-01-18",
+          "kind": "share_exchange_fixture",
+          "cash_delta": "0.00",
+          "old_symbol": "sh600270",
+          "new_symbol": "sh601598",
+          "old_physical_quantity": 400,
+          "theoretical_new_quantity": "1529.0000",
+          "lower_quantity": 1529,
+          "upper_quantity": 1529,
+          "uniquely_determined": true,
+          "actual_custody_allocation_verified": false,
+          "automatic_cash_option_cny": null,
+          "delivery_at_listing_is_scenario": true,
+          "tax_continuity_verified": false
+        },
+        {
+          "date": "2019-01-18",
+          "kind": "sell",
+          "cash_delta": "8086.39",
+          "symbol": "sh601598",
+          "quantity": 1529,
+          "price": "5.29735",
+          "fees": "13.26"
+        },
+        {
+          "date": "2019-01-18",
+          "kind": "daily_net_tax_position",
+          "cash_delta": "0.00",
+          "symbol": "sh601598",
+          "net_quantity": -1529
+        }
+      ],
+      "final_snapshot": {
+        "date": "2019-01-18",
+        "cash": "199813.09",
+        "available_cash": "199813.09",
+        "physical_shares": {
+          "sh601598": 0
+        },
+        "tax_shares": {
+          "sh601598": 0
+        },
+        "stock_value": "0.00",
+        "dividend_receivable": "0",
+        "dividend_tax_reserve": "0",
+        "tax_reserve_is_upper_bound": false,
+        "locked_tax": "0",
+        "nav_cny": "199813.09",
+        "tax_basis": "single_account_single_custodian_daily_net_FIFO",
+        "credit_timing": "pay_date_close_conservative_not_verified_intraday",
+        "rounding": "per_claim_cent_half_up_scenario_not_broker_reconciled"
+      },
+      "scenario_pnl_cny": "-186.91"
+    },
+    {
+      "old_quantity": 400,
+      "new_quantity": 1529,
+      "slippage_bps": 10,
+      "receipts": [
+        {
+          "date": "2018-12-12",
+          "kind": "buy",
+          "cash_delta": "-8277.43",
+          "symbol": "sh600270",
+          "quantity": 400,
+          "price": "20.68066",
+          "fees": "5.17"
+        },
+        {
+          "date": "2018-12-12",
+          "kind": "daily_net_tax_position",
+          "cash_delta": "0.00",
+          "symbol": "sh600270",
+          "net_quantity": 400
+        },
+        {
+          "date": "2019-01-18",
+          "kind": "share_exchange_fixture",
+          "cash_delta": "0.00",
+          "old_symbol": "sh600270",
+          "new_symbol": "sh601598",
+          "old_physical_quantity": 400,
+          "theoretical_new_quantity": "1529.0000",
+          "lower_quantity": 1529,
+          "upper_quantity": 1529,
+          "uniquely_determined": true,
+          "actual_custody_allocation_verified": false,
+          "automatic_cash_option_cny": null,
+          "delivery_at_listing_is_scenario": true,
+          "tax_continuity_verified": false
+        },
+        {
+          "date": "2019-01-18",
+          "kind": "sell",
+          "cash_delta": "8082.34",
+          "symbol": "sh601598",
+          "quantity": 1529,
+          "price": "5.2947",
+          "fees": "13.26"
+        },
+        {
+          "date": "2019-01-18",
+          "kind": "daily_net_tax_position",
+          "cash_delta": "0.00",
+          "symbol": "sh601598",
+          "net_quantity": -1529
+        }
+      ],
+      "final_snapshot": {
+        "date": "2019-01-18",
+        "cash": "199804.91",
+        "available_cash": "199804.91",
+        "physical_shares": {
+          "sh601598": 0
+        },
+        "tax_shares": {
+          "sh601598": 0
+        },
+        "stock_value": "0.00",
+        "dividend_receivable": "0",
+        "dividend_tax_reserve": "0",
+        "tax_reserve_is_upper_bound": false,
+        "locked_tax": "0",
+        "nav_cny": "199804.91",
+        "tax_basis": "single_account_single_custodian_daily_net_FIFO",
+        "credit_timing": "pay_date_close_conservative_not_verified_intraday",
+        "rounding": "per_claim_cent_half_up_scenario_not_broker_reconciled"
+      },
+      "scenario_pnl_cny": "-195.09"
+    },
+    {
+      "old_quantity": 400,
+      "new_quantity": 1529,
+      "slippage_bps": 20,
+      "receipts": [
+        {
+          "date": "2018-12-12",
+          "kind": "buy",
+          "cash_delta": "-8285.70",
+          "symbol": "sh600270",
+          "quantity": 400,
+          "price": "20.70132",
+          "fees": "5.17"
+        },
+        {
+          "date": "2018-12-12",
+          "kind": "daily_net_tax_position",
+          "cash_delta": "0.00",
+          "symbol": "sh600270",
+          "net_quantity": 400
+        },
+        {
+          "date": "2019-01-18",
+          "kind": "share_exchange_fixture",
+          "cash_delta": "0.00",
+          "old_symbol": "sh600270",
+          "new_symbol": "sh601598",
+          "old_physical_quantity": 400,
+          "theoretical_new_quantity": "1529.0000",
+          "lower_quantity": 1529,
+          "upper_quantity": 1529,
+          "uniquely_determined": true,
+          "actual_custody_allocation_verified": false,
+          "automatic_cash_option_cny": null,
+          "delivery_at_listing_is_scenario": true,
+          "tax_continuity_verified": false
+        },
+        {
+          "date": "2019-01-18",
+          "kind": "sell",
+          "cash_delta": "8074.24",
+          "symbol": "sh601598",
+          "quantity": 1529,
+          "price": "5.2894",
+          "fees": "13.25"
+        },
+        {
+          "date": "2019-01-18",
+          "kind": "daily_net_tax_position",
+          "cash_delta": "0.00",
+          "symbol": "sh601598",
+          "net_quantity": -1529
+        }
+      ],
+      "final_snapshot": {
+        "date": "2019-01-18",
+        "cash": "199788.54",
+        "available_cash": "199788.54",
+        "physical_shares": {
+          "sh601598": 0
+        },
+        "tax_shares": {
+          "sh601598": 0
+        },
+        "stock_value": "0.00",
+        "dividend_receivable": "0",
+        "dividend_tax_reserve": "0",
+        "tax_reserve_is_upper_bound": false,
+        "locked_tax": "0",
+        "nav_cny": "199788.54",
+        "tax_basis": "single_account_single_custodian_daily_net_FIFO",
+        "credit_timing": "pay_date_close_conservative_not_verified_intraday",
+        "rounding": "per_claim_cent_half_up_scenario_not_broker_reconciled"
+      },
+      "scenario_pnl_cny": "-211.46"
+    },
+    {
+      "old_quantity": 800,
+      "new_quantity": 3058,
+      "slippage_bps": 5,
+      "receipts": [
+        {
+          "date": "2018-12-12",
+          "kind": "buy",
+          "cash_delta": "-16541.59",
+          "symbol": "sh600270",
+          "quantity": 800,
+          "price": "20.670330",
+          "fees": "5.33"
+        },
+        {
+          "date": "2018-12-12",
+          "kind": "daily_net_tax_position",
+          "cash_delta": "0.00",
+          "symbol": "sh600270",
+          "net_quantity": 800
+        },
+        {
+          "date": "2019-01-18",
+          "kind": "share_exchange_fixture",
+          "cash_delta": "0.00",
+          "old_symbol": "sh600270",
+          "new_symbol": "sh601598",
+          "old_physical_quantity": 800,
+          "theoretical_new_quantity": "3058.0000",
+          "lower_quantity": 3058,
+          "upper_quantity": 3058,
+          "uniquely_determined": true,
+          "actual_custody_allocation_verified": false,
+          "automatic_cash_option_cny": null,
+          "delivery_at_listing_is_scenario": true,
+          "tax_continuity_verified": false
+        },
+        {
+          "date": "2019-01-18",
+          "kind": "sell",
+          "cash_delta": "16177.78",
+          "symbol": "sh601598",
+          "quantity": 3058,
+          "price": "5.29735",
+          "fees": "21.52"
+        },
+        {
+          "date": "2019-01-18",
+          "kind": "daily_net_tax_position",
+          "cash_delta": "0.00",
+          "symbol": "sh601598",
+          "net_quantity": -3058
+        }
+      ],
+      "final_snapshot": {
+        "date": "2019-01-18",
+        "cash": "199636.19",
+        "available_cash": "199636.19",
+        "physical_shares": {
+          "sh601598": 0
+        },
+        "tax_shares": {
+          "sh601598": 0
+        },
+        "stock_value": "0.00",
+        "dividend_receivable": "0",
+        "dividend_tax_reserve": "0",
+        "tax_reserve_is_upper_bound": false,
+        "locked_tax": "0",
+        "nav_cny": "199636.19",
+        "tax_basis": "single_account_single_custodian_daily_net_FIFO",
+        "credit_timing": "pay_date_close_conservative_not_verified_intraday",
+        "rounding": "per_claim_cent_half_up_scenario_not_broker_reconciled"
+      },
+      "scenario_pnl_cny": "-363.81"
+    },
+    {
+      "old_quantity": 800,
+      "new_quantity": 3058,
+      "slippage_bps": 10,
+      "receipts": [
+        {
+          "date": "2018-12-12",
+          "kind": "buy",
+          "cash_delta": "-16549.86",
+          "symbol": "sh600270",
+          "quantity": 800,
+          "price": "20.68066",
+          "fees": "5.33"
+        },
+        {
+          "date": "2018-12-12",
+          "kind": "daily_net_tax_position",
+          "cash_delta": "0.00",
+          "symbol": "sh600270",
+          "net_quantity": 800
+        },
+        {
+          "date": "2019-01-18",
+          "kind": "share_exchange_fixture",
+          "cash_delta": "0.00",
+          "old_symbol": "sh600270",
+          "new_symbol": "sh601598",
+          "old_physical_quantity": 800,
+          "theoretical_new_quantity": "3058.0000",
+          "lower_quantity": 3058,
+          "upper_quantity": 3058,
+          "uniquely_determined": true,
+          "actual_custody_allocation_verified": false,
+          "automatic_cash_option_cny": null,
+          "delivery_at_listing_is_scenario": true,
+          "tax_continuity_verified": false
+        },
+        {
+          "date": "2019-01-18",
+          "kind": "sell",
+          "cash_delta": "16169.68",
+          "symbol": "sh601598",
+          "quantity": 3058,
+          "price": "5.2947",
+          "fees": "21.51"
+        },
+        {
+          "date": "2019-01-18",
+          "kind": "daily_net_tax_position",
+          "cash_delta": "0.00",
+          "symbol": "sh601598",
+          "net_quantity": -3058
+        }
+      ],
+      "final_snapshot": {
+        "date": "2019-01-18",
+        "cash": "199619.82",
+        "available_cash": "199619.82",
+        "physical_shares": {
+          "sh601598": 0
+        },
+        "tax_shares": {
+          "sh601598": 0
+        },
+        "stock_value": "0.00",
+        "dividend_receivable": "0",
+        "dividend_tax_reserve": "0",
+        "tax_reserve_is_upper_bound": false,
+        "locked_tax": "0",
+        "nav_cny": "199619.82",
+        "tax_basis": "single_account_single_custodian_daily_net_FIFO",
+        "credit_timing": "pay_date_close_conservative_not_verified_intraday",
+        "rounding": "per_claim_cent_half_up_scenario_not_broker_reconciled"
+      },
+      "scenario_pnl_cny": "-380.18"
+    },
+    {
+      "old_quantity": 800,
+      "new_quantity": 3058,
+      "slippage_bps": 20,
+      "receipts": [
+        {
+          "date": "2018-12-12",
+          "kind": "buy",
+          "cash_delta": "-16566.39",
+          "symbol": "sh600270",
+          "quantity": 800,
+          "price": "20.70132",
+          "fees": "5.33"
+        },
+        {
+          "date": "2018-12-12",
+          "kind": "daily_net_tax_position",
+          "cash_delta": "0.00",
+          "symbol": "sh600270",
+          "net_quantity": 800
+        },
+        {
+          "date": "2019-01-18",
+          "kind": "share_exchange_fixture",
+          "cash_delta": "0.00",
+          "old_symbol": "sh600270",
+          "new_symbol": "sh601598",
+          "old_physical_quantity": 800,
+          "theoretical_new_quantity": "3058.0000",
+          "lower_quantity": 3058,
+          "upper_quantity": 3058,
+          "uniquely_determined": true,
+          "actual_custody_allocation_verified": false,
+          "automatic_cash_option_cny": null,
+          "delivery_at_listing_is_scenario": true,
+          "tax_continuity_verified": false
+        },
+        {
+          "date": "2019-01-18",
+          "kind": "sell",
+          "cash_delta": "16153.50",
+          "symbol": "sh601598",
+          "quantity": 3058,
+          "price": "5.2894",
+          "fees": "21.49"
+        },
+        {
+          "date": "2019-01-18",
+          "kind": "daily_net_tax_position",
+          "cash_delta": "0.00",
+          "symbol": "sh601598",
+          "net_quantity": -3058
+        }
+      ],
+      "final_snapshot": {
+        "date": "2019-01-18",
+        "cash": "199587.11",
+        "available_cash": "199587.11",
+        "physical_shares": {
+          "sh601598": 0
+        },
+        "tax_shares": {
+          "sh601598": 0
+        },
+        "stock_value": "0.00",
+        "dividend_receivable": "0",
+        "dividend_tax_reserve": "0",
+        "tax_reserve_is_upper_bound": false,
+        "locked_tax": "0",
+        "nav_cny": "199587.11",
+        "tax_basis": "single_account_single_custodian_daily_net_FIFO",
+        "credit_timing": "pay_date_close_conservative_not_verified_intraday",
+        "rounding": "per_claim_cent_half_up_scenario_not_broker_reconciled"
+      },
+      "scenario_pnl_cny": "-412.89"
+    }
+  ],
+  "fractional_bounds": [
+    {
+      "old_physical_quantity": 100,
+      "theoretical_new_quantity": "382.2500",
+      "lower_quantity": 382,
+      "upper_quantity": 383,
+      "uniquely_determined": false,
+      "actual_custody_allocation_verified": false,
+      "automatic_cash_option_cny": null
+    },
+    {
+      "old_physical_quantity": 200,
+      "theoretical_new_quantity": "764.5000",
+      "lower_quantity": 764,
+      "upper_quantity": 765,
+      "uniquely_determined": false,
+      "actual_custody_allocation_verified": false,
+      "automatic_cash_option_cny": null
+    },
+    {
+      "old_physical_quantity": 300,
+      "theoretical_new_quantity": "1146.7500",
+      "lower_quantity": 1146,
+      "upper_quantity": 1147,
+      "uniquely_determined": false,
+      "actual_custody_allocation_verified": false,
+      "automatic_cash_option_cny": null
+    }
+  ],
+  "acquisition_and_sale_dates_fixed_from_primary_clock": true,
+  "model_orders_used": false,
+  "actual_custody_allocation_verified": false,
+  "actual_recovery_verified": false,
+  "unrestricted_shares_delivered_by_listing_is_assumption": true,
+  "tax_holding_period_continuity_verified": false,
+  "complete_intervening_action_coverage": false,
+  "historical_fees_and_rounding_are_scenarios": true,
+  "liquidity_fillability_verified": false,
+  "qualified_model_win_rate": null,
+  "live_trading_approved": false
+}
