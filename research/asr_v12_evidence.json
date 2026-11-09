@@ -1,0 +1,1282 @@
+{
+  "name": "asr",
+  "phase": "v12-record-dates-and-exit-evidence",
+  "registered_on": "2026-11-09",
+  "base_commit": "c56105d422a32cde9308f83bd2a4d8fe9776be16",
+  "evidence_cutoff": "2026-10-23",
+  "historical_results_already_observed": true,
+  "no_model_training": true,
+  "no_parameter_search": true,
+  "promotion_allowed": false,
+  "inputs_sha256": {
+    "reports_v3/asr_v11/summary.json": "cc28d0f0361b739f87e48df6fcd11074a9c8142ac511dcd5d2e416f80b266204",
+    "reports_v3/asr_v11/new_account_event_priority.csv": "33b3d4137f599474868c73913fc3fa9c3813725d812153c1ab93cf7333cf1224",
+    "reports_v3/asr_v11/overdue_all_costs.csv": "e7abc89ff9979de877e01d3ee80953f920e6538f84ef297ddfc67b7da698a73b",
+    "data_research/asr_v10/supplemented_event_catalog.csv": "21c6e9f20125beb33e16d655429066f8d44c2ac40db1b0483b13d3700d164595",
+    "research/asr_v10_reviewed_evidence.json": "b338d7251033a2f1bc0e6039655bd3459c76f369d0d31af60966f6f177b56605",
+    "research/asr_v11_validation.json": "24fb17a03780f9d1af091504e02946920ee935a6ec4e0a8c34826e512d21f610"
+  },
+  "frozen_sha256": {
+    "data_research/asr_v8/results/expanded__asr__selection.csv": "0db5532d53b6a369a09a3b2142db65aa3eceabf66c87231a83ce248ecf1e395b",
+    "data_research/asr_v8/results/original599__ridge__5bps__batches.csv": "4a18c3fe2d42c4842ea1d7a1755cd0d1731e16e5089ecbb5de1abf44aa6df89e",
+    "data_research/asr_v8/results/original599__asr__10bps__orders.csv": "c3d39ae4bfd7b426bb51fffc6e72f49052080dd4290492be215d4cd907770d27",
+    "data_research/asr_v8/results/expanded__asr__20bps__equity.csv": "62cfaf690536314d6e28c90d50f433592c957a77a846e3a3a7dfe3cee469c52b",
+    "data_research/asr_v8/results/original599__ridge__10bps__equity.csv": "49493d0aea9d35790e4e24a860ca2948fd117fb6465524f8d0a34548dd150b9a",
+    "data_research/asr_v8/results/original599__ridge__5bps__equity.csv": "bf6a0f6c5e8b1a2f0111fd2d352fa151d01015e66b3c0efc36f2af02a2089668",
+    "data_research/asr_v8/results/expanded__asr__10bps__batches.csv": "d810aba202504e0ae817752520fbd22c744aaad7c0ce36936718538cd0b61018",
+    "data_research/asr_v8/results/expanded__ridge__20bps__orders.csv": "d1c3474af5e833e82c9e2295e6cbd8d2e10555f9b84c5400fb54bfaa18e4793c",
+    "data_research/asr_v8/results/original599__asr__5bps__orders.csv": "39ff2d01e81fe7db8737158a2300ea4a0096b0476c4245bbff4b1225309f30c6",
+    "data_research/asr_v8/results/original599__ridge__selection.csv": "455e408b764d7c95336e4a5e97d47637260e6e0de5bda233715c12a249b46b04",
+    "data_research/asr_v8/results/original599__asr__10bps__batches.csv": "67a9ffad682acbde2770e2efc4be878987da9a9e32e9a281b29fb2149b913b24",
+    "data_research/asr_v8/results/expanded__asr__5bps__equity.csv": "bcbeb98a9e1e2d62ff4051ff4530cfd4f0d077756e285da5476ab1ef851e9654",
+    "data_research/asr_v8/results/expanded__ridge__10bps__batches.csv": "e3ea91a80c27b419a56f0b7f2e32ce0b87a1b4dab5a178e2f406dec7a18e2b0c",
+    "data_research/asr_v8/results/expanded__ridge__5bps__batches.csv": "098cd30d9e7fbbb5960d720a23c5cb498e60bc45c79f7be064b50bf08ed15bb6",
+    "data_research/asr_v8/results/expanded__ridge__10bps__equity.csv": "7553b4a5578b71bee7beec73c3c400febbd1a0b8e3d27835ee7ae633df6abf69",
+    "data_research/asr_v8/results/original599__ridge__20bps__orders.csv": "8591978dadab7d07cf202346d5f5cea8655f65a717829998582fe7e4509bc912",
+    "data_research/asr_v8/results/original599__ridge__20bps__batches.csv": "1ad08d98d5732a5b02a951da1ec027a0135334cb37bc1533214de5b9ef6d637d",
+    "data_research/asr_v8/results/expanded__asr__10bps__orders.csv": "a38bdde5e1255498e4cd5eb3cbc19fc67254a4e04acd4411ab814486a6f83f4c",
+    "data_research/asr_v8/results/original599__asr__20bps__equity.csv": "32826b1ba7dcde4143335d8a13ec5f889c256b2c487c84fd339eedf524a44c34",
+    "data_research/asr_v8/results/expanded__ridge__5bps__equity.csv": "f85f85108048c6ca16bea038628997af80a0283d23fdb78ee4d907f6e56d8db6",
+    "data_research/asr_v8/results/expanded__ridge__20bps__batches.csv": "d246254e76b94d18a40965377828c0cde8167afd88feae3bbd8a04526151809b",
+    "data_research/asr_v8/results/expanded__asr__5bps__orders.csv": "42a0c8bbe6078efc947565d3ad0bd93b461a6afc99aacdceebd11c38e15246e4",
+    "data_research/asr_v8/results/original599__asr__20bps__batches.csv": "2e15cbd76b15cfe06afc0c63e7f8c7dd45c4d0b77937f1caf172a67fef55c4b9",
+    "data_research/asr_v8/results/expanded__ridge__10bps__orders.csv": "96b41f0a04ba6de42e8e93641b17ebdac2164485b89702b0132deca74f8736cf",
+    "data_research/asr_v8/results/original599__ridge__20bps__equity.csv": "64a50393aa19a560517b0e0df27536b53727cf2e3e02546bed5d83ec2f184559",
+    "data_research/asr_v8/results/expanded__asr__5bps__batches.csv": "9f659e51a07604190305247a32bec46437cf36143dc0fa1578b7f897ff8a120c",
+    "data_research/asr_v8/results/expanded__asr__10bps__equity.csv": "60caa86943502ad0d1548195380e279528fccebecbdb21a22fa1cac98c87e10e",
+    "data_research/asr_v8/results/original599__asr__20bps__orders.csv": "efecb506d163384283775d1131a86d94e30ae2cce2a16bed41f4b9a4f66679e0",
+    "data_research/asr_v8/results/expanded__ridge__5bps__orders.csv": "d8e6c6a825b56d3f073f1e77173ac07c4555fb986791171568641d653bffdeea",
+    "data_research/asr_v8/results/original599__ridge__10bps__batches.csv": "d28a89d953be02b8cb5c9a528bf4fabf4bb25432f0b4ab8c203016be2502350c",
+    "data_research/asr_v8/results/original599__asr__10bps__equity.csv": "f0ff25728d5405359dc333c93b7363044864e39b137e9de68b13b2fdfababda5",
+    "data_research/asr_v8/results/expanded__asr__20bps__orders.csv": "7c04cc03d43fcb7e070048c90c60528c6ff809daf970066819574ece91d10174",
+    "data_research/asr_v8/results/original599__asr__5bps__batches.csv": "fbf2d84e3578a441881b5d0ed7950174d44617c87d44cd330cd030c781cc0c46",
+    "data_research/asr_v8/results/original599__ridge__10bps__orders.csv": "2e8cfc8e39f4e485782876471bc097077b93717bb8428ddba2e76b6d5b805e03",
+    "data_research/asr_v8/results/original599__ridge__5bps__orders.csv": "55aa6e9c7ee951bd8f959861c9768a33a3674ac196960c73462d66766e9263c9",
+    "data_research/asr_v8/results/predictions.parquet": "742d5d131d00cb22247e32dc262d76546756990ebec2371024eb5ddecb58f110",
+    "data_research/asr_v8/results/original599__asr__selection.csv": "c4aeb5344a638a696713b945bec545c5536d6718b890905b99df6b998e45c27c",
+    "data_research/asr_v8/results/expanded__asr__20bps__batches.csv": "9852efe70f06d2f94f89a6e15e083307f70a903075a59a31bf162ad0192771fd",
+    "data_research/asr_v8/results/expanded__ridge__20bps__equity.csv": "a4e4c2f444c86ef72a9119a2f8534f65086bbdfcf73133972eed9d39b120592d",
+    "data_research/asr_v8/results/expanded__ridge__selection.csv": "d6cb9aa3dc0b43870aca5ba99afc8dbf59bacf2884413b4576643ee70275e8e7",
+    "data_research/asr_v8/results/original599__asr__5bps__equity.csv": "3f42af18f5f180ad785397c1e6cd93a2311c01621a0e274a64cef621e54f3e45",
+    "models_research/asr_v5/asr_components72.joblib": "b26c1f3fbaaa48397eabdec691dc7b51702302b5abbd9f8615fe3df1cd9af075",
+    "models_research/asr_v5/asr_liquidity72.joblib": "f1b74022e54aee12c63f92d9af5adaa16b9e79c370035470a368d0550861d3d4",
+    "models_research/asr_v5/asr_residual72.joblib": "a01e171e3bfd6979938e95af13d6835b45d8e25f9bc9f22c1701c329dbc61cf2",
+    "models_research/asr_v5/manifest.json": "c84b7c29148a474809a30c4e61ad085c307c1d5a462e97984fcab834502e251e",
+    "models_research/asr_v5/qlib158_lgbm_adapted.joblib": "294852846f2ec1f881b1b0823dfac19694d9ddcab8a9a9842875457c6a991572",
+    "models_research/asr_v5/qlib158_ridge_adapted.joblib": "020c8b8db37a9c7f5f9d7ce291f59de5b98e025f089d6b07f83454a0ce8a36ca",
+    "models_research/iteration_v1/README.md": "2ee6b382c394293438d96994958806440772ababe0bcc93af06e97adf5ec3ebb",
+    "models_research/iteration_v1/lightgbm_h5.joblib": "035d207ff0fafe9183b0b6bb36b13fa7c181a9c3d5ccc9007edd08b8f7a1c6ff",
+    "models_research/iteration_v1/manifest.json": "079f0e758f69dfd6c192b750dff4c37d459c81baaf99384728d1e7a146783dea",
+    "models_research/iteration_v1/ridge_h1.joblib": "5e8c5ba96a154000a47d1c99adb6c7becaca25fcf085704461738856d51b82cf",
+    "models_research/iteration_v1/ridge_h3.joblib": "061c8af3612dc3b83fa03942ae323151284789b757baba9243962fb16a71172f",
+    "models_research/iteration_v1/ridge_h5.joblib": "ce4275db28f26aea8ed5d6ff6dab8280677b8cdcef5953c446b70865d83fc09d",
+    "models_research/time_extension_v4/README.md": "5c0c1b988ba7463a228405c5970039f8a9b0dbf13f92028cbd225f2d9bd0e9b3",
+    "models_research/time_extension_v4/lightgbm_full66_h5_2026-07-01.joblib": "4af59702aa8955b9992376d124024e1928de90242e4bbda22b61dd7aec05e9f0",
+    "models_research/time_extension_v4/linear_core14_h3_2026-07-01.joblib": "dad8f9566e4bbcad06ac19872e0cd97626a80712e13ffb00c385f02d03b127a1",
+    "models_research/time_extension_v4/linear_core14_h5_2026-07-01.joblib": "60f096629c48463a8da2f413d35935fbfdf2731dcf662d3eac9467a026c3f209",
+    "models_research/time_extension_v4/linear_full66_h3_2026-07-01.joblib": "46ae6fd3a447e6eb639eb7dd48838894f284523d662c63ee7a10680de5096e2c",
+    "models_research/time_extension_v4/linear_full66_h5_2026-07-01.joblib": "31a80763fe17020e57474bcbc4f16ea61530a6b77f14d462bf55c58620c9a31f",
+    "models_research/time_extension_v4/manifest.json": "79189295f808f624e13925dba2115792a054adb94d9b867d2e4b6929de2582ff",
+    "research/asr_identity.json": "56eff972f912217ca5ee4ae45813f92ce02603489d32f07475d90bf47eeaa903",
+    "research/asr_v10_exit_actions.json": "2d87f320c41818d76c21d64334221a11c41f71540694833f7b1d01402918e4f0",
+    "research/asr_v10_reviewed_evidence.json": "b338d7251033a2f1bc0e6039655bd3459c76f369d0d31af60966f6f177b56605",
+    "research/asr_v11_numeric_validation.json": "301f6b5b984496a02dc7ea1175c83f18d52f5a3bcaf27932aadd42c0b765dab5",
+    "research/asr_v11_validation.json": "24fb17a03780f9d1af091504e02946920ee935a6ec4e0a8c34826e512d21f610",
+    "research/asr_v5.json": "05cec73ea7b53cd590dac8aad23abb03621987f3c328e02fac8cf54d028995a6",
+    "research/asr_v6_data.json": "3cb23c9032f24bedac4e054dba0f23535e250a33a67ebdfb0d0f08fa8e3772f6",
+    "research/asr_v6_recovery.json": "d6c6a7504c1f2be073d990db43c987a072fcf02c8fe834799f5880746feb754b",
+    "research/asr_v6_verified_cash_event.json": "eb5955c8a2af5f0e871ec8e8d5c2a16a70129d77069808d358d12b14a09d9c9a",
+    "research/asr_v7_code_lineage.json": "fe6a1041a340c1b2402b283a0809890609108f658d35f9b0b2d3c7fd28f8c4cd",
+    "research/asr_v7_lifecycle_settlement.json": "d1e327de97ae71ecebef5c5f98ce3ccf225fc4b2eee78540f4a367b9d0eb734a",
+    "research/asr_v7_primary_rules.json": "a4a116b2f4d93b2a8c3d0851f89ea8001b86914e9ec0235261bf8e0894ba2618",
+    "research/asr_v7_verified_cash_events.json": "d7b5574f74e46314631994bb427ee8a1d193989673d7ecaf186ddc53631f5efc",
+    "research/asr_v8_expanded_universe.json": "a440565f55d50eb76a6ba664f948ce185c88a5b02e018ad1910fd7aa74148af9",
+    "research/asr_v8_source_complete_subset.json": "7ec3b3f243aca435340087e31e1dea2a2ef8838333a49b29a85fd18fe16cdd37",
+    "research/asr_v9_continuation.json": "dbd621269a637ff369db4e74c9755be2d411eeafd467c6a4e399a0098ec1aeda",
+    "research/asr_v9_settlement_bridge.json": "8c61906b7bb414e09eeb8dbce6ae1d69b5bc593905d912d135cba51739f9e7dd",
+    "research/expansion_v3.json": "f430314da777bc4ffbacdb32d77ae90b00392e0434a363379e52d8c43498fc11",
+    "research/github-pair-audit-2026-11-09.json": "e1584c7e70ae3a29d759dc463c4825479dea72a22a2219b41565f9ca41ab5dbc",
+    "research/github-quant-audit-2026-11-05.json": "b6b000b79f21d1e5070ceccbd75f975353b53a1550863017dd10a9abdafffe6f",
+    "research/github-trending-python-weekly-2026-11-05.json": "d052af3aefb00f81687442b5e3f5c3ae822fe95031cc0156e6971a3c2e5382c8",
+    "research/iteration_contract_v1.json": "a3a57de86ef52dab86300f955c061488f29bfe8eee18857eefcc07a3d698953a",
+    "research/literature-roadmap-2026-11-05.json": "e3be102b49a39858303a3b5796f06b7ceb1ad20913bceea3683c89d9d91cfd75",
+    "research/run_spec_v1.json": "fcfbce304fcdc8ab4db30c8ecb56754c1dcaac27883f4420bc6e665600a0e1c0",
+    "research/run_spec_v2_100pct.json": "79853b46796e784c15fbc9344a27c40caf5ed8cfe0fd1e82e190a4c67b8cdb9a",
+    "research/time_annual_checks_v4.json": "4df30a828ef3d0a3f8821d504072c724c8935b4b216adca7b86bd75d26b74058",
+    "research/time_extension_v4.json": "2fe06f18c3befc5c6718276d6f40494c297bd432cac7e72f27429562ff75b502",
+    "research/time_market_gate_v4.json": "fb6f3aba0ef6c7ee0c2d0ee8882f5d5967a1a9640519559ab796322778cf47e7",
+    "research/vendor/qlib_alpha158/upstream.json": "f1417b76364f3a08871cd161cd3d62aa83428ba7c1d55e375a30a7bf776efbf8",
+    "akshare_ingest.py": "cb3340bac2abf353109debb04aec60062e8faaff2364aabde77f6c3ffa43a014",
+    "akshare_source.py": "9815e579b426961fa2ee424d2f56ec2e70dfc7f4f2c2f81c59dcda6f53cfd043",
+    "asr_action_priority.py": "77ee98f05910e7fca731d0eba946346acd6cf0d0e8cb05b771b87e8ae3b4d3bf",
+    "asr_collect_evidence_v10.py": "e7bae1cdbf6226c49621e74c3798bfb1d2807b27e7e69615b79b3b04d0c60019",
+    "asr_data_audit_v8.py": "a44b53fabe2af9184ebe5bb96b652b7afc7a91147a79e94218f398a8e469df2b",
+    "asr_data_qualification.py": "8b1d837be6d3d80eef3d39a9258563e8def4d18f7bdd5270048d772f36513e3c",
+    "asr_evidence_v10.py": "1b62ed6b6d6fc3b81e0e596186a0b0ae78566dae739d65aa53e21261af6179b4",
+    "asr_factors.py": "402a1837ba64cc6688681a20ac765c5f76507bfe56520f88eedd3a9cb95d2b6d",
+    "asr_historical_universe.py": "4eecd7550460bf9189d0c2a6885132e8d5778ad09ca6b9acab1ff4d0c708867e",
+    "asr_lifecycle_ingest.py": "c2ad73db6a68b30fabc4e3c42addb60e93ac1ead1a213851763c1c0b3e0ce210",
+    "asr_primary_fetch.py": "ebbc8ea6a97e7ebf42cbac42f83266a810fdab78a3e90822eedb9941088608e7",
+    "asr_readiness_v8.py": "8b9390b96b50fd365088b413f07d5cb80231a4b64dc2d4c980ce46ec4e26d607",
+    "asr_reference_ingest.py": "add7f66d4dc3ed0af67dc4bff3bf8945cc17bd9bfe9fc3663b4cb845404459d4",
+    "asr_replay_v8.py": "244726714615687d546505cd77b1d375a442a21fdbe95cae5e46eda1116ed86e",
+    "asr_screen_v8.py": "3f4b3f759ff601ca5b7dbe5022f383f114930973031fe42ae5b8a88f910be652",
+    "asr_settlement_scenario.py": "a0ace3751f66c81f37e6b76e971a15abe82520d219e45f74d42ec102160349ec",
+    "asr_settlement_v7_scenarios.py": "2f130d34f9fac58934e1293dc5b0fc3c53443f9d64c710a9dea2d82f8bea65de",
+    "asr_settlement_v9.py": "f7d811ec483e77eb94e12bed1f0dc50ad7eec3c0090eb3309f049acbd8fbcd6e",
+    "asr_source_checkpoint_v9.py": "217903523d90e0fab70320f9e0fb746c2a723e27166ac0ea0b0aec8a2346523e",
+    "asr_st_recovery.py": "9ad6227013a2b14a2dc018893285694c5ef0df70c0455893392062bd4e571345",
+    "asr_subset_v8.py": "5d6d4b555d989eb2b92ad78fa094520d4af6b2c746e2052fbf6342278ff9dfe0",
+    "asr_universe_v8.py": "e94edfc1a6a3f48bd988bf6929c20cd99677dee77ceac0d8d5c05587106dd60c",
+    "asr_validation_v11.py": "54c605bf7f3f27a428d39ea0db023fee782c9205d92c7b1afd5fd9fc66e3ba24",
+    "audit_asr_data_settlement.py": "61c38e99ebd0a6832f0f4b2dfcc816e9558a43422752f6cba783cd2d96102bb7",
+    "audit_asr_evidence_v10.py": "0e9c47644fe78aeb2b49191b651ce5f68b4fe40c421592b7935e16b7469db28f",
+    "audit_asr_lifecycle_settlement.py": "3192702d34f3332433fdaea480e46d5466fdfb38b4c7ade72c6d319155cdc99c",
+    "audit_asr_settlement_v9.py": "d263d4dab103a976a72133429fae21c4af4444db98402023b10dc6f4b92b880d",
+    "audit_asr_v8.py": "972e98b34f19b1f91340fcbce2508de8f541e53c2878597cdadbaf4df4f4e746",
+    "audit_asr_validation_v11.py": "8846bf0b37b0bef5e5b259068f8553822f8d4889bd53b71d56335750349a9c50",
+    "audit_data.py": "cf406c01ea842421cb37448a512462791f0d3ce79c14fad8243b3ca7cd7c5cd4",
+    "audit_research_run.py": "0e6ca6c6895346ebf42cbb5b9df90360cb3bc42ba9110bd0e5c6aa3583512e98",
+    "audit_v3.py": "98407a1993c0c3e06fbcf37d840a749c61a3ade19a4e732d7a7c968a5c82bdf5",
+    "automation_contract_v31.py": "552e9eec11583aecf17951a2ab282e1eafbc231006090edaa93fbec90c8d138f",
+    "automation_runner.py": "0aaf5b767a13ec22e47e28fe3e4e6f36efe378138d5b09c8d7e26ab9107addce",
+    "calendar_v3.py": "2e43bcbaf8f9cefdc58372a30e1bced49401e7b7a189439ca69b061a467dcf22",
+    "cash_settlement.py": "2e0966cfd2a5bb6bda3205614d83a91836760562bf5f928b69be905fca23b13d",
+    "data_refresh_v31.py": "805d1e240a3cbfe7289eccb1cb99e5c142119caf82c6ec97e6baf41008110568",
+    "data_sources.py": "f0610c2689ad23ef4841180ffbe040ae67f170be373de8a75210d19a83278b6b",
+    "data_v3.py": "6ed643296e892b35290460813403b14431ad03f895e03e2ed695c9e8bca4e53a",
+    "download.py": "5abf808436de96605da5b1d8345e0ab88800e5fac6cc3ebab4cdc2ae6a553b90",
+    "enrich_asr_amount.py": "874e06cfaba9fff7b999c55479796a024ec79dc76426863f7a82e18fbc4bf820",
+    "execution_v3.py": "bc4d84c101946e9e68e3706522ecee98cca00b58fccf2d9fb070a277d77430db",
+    "expand_research_data.py": "b3d8f100cd44d502e561d84121064d9edd35993a87add6e112c84ea7ed795f63",
+    "extend_research_history.py": "174f897df95b38489af687ba3ad756418d0ebe8cf2a17999ba2a9cb1da5baa3c",
+    "feature_engine.py": "32c2811ba46763eacb3253b546cd8a185517009f5b8b63a104079d060ee0c44c",
+    "forward_snapshot_v3.py": "4b62f0430cdedfbcd2d4f073299a08995950bf0ba9741f500e52e8c00cbce3cd",
+    "github_quant_scout.py": "c0697ece766425831e869930c3a08dca1d60f5affb778fb4e53dc7f9cf12f866",
+    "incremental_update_v3.py": "bbeaf1e9477396409f3ef52001ca3a4793946801bcf1ebf7a9430628813e335d",
+    "intraday_analysis.py": "e34d7ea92d909b8f1a11c3c2e9d653b963458eb189313c84da7024aa867b56d5",
+    "iteration_controller.py": "1b053b44ba0620ed246e66a294968dcc7ec530d73d53f1b657fcc45b0fda2885",
+    "model_pipeline.py": "3525486abb705db7cf3f1d86f5ba088e919fc2142856a08f79ea04c3aed68d3e",
+    "model_pipeline_v3.py": "6b5d4b407d95ac8d606fc907c29b1b029d7bf094b5643b9179ae9e68a32d3848",
+    "morning_report_v3.py": "4cbba50ddb60857bd617347999435b9194861e6125dc83faf248b7c41f62e806",
+    "open5_plan_v3.py": "63ae70355931f975b6616bc84b40b54c468ab88526abb592d702a0f7f03aa80b",
+    "package_project.py": "609d67d945f06b2c83974facf51ed890046b1831443986bca6884c8a158e5402",
+    "reference_audit.py": "516a8861ebf3b71dbea230286146368cc9c808c3f6e23b4be82e916bfa7fe292",
+    "research_execution.py": "0f4b1993fc0e14709c3631934970ed531701441295df2fa4748704b3a8fbe8c3",
+    "run_asr_research.py": "1229956e29c3895de7a7833dd4ce88cbb281813f713084b970909109daa2e041",
+    "run_asr_validation_v11.py": "398b2fe363d5ea7a69b5a730be08436938129e366698fe7da64f058a31b814da",
+    "run_expanded_research.py": "1b80bfd193d9cbaaaca8519f710c9929ee9f489fb0d9d964a5d898cfb302b8e9",
+    "run_intraday_analysis.py": "172478caa8faf1e926e8f1b76acad16bf544168acf8d319bdc9763297ecc2a4a",
+    "run_research_iteration.py": "f2e84a227074988ee26015f99dee14a914174d502e6c12c42339c24786c4fd53",
+    "run_time_annual_checks.py": "ca2f4abe6ab438caa7f80b0a4952b8c07e93c8891dd74aad980bf5406ac6f1e8",
+    "run_time_market_gate.py": "1bcaa89c8c7279763ce83d2b1c08f90381b1cb02ad0a7b9cb53737ccea44517e",
+    "settlement_bridge_v9.py": "ef1d4ab7fff6811cb0509406e19980e4575d562514ca96971bd12a8308e5aed7",
+    "settlement_v7.py": "f6f5d19d0bb2570d4e56fa1bef2c5e78b4c61e54c9cb4a26b6875cab26834659",
+    "signals.py": "01ea0c81b8199bef57d9d3d5f856810f20e0be733306cbae80e69444e104e7e3",
+    "source_router_v3.py": "c8502bdec9d36e0e795ce17d8fc4996b7ad5054fe07227458186004cb42e8998",
+    "task_health.py": "b45fd32361a530dc6f7ff6a952f2b4bddd10bed7d981aeed23b72d20a269ae4e",
+    "task_run_summary.py": "c75ab52bd08776f017f1781357716387a4c0196cb922a4c0df1cad3d8308c8ce",
+    "test_akshare_source.py": "9d78dfe31bb834f4aa82ec143a1efd17c5c96f2991d4b9491873aa40e2a45f1b",
+    "test_asr_data_settlement.py": "69126de92e46238aa0bf40e0783c8e4d3554717ff32a08deada7960533076d15",
+    "test_asr_lifecycle_settlement.py": "b72e010f74f4e0405ed23388fcf7151cd2fef7fee90938a25becccbb06cf8f7d",
+    "test_asr_research.py": "0dbc282c606491c85303de0de243b410940b24672eb8b695354e588a26a6e361",
+    "test_asr_universe_v8.py": "011a8f1f19cc67f7060f3c937c6e5f02df87c75a22b10132a2c2e1cddc6cc03e",
+    "test_calendar_v3.py": "2a7a47d8f7b2614db1a741b35448b095c0dc1820b75258e7262961cacc980ef5",
+    "test_evidence_release_v10.py": "d3db62b8e7b1f4b2a13efad779d0c5eaa1a543fb09790d3f01a4465ff2684c98",
+    "test_evidence_v10.py": "05c82d0d98d30cdf75a4575da6894ba18fa7bdc70999876bb138e8ec868449ee",
+    "test_execution_v3.py": "19926d8ad163e457b27976b58f0aef3f6dfbee4e1560114407a87ae6878c6e07",
+    "test_expanded_research.py": "5d177fe6deb5fbb86f97bbdbedd5fe496531dfb9ebe3be915e14dbf8c12528de",
+    "test_reference_audit.py": "57d216554183bf994972c7cc62e1ae90bed86ea218dfd9028650f84de6cec17d",
+    "test_release_v31.py": "1d62f743d65b9a5b9c66abb9e391561a804a2dbe13a8d4be3840cd6c4de40834",
+    "test_research_causality.py": "1980067490a1393e0f8516086ed8c5b384b439578952551d69539516042060b2",
+    "test_research_iteration.py": "a313367f000022cb3a788e238b9e63bec98593d6797c6855ba64e0e72c3b3f7e",
+    "test_safety.py": "9f8976918bff9984c90c879af5b40041c0f2243bf324cb66620571560509ea6a",
+    "test_settlement_bridge_v9.py": "8f62be67fac2ddd206cb4621f438fd8dda19e98f810200f98ac6896ad28b601f",
+    "test_source_refresh_v31.py": "fd8ec1944d8c054d92f6b82a79d2c14c303e997d5fafded77a5669203668db16",
+    "test_validation_release_v11.py": "f47488cee6e0abb82daa74b060c4614b045eb79a2738ea992bfb9dcdd9a89121",
+    "test_validation_v11.py": "afdd69bd513a9e0696fad825eb53b891b9a3bb079b0ebb2d4da1ab1f071724e3",
+    "train.py": "e710d9fa82de44a35372e987788cf4b3b7765ff2b5ac4d33a7f74d93d23cbac4",
+    "update.py": "c07c4365dade50978220e3b6ae9aa0a57aff81d93499f8569bbff48482a078c3",
+    "update_v3.py": "3721bd5b32067d846e7352bd947b276a7815fe350b9598b359df1a83ea702928",
+    "verify_open5_v3.py": "c47daafac2d06b71b383237c7540bd2c7386de67b3e948e8fa6a39a739157aa1"
+  },
+  "missing_record_events": [
+    {
+      "symbol": "sz002018",
+      "ex_date": "2013-04-16"
+    },
+    {
+      "symbol": "sz002361",
+      "ex_date": "2013-04-16"
+    },
+    {
+      "symbol": "sz000852",
+      "ex_date": "2013-05-17"
+    },
+    {
+      "symbol": "sz002431",
+      "ex_date": "2013-05-22"
+    },
+    {
+      "symbol": "sh600270",
+      "ex_date": "2013-06-20"
+    },
+    {
+      "symbol": "sh600005",
+      "ex_date": "2013-06-21"
+    },
+    {
+      "symbol": "sz000758",
+      "ex_date": "2013-06-21"
+    },
+    {
+      "symbol": "sz002048",
+      "ex_date": "2013-06-21"
+    },
+    {
+      "symbol": "sz002529",
+      "ex_date": "2013-06-21"
+    },
+    {
+      "symbol": "sh600201",
+      "ex_date": "2013-07-03"
+    },
+    {
+      "symbol": "sz000666",
+      "ex_date": "2013-07-03"
+    },
+    {
+      "symbol": "sh600807",
+      "ex_date": "2013-08-12"
+    },
+    {
+      "symbol": "sz000584",
+      "ex_date": "2014-04-23"
+    },
+    {
+      "symbol": "sh600271",
+      "ex_date": "2014-05-08"
+    },
+    {
+      "symbol": "sz002051",
+      "ex_date": "2014-05-08"
+    },
+    {
+      "symbol": "sz002502",
+      "ex_date": "2014-05-09"
+    },
+    {
+      "symbol": "sz002521",
+      "ex_date": "2014-05-12"
+    },
+    {
+      "symbol": "sz002527",
+      "ex_date": "2014-05-12"
+    },
+    {
+      "symbol": "sh600982",
+      "ex_date": "2014-05-19"
+    },
+    {
+      "symbol": "sz002564",
+      "ex_date": "2014-05-23"
+    },
+    {
+      "symbol": "sz000587",
+      "ex_date": "2014-06-06"
+    },
+    {
+      "symbol": "sh600157",
+      "ex_date": "2014-06-10"
+    },
+    {
+      "symbol": "sz000692",
+      "ex_date": "2014-06-12"
+    },
+    {
+      "symbol": "sh600790",
+      "ex_date": "2014-06-16"
+    },
+    {
+      "symbol": "sh600366",
+      "ex_date": "2014-06-17"
+    },
+    {
+      "symbol": "sz000543",
+      "ex_date": "2014-07-04"
+    },
+    {
+      "symbol": "sh600755",
+      "ex_date": "2014-07-07"
+    },
+    {
+      "symbol": "sz002437",
+      "ex_date": "2014-07-09"
+    },
+    {
+      "symbol": "sh600582",
+      "ex_date": "2014-08-28"
+    },
+    {
+      "symbol": "sz000852",
+      "ex_date": "2014-09-17"
+    },
+    {
+      "symbol": "sz002634",
+      "ex_date": "2014-12-31"
+    },
+    {
+      "symbol": "sz002665",
+      "ex_date": "2015-05-04"
+    },
+    {
+      "symbol": "sz002059",
+      "ex_date": "2015-05-14"
+    },
+    {
+      "symbol": "sz000748",
+      "ex_date": "2015-05-15"
+    },
+    {
+      "symbol": "sz002214",
+      "ex_date": "2015-05-15"
+    },
+    {
+      "symbol": "sz002682",
+      "ex_date": "2015-07-03"
+    },
+    {
+      "symbol": "sh600138",
+      "ex_date": "2015-07-10"
+    },
+    {
+      "symbol": "sz002254",
+      "ex_date": "2015-07-21"
+    },
+    {
+      "symbol": "sz000889",
+      "ex_date": "2015-08-20"
+    },
+    {
+      "symbol": "sh600355",
+      "ex_date": "2015-09-25"
+    },
+    {
+      "symbol": "sh600687",
+      "ex_date": "2015-09-25"
+    },
+    {
+      "symbol": "sz002639",
+      "ex_date": "2015-12-15"
+    },
+    {
+      "symbol": "sz002719",
+      "ex_date": "2015-12-16"
+    },
+    {
+      "symbol": "sz000639",
+      "ex_date": "2016-05-13"
+    },
+    {
+      "symbol": "sh603703",
+      "ex_date": "2016-05-23"
+    },
+    {
+      "symbol": "sz002224",
+      "ex_date": "2016-05-23"
+    },
+    {
+      "symbol": "sh600798",
+      "ex_date": "2016-05-27"
+    },
+    {
+      "symbol": "sz000035",
+      "ex_date": "2016-05-27"
+    },
+    {
+      "symbol": "sh603017",
+      "ex_date": "2016-06-03"
+    },
+    {
+      "symbol": "sz002081",
+      "ex_date": "2016-06-03"
+    },
+    {
+      "symbol": "sh600153",
+      "ex_date": "2016-06-14"
+    },
+    {
+      "symbol": "sh601199",
+      "ex_date": "2016-06-15"
+    },
+    {
+      "symbol": "sz000090",
+      "ex_date": "2016-06-17"
+    },
+    {
+      "symbol": "sz002669",
+      "ex_date": "2016-06-21"
+    },
+    {
+      "symbol": "sh600620",
+      "ex_date": "2016-06-29"
+    },
+    {
+      "symbol": "sz000748",
+      "ex_date": "2016-06-29"
+    },
+    {
+      "symbol": "sh601599",
+      "ex_date": "2016-07-06"
+    },
+    {
+      "symbol": "sz000833",
+      "ex_date": "2016-08-12"
+    },
+    {
+      "symbol": "sz000612",
+      "ex_date": "2016-09-26"
+    },
+    {
+      "symbol": "sz002610",
+      "ex_date": "2016-09-28"
+    },
+    {
+      "symbol": "sh600868",
+      "ex_date": "2017-04-20"
+    },
+    {
+      "symbol": "sh603889",
+      "ex_date": "2017-04-20"
+    },
+    {
+      "symbol": "sz002613",
+      "ex_date": "2017-05-10"
+    },
+    {
+      "symbol": "sh600113",
+      "ex_date": "2017-05-17"
+    },
+    {
+      "symbol": "sz002169",
+      "ex_date": "2017-05-25"
+    },
+    {
+      "symbol": "sh600828",
+      "ex_date": "2017-05-26"
+    },
+    {
+      "symbol": "sz002740",
+      "ex_date": "2017-05-26"
+    },
+    {
+      "symbol": "sz000536",
+      "ex_date": "2017-05-31"
+    },
+    {
+      "symbol": "sz002707",
+      "ex_date": "2017-05-31"
+    },
+    {
+      "symbol": "sh600106",
+      "ex_date": "2017-06-02"
+    },
+    {
+      "symbol": "sz000031",
+      "ex_date": "2017-06-02"
+    },
+    {
+      "symbol": "sz002769",
+      "ex_date": "2017-06-09"
+    },
+    {
+      "symbol": "sh600158",
+      "ex_date": "2017-06-13"
+    },
+    {
+      "symbol": "sz002680",
+      "ex_date": "2017-06-13"
+    },
+    {
+      "symbol": "sh600125",
+      "ex_date": "2017-06-23"
+    },
+    {
+      "symbol": "sh601588",
+      "ex_date": "2017-06-29"
+    },
+    {
+      "symbol": "sh600094",
+      "ex_date": "2017-07-03"
+    },
+    {
+      "symbol": "sz002711",
+      "ex_date": "2017-07-17"
+    },
+    {
+      "symbol": "sh600086",
+      "ex_date": "2017-08-01"
+    },
+    {
+      "symbol": "sh600827",
+      "ex_date": "2017-08-03"
+    },
+    {
+      "symbol": "sh603861",
+      "ex_date": "2017-09-28"
+    },
+    {
+      "symbol": "sz002117",
+      "ex_date": "2018-04-20"
+    },
+    {
+      "symbol": "sz002334",
+      "ex_date": "2018-05-10"
+    },
+    {
+      "symbol": "sz002742",
+      "ex_date": "2018-05-11"
+    },
+    {
+      "symbol": "sh600798",
+      "ex_date": "2018-05-23"
+    },
+    {
+      "symbol": "sz002139",
+      "ex_date": "2018-05-24"
+    },
+    {
+      "symbol": "sz000980",
+      "ex_date": "2018-05-25"
+    },
+    {
+      "symbol": "sh603703",
+      "ex_date": "2018-06-05"
+    },
+    {
+      "symbol": "sz002398",
+      "ex_date": "2018-06-11"
+    },
+    {
+      "symbol": "sz002545",
+      "ex_date": "2018-06-12"
+    },
+    {
+      "symbol": "sz000151",
+      "ex_date": "2018-06-14"
+    },
+    {
+      "symbol": "sh603077",
+      "ex_date": "2018-06-15"
+    },
+    {
+      "symbol": "sz002647",
+      "ex_date": "2018-06-15"
+    },
+    {
+      "symbol": "sz002662",
+      "ex_date": "2018-06-15"
+    },
+    {
+      "symbol": "sh600797",
+      "ex_date": "2018-07-04"
+    },
+    {
+      "symbol": "sz002279",
+      "ex_date": "2018-07-04"
+    },
+    {
+      "symbol": "sz002766",
+      "ex_date": "2018-07-16"
+    },
+    {
+      "symbol": "sh600393",
+      "ex_date": "2018-07-18"
+    },
+    {
+      "symbol": "sh600339",
+      "ex_date": "2018-07-31"
+    },
+    {
+      "symbol": "sz000023",
+      "ex_date": "2018-08-16"
+    },
+    {
+      "symbol": "sh600651",
+      "ex_date": "2018-08-28"
+    },
+    {
+      "symbol": "sz002733",
+      "ex_date": "2018-09-13"
+    },
+    {
+      "symbol": "sz002485",
+      "ex_date": "2018-11-13"
+    },
+    {
+      "symbol": "sh603881",
+      "ex_date": "2019-04-29"
+    },
+    {
+      "symbol": "sz002278",
+      "ex_date": "2019-05-31"
+    },
+    {
+      "symbol": "sz002923",
+      "ex_date": "2019-06-12"
+    },
+    {
+      "symbol": "sh600326",
+      "ex_date": "2019-06-20"
+    },
+    {
+      "symbol": "sh603668",
+      "ex_date": "2019-06-26"
+    },
+    {
+      "symbol": "sh603506",
+      "ex_date": "2019-07-01"
+    },
+    {
+      "symbol": "sh603328",
+      "ex_date": "2019-07-19"
+    },
+    {
+      "symbol": "sz000681",
+      "ex_date": "2019-07-23"
+    },
+    {
+      "symbol": "sz000861",
+      "ex_date": "2019-07-23"
+    },
+    {
+      "symbol": "sh600639",
+      "ex_date": "2019-07-24"
+    },
+    {
+      "symbol": "sh603858",
+      "ex_date": "2019-08-19"
+    },
+    {
+      "symbol": "sz002910",
+      "ex_date": "2019-08-19"
+    },
+    {
+      "symbol": "sz002726",
+      "ex_date": "2019-10-11"
+    },
+    {
+      "symbol": "sz002165",
+      "ex_date": "2020-05-21"
+    },
+    {
+      "symbol": "sz000090",
+      "ex_date": "2020-05-29"
+    },
+    {
+      "symbol": "sh603709",
+      "ex_date": "2020-06-01"
+    },
+    {
+      "symbol": "sz002908",
+      "ex_date": "2020-06-09"
+    },
+    {
+      "symbol": "sh600268",
+      "ex_date": "2020-06-12"
+    },
+    {
+      "symbol": "sh603639",
+      "ex_date": "2020-06-15"
+    },
+    {
+      "symbol": "sh600776",
+      "ex_date": "2020-06-18"
+    },
+    {
+      "symbol": "sz002842",
+      "ex_date": "2020-06-19"
+    },
+    {
+      "symbol": "sz000016",
+      "ex_date": "2020-07-09"
+    },
+    {
+      "symbol": "sh600078",
+      "ex_date": "2020-07-10"
+    },
+    {
+      "symbol": "sz000666",
+      "ex_date": "2020-07-10"
+    },
+    {
+      "symbol": "sh601619",
+      "ex_date": "2020-08-04"
+    },
+    {
+      "symbol": "sz002085",
+      "ex_date": "2020-09-10"
+    },
+    {
+      "symbol": "sh600327",
+      "ex_date": "2020-09-24"
+    },
+    {
+      "symbol": "sh600724",
+      "ex_date": "2021-05-13"
+    },
+    {
+      "symbol": "sz002303",
+      "ex_date": "2021-05-31"
+    },
+    {
+      "symbol": "sh603016",
+      "ex_date": "2021-06-04"
+    },
+    {
+      "symbol": "sz002285",
+      "ex_date": "2021-06-17"
+    },
+    {
+      "symbol": "sz002440",
+      "ex_date": "2021-06-17"
+    },
+    {
+      "symbol": "sh600223",
+      "ex_date": "2021-06-24"
+    },
+    {
+      "symbol": "sz000859",
+      "ex_date": "2021-07-01"
+    },
+    {
+      "symbol": "sh600694",
+      "ex_date": "2021-07-02"
+    },
+    {
+      "symbol": "sh603937",
+      "ex_date": "2021-07-09"
+    },
+    {
+      "symbol": "sz002849",
+      "ex_date": "2021-07-16"
+    },
+    {
+      "symbol": "sz002298",
+      "ex_date": "2021-07-20"
+    },
+    {
+      "symbol": "sh600496",
+      "ex_date": "2021-08-20"
+    },
+    {
+      "symbol": "sz002658",
+      "ex_date": "2022-05-10"
+    },
+    {
+      "symbol": "sz002807",
+      "ex_date": "2022-05-13"
+    },
+    {
+      "symbol": "sz000789",
+      "ex_date": "2022-06-01"
+    },
+    {
+      "symbol": "sh603628",
+      "ex_date": "2022-06-23"
+    },
+    {
+      "symbol": "sz002035",
+      "ex_date": "2022-06-24"
+    },
+    {
+      "symbol": "sh600992",
+      "ex_date": "2022-06-27"
+    },
+    {
+      "symbol": "sz000888",
+      "ex_date": "2022-06-30"
+    },
+    {
+      "symbol": "sh601368",
+      "ex_date": "2022-07-05"
+    },
+    {
+      "symbol": "sz002063",
+      "ex_date": "2022-07-05"
+    },
+    {
+      "symbol": "sh603028",
+      "ex_date": "2022-07-08"
+    },
+    {
+      "symbol": "sz002719",
+      "ex_date": "2022-07-15"
+    },
+    {
+      "symbol": "sh600079",
+      "ex_date": "2022-07-25"
+    },
+    {
+      "symbol": "sz002727",
+      "ex_date": "2023-05-26"
+    },
+    {
+      "symbol": "sz002758",
+      "ex_date": "2023-05-26"
+    },
+    {
+      "symbol": "sz000928",
+      "ex_date": "2023-06-06"
+    },
+    {
+      "symbol": "sz000589",
+      "ex_date": "2023-06-08"
+    },
+    {
+      "symbol": "sh603733",
+      "ex_date": "2023-06-19"
+    },
+    {
+      "symbol": "sh600969",
+      "ex_date": "2023-06-29"
+    },
+    {
+      "symbol": "sz000581",
+      "ex_date": "2023-06-30"
+    },
+    {
+      "symbol": "sz000937",
+      "ex_date": "2023-06-30"
+    },
+    {
+      "symbol": "sh600461",
+      "ex_date": "2023-07-04"
+    },
+    {
+      "symbol": "sh603848",
+      "ex_date": "2023-07-06"
+    },
+    {
+      "symbol": "sh601326",
+      "ex_date": "2023-07-19"
+    },
+    {
+      "symbol": "sh603000",
+      "ex_date": "2023-07-19"
+    },
+    {
+      "symbol": "sz002408",
+      "ex_date": "2023-07-19"
+    },
+    {
+      "symbol": "sh600283",
+      "ex_date": "2023-07-28"
+    },
+    {
+      "symbol": "sh603988",
+      "ex_date": "2024-05-08"
+    },
+    {
+      "symbol": "sz002658",
+      "ex_date": "2024-05-22"
+    },
+    {
+      "symbol": "sz002127",
+      "ex_date": "2024-05-30"
+    },
+    {
+      "symbol": "sz000404",
+      "ex_date": "2024-06-26"
+    },
+    {
+      "symbol": "sh603416",
+      "ex_date": "2024-07-11"
+    },
+    {
+      "symbol": "sh601865",
+      "ex_date": "2024-07-19"
+    },
+    {
+      "symbol": "sh603108",
+      "ex_date": "2024-07-19"
+    },
+    {
+      "symbol": "sz002508",
+      "ex_date": "2024-09-05"
+    },
+    {
+      "symbol": "sh603883",
+      "ex_date": "2024-10-10"
+    },
+    {
+      "symbol": "sz000680",
+      "ex_date": "2025-01-08"
+    },
+    {
+      "symbol": "sz002911",
+      "ex_date": "2025-02-20"
+    },
+    {
+      "symbol": "sz002615",
+      "ex_date": "2025-03-11"
+    },
+    {
+      "symbol": "sz003020",
+      "ex_date": "2025-05-22"
+    },
+    {
+      "symbol": "sh603214",
+      "ex_date": "2025-05-23"
+    },
+    {
+      "symbol": "sh603929",
+      "ex_date": "2025-05-26"
+    },
+    {
+      "symbol": "sz002100",
+      "ex_date": "2025-06-05"
+    },
+    {
+      "symbol": "sh603055",
+      "ex_date": "2025-06-12"
+    },
+    {
+      "symbol": "sh603980",
+      "ex_date": "2025-06-17"
+    },
+    {
+      "symbol": "sh605055",
+      "ex_date": "2025-06-17"
+    },
+    {
+      "symbol": "sz000962",
+      "ex_date": "2025-06-24"
+    },
+    {
+      "symbol": "sh600201",
+      "ex_date": "2025-06-26"
+    },
+    {
+      "symbol": "sh601952",
+      "ex_date": "2025-06-27"
+    },
+    {
+      "symbol": "sz002098",
+      "ex_date": "2025-07-01"
+    },
+    {
+      "symbol": "sh603829",
+      "ex_date": "2025-07-04"
+    },
+    {
+      "symbol": "sh600874",
+      "ex_date": "2025-07-11"
+    },
+    {
+      "symbol": "sh600279",
+      "ex_date": "2025-07-23"
+    },
+    {
+      "symbol": "sz002107",
+      "ex_date": "2025-09-11"
+    },
+    {
+      "symbol": "sz000501",
+      "ex_date": "2025-10-22"
+    },
+    {
+      "symbol": "sh603357",
+      "ex_date": "2025-10-27"
+    },
+    {
+      "symbol": "sh603689",
+      "ex_date": "2025-10-29"
+    },
+    {
+      "symbol": "sh603727",
+      "ex_date": "2026-05-08"
+    },
+    {
+      "symbol": "sz002139",
+      "ex_date": "2026-05-14"
+    },
+    {
+      "symbol": "sz002688",
+      "ex_date": "2026-06-01"
+    },
+    {
+      "symbol": "sz000795",
+      "ex_date": "2026-06-03"
+    },
+    {
+      "symbol": "sz002724",
+      "ex_date": "2026-06-04"
+    },
+    {
+      "symbol": "sh603037",
+      "ex_date": "2026-06-12"
+    },
+    {
+      "symbol": "sh603915",
+      "ex_date": "2026-06-12"
+    },
+    {
+      "symbol": "sz002165",
+      "ex_date": "2026-06-17"
+    },
+    {
+      "symbol": "sz002015",
+      "ex_date": "2026-06-18"
+    },
+    {
+      "symbol": "sz001356",
+      "ex_date": "2026-06-22"
+    },
+    {
+      "symbol": "sh605162",
+      "ex_date": "2026-06-25"
+    },
+    {
+      "symbol": "sh603220",
+      "ex_date": "2026-07-20"
+    },
+    {
+      "symbol": "sz002859",
+      "ex_date": "2026-09-08"
+    },
+    {
+      "symbol": "sh600693",
+      "ex_date": "2026-09-29"
+    }
+  ],
+  "missing_record_event_count": 212,
+  "action_symbols": [
+    "sh600005",
+    "sh600078",
+    "sh600079",
+    "sh600086",
+    "sh600094",
+    "sh600106",
+    "sh600113",
+    "sh600125",
+    "sh600138",
+    "sh600153",
+    "sh600157",
+    "sh600158",
+    "sh600201",
+    "sh600223",
+    "sh600268",
+    "sh600270",
+    "sh600271",
+    "sh600279",
+    "sh600283",
+    "sh600326",
+    "sh600327",
+    "sh600339",
+    "sh600355",
+    "sh600366",
+    "sh600393",
+    "sh600461",
+    "sh600496",
+    "sh600582",
+    "sh600620",
+    "sh600639",
+    "sh600651",
+    "sh600687",
+    "sh600693",
+    "sh600694",
+    "sh600724",
+    "sh600755",
+    "sh600776",
+    "sh600790",
+    "sh600797",
+    "sh600798",
+    "sh600807",
+    "sh600827",
+    "sh600828",
+    "sh600868",
+    "sh600874",
+    "sh600969",
+    "sh600982",
+    "sh600992",
+    "sh601199",
+    "sh601326",
+    "sh601368",
+    "sh601588",
+    "sh601599",
+    "sh601619",
+    "sh601865",
+    "sh601952",
+    "sh603000",
+    "sh603016",
+    "sh603017",
+    "sh603028",
+    "sh603037",
+    "sh603055",
+    "sh603077",
+    "sh603108",
+    "sh603214",
+    "sh603220",
+    "sh603328",
+    "sh603357",
+    "sh603416",
+    "sh603506",
+    "sh603628",
+    "sh603639",
+    "sh603668",
+    "sh603689",
+    "sh603703",
+    "sh603709",
+    "sh603727",
+    "sh603733",
+    "sh603829",
+    "sh603848",
+    "sh603858",
+    "sh603861",
+    "sh603881",
+    "sh603883",
+    "sh603889",
+    "sh603915",
+    "sh603929",
+    "sh603937",
+    "sh603980",
+    "sh603988",
+    "sh605055",
+    "sh605162",
+    "sz000016",
+    "sz000023",
+    "sz000031",
+    "sz000035",
+    "sz000090",
+    "sz000151",
+    "sz000404",
+    "sz000501",
+    "sz000536",
+    "sz000543",
+    "sz000581",
+    "sz000584",
+    "sz000587",
+    "sz000589",
+    "sz000612",
+    "sz000639",
+    "sz000666",
+    "sz000680",
+    "sz000681",
+    "sz000692",
+    "sz000748",
+    "sz000758",
+    "sz000789",
+    "sz000795",
+    "sz000833",
+    "sz000852",
+    "sz000859",
+    "sz000861",
+    "sz000888",
+    "sz000889",
+    "sz000928",
+    "sz000937",
+    "sz000962",
+    "sz000980",
+    "sz001356",
+    "sz002015",
+    "sz002018",
+    "sz002035",
+    "sz002048",
+    "sz002051",
+    "sz002059",
+    "sz002063",
+    "sz002081",
+    "sz002085",
+    "sz002098",
+    "sz002100",
+    "sz002107",
+    "sz002117",
+    "sz002127",
+    "sz002139",
+    "sz002165",
+    "sz002169",
+    "sz002214",
+    "sz002224",
+    "sz002254",
+    "sz002278",
+    "sz002279",
+    "sz002285",
+    "sz002298",
+    "sz002303",
+    "sz002334",
+    "sz002361",
+    "sz002398",
+    "sz002408",
+    "sz002431",
+    "sz002437",
+    "sz002440",
+    "sz002485",
+    "sz002502",
+    "sz002508",
+    "sz002521",
+    "sz002527",
+    "sz002529",
+    "sz002545",
+    "sz002564",
+    "sz002610",
+    "sz002613",
+    "sz002615",
+    "sz002634",
+    "sz002639",
+    "sz002647",
+    "sz002658",
+    "sz002662",
+    "sz002665",
+    "sz002669",
+    "sz002680",
+    "sz002682",
+    "sz002688",
+    "sz002707",
+    "sz002711",
+    "sz002719",
+    "sz002724",
+    "sz002726",
+    "sz002727",
+    "sz002733",
+    "sz002740",
+    "sz002742",
+    "sz002758",
+    "sz002766",
+    "sz002769",
+    "sz002807",
+    "sz002842",
+    "sz002849",
+    "sz002859",
+    "sz002908",
+    "sz002910",
+    "sz002911",
+    "sz002923",
+    "sz003020"
+  ],
+  "overdue_symbols": [
+    "sh600270",
+    "sh600297",
+    "sh600321",
+    "sh600466",
+    "sz000861",
+    "sz000982"
+  ],
+  "collection": {
+    "serial_http": true,
+    "timeout_seconds": 20,
+    "attempts": 2,
+    "maximum_requests": 620,
+    "max_documents": 80,
+    "failures_retained": true,
+    "action_endpoint": "https://webapi.cninfo.com.cn/api/sysapi/p_sysapi1139",
+    "selection": "All missing record-date symbols, no PnL filter; all six overdue issuers, dates ascending within symbol and query",
+    "cache_reuse": "Only matching URL/query and verified SHA; immutable copies into v12",
+    "future_disclosures": "Keep post-cutoff observations separate; not signal-time information"
+  },
+  "candidate_matching": "symbol plus ex_date; unique prior-close record date only; conflicts unknown; never infer date from factors; provider candidates are not primary evidence",
+  "exposure_verification": "Recompute all 12 frozen v11 accounts over the entire catalog; diff event identities and missing dates, not just original 212 rows",
+  "share_exchange_scope": "Independent fixed integer physical-share scenario only, no conversion of HFQ quantities; exact multiples versus floor/ceil allocation bounds; no automatic cash option; block trading before verified listing; unknown settlement/tax stays blocked",
+  "qualified_win_rate": null,
+  "live_trading_approved": false
+}
