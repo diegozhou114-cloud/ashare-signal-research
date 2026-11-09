@@ -1,0 +1,286 @@
+{
+  "name": "asr",
+  "phase": "v13-action-identity-and-primary-terms",
+  "registered_on": "2026-11-09",
+  "base_commit": "cf40a24a7967b91d8918b7a7b0f10eb64b072476",
+  "evidence_cutoff": "2026-10-23",
+  "historical_results_already_observed": true,
+  "inputs_sha256": {
+    "reports_v3/asr_v12/summary.json": "410180c1906254c9bbdc62a861e52b182006bc1ec2ca7ae5cb9b6ba2e27f4444",
+    "reports_v3/asr_v12/evidence_audit.json": "0a939ebad117a459500d86c6e61e2fbfe6a4debcef35dbf6b3e2b1b88904e20c",
+    "reports_v3/asr_v12/event_priority.csv": "a9ce445445661daf27abede21b5e29358beab59fb46717b7f9c3661582831249",
+    "reports_v3/asr_v12/prior_missing_record_resolution.csv": "3424b5ee02bdf234b79f2b95c4f3da4a05e7cb3473c71b318d372318283d181b",
+    "data_research/asr_v12/supplemented_event_catalog.csv": "cb7bc73f07b29a44d27631ad8c1343e49080b8442369e1eab149dea08d97bc03",
+    "data_research/asr_v12/holding_event_exposures.csv": "669bd4d71f167505158f76ac174e03e26e78f6e49467e112421abb8ba6e62df9",
+    "data_research/asr_v12/remaining_action_discovery.json": "639950ed25ac13f157f2f0d185d7d6f07847088ae0b0a2f37c7a53c5ada1f5cc",
+    "data_research/asr_v12/action_documents.json": "0b48351d310b30dd71dd71fe48ca350016003b4300439258392129e585a52fab",
+    "research/asr_v12_reviewed_record_dates.json": "73a7139b09997818ca1ef38d246a786ca1af385f0dea1d4da8d3585b19baf2f0",
+    "reports_v3/asr_v11/summary.json": "cc28d0f0361b739f87e48df6fcd11074a9c8142ac511dcd5d2e416f80b266204",
+    "data_research/asr_v8/manifest.json": "3cb5aaa0d945474bd70477821e5c90be45bc760db05bf27e39ca7c2096ac4812"
+  },
+  "frozen_sha256": {
+    "asr_collect_evidence_v12.py": "882e00795432f46bfe0616f1a03f2a8cd59cbd541d444644c54d8fbb08b88ed9",
+    "asr_evidence_v12.py": "9dfc9a698492d5ae49234511a568ce7999c9df038674b13ec7c96d786495eeb3",
+    "share_exchange_v12.py": "f283d9ef0dd9689a8b151b7dcf56734ac6c2f17f741331d89ddf8fef589d98de",
+    "audit_asr_evidence_v12.py": "cecc104aa4a4c6bbdfc9e3413aa2875e3287540d21ec7381fa331f04aec1ab67",
+    "test_evidence_v12.py": "19e688158bc881f410fa13240f617a51fb14201ce71eeba3a1313112065d3d03",
+    "test_evidence_release_v12.py": "a42420a4b421f5d2fb21f27ec40a0e9939350631c7e4613f103b1285f854fa30",
+    "reports_v3/asr_v12/action_supplement.json": "fc7c704aab2b33c3e22261ad673dd2df520d6f5a6e86ca9afb9373a93cf930c2",
+    "reports_v3/asr_v12/share_exchange_fixtures.json": "963dfff024eb05ebab30423c40aa9fadc2ce9dd3a48dd594984c55ea7eb11ba0",
+    "reports_v3/asr_v12/test_results.json": "be36039d4f5c8f90eab3d65de89862b3cbea9e739c774b4a5d05692bcb382971",
+    "reports_v3/asr_v12/http_manifest.json": "1b7089033a55e3379907a25cd54e76ce44afd81deda589569c1f21345ab91682",
+    "reports_v3/asr_v12/neeq_discovery.json": "4e50b7edea54cad40ab306902a51cccfd8aaf57c7b5ba7c43a7ecc04a247093e",
+    "reports_v3/asr_v12/downloaded_exit_documents.json": "63a76e7e38e4dc2ee3c6c70d2d3f46347b580f4a490edaf50516e906f076fed9",
+    "research/asr_v12_reviewed_record_dates.json": "73a7139b09997818ca1ef38d246a786ca1af385f0dea1d4da8d3585b19baf2f0",
+    "research/asr_v12_reviewed_exits.json": "8631b8f5603b2a67a20f54023e895099004e1fe96f5a24b10ddba777afed3a07",
+    "reports_v3/asr_v12/exposure_identity_changes.csv": "2e9faf658f6160ab2abdba35d81712f2620f8be4787994a04c9663f1b5edf318",
+    "reports_v3/asr_v12/summary.json": "410180c1906254c9bbdc62a861e52b182006bc1ec2ca7ae5cb9b6ba2e27f4444",
+    "reports_v3/asr_v12/event_priority.csv": "a9ce445445661daf27abede21b5e29358beab59fb46717b7f9c3661582831249",
+    "reports_v3/asr_v12/evidence_audit.json": "0a939ebad117a459500d86c6e61e2fbfe6a4debcef35dbf6b3e2b1b88904e20c",
+    "reports_v3/asr_v12/prior_missing_record_resolution.csv": "3424b5ee02bdf234b79f2b95c4f3da4a05e7cb3473c71b318d372318283d181b"
+  },
+  "missing_events": [
+    {
+      "symbol": "sh600157",
+      "original_factor_event_date": "2014-06-10"
+    },
+    {
+      "symbol": "sh600755",
+      "original_factor_event_date": "2014-07-07"
+    },
+    {
+      "symbol": "sz002437",
+      "original_factor_event_date": "2014-07-09"
+    },
+    {
+      "symbol": "sh600582",
+      "original_factor_event_date": "2014-08-28"
+    },
+    {
+      "symbol": "sz000852",
+      "original_factor_event_date": "2014-09-17"
+    },
+    {
+      "symbol": "sz002634",
+      "original_factor_event_date": "2014-12-31"
+    },
+    {
+      "symbol": "sz002665",
+      "original_factor_event_date": "2015-05-04"
+    },
+    {
+      "symbol": "sz002682",
+      "original_factor_event_date": "2015-07-03"
+    },
+    {
+      "symbol": "sz002254",
+      "original_factor_event_date": "2015-07-21"
+    },
+    {
+      "symbol": "sh600355",
+      "original_factor_event_date": "2015-09-25"
+    },
+    {
+      "symbol": "sh600687",
+      "original_factor_event_date": "2015-09-25"
+    },
+    {
+      "symbol": "sz002639",
+      "original_factor_event_date": "2015-12-15"
+    },
+    {
+      "symbol": "sz002719",
+      "original_factor_event_date": "2015-12-16"
+    },
+    {
+      "symbol": "sh600153",
+      "original_factor_event_date": "2016-06-14"
+    },
+    {
+      "symbol": "sh601599",
+      "original_factor_event_date": "2016-07-06"
+    },
+    {
+      "symbol": "sz002711",
+      "original_factor_event_date": "2017-07-17"
+    },
+    {
+      "symbol": "sh603861",
+      "original_factor_event_date": "2017-09-28"
+    },
+    {
+      "symbol": "sz002647",
+      "original_factor_event_date": "2018-06-15"
+    },
+    {
+      "symbol": "sz002485",
+      "original_factor_event_date": "2018-11-13"
+    }
+  ],
+  "primary_term_events": [
+    {
+      "symbol": "sz002018",
+      "ex_date": "2013-04-16",
+      "announcement_id": "62339404"
+    },
+    {
+      "symbol": "sz002361",
+      "ex_date": "2013-04-16",
+      "announcement_id": "62334659"
+    },
+    {
+      "symbol": "sz000852",
+      "ex_date": "2013-05-17",
+      "announcement_id": "62472020"
+    },
+    {
+      "symbol": "sz002431",
+      "ex_date": "2013-05-22",
+      "announcement_id": "62490553"
+    },
+    {
+      "symbol": "sh600270",
+      "ex_date": "2013-06-20",
+      "announcement_id": "62578812"
+    },
+    {
+      "symbol": "sh600005",
+      "ex_date": "2013-06-21",
+      "announcement_id": "62579507"
+    },
+    {
+      "symbol": "sz000758",
+      "ex_date": "2013-06-21",
+      "announcement_id": "62578049"
+    },
+    {
+      "symbol": "sz002048",
+      "ex_date": "2013-06-21",
+      "announcement_id": "62583665"
+    },
+    {
+      "symbol": "sz002529",
+      "ex_date": "2013-06-21",
+      "announcement_id": "62583382"
+    },
+    {
+      "symbol": "sh600201",
+      "ex_date": "2013-07-03",
+      "announcement_id": "62613344"
+    },
+    {
+      "symbol": "sz000666",
+      "ex_date": "2013-07-03",
+      "announcement_id": "62616249"
+    },
+    {
+      "symbol": "sz000584",
+      "ex_date": "2014-04-23",
+      "announcement_id": "63840707"
+    },
+    {
+      "symbol": "sz002502",
+      "ex_date": "2014-05-09",
+      "announcement_id": "63949388"
+    },
+    {
+      "symbol": "sz000587",
+      "ex_date": "2014-06-06",
+      "announcement_id": "64078327"
+    },
+    {
+      "symbol": "sz000748",
+      "ex_date": "2015-05-15",
+      "announcement_id": "1200978492"
+    },
+    {
+      "symbol": "sz000748",
+      "ex_date": "2016-06-29",
+      "announcement_id": "1202380869"
+    },
+    {
+      "symbol": "sz002610",
+      "ex_date": "2016-09-28",
+      "announcement_id": "1202717162"
+    },
+    {
+      "symbol": "sz002740",
+      "ex_date": "2017-05-26",
+      "announcement_id": "1203543674"
+    },
+    {
+      "symbol": "sz002680",
+      "ex_date": "2017-06-13",
+      "announcement_id": "1203595332"
+    },
+    {
+      "symbol": "sh600086",
+      "ex_date": "2017-08-01",
+      "announcement_id": "1203733136"
+    },
+    {
+      "symbol": "sh600393",
+      "ex_date": "2018-07-18",
+      "announcement_id": "1205139849"
+    },
+    {
+      "symbol": "sz000023",
+      "ex_date": "2018-08-16",
+      "announcement_id": "1205272831"
+    },
+    {
+      "symbol": "sz000861",
+      "ex_date": "2019-07-23",
+      "announcement_id": "1206452473"
+    },
+    {
+      "symbol": "sz000016",
+      "ex_date": "2020-07-09",
+      "announcement_id": "1207978119"
+    },
+    {
+      "symbol": "sz000666",
+      "ex_date": "2020-07-10",
+      "announcement_id": "1208001451"
+    }
+  ],
+  "collection": {
+    "serial_http": true,
+    "timeout_seconds": 20,
+    "attempts": 2,
+    "maximum_requests": 260,
+    "max_documents": 80,
+    "selection": "All19 original missing event identities and all25 v12 date-reviewed announcements; no PnL filter",
+    "discovery_lookback_calendar_days": 370,
+    "failed_and_nonpdf_responses_retained": true
+  },
+  "matching": {
+    "keep_factor_observed_date": true,
+    "never_assume_factor_date_is_ex_date": true,
+    "requires_primary_issuer_record_and_ex_dates": true,
+    "requires_suspension_gap_check": true,
+    "ambiguous_matches_remain_unresolved": true,
+    "no_date_inference_from_factor_alone": true,
+    "recompute_all12_frozen_v11_entitlement_intervals": true
+  },
+  "terms_scope": [
+    "gross_cash",
+    "stock_bonus",
+    "capital_reserve_transfer",
+    "record_date",
+    "ex_date",
+    "cash_pay_date",
+    "new_share_listing_date",
+    "tax_statement",
+    "fractional_allocation_policy",
+    "reference_ex_price"
+  ],
+  "qualification": "Primary terms not equal full event coverage, historical PIT, custody receipt, account tax or executable fill",
+  "no_model_training": true,
+  "no_parameter_search": true,
+  "no_old_market_results_changed": true,
+  "optional_accounting": "Only source-backed fixed integer-share local fixtures; unsupported tax/action clocks rejected; not ASR win rate",
+  "promotion_allowed": false,
+  "qualified_win_rate": null,
+  "live_trading_approved": false
+}
