@@ -1,0 +1,98 @@
+{
+  "name": "asr",
+  "phase": "v11-risk-overlay-causality-fixed-rule-diagnostics",
+  "registered_on": "2026-11-09",
+  "base_commit": "30d83cb8d70dca847bd8f345ad3b4f53a23e8e51",
+  "historical_results_already_observed": true,
+  "new_final_holdout": false,
+  "no_parameter_search": true,
+  "promotion_allowed": false,
+  "cutoff": "2026-10-23",
+  "inputs_sha256": {
+    "research/asr_v8_expanded_universe.json": "a440565f55d50eb76a6ba664f948ce185c88a5b02e018ad1910fd7aa74148af9",
+    "research/asr_v10_reviewed_evidence.json": "b338d7251033a2f1bc0e6039655bd3459c76f369d0d31af60966f6f177b56605",
+    "reports_v3/asr_v8/summary.json": "864a219c37a82876b5aa1d492dc6f83b3439351a5b522ade98f10ffec829fe00",
+    "reports_v3/asr_v10/summary.json": "ae3b74936c791d8c659f66318478cae2ee2d9d4f2d8425fa2fb51cf0174b70be",
+    "reports_v3/asr_v10/evidence_audit.json": "b42b910deb75bd03b58c288b6f9ca05473b0d329fd39d3af0fbcf98145528703",
+    "reports_v3/asr_v10/reviewed_event_priority.csv": "72806bc67e7139b1245681a6caa4e3a346bbae2f3b6f1ae4f3ac399a58adf1f9",
+    "data_research/asr_v8/manifest.json": "3cb5aaa0d945474bd70477821e5c90be45bc760db05bf27e39ca7c2096ac4812",
+    "data_research/asr_v8/feature_manifest.json": "f1a84f35e7cdda0291ba2296b82300c13c2aab2a7a4df095e5ed93329a463c4b",
+    "data_research/asr_v8/results/predictions.parquet": "742d5d131d00cb22247e32dc262d76546756990ebec2371024eb5ddecb58f110"
+  },
+  "risk_overlay": {
+    "rule": "For each primary-reviewed delisting-period notice, reject this security code on any date strictly after its publication date; apply at close selection and next-open buy, never block an exit or invent a recovery. All other unknowns remain unresolved.",
+    "source": "research/asr_v10_reviewed_evidence.json",
+    "same_day_publication_time_known": false,
+    "complete_historical_exit_risk_coverage": false,
+    "not_a_retrospective_symbol_blacklist": true
+  },
+  "strategies": {
+    "asr": "Original 66 factors and 28 frozen half-year LightGBM models; no refit",
+    "ridge": "Original 66 factors and 28 frozen half-year Ridge models; no refit",
+    "tsp_reversal_adapted": {
+      "entry": "ASR causal66 RSI14<0.30; ret_1>0.01; ma_5>0",
+      "score": "ret_1; equal ties broken by symbol",
+      "note": "Entry concept from fixed TSP seed. ASR RSI uses trailing mean positive/negative percentage returns; ranking simplified to daily return. Not original TSP scoring or performance."
+    },
+    "tsp_volume_adapted": {
+      "entry": "ASR ma_20>0 and previous observed ma_20<=0; raw shares volume divided by previous5 observed mean volume >=2; close>open",
+      "score": "previous5 volume ratio; equal ties broken by symbol",
+      "note": "Entry concept and previous-volume baseline from fixed TSP seed. Ranking simplified to volume ratio. No seed stop or 15-day exit."
+    }
+  },
+  "execution": {
+    "initial_cash": 200000,
+    "gross_exposure": 1.0,
+    "top_k": 20,
+    "max_position_weight": 0.05,
+    "horizon": 5,
+    "slippage_bps": [
+      5,
+      10,
+      20
+    ],
+    "commission_rate": 0.0003,
+    "min_commission": 5,
+    "transfer_rate": 1e-05,
+    "max_participation": 0.01,
+    "mode": "diagnostic",
+    "settlement": "Frozen v3 synthetic HFQ ledger only. Genuine full physical-share replay remains blocked."
+  },
+  "clock": "All 3350 benchmark sessions 2013-01-04..2026-10-23; signals every5 sessions anchored at first; next-open orders. Sparse rule dates never reanchor schedule or fill unused slots.",
+  "causality_audit": {
+    "cutoffs": [
+      "2016-06-30",
+      "2020-06-30",
+      "2024-06-28"
+    ],
+    "scope": "All completed 3413 quality-retained instruments. At each cutoff compare all scheduled decision inputs up to cutoff under full baseline, truncated future and perturbed future; recompute frozen model scores and Top20 from the actual decision path.",
+    "label_columns_excluded_from_decisions": true,
+    "future_status_and_future_risk_publications_also_exercised": true,
+    "factor_raw_version_policy": "Normalized source input frozen; not a complete upstream-vintage/PIT proof."
+  },
+  "evaluation": {
+    "expected_accounts": 12,
+    "report": [
+      "closed_net_win_rate",
+      "net_expectancy",
+      "payoff",
+      "annual_return",
+      "drawdown",
+      "cash_exposure",
+      "overdue_positions",
+      "zero_recovery_stress",
+      "calendar_block_win_difference"
+    ],
+    "reference": "asr with identical prospective risk-overlay rule",
+    "no_winner_promotion_from_observed_history": true,
+    "stop": "One fixed run; no post-result threshold, ranker, universe, or cost selection"
+  },
+  "sources": {
+    "tsp_repository": "shy3130/tick-stock-panel",
+    "tsp_commit": "b8303417f18124aa541e39949affee41968ad468",
+    "github_audit": "research/github-pair-audit-2026-11-09.json"
+  },
+  "outputs": "Independent data_research/asr_v11 and reports_v3/asr_v11. Preserve old12 accounts, 56 weights, frozen production bundle and old evidence.",
+  "qualified_win_rate": null,
+  "live_trading_approved": false
+}
