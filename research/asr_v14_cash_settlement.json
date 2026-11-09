@@ -1,0 +1,356 @@
+{
+  "name": "asr",
+  "phase": "v14-modern-cash-fixed-exposure-and-net-fifo",
+  "registered_on": "2026-11-09",
+  "base_commit": "69943764c962211c3b9d57c5815b86f90a34285b",
+  "evidence_cutoff": "2026-10-23",
+  "historical_results_already_observed": true,
+  "inputs_sha256": {
+    "reports_v3/asr_v13/summary.json": "90df261506680bf3f2fe4ce148195429b513b1368c118b669c9a97198693fa14",
+    "reports_v3/asr_v13/evidence_audit.json": "1c0bf27b77653a295017e26bd0d144156d169189161e333601c663195593be54",
+    "reports_v3/asr_v13/action_identity.json": "b2effef053403f2080cf33d6dd2f18f4e617d6dd48b5ccfb90176de8f368f32c",
+    "reports_v3/asr_v13/term_scope_gates.csv": "2de88d429b28bdabef830dfbfbd36fcd6667106eab34a96e13a847b7f24603b0",
+    "research/asr_v13_reviewed_actions.json": "3c7b9705d6f19389703fd66cc4cb1b2661a2d9634467e0ca14e3356e1160a10b",
+    "data_research/asr_v13/canonical_event_catalog.csv": "f2933b67f83a587937c699492f97937368bd9ec706cfc71b1665d1301c9f9557",
+    "data_research/asr_v13/holding_event_exposures.csv": "59fda1acaeaac7eeba149963e2b74ad0d41b908d0704c7848f965bac3f68e0e2",
+    "reports_v3/asr_v11/summary.json": "cc28d0f0361b739f87e48df6fcd11074a9c8142ac511dcd5d2e416f80b266204",
+    "data_research/asr_v8/manifest.json": "3cb5aaa0d945474bd70477821e5c90be45bc760db05bf27e39ca7c2096ac4812",
+    "research/asr_v7_primary_rules.json": "a4a116b2f4d93b2a8c3d0851f89ea8001b86914e9ec0235261bf8e0894ba2618",
+    "research/asr_v7_code_lineage.json": "fe6a1041a340c1b2402b283a0809890609108f658d35f9b0b2d3c7fd28f8c4cd",
+    "data_research/time_extension_v4/manifest.json": "6b40bb8a81c18de5686307efd347adffed2c9f0e36179e471070c0bb8ad75b76",
+    "data_research/time_extension_v4/bars/sh000300.csv": "384a2f46495e7feaa60108621ae79b836f62f801f7286f6bc0b880120a64975e",
+    "research/asr_v8_expanded_universe.json": "a440565f55d50eb76a6ba664f948ce185c88a5b02e018ad1910fd7aa74148af9"
+  },
+  "frozen_sha256": {
+    "asr_collect_actions_v13.py": "a0f23c1a0b974caccdce70d4a66fb39b121df8f6158edb748ea1f5ae3ca414bb",
+    "asr_actions_v13.py": "30ae255a223635eae6b3f8ed475d4d91063a24b6ad89441162473024a78b9b30",
+    "audit_asr_actions_v13.py": "43c1175122edefa6951410e23d75cc42c42a95515ba2ae5705f04c89fcfc5410",
+    "test_actions_v13.py": "da08713d4cbf9e83168eabb624bdd3f4d38234f0ef1d96004f40a67314dfd8f7",
+    "test_actions_release_v13.py": "823eca9a27417ec14a625581cbd8a6ce4ecd9df976d9ffc09016b8a4c45274b6",
+    "research/asr_v13_action_identity.json": "79c35edd522886eaa24ca3d3572eb62ba6dd6c2293493958c7e36ae097ff0e69",
+    "research/asr_v13_reviewed_actions.json": "3c7b9705d6f19389703fd66cc4cb1b2661a2d9634467e0ca14e3356e1160a10b",
+    "reports_v3/asr_v13/action_identity.json": "b2effef053403f2080cf33d6dd2f18f4e617d6dd48b5ccfb90176de8f368f32c",
+    "reports_v3/asr_v13/test_results.json": "26ffce4ddf4d7bfdb65021acb60587e7cc536806ec67dea9c566de147dccc11e",
+    "reports_v3/asr_v13/http_manifest.json": "2ab3006401b939ff8ee8197991bc1f28e0c27e88d537a1aa32655e70b7973172",
+    "reports_v3/asr_v13/discovery.json": "93296505052e7eb23f282828609176fc73a3cb839bd5e467135056f6d0810645",
+    "reports_v3/asr_v13/rights_discovery.json": "8af396b51cf1eb054b7befccbadb452eaa1f9adfb0e533fb3fd5752ae64f212c",
+    "reports_v3/asr_v13/documents.json": "776f8aaeceb210e880ce6e5bbfb3149de56226125fea7d2210a910f18c749d91",
+    "reports_v3/asr_v13/evidence_audit.json": "1c0bf27b77653a295017e26bd0d144156d169189161e333601c663195593be54",
+    "data_research/asr_v13/canonical_event_catalog.csv": "f2933b67f83a587937c699492f97937368bd9ec706cfc71b1665d1301c9f9557",
+    "data_research/asr_v13/holding_event_exposures.csv": "59fda1acaeaac7eeba149963e2b74ad0d41b908d0704c7848f965bac3f68e0e2",
+    "reports_v3/asr_v13/event_priority.csv": "686dbdab3fb4e6297f74e0b20f0fc184ecdcf1df881d76616988ac281826a41c",
+    "reports_v3/asr_v13/identity_resolution.csv": "1e13aab37a8fe75d91eb3e92db2fac10532ac2c07c5e4ab111072fe0b33e5e66",
+    "reports_v3/asr_v13/suspension_factor_checks.csv": "3f9034fc0040042227d5e924a2fbb20e2eee0c6905ebbcd1fd666211e18377e1",
+    "reports_v3/asr_v13/exposure_changes.csv": "13e7cc971eba91e0653c69198536e45d031b747c224abb124b6d0aacbc0634c7",
+    "reports_v3/asr_v13/term_scope_gates.csv": "2de88d429b28bdabef830dfbfbd36fcd6667106eab34a96e13a847b7f24603b0",
+    "reports_v3/asr_v13/raw_identity_inputs.json": "6c276592f6cb5a9607969b3c3651899da5490f5bd9e3917ad9b5e9a15fae2ac9",
+    "settlement_v7.py": "f6f5d19d0bb2570d4e56fa1bef2c5e78b4c61e54c9cb4a26b6875cab26834659",
+    "cash_settlement.py": "2e0966cfd2a5bb6bda3205614d83a91836760562bf5f928b69be905fca23b13d",
+    "settlement_bridge_v9.py": "ef1d4ab7fff6811cb0509406e19980e4575d562514ca96971bd12a8308e5aed7",
+    "asr_settlement_v7_scenarios.py": "2f130d34f9fac58934e1293dc5b0fc3c53443f9d64c710a9dea2d82f8bea65de",
+    "asr_settlement_v9.py": "f7d811ec483e77eb94e12bed1f0dc50ad7eec3c0090eb3309f049acbd8fbcd6e",
+    "asr_replay_v8.py": "244726714615687d546505cd77b1d375a442a21fdbe95cae5e46eda1116ed86e",
+    "models_v3/bundle.joblib": "a4da94dfb2471fee6c15a5373a7dc9edac56a9d67b4482b0b2c1567d868a9d37"
+  },
+  "targets": [
+    {
+      "account": "asr__10bps",
+      "symbol": "sh600086",
+      "batch_id": 4055,
+      "entry_date": "2017-07-25",
+      "exit_date": "2017-08-01",
+      "record_date": "2017-07-31",
+      "ex_date": "2017-08-01"
+    },
+    {
+      "account": "asr__10bps",
+      "symbol": "sh600393",
+      "batch_id": 4942,
+      "entry_date": "2018-07-11",
+      "exit_date": "2018-07-18",
+      "record_date": "2018-07-17",
+      "ex_date": "2018-07-18"
+    },
+    {
+      "account": "asr__10bps",
+      "symbol": "sz000748",
+      "batch_id": 3055,
+      "entry_date": "2016-06-23",
+      "exit_date": "2016-06-30",
+      "record_date": "2016-06-28",
+      "ex_date": "2016-06-29"
+    },
+    {
+      "account": "asr__20bps",
+      "symbol": "sh600086",
+      "batch_id": 4056,
+      "entry_date": "2017-07-25",
+      "exit_date": "2017-08-01",
+      "record_date": "2017-07-31",
+      "ex_date": "2017-08-01"
+    },
+    {
+      "account": "asr__20bps",
+      "symbol": "sh600393",
+      "batch_id": 4948,
+      "entry_date": "2018-07-11",
+      "exit_date": "2018-07-18",
+      "record_date": "2018-07-17",
+      "ex_date": "2018-07-18"
+    },
+    {
+      "account": "asr__20bps",
+      "symbol": "sz000748",
+      "batch_id": 3058,
+      "entry_date": "2016-06-23",
+      "exit_date": "2016-06-30",
+      "record_date": "2016-06-28",
+      "ex_date": "2016-06-29"
+    },
+    {
+      "account": "asr__5bps",
+      "symbol": "sh600086",
+      "batch_id": 4058,
+      "entry_date": "2017-07-25",
+      "exit_date": "2017-08-01",
+      "record_date": "2017-07-31",
+      "ex_date": "2017-08-01"
+    },
+    {
+      "account": "asr__5bps",
+      "symbol": "sh600393",
+      "batch_id": 4948,
+      "entry_date": "2018-07-11",
+      "exit_date": "2018-07-18",
+      "record_date": "2018-07-17",
+      "ex_date": "2018-07-18"
+    },
+    {
+      "account": "asr__5bps",
+      "symbol": "sz000748",
+      "batch_id": 3056,
+      "entry_date": "2016-06-23",
+      "exit_date": "2016-06-30",
+      "record_date": "2016-06-28",
+      "ex_date": "2016-06-29"
+    },
+    {
+      "account": "ridge__10bps",
+      "symbol": "sh600393",
+      "batch_id": 4853,
+      "entry_date": "2018-07-11",
+      "exit_date": "2018-07-18",
+      "record_date": "2018-07-17",
+      "ex_date": "2018-07-18"
+    },
+    {
+      "account": "ridge__20bps",
+      "symbol": "sh600393",
+      "batch_id": 4854,
+      "entry_date": "2018-07-11",
+      "exit_date": "2018-07-18",
+      "record_date": "2018-07-17",
+      "ex_date": "2018-07-18"
+    },
+    {
+      "account": "ridge__5bps",
+      "symbol": "sh600393",
+      "batch_id": 4844,
+      "entry_date": "2018-07-11",
+      "exit_date": "2018-07-18",
+      "record_date": "2018-07-17",
+      "ex_date": "2018-07-18"
+    },
+    {
+      "account": "tsp_reversal_adapted__10bps",
+      "symbol": "sz000861",
+      "batch_id": 2182,
+      "entry_date": "2019-07-22",
+      "exit_date": "2019-07-29",
+      "record_date": "2019-07-22",
+      "ex_date": "2019-07-23"
+    },
+    {
+      "account": "tsp_reversal_adapted__10bps",
+      "symbol": "sz002680",
+      "batch_id": 1220,
+      "entry_date": "2017-06-06",
+      "exit_date": "2017-06-13",
+      "record_date": "2017-06-12",
+      "ex_date": "2017-06-13"
+    },
+    {
+      "account": "tsp_reversal_adapted__20bps",
+      "symbol": "sz000861",
+      "batch_id": 2174,
+      "entry_date": "2019-07-22",
+      "exit_date": "2019-07-29",
+      "record_date": "2019-07-22",
+      "ex_date": "2019-07-23"
+    },
+    {
+      "account": "tsp_reversal_adapted__20bps",
+      "symbol": "sz002680",
+      "batch_id": 1219,
+      "entry_date": "2017-06-06",
+      "exit_date": "2017-06-13",
+      "record_date": "2017-06-12",
+      "ex_date": "2017-06-13"
+    },
+    {
+      "account": "tsp_reversal_adapted__5bps",
+      "symbol": "sz000861",
+      "batch_id": 2190,
+      "entry_date": "2019-07-22",
+      "exit_date": "2019-07-29",
+      "record_date": "2019-07-22",
+      "ex_date": "2019-07-23"
+    },
+    {
+      "account": "tsp_reversal_adapted__5bps",
+      "symbol": "sz002680",
+      "batch_id": 1221,
+      "entry_date": "2017-06-06",
+      "exit_date": "2017-06-13",
+      "record_date": "2017-06-12",
+      "ex_date": "2017-06-13"
+    },
+    {
+      "account": "tsp_volume_adapted__10bps",
+      "symbol": "sz000016",
+      "batch_id": 4489,
+      "entry_date": "2020-07-03",
+      "exit_date": "2020-07-10",
+      "record_date": "2020-07-08",
+      "ex_date": "2020-07-09"
+    },
+    {
+      "account": "tsp_volume_adapted__10bps",
+      "symbol": "sz000023",
+      "batch_id": 3269,
+      "entry_date": "2018-08-15",
+      "exit_date": "2018-08-22",
+      "record_date": "2018-08-15",
+      "ex_date": "2018-08-16"
+    },
+    {
+      "account": "tsp_volume_adapted__10bps",
+      "symbol": "sz000666",
+      "batch_id": 4483,
+      "entry_date": "2020-07-03",
+      "exit_date": "2020-07-10",
+      "record_date": "2020-07-09",
+      "ex_date": "2020-07-10"
+    },
+    {
+      "account": "tsp_volume_adapted__10bps",
+      "symbol": "sz002740",
+      "batch_id": 2367,
+      "entry_date": "2017-05-19",
+      "exit_date": "2017-05-26",
+      "record_date": "2017-05-25",
+      "ex_date": "2017-05-26"
+    },
+    {
+      "account": "tsp_volume_adapted__20bps",
+      "symbol": "sz000016",
+      "batch_id": 4396,
+      "entry_date": "2020-07-03",
+      "exit_date": "2020-07-10",
+      "record_date": "2020-07-08",
+      "ex_date": "2020-07-09"
+    },
+    {
+      "account": "tsp_volume_adapted__20bps",
+      "symbol": "sz000023",
+      "batch_id": 3252,
+      "entry_date": "2018-08-15",
+      "exit_date": "2018-08-22",
+      "record_date": "2018-08-15",
+      "ex_date": "2018-08-16"
+    },
+    {
+      "account": "tsp_volume_adapted__20bps",
+      "symbol": "sz000666",
+      "batch_id": 4390,
+      "entry_date": "2020-07-03",
+      "exit_date": "2020-07-10",
+      "record_date": "2020-07-09",
+      "ex_date": "2020-07-10"
+    },
+    {
+      "account": "tsp_volume_adapted__20bps",
+      "symbol": "sz002740",
+      "batch_id": 2360,
+      "entry_date": "2017-05-19",
+      "exit_date": "2017-05-26",
+      "record_date": "2017-05-25",
+      "ex_date": "2017-05-26"
+    },
+    {
+      "account": "tsp_volume_adapted__5bps",
+      "symbol": "sz000016",
+      "batch_id": 4507,
+      "entry_date": "2020-07-03",
+      "exit_date": "2020-07-10",
+      "record_date": "2020-07-08",
+      "ex_date": "2020-07-09"
+    },
+    {
+      "account": "tsp_volume_adapted__5bps",
+      "symbol": "sz000023",
+      "batch_id": 3270,
+      "entry_date": "2018-08-15",
+      "exit_date": "2018-08-22",
+      "record_date": "2018-08-15",
+      "ex_date": "2018-08-16"
+    },
+    {
+      "account": "tsp_volume_adapted__5bps",
+      "symbol": "sz000666",
+      "batch_id": 4501,
+      "entry_date": "2020-07-03",
+      "exit_date": "2020-07-10",
+      "record_date": "2020-07-09",
+      "ex_date": "2020-07-10"
+    },
+    {
+      "account": "tsp_volume_adapted__5bps",
+      "symbol": "sz002740",
+      "batch_id": 2366,
+      "entry_date": "2017-05-19",
+      "exit_date": "2017-05-26",
+      "record_date": "2017-05-25",
+      "ex_date": "2017-05-26"
+    }
+  ],
+  "target_count": 30,
+  "event_count": 9,
+  "selection": "Every v13 modern cash-only type-scope exposure in all12 frozen v11 accounts; no PnL or success filter",
+  "capital_cny": 200000,
+  "short_term_allocation": 1.0,
+  "slippage_bps": [
+    5,
+    10,
+    20
+  ],
+  "primary_terms": "Use reviewed gross entitlement, not HFQ ratio or reference ex-price amount; primary_verified refers to announced cash terms only",
+  "fixed_orders": "Preserve original filled integer round-lot BUY quantity and entry/exit dates. A single fully filled synthetic batch exit translates to original physical BUY quantity; never use synthetic rebased sell quantity. No resizing or date changes. Partial/ambiguous fills rejected.",
+  "isolated": "One standalone batch per target; not continuous tax-account PnL. Retain rejected cases and their exact reasons.",
+  "symbol_cohorts": "Per account/symbol, use all frozen closed/open batches, not only targets. Connect inclusive holding intervals; same-day exit/rebuy remains connected. Replay each target-containing connected component once, from zero opening shares through last exit and target pay date. Preserve original order row sequence, translate supported full-batch exits only. Open or beyond-supported tax-age/unknown-action components rejected; never truncate to make a pass.",
+  "context_boundary": "Full frozen-history connected component proves only this diagnostic symbol segment, not actual custody or absence of missing actions. Per-batch and per-component accounting are distinct outputs; do not add or compare their PnL as model return.",
+  "known_coverage": "Include every canonical catalog event whose record-close entitlement may arise in replay, or an unresolved factor proxy; any additional unreviewed/unsupported event blocks. Catalog is a lower bound and does not prove completeness.",
+  "raw_prices": "Frozen v8 manifest bars and status/lineage evidence; exact raw order and holding mark dates. Missing/invalid/suspended/known ST trade bars rejected. No future/stale mark substitution.",
+  "timing": "Conservative pay-date session CLOSE; cash not advanced to that day open; tax reserve/locked liability are not an invented broker debit.",
+  "tax_scope": "Existing v7 daily-net FIFO for a single assumed mainland natural person/custodian; <=28 calendar-day entitled disposals. Historical custody/tax debits not proven.",
+  "fees": "Primary-backed transfer schedule; commission 0.03% minimum5 and stamp-tax schedule remain disclosed assumptions. Money rounded HALF_UP per claim/trade, not certified broker rounding.",
+  "audit": "Independently derive frozen scope/cohorts, parse every receipt and day snapshot; recompute cash, holdings, daily-net FIFO claims, reserve/liability and NAV without calling the production ledger/matcher.",
+  "no_network_required": true,
+  "no_model_training": true,
+  "no_parameter_search": true,
+  "no_old_results_changed": true,
+  "no_full_model_real_settlement": true,
+  "qualified_win_rate": null,
+  "live_trading_approved": false,
+  "success": "All30 targets explicitly accounted for, including failures; source/freeze checks and independent arithmetic pass; no inferred qualified win rate"
+}
