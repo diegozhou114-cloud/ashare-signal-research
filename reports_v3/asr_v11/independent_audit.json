@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "original_accounts_unchanged": 12,
+  "original_output_hashes_unchanged": 41,
+  "original_weight_hashes_unchanged": 56,
+  "eligible_and_rule_rows_independently_checked": 1412441,
+  "top20_selection_rows_checked": 42213,
+  "batch_rows_checked": 112307,
+  "accounts_checked": 12,
+  "ledger_audit": {
+    "status": "PASS",
+    "account_runs_checked": 12,
+    "max_cash_nav_reconciliation_error_cny": 5.487822818395216e-08,
+    "output_hashes_verified": 42,
+    "auditor_sha256": "0e6ca6c6895346ebf42cbb5b9df90360cb3bc42ba9110bd0e5c6aa3583512e98",
+    "maximum_drawdown_duration_sessions_by_run": {
+      "asr__10bps": 1828,
+      "asr__20bps": 2759,
+      "asr__5bps": 1828,
+      "ridge__10bps": 2759,
+      "ridge__20bps": 2759,
+      "ridge__5bps": 2759,
+      "tsp_reversal_adapted__10bps": 3281,
+      "tsp_reversal_adapted__20bps": 3281,
+      "tsp_reversal_adapted__5bps": 3281,
+      "tsp_volume_adapted__10bps": 2771,
+      "tsp_volume_adapted__20bps": 2771,
+      "tsp_volume_adapted__5bps": 2771
+    },
+    "checks": [
+      "cash vs order notional/taxes/fees",
+      "NAV vs closed and open batch PnL",
+      "daily cash receipts",
+      "no cash overdraft",
+      "round lot purchases",
+      "T+1 exits",
+      "fixed maturity not extended",
+      "one entry cost per batch",
+      "output fingerprints"
+    ]
+  },
+  "complete_physical_settlement": false,
+  "qualified_win_rate": null,
+  "source_sha256": "8846bf0b37b0bef5e5b259068f8553822f8d4889bd53b71d56335750349a9c50",
+  "evidence_sha256": {
+    "reports_v3/asr_v11/summary.json": "cc28d0f0361b739f87e48df6fcd11074a9c8142ac511dcd5d2e416f80b266204",
+    "reports_v3/asr_v11/new_account_event_priority.csv": "33b3d4137f599474868c73913fc3fa9c3813725d812153c1ab93cf7333cf1224",
+    "reports_v3/asr_v11/excluded_signal_candidates.csv": "05ed06065db1d9391807bb97a2eceb41c2cff3589387b16f38f5f3f3dd2f36f9",
+    "reports_v3/asr_v11/qualification.json": "666c9156dc2e82d0dd159663d94ffd20e997bc31a78878ba63b1b793433dde42",
+    "reports_v3/asr_v11/legacy_missing_record_dates.csv": "e522e32d8b41c1f35ca15427b3dbd5a52b5d81bf9909e9583bf932fe833047d8",
+    "reports_v3/asr_v11/yearly_5bps.csv": "06fc6ecdf2ef2cebd2f14b3e967f8caf47037488c630e8162040e97d92bee302",
+    "reports_v3/asr_v11/risk_notices.csv": "29386a07fd3140164c11ab89d9ff4de0ab477ec5091a85163544ee0ae98dc8f4",
+    "reports_v3/asr_v11/test_results_stdin_failed.json": "80efbfa025f312e7bf184423b987980acb24da3cf327360937245c7a9a3f2f85",
+    "reports_v3/asr_v11/causality_audit.json": "4db8c710e05fe7daf2e2c08fec5e384c83977fbf9699706c1342bca04f1407e8",
+    "reports_v3/asr_v11/overdue_all_costs.csv": "e7abc89ff9979de877e01d3ee80953f920e6538f84ef297ddfc67b7da698a73b",
+    "reports_v3/asr_v11/all_accounts.csv": "780c617c797a13e367ebbfc32bccde632a149ce2dfe0c018186d3c47dff12f3d",
+    "reports_v3/asr_v11/test_results.json": "b0194bf18e20f8ec4d5871c37a334da0cab11f03974b7eb8d662554e30052c42",
+    "reports_v3/asr_v11/legacy_unverified_actions.csv": "cb63f9a79db9a244a71aedfe38bf2784ed0279029be4375496ddcd69627b2c82"
+  }
+}
