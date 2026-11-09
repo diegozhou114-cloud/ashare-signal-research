@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-09",
+  "before_any_new_account_replay": true,
+  "strategy_rules_changed": false,
+  "reason": "Globally reordered unchanged original float32 feature caches reproduce a maximum Ridge BLAS score difference of 1.043081283569336e-7 across 1412463 rows; all original Top20 lists equal. Initial 5e-8 absolute tolerance was narrower than original v8 auditor precision.",
+  "probe": {
+    "max_abs_error": 1.043081283569336e-07,
+    "rows_over_5e8": 12,
+    "top20_equal": true,
+    "rows": 1412463,
+    "seconds": 12.492593999952078,
+    "models_changed": false,
+    "scope": "Re-predict from unchanged old feature caches, globally sorted; no trading outcomes"
+  },
+  "probe_sha256": "7265fb655971f8211cd0d23703a690403cad7ecdecd0858dd052693e79bb8419",
+  "numerical_contract": "Require exact original66 feature values and candidate keys; exact non-Ridge scores; Ridge abs tolerance float32 epsilon 1.1920928955078125e-7; every past Top20 member/order must remain exactly equal. No selection thresholds or model weights changed.",
+  "old_failed_attempt": "data_research/asr_v11_failed_parity_20261109",
+  "failed_log": "data_research/asr_v11_failed_parity_20261109/execution.log"
+}
