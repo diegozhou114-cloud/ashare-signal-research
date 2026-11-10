@@ -8,6 +8,8 @@
 
 本轮不修改66因子、56份历史权重、生产bundle、旧账户与回执，不重训、不搜索参数、不计算新收益。保持`PAPER_ONLY_BLOCKED`，合格胜率`null`。网络采集0次，按用户要求不使用Jev。
 
+实现与证据提交：`fa77804a830c8651e4a3929c0dbe50e250793b90`。本哈希由后续文档提交登记，未改变程序、证据或验证结果。
+
 ## 范围与口径
 
 事前登记：[research/asr_v18_settlement_coverage.json](../research/asr_v18_settlement_coverage.json)，提交`a9f47ea`。固定截止2026-10-23的v13规范目录及持仓暴露，保留20万元／100%短线研究上限的原账户情景，不重新生成交易。
