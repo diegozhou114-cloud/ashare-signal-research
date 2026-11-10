@@ -2199,7 +2199,7 @@
     "tests_passed": 150,
     "implementation_commit": "c8f2d4aee56e3adbd547990858546745d1bfe32d"
   },
-  "latest_research": "asr_v14_cash_settlement",
+  "latest_research": "asr_v15_legacy_distribution",
   "asr_v10_exit_action_evidence": {
     "name": "asr",
     "date": "2026-11-06",
@@ -2360,5 +2360,74 @@
     "evidence_audit": "reports_v3/asr_v14/evidence_audit.json",
     "jev_review": "UNAVAILABLE_NO_MCP_TOOL",
     "implementation_commit": "79a96503a03b8d7e962adc6f784aa30846de6acc"
+  },
+  "prior_latest_research_before_v15": "asr_v14_cash_settlement",
+  "asr_v15_legacy_distribution": {
+    "status": "PAPER_ONLY_BLOCKED",
+    "preregistration_commit": "07b07d9a0c42b0684070cc4b7d06c93b861a8b05",
+    "target_count": 57,
+    "event_count": 19,
+    "contract_kinds": {
+      "legacy_cash": 27,
+      "share_distribution": 21,
+      "rights": 9
+    },
+    "cash_case_counts": {
+      "isolated": {
+        "REJECTED": 12,
+        "PASS_LEGACY_CASH_SCENARIO_ONLY": 15
+      },
+      "cohort": {
+        "REJECTED": 12,
+        "PASS_LEGACY_CASH_SCENARIO_ONLY": 15
+      }
+    },
+    "unique_cash_associations_passed": 15,
+    "unique_cash_associations_rejected": 12,
+    "passed_cash_event_count": 5,
+    "multiple_batch_cohorts": 0,
+    "isolated_cash_counts_by_model": {
+      "asr": {
+        "REJECTED": 3
+      },
+      "ridge": {
+        "PASS_LEGACY_CASH_SCENARIO_ONLY": 6
+      },
+      "tsp_reversal_adapted": {
+        "REJECTED": 6,
+        "PASS_LEGACY_CASH_SCENARIO_ONLY": 6
+      },
+      "tsp_volume_adapted": {
+        "PASS_LEGACY_CASH_SCENARIO_ONLY": 3,
+        "REJECTED": 3
+      }
+    },
+    "asr_target_count": 6,
+    "asr_cash_associations_passed": 0,
+    "asr_associations_still_blocked": 6,
+    "rights_listing_dates": {
+      "sh600755": "2014-07-16",
+      "sz002634": "2015-01-12",
+      "sz002682": "2015-07-16"
+    },
+    "no_shares_created_from_contract_bounds": true,
+    "independent_daily_snapshots": 180,
+    "independent_receipts": 180,
+    "arithmetic_error_cny": "0.00",
+    "checked_assets": 460,
+    "verified_visual_pages": 38,
+    "http_attempts": 30,
+    "http_failures": 8,
+    "tests_passed": 238,
+    "model_retrained": false,
+    "new_market_backtest": false,
+    "qualified_win_rate": null,
+    "win_rate_improvement_proven": false,
+    "complete_event_coverage": false,
+    "original_overdue_batches_closed": 0,
+    "live_trading_approved": false,
+    "report": "docs/asr-v15-legacy-tax-distributions-2026-11-10.md",
+    "evidence_audit": "reports_v3/asr_v15/evidence_audit.json",
+    "jev_review": "UNAVAILABLE_NO_MCP_TOOL"
   }
 }
