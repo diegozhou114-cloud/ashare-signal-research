@@ -1,0 +1,35 @@
+{
+  "scope": "Development incidents; not settlement or model-performance failures",
+  "incidents": [
+    {
+      "stage": "discovery unit test",
+      "issue": "Temporary-root patch covered the initial collector but not the amendment module",
+      "resolution": "Patch both module roots; collection/discovery28 offline cases passed",
+      "persisted_failure_receipt": false
+    },
+    {
+      "stage": "visual rendering",
+      "issue": "Repository venv did not include Pillow",
+      "resolution": "Use the existing bundled runtime library path; no package installation",
+      "persisted_failure_receipt": false
+    },
+    {
+      "stage": "independent audit",
+      "issue": "Removing table-cell whitespace merged day8 with next year, violating date count",
+      "resolution": "Preserve cell boundaries and validate calendar dates; add single-digit-cell test",
+      "failure_receipt": "reports_v3/asr_v24/audit_failure_1794306330721656000.json"
+    },
+    {
+      "stage": "independent audit",
+      "issue": "Page2 standalone page-number2 interrupts cross-page year/month/day for002010",
+      "resolution": "Recognize only the registered source/page-number layout; verify ex-date clause separately; add rejection test for other page number",
+      "failure_receipt": "reports_v3/asr_v24/audit_failure_1794306395730496000.json"
+    }
+  ],
+  "final_tests": 424,
+  "final_failures": 0,
+  "final_errors": 0,
+  "coverage_or_trade_results_changed_to_pass_audit": false,
+  "new_pnl_computed": false,
+  "qualified_win_rate": null
+}
