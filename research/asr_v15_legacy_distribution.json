@@ -1,0 +1,656 @@
+{
+  "name": "asr",
+  "phase": "v15-legacy-withholding-and-distribution-contracts",
+  "registered_on": "2026-11-10",
+  "base_commit": "cfb1b8ff185aa3277b2ea7f55d24ce0998bba0c7",
+  "evidence_cutoff": "2026-10-23",
+  "historical_results_already_observed": true,
+  "inputs_sha256": {
+    "reports_v3/asr_v14/summary.json": "a2293cf70ee015db34742b1428c2cb8d19f9c50903b0d4a57f01e329ff3a9a94",
+    "reports_v3/asr_v14/evidence_audit.json": "4b59f59274401a6e5c9b3e6ec60b439a321a71c0d229557c184ef166cb11c310",
+    "reports_v3/asr_v14/cases.json": "af4053df10bdafd0629666d4d31ab75f7113246bb958bbc4c3e67c33ffd7d92b",
+    "reports_v3/asr_v14/arithmetic_checks.json": "3dba7a6d5e1b1208d663be47d96838fe7b5a91145aff5b2e753a8366ce80dd79",
+    "reports_v3/asr_v14/test_results.json": "c4030378b0a67b77fcb579a17857b601f28e5c8d3eb3a43255daddbe66269d11",
+    "research/asr_v14_cash_settlement.json": "362e101a5da3265ac77f3ebc0bfd2a0d2aca487d7a0a3c3a1ac19331b4ad928c",
+    "research/asr_v13_reviewed_actions.json": "3c7b9705d6f19389703fd66cc4cb1b2661a2d9634467e0ca14e3356e1160a10b",
+    "reports_v3/asr_v13/term_scope_gates.csv": "2de88d429b28bdabef830dfbfbd36fcd6667106eab34a96e13a847b7f24603b0",
+    "data_research/asr_v13/canonical_event_catalog.csv": "f2933b67f83a587937c699492f97937368bd9ec706cfc71b1665d1301c9f9557",
+    "data_research/asr_v13/holding_event_exposures.csv": "59fda1acaeaac7eeba149963e2b74ad0d41b908d0704c7848f965bac3f68e0e2",
+    "reports_v3/asr_v11/summary.json": "cc28d0f0361b739f87e48df6fcd11074a9c8142ac511dcd5d2e416f80b266204",
+    "data_research/asr_v8/manifest.json": "3cb5aaa0d945474bd70477821e5c90be45bc760db05bf27e39ca7c2096ac4812",
+    "data_research/time_extension_v4/bars/sh000300.csv": "384a2f46495e7feaa60108621ae79b836f62f801f7286f6bc0b880120a64975e",
+    "research/asr_v7_primary_rules.json": "a4a116b2f4d93b2a8c3d0851f89ea8001b86914e9ec0235261bf8e0894ba2618"
+  },
+  "frozen_sha256": {
+    "asr_cash_v14.py": "15249281518d9bdace83810111ce6baaeabf2489b9e1b4a8b0861aad87c495eb",
+    "audit_asr_cash_v14.py": "f0a54cf40d13ee1a1625085661306e946f83cfa76b5b76aa1e3b062d2053ab4d",
+    "test_cash_v14.py": "9bcab5b17583640aeb87a72326142e5a33a7cff92f88a494db7c50609d6d2a93",
+    "test_cash_release_v14.py": "b522beba918c8656bf9f357ee2c6c2ae08ccbae29773ebb2b96ef22a3c49ee37",
+    "settlement_v7.py": "f6f5d19d0bb2570d4e56fa1bef2c5e78b4c61e54c9cb4a26b6875cab26834659",
+    "cash_settlement.py": "2e0966cfd2a5bb6bda3205614d83a91836760562bf5f928b69be905fca23b13d",
+    "settlement_bridge_v9.py": "ef1d4ab7fff6811cb0509406e19980e4575d562514ca96971bd12a8308e5aed7",
+    "asr_settlement_v7_scenarios.py": "2f130d34f9fac58934e1293dc5b0fc3c53443f9d64c710a9dea2d82f8bea65de",
+    "asr_actions_v13.py": "30ae255a223635eae6b3f8ed475d4d91063a24b6ad89441162473024a78b9b30",
+    "audit_asr_actions_v13.py": "43c1175122edefa6951410e23d75cc42c42a95515ba2ae5705f04c89fcfc5410",
+    "models_v3/bundle.joblib": "a4da94dfb2471fee6c15a5373a7dc9edac56a9d67b4482b0b2c1567d868a9d37"
+  },
+  "event_keys": [
+    {
+      "symbol": "sh600005",
+      "ex_date": "2013-06-21"
+    },
+    {
+      "symbol": "sh600201",
+      "ex_date": "2013-07-03"
+    },
+    {
+      "symbol": "sh600270",
+      "ex_date": "2013-06-20"
+    },
+    {
+      "symbol": "sh600755",
+      "ex_date": "2014-07-07"
+    },
+    {
+      "symbol": "sz000584",
+      "ex_date": "2014-04-23"
+    },
+    {
+      "symbol": "sz000587",
+      "ex_date": "2014-06-06"
+    },
+    {
+      "symbol": "sz000666",
+      "ex_date": "2013-07-03"
+    },
+    {
+      "symbol": "sz000748",
+      "ex_date": "2015-05-15"
+    },
+    {
+      "symbol": "sz000758",
+      "ex_date": "2013-06-21"
+    },
+    {
+      "symbol": "sz000852",
+      "ex_date": "2013-05-17"
+    },
+    {
+      "symbol": "sz002018",
+      "ex_date": "2013-04-16"
+    },
+    {
+      "symbol": "sz002048",
+      "ex_date": "2013-06-21"
+    },
+    {
+      "symbol": "sz002361",
+      "ex_date": "2013-04-16"
+    },
+    {
+      "symbol": "sz002431",
+      "ex_date": "2013-05-22"
+    },
+    {
+      "symbol": "sz002502",
+      "ex_date": "2014-05-09"
+    },
+    {
+      "symbol": "sz002529",
+      "ex_date": "2013-06-21"
+    },
+    {
+      "symbol": "sz002610",
+      "ex_date": "2016-09-28"
+    },
+    {
+      "symbol": "sz002634",
+      "ex_date": "2014-12-31"
+    },
+    {
+      "symbol": "sz002682",
+      "ex_date": "2015-07-03"
+    }
+  ],
+  "targets": [
+    {
+      "account": "asr__10bps",
+      "symbol": "sh600270",
+      "batch_id": 411,
+      "entry_date": "2013-06-13",
+      "exit_date": "2013-06-20",
+      "record_date": "2013-06-19",
+      "ex_date": "2013-06-20"
+    },
+    {
+      "account": "asr__10bps",
+      "symbol": "sz002502",
+      "batch_id": 1248,
+      "entry_date": "2014-04-30",
+      "exit_date": "2014-05-12",
+      "record_date": "2014-05-08",
+      "ex_date": "2014-05-09"
+    },
+    {
+      "account": "asr__20bps",
+      "symbol": "sh600270",
+      "batch_id": 410,
+      "entry_date": "2013-06-13",
+      "exit_date": "2013-06-20",
+      "record_date": "2013-06-19",
+      "ex_date": "2013-06-20"
+    },
+    {
+      "account": "asr__20bps",
+      "symbol": "sz002502",
+      "batch_id": 1243,
+      "entry_date": "2014-04-30",
+      "exit_date": "2014-05-12",
+      "record_date": "2014-05-08",
+      "ex_date": "2014-05-09"
+    },
+    {
+      "account": "asr__5bps",
+      "symbol": "sh600270",
+      "batch_id": 412,
+      "entry_date": "2013-06-13",
+      "exit_date": "2013-06-20",
+      "record_date": "2013-06-19",
+      "ex_date": "2013-06-20"
+    },
+    {
+      "account": "asr__5bps",
+      "symbol": "sz002502",
+      "batch_id": 1248,
+      "entry_date": "2014-04-30",
+      "exit_date": "2014-05-12",
+      "record_date": "2014-05-08",
+      "ex_date": "2014-05-09"
+    },
+    {
+      "account": "ridge__10bps",
+      "symbol": "sz000587",
+      "batch_id": 1312,
+      "entry_date": "2014-05-30",
+      "exit_date": "2014-06-09",
+      "record_date": "2014-06-05",
+      "ex_date": "2014-06-06"
+    },
+    {
+      "account": "ridge__10bps",
+      "symbol": "sz000666",
+      "batch_id": 446,
+      "entry_date": "2013-06-27",
+      "exit_date": "2013-07-04",
+      "record_date": "2013-07-02",
+      "ex_date": "2013-07-03"
+    },
+    {
+      "account": "ridge__10bps",
+      "symbol": "sz002018",
+      "batch_id": 244,
+      "entry_date": "2013-04-10",
+      "exit_date": "2013-04-17",
+      "record_date": "2013-04-15",
+      "ex_date": "2013-04-16"
+    },
+    {
+      "account": "ridge__10bps",
+      "symbol": "sz002610",
+      "batch_id": 3221,
+      "entry_date": "2016-09-26",
+      "exit_date": "2016-10-10",
+      "record_date": "2016-09-27",
+      "ex_date": "2016-09-28"
+    },
+    {
+      "account": "ridge__10bps",
+      "symbol": "sz002682",
+      "batch_id": 2225,
+      "entry_date": "2015-06-23",
+      "exit_date": "2015-07-10",
+      "record_date": "2015-06-24",
+      "ex_date": "2015-07-03"
+    },
+    {
+      "account": "ridge__20bps",
+      "symbol": "sz000587",
+      "batch_id": 1308,
+      "entry_date": "2014-05-30",
+      "exit_date": "2014-06-09",
+      "record_date": "2014-06-05",
+      "ex_date": "2014-06-06"
+    },
+    {
+      "account": "ridge__20bps",
+      "symbol": "sz000666",
+      "batch_id": 446,
+      "entry_date": "2013-06-27",
+      "exit_date": "2013-07-04",
+      "record_date": "2013-07-02",
+      "ex_date": "2013-07-03"
+    },
+    {
+      "account": "ridge__20bps",
+      "symbol": "sz002018",
+      "batch_id": 244,
+      "entry_date": "2013-04-10",
+      "exit_date": "2013-04-17",
+      "record_date": "2013-04-15",
+      "ex_date": "2013-04-16"
+    },
+    {
+      "account": "ridge__20bps",
+      "symbol": "sz002610",
+      "batch_id": 3218,
+      "entry_date": "2016-09-26",
+      "exit_date": "2016-10-10",
+      "record_date": "2016-09-27",
+      "ex_date": "2016-09-28"
+    },
+    {
+      "account": "ridge__20bps",
+      "symbol": "sz002682",
+      "batch_id": 2222,
+      "entry_date": "2015-06-23",
+      "exit_date": "2015-07-10",
+      "record_date": "2015-06-24",
+      "ex_date": "2015-07-03"
+    },
+    {
+      "account": "ridge__5bps",
+      "symbol": "sz000587",
+      "batch_id": 1316,
+      "entry_date": "2014-05-30",
+      "exit_date": "2014-06-09",
+      "record_date": "2014-06-05",
+      "ex_date": "2014-06-06"
+    },
+    {
+      "account": "ridge__5bps",
+      "symbol": "sz000666",
+      "batch_id": 446,
+      "entry_date": "2013-06-27",
+      "exit_date": "2013-07-04",
+      "record_date": "2013-07-02",
+      "ex_date": "2013-07-03"
+    },
+    {
+      "account": "ridge__5bps",
+      "symbol": "sz002018",
+      "batch_id": 244,
+      "entry_date": "2013-04-10",
+      "exit_date": "2013-04-17",
+      "record_date": "2013-04-15",
+      "ex_date": "2013-04-16"
+    },
+    {
+      "account": "ridge__5bps",
+      "symbol": "sz002610",
+      "batch_id": 3221,
+      "entry_date": "2016-09-26",
+      "exit_date": "2016-10-10",
+      "record_date": "2016-09-27",
+      "ex_date": "2016-09-28"
+    },
+    {
+      "account": "ridge__5bps",
+      "symbol": "sz002682",
+      "batch_id": 2227,
+      "entry_date": "2015-06-23",
+      "exit_date": "2015-07-10",
+      "record_date": "2015-06-24",
+      "ex_date": "2015-07-03"
+    },
+    {
+      "account": "tsp_reversal_adapted__10bps",
+      "symbol": "sh600005",
+      "batch_id": 81,
+      "entry_date": "2013-06-20",
+      "exit_date": "2013-06-27",
+      "record_date": "2013-06-20",
+      "ex_date": "2013-06-21"
+    },
+    {
+      "account": "tsp_reversal_adapted__10bps",
+      "symbol": "sh600201",
+      "batch_id": 92,
+      "entry_date": "2013-06-27",
+      "exit_date": "2013-07-04",
+      "record_date": "2013-07-02",
+      "ex_date": "2013-07-03"
+    },
+    {
+      "account": "tsp_reversal_adapted__10bps",
+      "symbol": "sz000758",
+      "batch_id": 72,
+      "entry_date": "2013-06-20",
+      "exit_date": "2013-06-27",
+      "record_date": "2013-06-20",
+      "ex_date": "2013-06-21"
+    },
+    {
+      "account": "tsp_reversal_adapted__10bps",
+      "symbol": "sz002048",
+      "batch_id": 73,
+      "entry_date": "2013-06-20",
+      "exit_date": "2013-06-27",
+      "record_date": "2013-06-20",
+      "ex_date": "2013-06-21"
+    },
+    {
+      "account": "tsp_reversal_adapted__20bps",
+      "symbol": "sh600005",
+      "batch_id": 81,
+      "entry_date": "2013-06-20",
+      "exit_date": "2013-06-27",
+      "record_date": "2013-06-20",
+      "ex_date": "2013-06-21"
+    },
+    {
+      "account": "tsp_reversal_adapted__20bps",
+      "symbol": "sh600201",
+      "batch_id": 92,
+      "entry_date": "2013-06-27",
+      "exit_date": "2013-07-04",
+      "record_date": "2013-07-02",
+      "ex_date": "2013-07-03"
+    },
+    {
+      "account": "tsp_reversal_adapted__20bps",
+      "symbol": "sz000758",
+      "batch_id": 72,
+      "entry_date": "2013-06-20",
+      "exit_date": "2013-06-27",
+      "record_date": "2013-06-20",
+      "ex_date": "2013-06-21"
+    },
+    {
+      "account": "tsp_reversal_adapted__20bps",
+      "symbol": "sz002048",
+      "batch_id": 73,
+      "entry_date": "2013-06-20",
+      "exit_date": "2013-06-27",
+      "record_date": "2013-06-20",
+      "ex_date": "2013-06-21"
+    },
+    {
+      "account": "tsp_reversal_adapted__5bps",
+      "symbol": "sh600005",
+      "batch_id": 81,
+      "entry_date": "2013-06-20",
+      "exit_date": "2013-06-27",
+      "record_date": "2013-06-20",
+      "ex_date": "2013-06-21"
+    },
+    {
+      "account": "tsp_reversal_adapted__5bps",
+      "symbol": "sh600201",
+      "batch_id": 92,
+      "entry_date": "2013-06-27",
+      "exit_date": "2013-07-04",
+      "record_date": "2013-07-02",
+      "ex_date": "2013-07-03"
+    },
+    {
+      "account": "tsp_reversal_adapted__5bps",
+      "symbol": "sz000758",
+      "batch_id": 72,
+      "entry_date": "2013-06-20",
+      "exit_date": "2013-06-27",
+      "record_date": "2013-06-20",
+      "ex_date": "2013-06-21"
+    },
+    {
+      "account": "tsp_reversal_adapted__5bps",
+      "symbol": "sz002048",
+      "batch_id": 73,
+      "entry_date": "2013-06-20",
+      "exit_date": "2013-06-27",
+      "record_date": "2013-06-20",
+      "ex_date": "2013-06-21"
+    },
+    {
+      "account": "tsp_volume_adapted__10bps",
+      "symbol": "sh600755",
+      "batch_id": 716,
+      "entry_date": "2014-06-23",
+      "exit_date": "2014-07-07",
+      "record_date": "2014-06-26",
+      "ex_date": "2014-07-07"
+    },
+    {
+      "account": "tsp_volume_adapted__10bps",
+      "symbol": "sz000584",
+      "batch_id": 609,
+      "entry_date": "2014-04-16",
+      "exit_date": "2014-04-24",
+      "record_date": "2014-04-22",
+      "ex_date": "2014-04-23"
+    },
+    {
+      "account": "tsp_volume_adapted__10bps",
+      "symbol": "sz000748",
+      "batch_id": 1154,
+      "entry_date": "2015-05-11",
+      "exit_date": "2015-05-18",
+      "record_date": "2015-05-14",
+      "ex_date": "2015-05-15"
+    },
+    {
+      "account": "tsp_volume_adapted__10bps",
+      "symbol": "sz000852",
+      "batch_id": 184,
+      "entry_date": "2013-05-13",
+      "exit_date": "2013-05-20",
+      "record_date": "2013-05-16",
+      "ex_date": "2013-05-17"
+    },
+    {
+      "account": "tsp_volume_adapted__10bps",
+      "symbol": "sz002361",
+      "batch_id": 123,
+      "entry_date": "2013-04-10",
+      "exit_date": "2013-04-17",
+      "record_date": "2013-04-15",
+      "ex_date": "2013-04-16"
+    },
+    {
+      "account": "tsp_volume_adapted__10bps",
+      "symbol": "sz002431",
+      "batch_id": 202,
+      "entry_date": "2013-05-20",
+      "exit_date": "2013-05-27",
+      "record_date": "2013-05-21",
+      "ex_date": "2013-05-22"
+    },
+    {
+      "account": "tsp_volume_adapted__10bps",
+      "symbol": "sz002529",
+      "batch_id": 227,
+      "entry_date": "2013-06-20",
+      "exit_date": "2013-06-27",
+      "record_date": "2013-06-20",
+      "ex_date": "2013-06-21"
+    },
+    {
+      "account": "tsp_volume_adapted__10bps",
+      "symbol": "sz002634",
+      "batch_id": 986,
+      "entry_date": "2014-12-16",
+      "exit_date": "2015-01-05",
+      "record_date": "2014-12-22",
+      "ex_date": "2014-12-31"
+    },
+    {
+      "account": "tsp_volume_adapted__20bps",
+      "symbol": "sh600755",
+      "batch_id": 715,
+      "entry_date": "2014-06-23",
+      "exit_date": "2014-07-07",
+      "record_date": "2014-06-26",
+      "ex_date": "2014-07-07"
+    },
+    {
+      "account": "tsp_volume_adapted__20bps",
+      "symbol": "sz000584",
+      "batch_id": 609,
+      "entry_date": "2014-04-16",
+      "exit_date": "2014-04-24",
+      "record_date": "2014-04-22",
+      "ex_date": "2014-04-23"
+    },
+    {
+      "account": "tsp_volume_adapted__20bps",
+      "symbol": "sz000748",
+      "batch_id": 1153,
+      "entry_date": "2015-05-11",
+      "exit_date": "2015-05-18",
+      "record_date": "2015-05-14",
+      "ex_date": "2015-05-15"
+    },
+    {
+      "account": "tsp_volume_adapted__20bps",
+      "symbol": "sz000852",
+      "batch_id": 184,
+      "entry_date": "2013-05-13",
+      "exit_date": "2013-05-20",
+      "record_date": "2013-05-16",
+      "ex_date": "2013-05-17"
+    },
+    {
+      "account": "tsp_volume_adapted__20bps",
+      "symbol": "sz002361",
+      "batch_id": 123,
+      "entry_date": "2013-04-10",
+      "exit_date": "2013-04-17",
+      "record_date": "2013-04-15",
+      "ex_date": "2013-04-16"
+    },
+    {
+      "account": "tsp_volume_adapted__20bps",
+      "symbol": "sz002431",
+      "batch_id": 202,
+      "entry_date": "2013-05-20",
+      "exit_date": "2013-05-27",
+      "record_date": "2013-05-21",
+      "ex_date": "2013-05-22"
+    },
+    {
+      "account": "tsp_volume_adapted__20bps",
+      "symbol": "sz002529",
+      "batch_id": 227,
+      "entry_date": "2013-06-20",
+      "exit_date": "2013-06-27",
+      "record_date": "2013-06-20",
+      "ex_date": "2013-06-21"
+    },
+    {
+      "account": "tsp_volume_adapted__20bps",
+      "symbol": "sz002634",
+      "batch_id": 986,
+      "entry_date": "2014-12-16",
+      "exit_date": "2015-01-05",
+      "record_date": "2014-12-22",
+      "ex_date": "2014-12-31"
+    },
+    {
+      "account": "tsp_volume_adapted__5bps",
+      "symbol": "sh600755",
+      "batch_id": 715,
+      "entry_date": "2014-06-23",
+      "exit_date": "2014-07-07",
+      "record_date": "2014-06-26",
+      "ex_date": "2014-07-07"
+    },
+    {
+      "account": "tsp_volume_adapted__5bps",
+      "symbol": "sz000584",
+      "batch_id": 609,
+      "entry_date": "2014-04-16",
+      "exit_date": "2014-04-24",
+      "record_date": "2014-04-22",
+      "ex_date": "2014-04-23"
+    },
+    {
+      "account": "tsp_volume_adapted__5bps",
+      "symbol": "sz000748",
+      "batch_id": 1154,
+      "entry_date": "2015-05-11",
+      "exit_date": "2015-05-18",
+      "record_date": "2015-05-14",
+      "ex_date": "2015-05-15"
+    },
+    {
+      "account": "tsp_volume_adapted__5bps",
+      "symbol": "sz000852",
+      "batch_id": 184,
+      "entry_date": "2013-05-13",
+      "exit_date": "2013-05-20",
+      "record_date": "2013-05-16",
+      "ex_date": "2013-05-17"
+    },
+    {
+      "account": "tsp_volume_adapted__5bps",
+      "symbol": "sz002361",
+      "batch_id": 123,
+      "entry_date": "2013-04-10",
+      "exit_date": "2013-04-17",
+      "record_date": "2013-04-15",
+      "ex_date": "2013-04-16"
+    },
+    {
+      "account": "tsp_volume_adapted__5bps",
+      "symbol": "sz002431",
+      "batch_id": 202,
+      "entry_date": "2013-05-20",
+      "exit_date": "2013-05-27",
+      "record_date": "2013-05-21",
+      "ex_date": "2013-05-22"
+    },
+    {
+      "account": "tsp_volume_adapted__5bps",
+      "symbol": "sz002529",
+      "batch_id": 227,
+      "entry_date": "2013-06-20",
+      "exit_date": "2013-06-27",
+      "record_date": "2013-06-20",
+      "ex_date": "2013-06-21"
+    },
+    {
+      "account": "tsp_volume_adapted__5bps",
+      "symbol": "sz002634",
+      "batch_id": 985,
+      "entry_date": "2014-12-16",
+      "exit_date": "2015-01-05",
+      "record_date": "2014-12-22",
+      "ex_date": "2014-12-31"
+    }
+  ],
+  "target_count": 57,
+  "event_count": 19,
+  "capital_cny": 200000,
+  "short_term_allocation": 1.0,
+  "selection": "All16 v13 terms outside v14 modern-cash scope plus all3 reviewed rights contracts, every frozen v11 exposure; no PnL selection",
+  "legacy_cash": "For pre2015 pure cash only: reviewed unrestricted mainland natural-person upfront5% withholding and <=28 calendar-day supplemental15%; gross receivable less known upfront tax and supplemental reserve. Net cash at pay-date close. Supplemental tax locked on daily-net FIFO disposal; never fabricate a broker debit date. Conflict, ambiguous net entitlement, unsupported fees/tax-age rejected.",
+  "orders": "Use original integer BUY quantities, full synthetic exits convert to that integer quantity, original dates and row order; partial or ambiguous fills rejected. Independently derive full-history inclusive symbol components as in v14, no truncation or resizing.",
+  "fees": "Find primary historical2013-2015 transfer schedule and effective date; SH face value requires primary issuer face-value and minimum-charge treatment, otherwise reject SH fees. SZ turnover fee needs original effective-date proof. Commission0.03% min5, stamp schedule and rounding remain assumptions.",
+  "share_actions": "All7 remaining bonus/transfer events: compute exact per-original-integer-BUY entitlement and allocation bounds, explicit listing/credit/tax-base clocks and unresolved items. No portfolio return or physical sell of allocated shares unless delivery, tradability, tax treatment and original holding-period continuity sufficiently evidenced. Fractional allocation never silently floor or round.",
+  "rights": "All3 rights events: bounded issuer-specific listing-announcement search from issue to ex+120 calendar days; verify ratio, price, subscription window and listing, preserve missing/conflicting docs. No account participation, payment or allotment assumed; no automatic free shares.",
+  "collection": {
+    "maximum_requests": 100,
+    "attempts": 2,
+    "timeout_seconds": 20,
+    "max_documents": 16,
+    "serial": true,
+    "rights_listing_horizon_calendar_days": 120
+  },
+  "audit": "Re-derive all targets, components and contract quantities from frozen CSV; independent decimal cash/physical/tax/share-receivable/NAV reconstruction without production ledger/matcher. Preserve rejected cases and scope gates; verify old hashes.",
+  "no_model_training": true,
+  "no_parameter_search": true,
+  "no_old_results_changed": true,
+  "no_full_model_real_settlement": true,
+  "qualified_win_rate": null,
+  "live_trading_approved": false,
+  "success": "Every target explicitly processed, all accepted cash cases independently reconciled, all unsupported share/rights boundaries retained, tests/freeze checks pass without a qualified win rate"
+}
