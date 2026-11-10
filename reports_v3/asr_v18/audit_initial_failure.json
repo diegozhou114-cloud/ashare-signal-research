@@ -1,0 +1,12 @@
+{
+  "recorded_at": "2026-11-10T06:24:53.467370+00:00",
+  "command": ".venv/bin/python audit_asr_coverage_v18.py",
+  "exit_code": 1,
+  "exception": "AssertionError",
+  "location": "audit_asr_coverage_v18.py:76",
+  "failed_assertion": "assert b.overdue is True or b.overdue == True",
+  "cause": "The auditor filled missing due_date with an empty string; an empty string compared lexically before the cutoff, incorrectly selecting not-yet-due batches.",
+  "production_inventory_changed": false,
+  "production_overdue_count": 17,
+  "repair": "Require a known nonempty due date before comparing the cutoff; add missing/future/closed date regression coverage."
+}
