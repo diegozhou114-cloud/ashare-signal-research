@@ -2199,7 +2199,7 @@
     "tests_passed": 150,
     "implementation_commit": "c8f2d4aee56e3adbd547990858546745d1bfe32d"
   },
-  "latest_research": "asr_v18_settlement_coverage",
+  "latest_research": "asr_v19_primary_settlement",
   "asr_v10_exit_action_evidence": {
     "name": "asr",
     "date": "2026-11-06",
@@ -2964,5 +2964,139 @@
     "report": "docs/asr-v18-settlement-coverage-2026-11-10.md",
     "evidence_audit": "reports_v3/asr_v18/coverage_audit.json",
     "implementation_commit": "fa77804a830c8651e4a3929c0dbe50e250793b90"
+  },
+  "prior_latest_research_before_v19": "asr_v18_settlement_coverage",
+  "asr_v19_primary_settlement": {
+    "name": "asr",
+    "phase": "v19-primary-catalog-order-settlement",
+    "status": "PAPER_ONLY_BLOCKED",
+    "preregistration_commit": "4c6b8b6401db2b947fd86be4cb217f653d141e0e",
+    "target_count": 34,
+    "event_count": 10,
+    "case_counts": {
+      "REJECTED": 19,
+      "PASS_LEGACY_CASH_SCENARIO_ONLY": 6,
+      "PASS_FIXED_EXPOSURE_ACCOUNTING_NOT_MODEL_BACKTEST": 9
+    },
+    "rejection_reasons": {
+      "Legacy supplement beyond verified 28-day scope": 3,
+      "SH_COMPLETE_HISTORICAL_INVESTOR_FEES_UNVERIFIED": 6,
+      "FRACTIONAL_ALLOCATION_UNVERIFIED": 3,
+      "MULTI_BATCH_TRANSFER_UNSUPPORTED": 3,
+      "BONUS_TAX_BASIS_ALLOCATION_UNSUPPORTED": 3,
+      "Tax disposal beyond verified short-term scope": 1
+    },
+    "target_counts_by_model": {
+      "asr": {
+        "REJECTED": 9,
+        "PASS_LEGACY_CASH_SCENARIO_ONLY": 3,
+        "PASS_FIXED_EXPOSURE_ACCOUNTING_NOT_MODEL_BACKTEST": 3
+      },
+      "ridge": {
+        "PASS_LEGACY_CASH_SCENARIO_ONLY": 3,
+        "REJECTED": 10,
+        "PASS_FIXED_EXPOSURE_ACCOUNTING_NOT_MODEL_BACKTEST": 6
+      }
+    },
+    "complete_component_batches": 90,
+    "multi_batch_components": 20,
+    "coverage": {
+      "associations": 2038,
+      "distinct_events": 662,
+      "state_counts": {
+        "LOCAL_SCENARIO_PASS": 72,
+        "EXPLICIT_REJECTION": 40,
+        "CONTRACT_ONLY": 9,
+        "PRIMARY_ACTION_NOT_REPLAYED_V11": 0,
+        "PRIMARY_DATES_ONLY": 48,
+        "PROVIDER_CANDIDATE_ONLY": 1869
+      },
+      "passed_events": 24,
+      "primary_date_associations": 169
+    },
+    "coverage_by_model": {
+      "asr": {
+        "associations": 669,
+        "distinct_events": 229,
+        "state_counts": {
+          "LOCAL_SCENARIO_PASS": 18,
+          "EXPLICIT_REJECTION": 12,
+          "CONTRACT_ONLY": 0,
+          "PRIMARY_ACTION_NOT_REPLAYED_V11": 0,
+          "PRIMARY_DATES_ONLY": 9,
+          "PROVIDER_CANDIDATE_ONLY": 630
+        },
+        "passed_events": 6,
+        "primary_date_associations": 39
+      },
+      "ridge": {
+        "associations": 663,
+        "distinct_events": 228,
+        "state_counts": {
+          "LOCAL_SCENARIO_PASS": 18,
+          "EXPLICIT_REJECTION": 16,
+          "CONTRACT_ONLY": 3,
+          "PRIMARY_ACTION_NOT_REPLAYED_V11": 0,
+          "PRIMARY_DATES_ONLY": 9,
+          "PROVIDER_CANDIDATE_ONLY": 617
+        },
+        "passed_events": 7,
+        "primary_date_associations": 46
+      },
+      "tsp_reversal_adapted": {
+        "associations": 307,
+        "distinct_events": 110,
+        "state_counts": {
+          "LOCAL_SCENARIO_PASS": 12,
+          "EXPLICIT_REJECTION": 6,
+          "CONTRACT_ONLY": 0,
+          "PRIMARY_ACTION_NOT_REPLAYED_V11": 0,
+          "PRIMARY_DATES_ONLY": 9,
+          "PROVIDER_CANDIDATE_ONLY": 280
+        },
+        "passed_events": 4,
+        "primary_date_associations": 27
+      },
+      "tsp_volume_adapted": {
+        "associations": 399,
+        "distinct_events": 147,
+        "state_counts": {
+          "LOCAL_SCENARIO_PASS": 24,
+          "EXPLICIT_REJECTION": 6,
+          "CONTRACT_ONLY": 6,
+          "PRIMARY_ACTION_NOT_REPLAYED_V11": 0,
+          "PRIMARY_DATES_ONLY": 21,
+          "PROVIDER_CANDIDATE_ONLY": 342
+        },
+        "passed_events": 8,
+        "primary_date_associations": 57
+      }
+    },
+    "qualified_win_rate": null,
+    "win_rate_improvement_proven": false,
+    "model_retrained": false,
+    "new_market_backtest": false,
+    "complete_event_coverage": false,
+    "original_overdue_batches_closed": 0,
+    "live_trading_approved": false,
+    "network_requests": 0,
+    "external_review": "NOT_USED_USER_REQUEST",
+    "source_history_references": 232,
+    "regression_tests": 291,
+    "frozen_assets_checked": 577,
+    "independent_snapshots": 140,
+    "independent_receipts": 116,
+    "arithmetic_error_cny": "0.00",
+    "untouched_coverage_rows": 2004,
+    "visual_pages": 22,
+    "strict_pit_complete": false,
+    "real_brokerage_reconciliation": false,
+    "overdue_batches": 17,
+    "overdue_by_model": {
+      "asr": 11,
+      "ridge": 6
+    },
+    "report": "docs/asr-v19-primary-settlement-2026-11-10.md",
+    "evidence_audit": "reports_v3/asr_v19/evidence_audit.json"
   }
 }
