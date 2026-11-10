@@ -2199,7 +2199,7 @@
     "tests_passed": 150,
     "implementation_commit": "c8f2d4aee56e3adbd547990858546745d1bfe32d"
   },
-  "latest_research": "asr_v22_suspension_reference",
+  "latest_research": "asr_v23_remaining_blockers",
   "asr_v10_exit_action_evidence": {
     "name": "asr",
     "date": "2026-11-06",
@@ -3522,5 +3522,155 @@
     "report": "docs/asr-v22-suspension-reference-2026-11-10.md",
     "evidence_audit": "reports_v3/asr_v22/evidence_audit.json",
     "implementation_commit": "f032d21a087c81038e208037dd168996365056d9"
+  },
+  "prior_latest_research_before_v23": "asr_v22_suspension_reference",
+  "asr_v23_remaining_blockers": {
+    "name": "asr",
+    "phase": "v23-remaining-asr-blockers",
+    "status": "PAPER_ONLY_BLOCKED",
+    "generated_at": "2026-11-10T09:34:52.917861+00:00",
+    "preregistration_commit": "33b2e4b",
+    "output_contract_commit": "c2b2137",
+    "target_count": 15,
+    "event_count": 4,
+    "case_counts": {
+      "REJECTED": 15
+    },
+    "blocker_association_counts": {
+      "SH_COMPLETE_HISTORICAL_INVESTOR_FEES_UNVERIFIED": 9,
+      "SH_HISTORICAL_MINIMUM_FEE_UNVERIFIED": 9,
+      "ISSUER_EXPLICIT_PAR_AMOUNT_UNVERIFIED": 9,
+      "FRACTIONAL_ALLOCATION_UNVERIFIED": 3,
+      "PUBLISHED_TAX_AMOUNT_OUTSIDE_REGISTERED_PRECISION": 3,
+      "MODERN_TRANSFER_EXACT_CREDIT_UNVERIFIED": 3,
+      "MODERN_NEW_SHARE_TAX_AGE_UNVERIFIED": 3
+    },
+    "coverage": {
+      "associations": 2038,
+      "distinct_events": 662,
+      "state_counts": {
+        "LOCAL_SCENARIO_PASS": 76,
+        "EXPLICIT_REJECTION": 39,
+        "CONTRACT_ONLY": 9,
+        "PRIMARY_ACTION_NOT_REPLAYED_V11": 0,
+        "PRIMARY_DATES_ONLY": 39,
+        "PROVIDER_CANDIDATE_ONLY": 1869,
+        "LOCAL_REFERENCE_SCENARIO_PASS": 6
+      },
+      "passed_events": 24,
+      "primary_date_associations": 169,
+      "reference_passed_events": 2
+    },
+    "coverage_by_model": {
+      "asr": {
+        "associations": 669,
+        "distinct_events": 229,
+        "state_counts": {
+          "LOCAL_SCENARIO_PASS": 21,
+          "EXPLICIT_REJECTION": 12,
+          "CONTRACT_ONLY": 0,
+          "PRIMARY_ACTION_NOT_REPLAYED_V11": 0,
+          "PRIMARY_DATES_ONLY": 0,
+          "PROVIDER_CANDIDATE_ONLY": 630,
+          "LOCAL_REFERENCE_SCENARIO_PASS": 6
+        },
+        "passed_events": 7,
+        "primary_date_associations": 39,
+        "reference_passed_events": 2
+      },
+      "ridge": {
+        "associations": 663,
+        "distinct_events": 228,
+        "state_counts": {
+          "LOCAL_SCENARIO_PASS": 19,
+          "EXPLICIT_REJECTION": 15,
+          "CONTRACT_ONLY": 3,
+          "PRIMARY_ACTION_NOT_REPLAYED_V11": 0,
+          "PRIMARY_DATES_ONLY": 9,
+          "PROVIDER_CANDIDATE_ONLY": 617,
+          "LOCAL_REFERENCE_SCENARIO_PASS": 0
+        },
+        "passed_events": 7,
+        "primary_date_associations": 46,
+        "reference_passed_events": 0
+      },
+      "tsp_reversal_adapted": {
+        "associations": 307,
+        "distinct_events": 110,
+        "state_counts": {
+          "LOCAL_SCENARIO_PASS": 12,
+          "EXPLICIT_REJECTION": 6,
+          "CONTRACT_ONLY": 0,
+          "PRIMARY_ACTION_NOT_REPLAYED_V11": 0,
+          "PRIMARY_DATES_ONLY": 9,
+          "PROVIDER_CANDIDATE_ONLY": 280,
+          "LOCAL_REFERENCE_SCENARIO_PASS": 0
+        },
+        "passed_events": 4,
+        "primary_date_associations": 27,
+        "reference_passed_events": 0
+      },
+      "tsp_volume_adapted": {
+        "associations": 399,
+        "distinct_events": 147,
+        "state_counts": {
+          "LOCAL_SCENARIO_PASS": 24,
+          "EXPLICIT_REJECTION": 6,
+          "CONTRACT_ONLY": 6,
+          "PRIMARY_ACTION_NOT_REPLAYED_V11": 0,
+          "PRIMARY_DATES_ONLY": 21,
+          "PROVIDER_CANDIDATE_ONLY": 342,
+          "LOCAL_REFERENCE_SCENARIO_PASS": 0
+        },
+        "passed_events": 8,
+        "primary_date_associations": 57,
+        "reference_passed_events": 0
+      }
+    },
+    "source_history_references": 347,
+    "new_settlement_passes": 0,
+    "diagnostic_tax_coefficient_cases": 12,
+    "fractional_contract_bound_cases": 3,
+    "published_tax_conflict_cases": 3,
+    "qualified_win_rate": null,
+    "win_rate_improvement_proven": false,
+    "model_retrained": false,
+    "new_market_backtest": false,
+    "complete_event_coverage": false,
+    "strict_pit_complete": false,
+    "original_overdue_batches_closed": 0,
+    "live_trading_approved": false,
+    "settlement_arithmetic_verification_performed": false,
+    "settlement_arithmetic_error_cny": null,
+    "network_requests": 24,
+    "external_review": "NOT_USED_USER_REQUEST",
+    "review_sha256": "81a58a3d79004549becf4a29bbd465a4bd75cf28813a77ee7175e01e12c58a8d",
+    "output_sha256": {
+      "reports_v3/asr_v23/cases.json": "4295bf84ab2613b911255e03c56de8c221d935ee10bfd9c2781276d3a4542565",
+      "reports_v3/asr_v23/coverage.csv": "dbdde0d5a86ea242989f68c730d5ec2cc43ba84673879e630d3ef505d52da9e8"
+    },
+    "regression_tests": 372,
+    "frozen_files": 758,
+    "additional_frozen_evidence": 50,
+    "reviewed_sources": 8,
+    "verified_quotes": 37,
+    "visual_pages": 13,
+    "original_component_batches_checked": 18,
+    "original_order_rows_checked": 36,
+    "diagnostic_numbers_checked": 288,
+    "diagnostic_arithmetic_error_exact": "0",
+    "coverage_rows_checked": 2038,
+    "untouched_coverage_rows": 2023,
+    "preserved_reference_scenarios": 6,
+    "original_metadata_serialization_residual_fields": 9,
+    "original_metadata_max_absolute_residual": "3E-13",
+    "overdue_batches": 17,
+    "overdue_by_model": {
+      "asr": 11,
+      "ridge": 6
+    },
+    "report": "docs/asr-v23-remaining-blockers-2026-11-10.md",
+    "evidence_audit": "reports_v3/asr_v23/evidence_audit.json",
+    "implementation_commit": "265a64c1a38a2c9b5e289abb35d145fae4c277a2"
   }
 }
