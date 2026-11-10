@@ -2199,7 +2199,7 @@
     "tests_passed": 150,
     "implementation_commit": "c8f2d4aee56e3adbd547990858546745d1bfe32d"
   },
-  "latest_research": "asr_v20_holding_tax",
+  "latest_research": "asr_v21_asr_terms",
   "asr_v10_exit_action_evidence": {
     "name": "asr",
     "date": "2026-11-06",
@@ -3244,5 +3244,140 @@
     "report": "docs/asr-v20-holding-period-tax-2026-11-10.md",
     "evidence_audit": "reports_v3/asr_v20/evidence_audit.json",
     "implementation_commit": "0e3061fcc3d0cfb93f99c5ed39ca810ed5f29a42"
+  },
+  "prior_latest_research_before_v21": "asr_v20_holding_tax",
+  "asr_v21_asr_terms": {
+    "name": "asr",
+    "phase": "v21-asr-dates-to-terms",
+    "status": "PAPER_ONLY_BLOCKED",
+    "preregistration_commit": "95dee79c0b4806a33a8afd3325c20c6fb15df73d",
+    "generated_at": "2026-11-10T07:44:44.169640+00:00",
+    "target_count": 9,
+    "event_count": 3,
+    "case_counts": {
+      "REJECTED": 9
+    },
+    "rejection_reasons": {
+      "Missing exact holding mark: 2014-07-03": 3,
+      "Missing exact holding mark: 2015-04-20": 3,
+      "Missing exact holding mark: 2016-04-11": 3
+    },
+    "target_counts_by_model": {
+      "asr": {
+        "REJECTED": 9
+      }
+    },
+    "complete_component_batches": 9,
+    "multi_batch_components": 0,
+    "coverage": {
+      "associations": 2038,
+      "distinct_events": 662,
+      "state_counts": {
+        "LOCAL_SCENARIO_PASS": 76,
+        "EXPLICIT_REJECTION": 45,
+        "CONTRACT_ONLY": 9,
+        "PRIMARY_ACTION_NOT_REPLAYED_V11": 0,
+        "PRIMARY_DATES_ONLY": 39,
+        "PROVIDER_CANDIDATE_ONLY": 1869
+      },
+      "passed_events": 24,
+      "primary_date_associations": 169
+    },
+    "coverage_by_model": {
+      "asr": {
+        "associations": 669,
+        "distinct_events": 229,
+        "state_counts": {
+          "LOCAL_SCENARIO_PASS": 21,
+          "EXPLICIT_REJECTION": 18,
+          "CONTRACT_ONLY": 0,
+          "PRIMARY_ACTION_NOT_REPLAYED_V11": 0,
+          "PRIMARY_DATES_ONLY": 0,
+          "PROVIDER_CANDIDATE_ONLY": 630
+        },
+        "passed_events": 7,
+        "primary_date_associations": 39
+      },
+      "ridge": {
+        "associations": 663,
+        "distinct_events": 228,
+        "state_counts": {
+          "LOCAL_SCENARIO_PASS": 19,
+          "EXPLICIT_REJECTION": 15,
+          "CONTRACT_ONLY": 3,
+          "PRIMARY_ACTION_NOT_REPLAYED_V11": 0,
+          "PRIMARY_DATES_ONLY": 9,
+          "PROVIDER_CANDIDATE_ONLY": 617
+        },
+        "passed_events": 7,
+        "primary_date_associations": 46
+      },
+      "tsp_reversal_adapted": {
+        "associations": 307,
+        "distinct_events": 110,
+        "state_counts": {
+          "LOCAL_SCENARIO_PASS": 12,
+          "EXPLICIT_REJECTION": 6,
+          "CONTRACT_ONLY": 0,
+          "PRIMARY_ACTION_NOT_REPLAYED_V11": 0,
+          "PRIMARY_DATES_ONLY": 9,
+          "PROVIDER_CANDIDATE_ONLY": 280
+        },
+        "passed_events": 4,
+        "primary_date_associations": 27
+      },
+      "tsp_volume_adapted": {
+        "associations": 399,
+        "distinct_events": 147,
+        "state_counts": {
+          "LOCAL_SCENARIO_PASS": 24,
+          "EXPLICIT_REJECTION": 6,
+          "CONTRACT_ONLY": 6,
+          "PRIMARY_ACTION_NOT_REPLAYED_V11": 0,
+          "PRIMARY_DATES_ONLY": 21,
+          "PROVIDER_CANDIDATE_ONLY": 342
+        },
+        "passed_events": 8,
+        "primary_date_associations": 57
+      }
+    },
+    "source_history_references": 323,
+    "qualified_win_rate": null,
+    "win_rate_improvement_proven": false,
+    "model_retrained": false,
+    "new_market_backtest": false,
+    "complete_event_coverage": false,
+    "strict_pit_complete": false,
+    "original_overdue_batches_closed": 0,
+    "live_trading_approved": false,
+    "network_requests": 0,
+    "external_review": "NOT_USED_USER_REQUEST",
+    "review_sha256": "e2b93425db665abf3b0feff9a8649d3c1e19374b42c2f06b71ec14099ca3c512",
+    "output_sha256": {
+      "reports_v3/asr_v21/cases.json": "02406348a7c81219626b582790e375ec892f3ec5b0be6e211fc83aa1f20cc118",
+      "reports_v3/asr_v21/coverage.csv": "a8aab726130c8314a3e69ea518e9fa8390a457f7076f536169ba9e052b448a4a"
+    },
+    "regression_tests": 327,
+    "frozen_assets_checked": 617,
+    "reviewed_documents": 5,
+    "verified_quotes": 26,
+    "visual_pages": 13,
+    "independent_snapshots": 0,
+    "independent_receipts": 0,
+    "arithmetic_verification_performed": false,
+    "arithmetic_error_cny": null,
+    "untouched_coverage_rows": 2029,
+    "unique_missing_security_dates": 72,
+    "missing_holding_session_observations": 216,
+    "provider_suspension_observations": 216,
+    "official_suspension_primary_verified": false,
+    "real_brokerage_reconciliation": false,
+    "overdue_batches": 17,
+    "overdue_by_model": {
+      "asr": 11,
+      "ridge": 6
+    },
+    "report": "docs/asr-v21-asr-terms-gaps-2026-11-10.md",
+    "evidence_audit": "reports_v3/asr_v21/evidence_audit.json"
   }
 }
