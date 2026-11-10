@@ -1,0 +1,10 @@
+{
+  "observed_at": "2026-11-10T10:50:25.624574+00:00",
+  "stage": "regression module-list setup",
+  "exception": "ValueError: malformed node or string on line19: ast.Call",
+  "reason": "v24 runner has a calculated modules+=next(...) before its literal modules list; the first AugAssign is not a literal",
+  "tests_started": false,
+  "prior_receipts_modified": false,
+  "fix": "Select literal ast.List/ast.Tuple module additions only",
+  "recorded_after_tool_failure": true
+}

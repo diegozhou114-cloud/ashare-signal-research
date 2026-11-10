@@ -1,0 +1,35 @@
+{
+  "incidents": [
+    {
+      "stage": "candidate parsing development",
+      "issue": "First candidate pass left currency/layout variants unresolved and treated equal trailing-zero decimals as distinct strings",
+      "resolution": "Normalize Decimal values only for equivalence; retain source literals; support explicit RMB placement, joint per-unit clause and distinct clock labels; keep true multi-value sources",
+      "historical_summary": "reports_v3/asr_v25/summary_initial.json",
+      "failed_unit_tests": 0
+    },
+    {
+      "stage": "independent audit",
+      "issue": "Negative-transfer assertion required the quote to end at转增 and rejected legitimate股本 suffix",
+      "resolution": "Require explicit negation,公积 and转增 in the exact source quote; no value or source change",
+      "failure_receipt": "reports_v3/asr_v25/audit_failure_1794307664562962000.json"
+    },
+    {
+      "stage": "independent partial-review audit",
+      "issue": "Reviewed zero-transfer lexical check did not accept公积without金",
+      "resolution": "Accept the exact legitimate公积/公积金 wording while retaining explicit negation; no source/review/candidate changes",
+      "failure_receipt": "reports_v3/asr_v25/audit_failure_1794307714924985000.json"
+    },
+    {
+      "stage": "regression runner setup",
+      "issue": "Attempted literal_eval on a calculated module-list AST expression before tests started",
+      "resolution": "Select only literal List/Tuple additions; only write v25 receipts",
+      "failure_receipt": "reports_v3/asr_v25/runner_setup_failure.json"
+    }
+  ],
+  "final_regression_tests": 455,
+  "final_failures": 0,
+  "final_errors": 0,
+  "source_or_frozen_candidates_changed_to_pass_audit": false,
+  "no_new_pnl": true,
+  "qualified_win_rate": null
+}
