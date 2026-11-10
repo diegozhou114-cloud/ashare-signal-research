@@ -2199,7 +2199,7 @@
     "tests_passed": 150,
     "implementation_commit": "c8f2d4aee56e3adbd547990858546745d1bfe32d"
   },
-  "latest_research": "asr_v15_legacy_distribution",
+  "latest_research": "asr_v16_targeted_settlement",
   "asr_v10_exit_action_evidence": {
     "name": "asr",
     "date": "2026-11-06",
@@ -2430,5 +2430,62 @@
     "evidence_audit": "reports_v3/asr_v15/evidence_audit.json",
     "jev_review": "UNAVAILABLE_NO_MCP_TOOL",
     "implementation_commit": "4ed40f275f99cf190549964f0d772d499b586962"
+  },
+  "prior_latest_research_before_v16": "asr_v15_legacy_distribution",
+  "asr_v16_targeted_settlement": {
+    "status": "PAPER_ONLY_BLOCKED",
+    "preregistration_commit": "f8febd431830a03292676f58a500c86502c2c4e9",
+    "target_count": 6,
+    "event_count": 2,
+    "passed_announced_transfer_close_scenarios": 3,
+    "rejected_cash_fee_scenarios": 3,
+    "independent_market_events_passed": 1,
+    "slippage_scenarios_are_not_independent_samples": true,
+    "account_allocation_verified": false,
+    "new_share_tax_age_certified": false,
+    "independent_daily_snapshots": 21,
+    "independent_receipts": 21,
+    "arithmetic_error_cny": "0.00",
+    "checked_assets": 474,
+    "verified_visual_pages": 6,
+    "tests_passed": 248,
+    "http_attempts": 13,
+    "http_failures": 4,
+    "local_results": [
+      {
+        "account": "asr__10bps",
+        "original_quantity": 500,
+        "transferred_quantity": 500,
+        "economic_pnl_cny": "-254.42",
+        "old_synthetic_pnl_cny": "-252.28",
+        "difference_cny": "-2.14"
+      },
+      {
+        "account": "asr__20bps",
+        "original_quantity": 500,
+        "transferred_quantity": 500,
+        "economic_pnl_cny": "-277.06",
+        "old_synthetic_pnl_cny": "-274.96",
+        "difference_cny": "-2.10"
+      },
+      {
+        "account": "asr__5bps",
+        "original_quantity": 600,
+        "transferred_quantity": 600,
+        "economic_pnl_cny": "-289.71",
+        "old_synthetic_pnl_cny": "-287.13",
+        "difference_cny": "-2.58"
+      }
+    ],
+    "qualified_win_rate": null,
+    "win_rate_improvement_proven": false,
+    "model_retrained": false,
+    "new_market_backtest": false,
+    "complete_event_coverage": false,
+    "original_overdue_batches_closed": 0,
+    "live_trading_approved": false,
+    "report": "docs/asr-v16-targeted-settlement-2026-11-10.md",
+    "evidence_audit": "reports_v3/asr_v16/evidence_audit.json",
+    "external_review": "NOT_USED_USER_REQUEST"
   }
 }
