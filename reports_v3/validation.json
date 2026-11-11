@@ -2199,7 +2199,7 @@
     "tests_passed": 150,
     "implementation_commit": "c8f2d4aee56e3adbd547990858546745d1bfe32d"
   },
-  "latest_research": "asr_v25_entitlement_terms",
+  "latest_research": "asr_v26_source_terms_stage1",
   "asr_v10_exit_action_evidence": {
     "name": "asr",
     "date": "2026-11-06",
@@ -3903,6 +3903,76 @@
       "Actual account allocation, tax deductions and complete settlement are not certified.",
       "No strict PIT completion, new training, new market backtest, PnL or win-rate claim.",
       "Reproduction requires ignored local raw PDF, text and render caches."
+    ]
+  },
+  "prior_latest_research_before_v26": "asr_v25_entitlement_terms",
+  "asr_v26_source_terms_stage1": {
+    "name": "asr",
+    "phase": "v26-source-terms-stage1",
+    "status": "PAPER_ONLY_BLOCKED",
+    "generated_at": "2026-11-11T01:57:50.440417+00:00",
+    "total_scope_events": 216,
+    "targets": 770,
+    "asr_targets": 630,
+    "stage1_event_count": 11,
+    "stage1_documents": 13,
+    "stage1_pages_visually_reviewed": 44,
+    "stage1_reading_sheets": 14,
+    "stage1_associations": 47,
+    "stage1_associations_by_model": {
+      "asr": 32,
+      "ridge": 15
+    },
+    "stage1_new_cash_verified": 8,
+    "stage1_cash_still_unknown": 3,
+    "stage1_ratio_fields_verified": 14,
+    "stage1_clock_fields_verified": 14,
+    "stage1_clock_fields_not_applicable_explicit_zero_shares": 2,
+    "cumulative_reviewed_events": 18,
+    "cumulative_source_verified_ratio_fields": 33,
+    "cumulative_review_states": {
+      "UNREVIEWED": 198,
+      "PARTIAL_SOURCE_FIELDS": 17,
+      "ISSUER_TERMS_COMPLETE": 1
+    },
+    "issuer_terms_complete": 1,
+    "issuer_complete_associations": 3,
+    "issuer_complete_associations_by_model": {
+      "asr": 3
+    },
+    "full_event_terms_remaining": 215,
+    "coverage_file": "reports_v3/asr_v24/coverage.csv",
+    "coverage_sha256": "90022fda12be6d59e058b717af1215ae1b58386b296b0c290dad99c69dd32c86",
+    "coverage_unchanged": true,
+    "new_settlement_passes": 0,
+    "new_pnl_computed": false,
+    "qualified_win_rate": null,
+    "win_rate_improvement_proven": false,
+    "new_market_backtest": false,
+    "model_retrained": false,
+    "strict_pit_complete": false,
+    "original_overdue_batches_closed": 0,
+    "settlement_arithmetic_verification_performed": false,
+    "settlement_arithmetic_error_cny": null,
+    "network_requests": 0,
+    "regression_tests": 476,
+    "external_review": "NOT_USED_USER_REQUEST",
+    "preregistration_commit": "8b16caf",
+    "review_contract_commit": "aee4922",
+    "output_sha256": {
+      "reports_v3/asr_v26/term_review_progress.json": "ba36b150d2b0400cb4884496542085b1d6e0cb9c9016017b19222fc071f779a5",
+      "reports_v3/asr_v26/stage1_source_review.json": "813997b7395bbf0cd33527b3b95a321fdf11bc770e14b35642da4f793da17b65"
+    },
+    "implementation_commit": "1e3805c",
+    "report": "docs/asr-v26-source-terms-stage1-2026-11-11.md",
+    "evidence_audit": "reports_v3/asr_v26/evidence_audit.json",
+    "progress_audit": "reports_v3/asr_v26/progress_audit.json",
+    "live_trading_approved": false,
+    "limitations": [
+      "Issuer-term approval is limited to domestic unrestricted-A natural person; it does not certify account receipt or settlement.",
+      "215 events still lack complete issuer terms, including17 partial reviews and198 unreviewed events.",
+      "No new PnL, retraining, market backtest, strict PIT completion or original overdue exits.",
+      "Source replay needs ignored local PDF, text and image caches."
     ]
   }
 }
