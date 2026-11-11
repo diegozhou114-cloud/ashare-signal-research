@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/record_term_stage2_v26.py", line 162, in <module>
+    record()
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/record_term_stage2_v26.py", line 83, in record
+    fields['transfer_per_share'] = field(str(Decimal(amount)/unit), [q(page, literal)], 'EXPLICIT_PER_UNIT', unit, amount)
+                                                                     ^^^^^^^^^^^^^^^^
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/record_term_stage2_v26.py", line 71, in <lambda>
+    q = lambda page, text: evidence(doc, page, text)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/record_term_review_v26.py", line 22, in evidence
+    assert canonical.find(wanted,start+1)==-1,('ambiguous quote',doc['announcement_id'],page,literal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('ambiguous quote', '1201123273', 1, '每10股资本公积转增1股')
