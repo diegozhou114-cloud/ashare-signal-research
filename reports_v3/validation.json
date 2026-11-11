@@ -2199,7 +2199,7 @@
     "tests_passed": 150,
     "implementation_commit": "c8f2d4aee56e3adbd547990858546745d1bfe32d"
   },
-  "latest_research": "asr_v24_all_asr_primary_dates",
+  "latest_research": "asr_v25_entitlement_terms",
   "asr_v10_exit_action_evidence": {
     "name": "asr",
     "date": "2026-11-06",
@@ -3809,5 +3809,100 @@
     "source_renders_recomputed": 308,
     "verified_quotes": 574,
     "implementation_commit": "7b578492961eba91e3e99e9c87c448e36f8d55e7"
+  },
+  "prior_latest_research_before_v25": "asr_v24_all_asr_primary_dates",
+  "asr_v25_entitlement_terms": {
+    "name": "asr",
+    "phase": "v25-all216-entitlement-terms",
+    "status": "PAPER_ONLY_BLOCKED",
+    "events": 216,
+    "targets": 770,
+    "asr_targets": 630,
+    "documents": 240,
+    "successful_source_pdfs": 239,
+    "retained_format_failures": 1,
+    "event_status": {
+      "INCOMPLETE_UNREVIEWED": 209,
+      "CONFLICT_UNREVIEWED": 7
+    },
+    "field_status": {
+      "gross_cash_per_share": {
+        "UNIQUE_UNREVIEWED": 198,
+        "UNKNOWN": 11,
+        "CONFLICT_UNREVIEWED": 7
+      },
+      "bonus_per_share": {
+        "UNKNOWN": 168,
+        "UNIQUE_UNREVIEWED": 47,
+        "CONFLICT_UNREVIEWED": 1
+      },
+      "transfer_per_share": {
+        "UNKNOWN": 133,
+        "UNIQUE_UNREVIEWED": 82,
+        "CONFLICT_UNREVIEWED": 1
+      },
+      "cash_pay_date_announced": {
+        "UNIQUE_UNREVIEWED": 206,
+        "UNKNOWN": 10
+      },
+      "share_credit_date_announced": {
+        "UNKNOWN": 202,
+        "UNIQUE_UNREVIEWED": 14
+      },
+      "first_trading_date_announced": {
+        "UNKNOWN": 191,
+        "UNIQUE_UNREVIEWED": 25
+      }
+    },
+    "primary_terms_reviewed": 0,
+    "coverage_unchanged": true,
+    "coverage_sha256": "90022fda12be6d59e058b717af1215ae1b58386b296b0c290dad99c69dd32c86",
+    "new_settlement_passes": 0,
+    "new_pnl_computed": false,
+    "qualified_win_rate": null,
+    "strict_pit_complete": false,
+    "settlement_arithmetic_verification_performed": false,
+    "settlement_arithmetic_error_cny": null,
+    "model_retrained": false,
+    "original_overdue_batches_closed": 0,
+    "network_requests": 0,
+    "external_review": "NOT_USED_USER_REQUEST",
+    "preregistration_commit": "6956a8b",
+    "output_sha256": {
+      "reports_v3/asr_v25/document_candidates.json": "3f8f10286f73920f6c8463315d95ae816932d5d81facf8a2b9fe6ad48fcc83c9",
+      "reports_v3/asr_v25/event_candidates.json": "0af891a201a8c2be281456af46ae35ba6f50d43c440c655c792ea174e5f4b9ae",
+      "reports_v3/asr_v25/cases.json": "9496f58be4c4b1d2949f031348edab6593b6e9709d7545370ca06a639a2dd55e"
+    },
+    "partial_source_role_review": {
+      "events": 7,
+      "full_relevant_pages": 13,
+      "verified_ratio_fields": 19,
+      "unresolved_gross_amount_events": 1,
+      "full_event_approvals": 0
+    },
+    "candidate_counts_are_parser_coverage_not_source_missingness": true,
+    "audit": {
+      "status": "PASS_CANDIDATE_AND_PARTIAL_REVIEW_AUDIT_FULL_MODEL_BLOCKED",
+      "pdfs_reextracted": 239,
+      "candidate_quotes_checked": 1296,
+      "tax_allocation_excerpts_checked": 1121,
+      "frozen_files": 1685,
+      "additional_frozen_files": 29
+    },
+    "regression_tests": 455,
+    "win_rate_improvement_proven": false,
+    "new_market_backtest": false,
+    "live_trading_approved": false,
+    "implementation_commit": "079aa6e77a2b2e9e122c6ddbd57857f389b32a56",
+    "candidate_contract_commit": "5a63f6f",
+    "partial_review_commit": "d9e650b",
+    "report": "docs/asr-v25-entitlement-candidates-2026-11-11.md",
+    "evidence_audit": "reports_v3/asr_v25/evidence_audit.json",
+    "limitations": [
+      "All216 full event-term approvals remain0; 7 events have partial ratios only.",
+      "Actual account allocation, tax deductions and complete settlement are not certified.",
+      "No strict PIT completion, new training, new market backtest, PnL or win-rate claim.",
+      "Reproduction requires ignored local raw PDF, text and render caches."
+    ]
   }
 }
