@@ -41,6 +41,11 @@ def verify(commit):
     for path,h in spec['input_sha256'].items():
         assert sha(path) == h, path
     for path,h in contract['files_sha256'].items():
+        if path == 'research/verify_source_repair_v33.py':
+            # Preserve the initial auditor snapshot. A CSV decoding repair may
+            # change this auditor; its current digest is recorded in the receipt.
+            assert hashlib.sha256(blob(commit,path)).hexdigest() == h
+            continue
         assert sha(path) == h and (ROOT/path).read_bytes() == blob(commit,path), path
     pack, review = load('reports_v3/asr_v33/visual_pack.json'), load('reports_v3/asr_v33/source_review.json')
     sheets = load('reports_v3/asr_v33/reading_sheets.json')
@@ -112,8 +117,8 @@ def verify(commit):
         if e['index']==212:assert e['fields'][CLOCKS[2]]['status']=='UNKNOWN'
         for k in ['actual_account_allocation_verified','actual_tax_payment_verified','books_posted','new_pnl_computed','full_strategy_replay_qualified']:
             assert e[k] is False
-    with (ROOT/'reports_v3/asr_v24/coverage.csv').open(newline='') as f:old_rows=list(csv.DictReader(f))
-    with (PUB/'association_gaps.csv').open(newline='') as f:new_rows=list(csv.DictReader(f))
+    with (ROOT/'reports_v3/asr_v24/coverage.csv').open(encoding='utf-8-sig',newline='') as f:old_rows=list(csv.DictReader(f))
+    with (PUB/'association_gaps.csv').open(encoding='utf-8-sig',newline='') as f:new_rows=list(csv.DictReader(f))
     assert len(old_rows)==len(new_rows)==2038
     cases=load('reports_v3/asr_v25/cases.json')
     key=lambda row:tuple(row[k] for k in ['account','batch_id','symbol','ex_date'])
@@ -151,7 +156,8 @@ def verify(commit):
     assert not tests['prior_880_regression_repeated']
     return dict(status='PASS_SOURCE_EVIDENCE_AND_FULL_POPULATION_OVERLAY',checked_at=datetime.now(timezone.utc).isoformat(),
         preregistration_commit='2ef1bf9',result_freeze_commit=commit,source_script_sha256=sha('research/verify_source_repair_v33.py'),
-        frozen_input_files_verified=len(spec['input_sha256']),frozen_result_files_verified=len(contract['files_sha256']),
+        frozen_input_files_verified=len(spec['input_sha256']),frozen_result_files_verified=len(contract['files_sha256'])-1,
+        initial_auditor_snapshot_verified=True,current_auditor_matches_initial_snapshot=sha('research/verify_source_repair_v33.py')==contract['files_sha256']['research/verify_source_repair_v33.py'],
         readable_pdfs_reextracted=14,pages_reextracted=47,quote_spans_checked=len(quotes),
         source_and_image_hashes_verified=True,reading_sheet_page_coverage_verified=True,images_independently_rerendered=False,
         full_association_original_columns_verified=2038,source_associations_verified=770,repair_associations_by_model=dict(target_models),

@@ -2199,7 +2199,7 @@
     "tests_passed": 150,
     "implementation_commit": "c8f2d4aee56e3adbd547990858546745d1bfe32d"
   },
-  "latest_research": "asr_v32_evidence_gap_inventory",
+  "latest_research": "asr_v33_source_gap_repair",
   "asr_v10_exit_action_evidence": {
     "name": "asr",
     "date": "2026-11-06",
@@ -4768,5 +4768,78 @@
     "next_registration": "research/asr_v33_source_gap_repair.json",
     "external_reviewer": false,
     "note": "Read-only inventory; not a new field certification, PDF review, source correction or performance experiment. Original source state, account certification and full replay qualification remain separate."
+  },
+  "prior_latest_research_before_v33": "asr_v32_evidence_gap_inventory",
+  "asr_v33_source_gap_repair": {
+    "name": "asr",
+    "phase": "v33-targeted-source-gap-repair",
+    "registration_commit": "2ef1bf9",
+    "result_freeze_commit": "7778e6e",
+    "status": "PAPER_ONLY_BLOCKED",
+    "repair_events": 11,
+    "repair_document_records": 15,
+    "readable_pdfs_reviewed": 14,
+    "readable_pages_reviewed": 47,
+    "unreadable_document_records": 1,
+    "repair_associations_by_model": {
+      "asr": 32,
+      "ridge": 9
+    },
+    "source_scope_events": 216,
+    "source_scope_associations": 770,
+    "source_associations_by_model": {
+      "asr": 630,
+      "ridge": 128,
+      "tsp_reversal_adapted": 12
+    },
+    "full_scope_associations": 2038,
+    "full_scope_events": 662,
+    "cumulative_complete_events": 47,
+    "cumulative_partial_events": 169,
+    "cumulative_verified_ratio_fields": 367,
+    "missing_ratio_fields": {
+      "gross_cash_per_share": 4,
+      "bonus_per_share": 154,
+      "transfer_per_share": 123
+    },
+    "legacy_review_events": 0,
+    "all_document_review_attestations": {
+      "true": 147,
+      "false": 1,
+      "not_recorded": 68
+    },
+    "new_source_scalar_date_values": 10,
+    "new_explicit_not_applicable_date_classifications": 10,
+    "new_initial_tax_rate_records": 7,
+    "new_final_tax_band_sets": 2,
+    "new_issuer_complete_events": 2,
+    "new_ratio_fields_verified": 0,
+    "initial_tax_rate_unknown_events": 5,
+    "final_tax_rates_unknown_events": 27,
+    "positive_bonus_tax_basis_unknown_events": 9,
+    "positive_transfer_tax_status_unknown_events": 30,
+    "old_coverage_unchanged": true,
+    "model_unchanged": true,
+    "new_custody_settlement_passes": 0,
+    "original_overdue_batches_closed": 0,
+    "model_retrained": false,
+    "new_market_backtest": false,
+    "new_pnl_computed": false,
+    "real_brokerage_reconciliation": false,
+    "real_settlement_error_cny": null,
+    "qualified_win_rate": null,
+    "live_trading_approved": false,
+    "network_requests": 0,
+    "tests_run_current": 59,
+    "new_repair_tests": 16,
+    "prior_880_regression_repeated": false,
+    "tests_passed": true,
+    "source_quote_spans_checked": 100,
+    "independent_pdf_pages_reextracted": 47,
+    "independent_images_rerendered": false,
+    "report": "docs/asr-v33-source-gap-repair-2026-11-11.md",
+    "evidence": "reports_v3/asr_v33/verification.json",
+    "external_reviewer": false,
+    "note": "Issuer clauses and full-population overlay only. Scalar dates, tax records and ratio certifications are counted separately. No qualified performance or actual brokerage claim."
   }
 }
