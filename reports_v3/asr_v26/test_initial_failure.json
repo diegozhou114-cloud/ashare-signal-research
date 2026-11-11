@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-11T01:56:34.380490+00:00",
+  "command": ".venv/bin/python test_source_term_review_v26.py",
+  "tests_run": 21,
+  "failures": 1,
+  "errors": 0,
+  "failed_test": "test_quote_offset_corruption_is_rejected",
+  "error": "assertRaises not raised",
+  "cause": "Mutation set start=0 on a cross-page continuation whose true start was already0; no corruption was introduced.",
+  "fix": "Set start=1 to create a real mismatch; production audit and frozen source review unchanged.",
+  "full_regression_started": false
+}
