@@ -1,0 +1,43 @@
+...........................采集 bars_sh600000
+........Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/Users/diegozhou/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/multiprocessing/spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/diegozhou/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/multiprocessing/spawn.py", line 131, in _main
+    prepare(preparation_data)
+  File "/Users/diegozhou/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/multiprocessing/spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+  File "/Users/diegozhou/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/multiprocessing/spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 254, in _get_code_from_file
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/<stdin>'
+E................v3滚动窗 {"fold": 1, "train_start": "2020-01-02", "train_end": "2022-04-12", "last_train_label_end": "2022-04-20", "test_start": "2022-04-21", "test_end": "2022-05-18", "test_rows": 20, "train_rows": 500}
+.............LONG HISTORY COMPLETE 1 stocks, index 2010-01-04 00:00:00 2010-01-15 00:00:00
+...............................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+======================================================================
+ERROR: test_wall_timeout_terminates_query (test_akshare_source.Tests.test_wall_timeout_terminates_query)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/test_akshare_source.py", line 146, in test_wall_timeout_terminates_query
+    ingest.bounded_query(slow_query, timeout=.1)
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/akshare_ingest.py", line 37, in bounded_query
+    ok, value = receiver.recv()
+                ^^^^^^^^^^^^^^^
+  File "/Users/diegozhou/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/Users/diegozhou/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/Users/diegozhou/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+
+----------------------------------------------------------------------
+Ran 528 tests in 3.237s
+
+FAILED (errors=1)
+{'tested_at': '2026-11-11T02:43:18.478089+00:00', 'modules': ['test_source_refresh_v31', 'test_safety', 'test_execution_v3', 'test_calendar_v3', 'test_akshare_source', 'test_reference_audit', 'test_research_causality', 'test_research_iteration', 'test_expanded_research', 'test_asr_research', 'test_asr_data_settlement', 'test_asr_lifecycle_settlement', 'test_asr_universe_v8', 'test_settlement_bridge_v9', 'test_evidence_v10', 'test_validation_v11', 'test_evidence_v12', 'test_actions_v13', 'test_cash_v14', 'test_legacy_v15', 'test_targeted_v16', 'test_share_expansion_v17', 'test_coverage_v18', 'test_primary_v19', 'test_holding_tax_v20', 'test_terms_v21', 'test_suspension_v22', 'test_blockers_v23', 'test_candidates_collection_v24', 'test_candidates_discovery_v24', 'test_candidate_dates_v24', 'test_candidate_audit_v24', 'test_entitlement_terms_v25', 'test_entitlement_audit_v25', 'test_source_term_review_v26', 'test_term_stage2_v26', 'test_bonus_tax_v27'], 'tests_run': 528, 'failures': 0, 'errors': 1, 'passed': False, 'seconds': 4.558490708004683, 'prior_tests': 506, 'new_tests': 22, 'network_requests': 0, 'model_hash_before': 'a4da94dfb2471fee6c15a5373a7dc9edac56a9d67b4482b0b2c1567d868a9d37', 'model_hash_after': 'a4da94dfb2471fee6c15a5373a7dc9edac56a9d67b4482b0b2c1567d868a9d37', 'model_unchanged': True}
