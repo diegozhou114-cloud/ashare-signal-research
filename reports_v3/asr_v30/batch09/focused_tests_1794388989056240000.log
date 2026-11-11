@@ -1,0 +1,17 @@
+.....F..................................
+======================================================================
+FAIL: test_cross_page_rounding_evidence_not_shortened (test_source_terms_v30_batch09.Batch09Tests.test_cross_page_rounding_evidence_not_shortened) (fragment=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/test_source_terms_v30_batch09.py", line 132, in test_cross_page_rounding_evidence_not_shortened
+    with self.subTest(fragment=fragment):self.reject(214,lambda e:e['allocation_rounding_evidence'].pop(fragment))
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/test_source_terms_v30_batch09.py", line 20, in reject
+    with self.assertRaises((AssertionError,ValueError,KeyError,TypeError,StopIteration)):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'AssertionError'>, <class 'ValueError'>, <class 'KeyError'>, <class 'TypeError'>, <class 'StopIteration'>) not raised
+
+----------------------------------------------------------------------
+Ran 40 tests in 0.074s
+
+FAILED (failures=1)
