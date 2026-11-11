@@ -1,0 +1,38 @@
+{
+  "name": "asr",
+  "phase": "v30-batch03-offline-format-failure-handling",
+  "base_commit": "133dfdacd7c4d1d4d3d9cdb8451ddb3afde47f29",
+  "registration_commit": "0b6d8e7",
+  "scope_unchanged": true,
+  "event_indices": [
+    65,
+    66,
+    68,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    85,
+    86,
+    87
+  ],
+  "failed_announcement_id": "1200008448",
+  "failed_event_index": 80,
+  "network_requests_allowed": 0,
+  "rules": [
+    "Keep all20 fixed events and all24 associated document records; do not remove the failed record or count it as a read PDF.",
+    "Preserve the preparation failure and generated pixels; reuse a page or sheet only after deterministic byte equality, do not overwrite it.",
+    "Only available source pages may support partial fields. An event with an unreadable associated source cannot have issuer_terms_complete or correction-chain approval.",
+    "Do not repair URLs, fetch new sources, change old model, previous releases, raw evidence or the original registration in this offline batch. New acquisition requires its own registered budget."
+  ]
+}
