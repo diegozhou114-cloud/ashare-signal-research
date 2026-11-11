@@ -1,0 +1,20 @@
+.........F.............................
+======================================================================
+FAIL: test_fixed_twenty_events (__main__.Batch07Tests.test_fixed_twenty_events) (index=168)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/test_source_terms_v30_batch07.py", line 26, in test_fixed_twenty_events
+    with self.subTest(index=i):self.assertEqual(verify_event(e,self.originals[i]),i in [154,155,156,162,166,167,172])
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/asr_source_terms_v30_batch07.py", line 142, in verify_event
+    for name in RATIOS:ratio(name,e['fields'][name],doc)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/asr_source_terms_v30_batch07.py", line 52, in ratio
+    assert not any(w in clause for w in ['扣税后','港币','美元'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+----------------------------------------------------------------------
+Ran 39 tests in 0.072s
+
+FAILED (failures=1)

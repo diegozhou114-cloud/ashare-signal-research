@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/record_source_terms_v30_batch07.py", line 134, in <module>
+    if __name__=='__main__':record()
+                            ^^^^^^^^
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/record_source_terms_v30_batch07.py", line 90, in record
+    fields['transfer_per_share']=field(str(D(a)/10),[q(p,'以资本公积金向全体股东每10股转增'+a+'股')],'EXPLICIT_PER_UNIT',10,a)
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/record_source_terms_v30_batch07.py", line 69, in <lambda>
+    q=lambda p,s:evidence(doc,p,s)
+                 ^^^^^^^^^^^^^^^^^
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/record_term_review_v26.py", line 22, in evidence
+    assert canonical.find(wanted,start+1)==-1,('ambiguous quote',doc['announcement_id'],page,literal)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('ambiguous quote', '1209971759', 1, '以资本公积金向全体股东每10股转增4.00股')
