@@ -1,0 +1,145 @@
+{
+  "name": "asr",
+  "phase": "v35-common-physical-account-replay",
+  "status": "DESIGN_FROZEN_REPLAY_NOT_IMPLEMENTED",
+  "historical_results_already_observed": true,
+  "new_final_holdout": false,
+  "no_parameter_search": true,
+  "purpose": "Common diagnostic historical simulation of frozen policies with physical quantities, raw prices and explicit settlement assumptions; genuine account reconciliation is a separate output.",
+  "capital_cny": 200000,
+  "short_term_cap_fraction": 1,
+  "strategies": [
+    "asr",
+    "ridge",
+    "tsp_reversal_adapted",
+    "tsp_volume_adapted"
+  ],
+  "execution": {
+    "sessions": 3350,
+    "signal_sessions": 670,
+    "start": "2013-01-04",
+    "cutoff": "2026-10-23",
+    "decision_schedule": "Every fifth benchmark session anchored at first session; no reanchoring, empty slots remain cash",
+    "decision_clock": "Signal close; earliest trade next session open; date-only announcements first usable on next session",
+    "top_k": 20,
+    "max_position_weight": "0.05",
+    "horizon_sessions": 5,
+    "slippage_bps": [
+      5,
+      10,
+      20
+    ],
+    "accounts": 12,
+    "buy_lot_shares": 100,
+    "fractional_synthetic_shares": false,
+    "margin_or_shorting": false,
+    "parameter_search": false
+  },
+  "frozen_input_sha256": {
+    "reports_v3/asr_v34/source_review.json": "ac55168a0e0cb6c2933afd042c867282489cc9d046d16e2062fef9958e8226a0",
+    "reports_v3/asr_v34/event_gaps.json": "ff07b83e2ebd501786af44f912f074d67b385b8e92388fe7594ee414afca5fbb",
+    "reports_v3/asr_v34/term_review_progress.json": "9b76e7eb41bf427c7612d60bcdefdeae355e494627779239e1d2e18474aef81d",
+    "reports_v3/asr_v34/association_gaps.csv": "8f4199aeb6f2dabe66fed66ace0ec43535e64d26dca6fa6596240f034a82b67b",
+    "reports_v3/asr_v24/coverage.csv": "90022fda12be6d59e058b717af1215ae1b58386b296b0c290dad99c69dd32c86",
+    "reports_v3/asr_v11/summary.json": "cc28d0f0361b739f87e48df6fcd11074a9c8142ac511dcd5d2e416f80b266204",
+    "research/asr_v11_validation.json": "24fb17a03780f9d1af091504e02946920ee935a6ec4e0a8c34826e512d21f610",
+    "research/asr_v8_expanded_universe.json": "a440565f55d50eb76a6ba664f948ce185c88a5b02e018ad1910fd7aa74148af9",
+    "data_research/asr_v11/scores.parquet": "cb892d50523d7c121fef4af9ee773b423c82e690762ce223efc8b46ad9231fac",
+    "models_v3/bundle.joblib": "a4da94dfb2471fee6c15a5373a7dc9edac56a9d67b4482b0b2c1567d868a9d37",
+    "research_execution.py": "0f4b1993fc0e14709c3631934970ed531701441295df2fa4748704b3a8fbe8c3",
+    "execution_v3.py": "bc4d84c101946e9e68e3706522ecee98cca00b58fccf2d9fb070a277d77430db",
+    "settlement_v7.py": "f6f5d19d0bb2570d4e56fa1bef2c5e78b4c61e54c9cb4a26b6875cab26834659",
+    "holding_tax_v20.py": "584bcc945e737fcd873030cf2a72ca208274aece9e05e08a8ef5a1e13096e291",
+    "settlement_bridge_v9.py": "ef1d4ab7fff6811cb0509406e19980e4575d562514ca96971bd12a8308e5aed7",
+    "research/asr_v20_reviewed_tax.json": "036ee3bfb816282330c28a006ae023a3962230c88e878c10555d66f147fb09b5"
+  },
+  "population": {
+    "quality_retained_instruments": 3413,
+    "observed_entitlement_events": 662,
+    "existing_associations": 2038,
+    "source_review_events": 216,
+    "source_associations": 770,
+    "scope_rule": "Retain every existing event/association; rebuild entitlements from new simulated raw-share holdings, because new quantities and blocked orders may change exposures. Observed catalog is a lower bound, not full event coverage.",
+    "unknown_policy": "No missing-as-zero, no hindsight ticker deletion, no winner-only subset. Publish unresolved events and affected denominators. Never label current-survivor pool or incomplete exit coverage as unbiased full historical A-share market."
+  },
+  "evidence_modes": {
+    "historical_simulation": {
+      "requires_real_broker_receipts": false,
+      "requires_public_rules_or_explicit_assumptions": true,
+      "requires_complete_cash_and_position_state": true,
+      "allowed_status": "DIAGNOSTIC_PHYSICAL_SIMULATION_WITH_ASSUMPTIONS",
+      "unknown_rules": "A declared scenario can model costs, payment timing or fractional allocation, but must retain unknown source status and uncertainty. Unknown cash/bonus/transfer magnitudes cannot silently become zero. If no finite defensible bound exists, net PnL remains unresolved.",
+      "qualification": "Only after complete relevant actions, PIT universe/exit handling, source timing, historical fees and audited conservation are established may qualified historical metrics be considered. Passing scenario arithmetic alone cannot qualify."
+    },
+    "broker_reconciliation": {
+      "requires_real_broker_receipts": true,
+      "status": "NOT_PERFORMED",
+      "may_be_inferred_from_issuer_announcements": false,
+      "does_not_block_diagnostic_simulation": true
+    },
+    "live_trading": {
+      "approved": false,
+      "separate_validation_required": true
+    }
+  },
+  "ledger_contract": [
+    "Single cash pool per strategy/cost account across all symbols. Regenerate quantities from raw prices, available cash and costs; old HFQ orders and quantities are references only.",
+    "Deterministic processing: pre-open dated actions/availability; outstanding exits before new buys at open; trade fees; end-of-day physical holdings, daily-net tax FIFO and record-date entitlements; announced cash at close as an explicit simulation availability assumption unless a verified clock says otherwise; daily mark and liabilities.",
+    "Keep T+1 physical sellability separate from end-of-day net FIFO tax age and same-day sale proceeds available for trading; withdrawal availability is separate and unused. No new borrowing or negative available cash.",
+    "Buy round down to100 after accounting for minimum commission and all historical fees; define one consolidated symbol/side/open instruction per account, preserving links to strategy batches. Verify odd-lot liquidation rules before use.",
+    "Use source-verified effective-date cost schedules where available; preserve missing periods as explicit cost scenarios. Never treat v11 constant transfer rate as verified for all2013..2026.",
+    "Use raw unadjusted trade and mark prices. HFQ/adjusted data can serve frozen factor policies but never multiply physical quantities or double-count cash/stock distributions.",
+    "Credit cash receivables at ex-date for record-date holdings, then transfer receivable to cash at modeled payment time. Retain payments after sold positions. Distinguish initial withholding, final liability, cash debit and theoretical coefficients.",
+    "Tax rates use event-effective law, account-level daily-net FIFO and natural-month/year ages. Simulation uses explicit cent-rounding and debit-time assumptions; receipt_id or real-broker flag must never be fabricated. Maintain liability/reserve so delayed tax cannot inflate NAV.",
+    "Model bonus and capital transfer separately; preserve old/new tax-age lineage, nominal basis, credit and sellable dates. Never replace share credit by listing without identifying the timing assumption. Fractional allocations remain scenario ranges unless account allocation rule is established.",
+    "Suspension, limit prices, adverse opening gap and volume participation prevent unsupported fills. Daily bars do not reveal auction queues: publish conservative fill assumptions. A T+1 or suspension-rejected exit stays open and is retried on later sessions without blocking sells due to entry ineligibility.",
+    "Delisting/merger/transfer recovery is cash only when supported by dated rules or an explicit scenario; never force-close at last quote. Publish open/overdue exposures, last mark age, zero-recovery stress and unresolved recovery separately.",
+    "Past decision membership, factor values, scores and rankings must survive future truncation/perturbation. Later issuer evidence may describe realized settlement, never retrospectively change earlier selection eligibility."
+  ],
+  "metrics_contract": {
+    "comparison": "All12 accounts on identical dates, eligibility information and execution scenarios. asr shown alongside every baseline; no post-result choice of cost or denominator.",
+    "net_win_rate": "Closed strategy batches with strictly positive net attributed PnL after trading costs, rights and final tax liability, divided by all financially resolved closed batches; zero is not a win. Retain all unresolved/open batches in adjacent counts; never advertise resolved subset as whole-model win rate.",
+    "required": [
+      "resolved_closed_net_win_rate",
+      "resolved_and_unresolved_denominators",
+      "net_expectancy",
+      "payoff",
+      "daily_nav_and_drawdown",
+      "cash_and_exposure",
+      "overdue_and_stale_marks",
+      "pending_receivables_and_tax_liabilities",
+      "annual_results",
+      "paired_calendar_block_difference_vs_asr",
+      "fill_and_cost_sensitivity"
+    ],
+    "qualified_win_rate_until_acceptance": null,
+    "superiority_claim_from_old_history": false
+  },
+  "implementation_steps": [
+    {
+      "order": 1,
+      "deliverable": "Offline input readiness report for all3350 sessions,3413 instruments,662 observed events and2038 old associations, plus required event expansion from candidate holdings; no PnL filtering.",
+      "acceptance": "Original hashes and feature/policy parity checked; distinguish hard unknowns, bounded scenario assumptions and broker-only evidence. Diagnostic readiness may differ from qualification readiness."
+    },
+    {
+      "order": 2,
+      "deliverable": "Shared account executor using raw-share quantities and dated fee/action adapters; new output namespace data_research/asr_v35 and reports_v3/asr_v35.",
+      "acceptance": "Cash/physical share/receivable/tax conservation, partial-sale/repurchase, T+1, payment-after-sale, multiple actions, fractional shares and delayed exits pass independent small ledgers; old outputs unchanged."
+    },
+    {
+      "order": 3,
+      "deliverable": "One fixed12-account common diagnostic run or explicit unresolved result with full denominator report.",
+      "acceptance": "Same clock, costs and scenario assumptions; all asr and baseline rows present; no actual-broker requirement and no invented unknown values."
+    },
+    {
+      "order": 4,
+      "deliverable": "Independent arithmetic and future-data perturbation audit; only then register a small theory-based challenger set and later untouched evaluation period.",
+      "acceptance": "No selecting an improved factor from these already observed results; disclose every tested challenger and preserve the frozen asr baseline."
+    }
+  ],
+  "implementation_complete": false,
+  "new_market_backtest": false,
+  "new_pnl_computed": false,
+  "qualified_win_rate": null,
+  "live_trading_approved": false
+}

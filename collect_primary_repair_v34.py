@@ -19,6 +19,8 @@ PUB = ROOT/'reports_v3/asr_v34'
 DATA = ROOT/'data_research/asr_v34'
 SPEC = 'research/asr_v34_primary_repair.json'
 REGISTRATION = 'dddd884'
+AMENDMENT = 'research/asr_v34_pagination_amendment.json'
+AMENDMENT_COMMIT = '0f1b837'
 
 
 def sha(path):
@@ -36,6 +38,11 @@ def checked_spec():
     spec=json.loads(raw)
     for p,h in spec['input_sha256'].items():
         if sha(ROOT/p)!=h:raise ValueError('Frozen input changed: '+p)
+    amendment_raw=(ROOT/AMENDMENT).read_bytes()
+    assert amendment_raw==subprocess.check_output(['git','show',AMENDMENT_COMMIT+':'+AMENDMENT],cwd=ROOT)
+    amendment=json.loads(amendment_raw)
+    for p,h in amendment['initial_files_sha256'].items():assert sha(ROOT/p)==h
+    spec['collection'].update(amendment['collection_overrides'])
     return spec
 
 
@@ -85,14 +92,22 @@ class Collector:
 
     def directory(self,event,org_id):
         found=[];total=None;receipts=[]
+        seen_ids=set()
         for page in range(1,self.budget['max_pages_per_issuer']+1):
             payload=dict(pageNum=str(page),pageSize=str(self.budget['page_size']),column='szse',tabName='fulltext',plate='',
                 stock=event['symbol'][2:]+','+org_id,searchkey='',secid='',category='',trade='',
                 seDate=event['query_start']+'~'+event['query_end'],sortName='time',sortType='asc',isHLtitle='true')
-            path=self.request('query_'+str(event['index'])+'_'+str(page),'POST',self.budget['announcement_endpoint'],payload)
+            token=hashlib.sha256(json.dumps(payload,sort_keys=True).encode()).hexdigest()
+            url=self.budget['announcement_endpoint']+'?asr_v34_page='+token
+            path=self.request('query_'+str(event['index'])+'_'+str(page),'POST',url,payload)
             body=json.loads(path.read_bytes());rows=body.get('announcements') or [];reported=body['totalAnnouncement']
             assert type(reported) is int and reported>=0 and (total is None or total==reported)
             assert len(rows)<=self.budget['page_size'];total=reported
+            expected=min(self.budget['page_size'],max(0,total-(page-1)*self.budget['page_size']))
+            assert len(rows)==expected,('Incomplete page',event['index'],page,len(rows),expected)
+            ids={str(row['announcementId']) for row in rows}
+            assert not rows or ids-seen_ids,('Repeated directory page',event['index'],page)
+            seen_ids.update(ids)
             receipts.append(dict(file=str(path.relative_to(ROOT)),sha256=sha(path),page=page,total=total))
             found.extend(rows)
             if page*self.budget['page_size']>=total:break
@@ -147,7 +162,7 @@ def collect():
             result.update(source_available=False,error=str(exc))
         docs.append(result);save(PUB/'documents.json',docs)
         print('DOCUMENT',row['announcement_id'],result['source_available'],result.get('reused_frozen_pdf'),flush=True)
-    summary=dict(phase=spec['phase'],registration_commit=REGISTRATION,issuer_directories=len(directories),
+    summary=dict(phase=spec['phase'],registration_commit=REGISTRATION,pagination_amendment_commit=AMENDMENT_COMMIT,issuer_directories=len(directories),
         complete_issuer_directories=sum(d['complete'] for d in directories),selected_document_records=len(docs),
         available_documents=sum(d['source_available'] for d in docs),network_requests=len(collector.records),
         status_counts=dict(Counter(str(r.get('status_code',r['state'])) for r in collector.records)),
