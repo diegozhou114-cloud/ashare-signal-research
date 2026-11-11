@@ -1,0 +1,21 @@
+{
+  "name": "asr",
+  "phase": "v34-pagination-repair-amendment",
+  "registered_at": "2026-11-11T10:30:22.937825+00:00",
+  "original_registration_commit": "dddd884",
+  "observed_failure": "All five issuer directories failed complete-row validation. Responses returned30 rows when100 requested and repeated the first30 on later pages. Eleven HTTP200 responses are retained, none counted as complete. No documents.json was created because no complete directory produced selected documents.",
+  "initial_files_sha256": {
+    "reports_v3/asr_v34/initial/requests.json": "7b5a27bd7a5cec4171ae9ed21e5d3acc04cd8c2bb191613dd50f897c82a9875a",
+    "reports_v3/asr_v34/initial/directories.json": "eba68d5ca3ec07e89f27c6f08ec5940f4485e071e7f0136e38194e447b277059",
+    "reports_v3/asr_v34/initial/collection_summary.json": "b5bb43506b972ad93d840a91b5749918dff68cebcfffc44e90929f0996299286"
+  },
+  "scope_unchanged": true,
+  "collection_overrides": {
+    "maximum_requests": 72,
+    "page_size": 30,
+    "max_pages_per_issuer": 8
+  },
+  "request_change": "Append asr_v34_page=<SHA256 of sorted form payload> to the official endpoint URL, so distinct POST pages have distinct cache keys. No executable source scripts, login, paid data or alternate identity. Retain every request and validate issuer, publication window, stable totals and raw count.",
+  "budget": "72 requests includes the original11 and all redirects/failures. At most12 newly downloaded PDFs, serial. Remaining failures and pending documents must be reported; no relaxation of full-directory completeness.",
+  "qualified_win_rate": null
+}
