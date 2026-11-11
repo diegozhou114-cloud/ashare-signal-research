@@ -1,0 +1,42 @@
+{
+  "status": "PASS_INVENTORY_AND_REQUIRED_CHECKS_ONLY",
+  "checked_at": "2026-11-11T09:46:23.139Z",
+  "current_tests_run": 29,
+  "new_inventory_tests": 17,
+  "required_checks_tests": 12,
+  "prior_880_regression_repeated": false,
+  "preliminary_attempt": {
+    "tests_run": 0,
+    "exit_code": 5,
+    "error": "KeyError: source_role for frozen HTTP200 non-PDF catalog record 1200008448",
+    "resolution": "Preserve absent catalog role/path/hash as null; retain format failure and unavailable source instead of assuming PDF metadata exists."
+  },
+  "checks": [
+    {
+      "command": ".venv/bin/python -m unittest test_evidence_gaps_v32 -v",
+      "exit_code": 0,
+      "tests_run": 17,
+      "output": "test_all_events_and_associations_preserved_in_original_order (test_evidence_gaps_v32.EvidenceGapTests.test_all_events_and_associations_preserved_in_original_order) ... ok\ntest_candidates_never_promoted_and_unknown_never_zero (test_evidence_gaps_v32.EvidenceGapTests.test_candidates_never_promoted_and_unknown_never_zero) ... ok\ntest_candidates_or_invalid_numbers_cannot_be_source_values (test_evidence_gaps_v32.EvidenceGapTests.test_candidates_or_invalid_numbers_cannot_be_source_values) ... ok\ntest_conflicts_keep_unresolved_or_missing_resolution_flags (test_evidence_gaps_v32.EvidenceGapTests.test_conflicts_keep_unresolved_or_missing_resolution_flags) ... ok\ntest_declared_account_flags_not_string_truthiness (test_evidence_gaps_v32.EvidenceGapTests.test_declared_account_flags_not_string_truthiness) ... ok\ntest_dropped_or_duplicated_coverage_rejected (test_evidence_gaps_v32.EvidenceGapTests.test_dropped_or_duplicated_coverage_rejected) ... ok\ntest_explicit_zero_retained_and_dates_not_applicable (test_evidence_gaps_v32.EvidenceGapTests.test_explicit_zero_retained_and_dates_not_applicable) ... ok\ntest_input_hash_change_rejected_before_inventory (test_evidence_gaps_v32.EvidenceGapTests.test_input_hash_change_rejected_before_inventory) ... ok\ntest_inventory_works_offline_and_cannot_publish_performance (test_evidence_gaps_v32.EvidenceGapTests.test_inventory_works_offline_and_cannot_publish_performance) ... ok\ntest_legacy_fields_remain_not_recorded (test_evidence_gaps_v32.EvidenceGapTests.test_legacy_fields_remain_not_recorded) ... ok\ntest_missing_case_and_wrong_model_rejected (test_evidence_gaps_v32.EvidenceGapTests.test_missing_case_and_wrong_model_rejected) ... ok\ntest_missing_document_declaration_is_unknown (test_evidence_gaps_v32.EvidenceGapTests.test_missing_document_declaration_is_unknown) ... ok\ntest_missing_ratios_match_frozen_population (test_evidence_gaps_v32.EvidenceGapTests.test_missing_ratios_match_frozen_population) ... ok\ntest_mixed_transfer_tax_not_inferred_from_initial_net_cash (test_evidence_gaps_v32.EvidenceGapTests.test_mixed_transfer_tax_not_inferred_from_initial_net_cash) ... ok\ntest_recorded_pages_do_not_prove_full_independent_review (test_evidence_gaps_v32.EvidenceGapTests.test_recorded_pages_do_not_prove_full_independent_review) ... ok\ntest_unknown_share_ratio_cannot_justify_not_applicable_date (test_evidence_gaps_v32.EvidenceGapTests.test_unknown_share_ratio_cannot_justify_not_applicable_date) ... ok\ntest_unreadable_document_never_certified (test_evidence_gaps_v32.EvidenceGapTests.test_unreadable_document_never_certified) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 0.377s\n\nOK\n"
+    },
+    {
+      "command": ".venv/bin/python test_execution_v3.py",
+      "exit_code": 0,
+      "tests_run": 5,
+      "output": "test_factor_change_no_explosion (__main__.T.test_factor_change_no_explosion) ... ok\ntest_lot_cash_fee_and_benchmark (__main__.T.test_lot_cash_fee_and_benchmark) ... ok\ntest_no_hfq_without_raw (__main__.T.test_no_hfq_without_raw) ... ok\ntest_suspended_and_unknown_large_gap_block (__main__.T.test_suspended_and_unknown_large_gap_block) ... /Users/diegozhou/Desktop/炒股致富/ashare-signal-research/test_execution_v3.py:26: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise an error in a future version of pandas. Value '21.6' has dtype incompatible with int64, please explicitly cast to a compatible dtype first.\n  b['sh600001'].loc[1,'open']=20*1.08;b['sh600001'].loc[1,'raw_open']=20*1.08\n/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/test_execution_v3.py:26: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise an error in a future version of pandas. Value '21.6' has dtype incompatible with int64, please explicitly cast to a compatible dtype first.\n  b['sh600001'].loc[1,'open']=20*1.08;b['sh600001'].loc[1,'raw_open']=20*1.08\nok\ntest_t1_and_no_today_volume_lookahead (__main__.T.test_t1_and_no_today_volume_lookahead) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.052s\n\nOK\n"
+    },
+    {
+      "command": ".venv/bin/python test_calendar_v3.py",
+      "exit_code": 0,
+      "tests_run": 3,
+      "output": "test_count (__main__.T.test_count) ... ok\ntest_holiday_weekend (__main__.T.test_holiday_weekend) ... ok\ntest_unknown (__main__.T.test_unknown) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.006s\n\nOK\n"
+    },
+    {
+      "command": ".venv/bin/python test_safety.py",
+      "exit_code": 0,
+      "tests_run": 4,
+      "output": "test_board (__main__.Tests.test_board) ... ok\ntest_causality (__main__.Tests.test_causality) ... ok\ntest_quote_guards (__main__.Tests.test_quote_guards) ... ok\ntest_zero_volume (__main__.Tests.test_zero_volume) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.023s\n\nOK\n"
+    }
+  ],
+  "new_market_backtest": false,
+  "qualified_win_rate": null
+}
