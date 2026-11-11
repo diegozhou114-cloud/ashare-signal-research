@@ -1,0 +1,93 @@
+{
+  "name": "asr",
+  "phase": "v27-common-bonus-tax-evidence",
+  "registered_at": "2026-11-11T02:29:03.385793+00:00",
+  "base_commit": "cab75b2c0ca900b7e2fc898c5f70c04b08bd753d",
+  "historical_results_already_observed": true,
+  "capital_cny": 200000,
+  "short_term_cap_fraction": 1,
+  "selection": "All five strictly positive source-reviewed bonus-share events from v25 and both v26 batches, in original index order; zero and unknown controls remain in original full216/770 scope. No PnL-based selection.",
+  "targets": [
+    {
+      "index": 6,
+      "symbol": "sh600056",
+      "ex_date": "2022-06-24",
+      "bonus_per_old_share": "0.4",
+      "source_review_file": "reports_v3/asr_v26/stage2/source_review.json"
+    },
+    {
+      "index": 7,
+      "symbol": "sh600064",
+      "ex_date": "2018-05-17",
+      "bonus_per_old_share": "0.2",
+      "source_review_file": "reports_v3/asr_v26/stage2/source_review.json"
+    },
+    {
+      "index": 17,
+      "symbol": "sh600276",
+      "ex_date": "2015-06-15",
+      "bonus_per_old_share": "0.2",
+      "source_review_file": "reports_v3/asr_v26/stage2/source_review.json"
+    },
+    {
+      "index": 18,
+      "symbol": "sh600276",
+      "ex_date": "2017-05-31",
+      "bonus_per_old_share": "0.2",
+      "source_review_file": "reports_v3/asr_v26/stage2/source_review.json"
+    },
+    {
+      "index": 212,
+      "symbol": "sz002865",
+      "ex_date": "2023-04-17",
+      "bonus_per_old_share": "0.3980785",
+      "source_review_file": "reports_v3/asr_v25/conflict_review.json"
+    }
+  ],
+  "network": {
+    "max_requests": 48,
+    "workers": 1,
+    "timeout_seconds": [
+      5,
+      15
+    ],
+    "free_only": true,
+    "cache_all_responses": true,
+    "search_use": "Discovery only; policies require government/official primary source; nominal value requires issuer/exchange primary source with time scope."
+  },
+  "questions": [
+    "Does authoritative policy define income tax base for bonus shares by nominal face amount and distinguish share-premium capital transfer?",
+    "What source supports bonus/transfer acquisition tax age, separately from mother shares? Do not infer if absent.",
+    "Can event-effective nominal value be verified for all five source-reviewed bonus events?"
+  ],
+  "rules": [
+    "Old model/factors/56 weights/bundle/orders/quantities/dates/fees/results and v26 review records are immutable.",
+    "A discovered government rule does not certify event completeness, exact allocation, fraction rounding, credit time, account cash payment or broker tax debits.",
+    "Keep cash, bonus income, capital transfer and tax age separate. No nominal-value default1, no inference from QFII/limited-share rates.",
+    "Rule applicability/effective dates and issuer nominal-value time scope must be checked before deriving any number. Later sources do not prove earlier nominal value without explicit historical content.",
+    "Use exact Decimal arithmetic and mark source-derived versus announced values; never round coefficient early; cash-cent rounding only as stated scenario.",
+    "Preserve conflict cases and do not relax frozen precision rules. Missing-as-zero/listing-as-credit are forbidden.",
+    "No training, factor search, PnL, new market backtest or qualification upgrade. Full216/770 event scope remains.",
+    "Freeze evidence/derived output before independent recomputation; preserve failures. No Jev or subagents."
+  ],
+  "frozen_sha256": {
+    "research/asr_v26_stage2_review.json": "6e9ba804286d5566b132bcb4337d41105f1902eabb2c56f45d38f408ad7edaec",
+    "research/asr_v26_stage2_contract.json": "d4548de36f6cb9168a54fe78520cb7b1eba4a99559a87e3d62509bfcb0cab985",
+    "reports_v3/asr_v26/stage2/term_review_progress.json": "9e78f14ea4008c3b4a1e77946d7d6f533b84cbfca7d9f3b40bd5f64eb14261ad",
+    "reports_v3/asr_v25/conflict_review.json": "a1ea13770e3eb33d1d57c6609338ccc3ac13c69feea074d81217850d94e40b3b",
+    "reports_v3/asr_v26/stage1_source_review.json": "813997b7395bbf0cd33527b3b95a321fdf11bc770e14b35642da4f793da17b65",
+    "reports_v3/asr_v26/stage2/source_review.json": "3aa3916fde5d86abbd39e12676b0ad0f6cd99b255a3c831f9c207526b0ba111f",
+    "reports_v3/asr_v24/coverage.csv": "90022fda12be6d59e058b717af1215ae1b58386b296b0c290dad99c69dd32c86",
+    "models_v3/bundle.joblib": "a4da94dfb2471fee6c15a5373a7dc9edac56a9d67b4482b0b2c1567d868a9d37",
+    "research/asr_v20_reviewed_tax.json": "036ee3bfb816282330c28a006ae023a3962230c88e878c10555d66f147fb09b5"
+  },
+  "scope_preserved": {
+    "events": 216,
+    "associations": 770
+  },
+  "success": [
+    "Source-backed common rules and exact derivation or explicit unresolved gap for all five events.",
+    "Meaningful boundary, missing evidence, investor-scope, unknown-value and tamper tests pass.",
+    "Independent recomputation and frozen-input checks pass; no new win-rate claim."
+  ]
+}
