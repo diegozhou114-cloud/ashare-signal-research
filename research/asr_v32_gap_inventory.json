@@ -1,0 +1,60 @@
+{
+  "name": "asr",
+  "phase": "v32-evidence-gap-inventory",
+  "base_commit": "dc7465a7ae063f95063b862e066bee149e61e54b",
+  "historical_results_already_observed": true,
+  "new_final_holdout": false,
+  "scope": "Read-only inventory of frozen source reviews and full association coverage; not a new evidence certification or strategy experiment. v31 is reserved for existing refresh infrastructure.",
+  "inputs_sha256": {
+    "reports_v3/asr_v30/batch09/term_review_progress.json": "b18777a79f4514b2390f39e0c7c5f1387275390a79efc696facd58ffde85a798",
+    "reports_v3/asr_v25/event_candidates.json": "0af891a201a8c2be281456af46ae35ba6f50d43c440c655c792ea174e5f4b9ae",
+    "reports_v3/asr_v25/document_candidates.json": "3f8f10286f73920f6c8463315d95ae816932d5d81facf8a2b9fe6ad48fcc83c9",
+    "reports_v3/asr_v25/cases.json": "9496f58be4c4b1d2949f031348edab6593b6e9709d7545370ca06a639a2dd55e",
+    "reports_v3/asr_v24/coverage.csv": "90022fda12be6d59e058b717af1215ae1b58386b296b0c290dad99c69dd32c86",
+    "reports_v3/asr_v30/batch09/evidence_audit.json": "d4a1b9e679118f2e5bbfbac5c087666f882ab7ebacf62cc610ca4ad11b84f79b",
+    "reports_v3/asr_v30/batch09/release_verification.json": "85f993caa9b1830c249615bffed2af143f06eb771455ae04a134427efc42b9d2",
+    "models_v3/bundle.joblib": "a4da94dfb2471fee6c15a5373a7dc9edac56a9d67b4482b0b2c1567d868a9d37",
+    "reports_v3/asr_v25/conflict_review.json": "a1ea13770e3eb33d1d57c6609338ccc3ac13c69feea074d81217850d94e40b3b",
+    "reports_v3/asr_v26/stage1_source_review.json": "813997b7395bbf0cd33527b3b95a321fdf11bc770e14b35642da4f793da17b65",
+    "reports_v3/asr_v26/stage2/source_review.json": "3aa3916fde5d86abbd39e12676b0ad0f6cd99b255a3c831f9c207526b0ba111f",
+    "reports_v3/asr_v30/batch01/source_review.json": "a8c9c4d62711ba0200f37ea62ff82b7a097021e945da4caae40589feea6140a0",
+    "reports_v3/asr_v30/batch02/source_review.json": "a05b7529c5a0f4526140b4841a9bff01ab310496f2f52fee70b890c206d90a4e",
+    "reports_v3/asr_v30/batch03/source_review.json": "6ccf04bc252c16bb18001184cd05281ce281a8b00ac1cf1ade98b40aa7dc745c",
+    "reports_v3/asr_v30/batch04/source_review.json": "1f59681476e99647959f7a873ba843ec5b390ec103b8a8bc4c8b32f195280f3c",
+    "reports_v3/asr_v30/batch05/source_review.json": "c96abee2ba680191618431dcdc1ebed3dae6fbb351342a6c740692214e1da6b4",
+    "reports_v3/asr_v30/batch06/source_review.json": "e667b24a36d750060fd62f347d9f254ea18e7957fd35dd5a213565b8cbd5c938",
+    "reports_v3/asr_v30/batch07/source_review.json": "0d65f2cef8ee1f94966c2e0131f1f81764fac383a2dddd044abc452506f0d9f6",
+    "reports_v3/asr_v30/batch08/source_review.json": "6be680c6951b62e6e175e50387d48b0e53c51e81df4d76ac44b08b7f77cb9dba",
+    "reports_v3/asr_v30/batch09/source_review.json": "dc941a8792ea8188480548c633afa75c75cf9f88a69b6197b5de6ca884eb87c8"
+  },
+  "paths": {
+    "progress": "reports_v3/asr_v30/batch09/term_review_progress.json",
+    "events": "reports_v3/asr_v25/event_candidates.json",
+    "documents": "reports_v3/asr_v25/document_candidates.json",
+    "cases": "reports_v3/asr_v25/cases.json",
+    "coverage": "reports_v3/asr_v24/coverage.csv"
+  },
+  "expected": {
+    "events": 216,
+    "source_associations": 770,
+    "source_asr_associations": 630,
+    "full_associations": 2038,
+    "full_observed_events": 662,
+    "issuer_complete_events": 45,
+    "partial_events": 171,
+    "known_ratio_fields": 367
+  },
+  "rules": [
+    "Preserve every source event and every full-coverage association, ordered by frozen event index and original coverage row. Never select using historical returns.",
+    "Use only reviewed field-level values; do not promote parser candidates, fill absent ratios with zero, or infer tax rates from net cash.",
+    "Keep missing legacy-schema fields distinct from explicitly unknown and explicitly not-applicable values.",
+    "Keep all-associated-document review attestation tri-state; missing declarations are not true. Recorded page lists do not establish independent full-page review.",
+    "Preserve all conflicts and unavailable documents; absence of a resolved flag is not proof of resolution.",
+    "Issuer terms, physical-account allocation, tax deduction, books posted and model replay qualification are separate.",
+    "Preserve legacy coverage states and false flags; no simulation pass becomes a broker reconciliation.",
+    "No HTTP, no model/factor/weight/order modifications, no training, new PnL, backtest, win-rate claim or deployment."
+  ],
+  "network_requests_allowed": 0,
+  "qualified_win_rate": null,
+  "live_trading_approved": false
+}
