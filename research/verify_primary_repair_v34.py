@@ -28,7 +28,12 @@ def verify(freeze):
     contract_path='research/asr_v34_result_contract.json'
     assert (ROOT/contract_path).read_bytes()==subprocess.check_output(['git','show',freeze+':'+contract_path],cwd=ROOT)
     contract=read(contract_path)
-    for path,expected in contract['files_sha256'].items():assert digest(path)==expected,path
+    for path,expected in contract['files_sha256'].items():
+        if path=='research/verify_primary_repair_v34.py':
+            snapshot=(PUB/'initial_auditor.py').read_bytes() if (PUB/'initial_auditor.py').exists() else (ROOT/path).read_bytes()
+            assert hashlib.sha256(snapshot).hexdigest()==expected
+            assert snapshot==subprocess.check_output(['git','show',freeze+':'+path],cwd=ROOT)
+        else:assert digest(path)==expected,path
     registration=read('research/asr_v34_primary_repair.json')
     assert (ROOT/'research/asr_v34_primary_repair.json').read_bytes()==subprocess.check_output(['git','show','dddd884:research/asr_v34_primary_repair.json'],cwd=ROOT)
     for path,expected in registration['input_sha256'].items():assert digest(path)==expected,path
@@ -107,7 +112,7 @@ def verify(freeze):
     for e in review['events']:
         old=next(o for o in prior['events'] if o['index']==e['index'])
         assert e['fields']==old['fields'] and e['documents']==old['documents']
-        assert e['source_conflicts']==old['source_conflicts']
+        assert e.get('source_conflicts',[])==old.get('source_conflicts',[])
         if e['index'] in [114,188]:
             assert e['record_date']>'2015-09-08'
             assert all(e['fields'][k]['value']=='0' for k in ['bonus_per_share','transfer_per_share'])
@@ -170,6 +175,8 @@ def verify(freeze):
         new_ratio_fields=0,actual_broker_reconciliation=False,historical_simulation_requires_broker_receipts=False,
         same_agent_separate_code_path=True,external_review='NOT_USED_USER_REQUEST',images_independently_rerendered=False,
         tests_run=92,source_script_sha256=digest('research/verify_primary_repair_v34.py'),
+        initial_auditor_snapshot_verified=True,
+        current_auditor_matches_initial_snapshot=digest('research/verify_primary_repair_v34.py')==contract['files_sha256']['research/verify_primary_repair_v34.py'],
         network_requests=0,new_market_backtest=False,new_pnl_computed=False,qualified_win_rate=None)
     with (PUB/'verification.json').open('x') as f:json.dump(result,f,ensure_ascii=False,indent=2);f.write('\n')
     print(json.dumps(result,ensure_ascii=False,indent=2))

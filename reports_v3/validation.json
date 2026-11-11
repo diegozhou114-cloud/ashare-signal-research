@@ -2199,7 +2199,7 @@
     "tests_passed": 150,
     "implementation_commit": "c8f2d4aee56e3adbd547990858546745d1bfe32d"
   },
-  "latest_research": "asr_v33_source_gap_repair",
+  "latest_research": "asr_v34_primary_repair",
   "asr_v10_exit_action_evidence": {
     "name": "asr",
     "date": "2026-11-06",
@@ -4841,5 +4841,59 @@
     "evidence": "reports_v3/asr_v33/verification.json",
     "external_reviewer": false,
     "note": "Issuer clauses and full-population overlay only. Scalar dates, tax records and ratio certifications are counted separately. No qualified performance or actual brokerage claim."
+  },
+  "prior_latest_research_before_v34": "asr_v33_source_gap_repair",
+  "asr_v34_primary_repair": {
+    "name": "asr",
+    "phase": "v34-targeted-primary-discovery-and-statutory-tax",
+    "registration_commit": "dddd884",
+    "pagination_amendment_commit": "0f1b837",
+    "status": "PAPER_ONLY_BLOCKED",
+    "source_events": 216,
+    "source_associations": 770,
+    "full_observed_events": 662,
+    "full_associations": 2038,
+    "review_states": {
+      "PARTIAL_SOURCE_FIELDS": 167,
+      "ISSUER_TERMS_COMPLETE": 49
+    },
+    "verified_ratio_fields": 367,
+    "missing_ratios": {
+      "bonus_per_share": 154,
+      "transfer_per_share": 123,
+      "gross_cash_per_share": 4
+    },
+    "public_evidence_gap_event_counts": {
+      "ALL_DOCUMENT_REVIEW_ATTESTATION_NOT_RECORDED": 68,
+      "ASSOCIATED_SOURCE_UNAVAILABLE": 1,
+      "DATE_UNKNOWN:cash_pay_date_announced": 3,
+      "DATE_UNKNOWN:first_trading_date_announced": 128,
+      "DATE_UNKNOWN:share_credit_date_announced": 145,
+      "FINAL_TAX_RATES_UNKNOWN": 25,
+      "GROSS_AMOUNT_CONFLICT_UNRESOLVED": 1,
+      "INITIAL_TAX_RATE_UNKNOWN": 5,
+      "POSITIVE_BONUS_TAX_BASIS_UNKNOWN": 9,
+      "POSITIVE_SHARES_ROUNDING_NOT_RECORDED": 18,
+      "POSITIVE_TRANSFER_TAX_STATUS_UNKNOWN": 30,
+      "RATIO_UNKNOWN:bonus_per_share": 154,
+      "RATIO_UNKNOWN:gross_cash_per_share": 4,
+      "RATIO_UNKNOWN:transfer_per_share": 123,
+      "RECORDED_SOURCE_CONFLICT_UNRESOLVED": 11
+    },
+    "network_requests": 49,
+    "new_final_tax_band_sets": 2,
+    "new_issuer_complete_events": 2,
+    "new_ratio_fields_verified": 0,
+    "model_retrained": false,
+    "new_market_backtest": false,
+    "new_pnl_computed": false,
+    "qualified_win_rate": null,
+    "live_trading_approved": false,
+    "result_freeze_commit": "e2d0b40",
+    "tests_run": 92,
+    "evidence": "reports_v3/asr_v34/verification.json",
+    "next_contract": "research/asr_common_replay_contract_v35.json",
+    "historical_simulation_requires_broker_receipts": false,
+    "next_replay_implemented": false
   }
 }
