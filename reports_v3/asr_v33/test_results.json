@@ -1,0 +1,44 @@
+{
+  "status": "PASS_REPAIR_INVENTORY_AND_RELEVANT_BOUNDARIES",
+  "checked_at": "2026-11-11T10:16:13.312657+00:00",
+  "current_tests_run": 59,
+  "new_repair_tests": 16,
+  "prior_inventory_tests": 17,
+  "checks": [
+    {
+      "command": ".venv/bin/python -m unittest test_source_repair_v33 test_evidence_gaps_v32 -v",
+      "exit_code": 0,
+      "tests_run": 33,
+      "new_tests": 16,
+      "prior_inventory_tests": 17,
+      "output_location": "Codex tool transcript; completed before these additional boundary checks"
+    },
+    {
+      "command": ".venv/bin/python -m unittest test_asr_lifecycle_settlement.DailyNetTests -v",
+      "exit_code": 0,
+      "tests_run": 14,
+      "output": "test_buy_on_ex_date_not_entitled (test_asr_lifecycle_settlement.DailyNetTests.test_buy_on_ex_date_not_entitled) ... ok\ntest_cash_credit_only_at_pay_close (test_asr_lifecycle_settlement.DailyNetTests.test_cash_credit_only_at_pay_close) ... ok\ntest_claim_uses_record_close_after_net_trades (test_asr_lifecycle_settlement.DailyNetTests.test_claim_uses_record_close_after_net_trades) ... ok\ntest_earlier_missing_entitlement_history_rejects (test_asr_lifecycle_settlement.DailyNetTests.test_earlier_missing_entitlement_history_rejects) ... ok\ntest_explicit_tax_receipt_and_duplicate_is_atomic (test_asr_lifecycle_settlement.DailyNetTests.test_explicit_tax_receipt_and_duplicate_is_atomic) ... ok\ntest_fifo_net_disposal_across_lots_and_entitlements (test_asr_lifecycle_settlement.DailyNetTests.test_fifo_net_disposal_across_lots_and_entitlements) ... ok\ntest_long_period_close_fails_without_partial_tax_commit (test_asr_lifecycle_settlement.DailyNetTests.test_long_period_close_fails_without_partial_tax_commit) ... ok\ntest_net_acquisition_adds_only_new_net_lot (test_asr_lifecycle_settlement.DailyNetTests.test_net_acquisition_adds_only_new_net_lot) ... ok\ntest_no_skipped_session_or_unsettled_snapshot (test_asr_lifecycle_settlement.DailyNetTests.test_no_skipped_session_or_unsettled_snapshot) ... ok\ntest_partial_net_sell_taxes_net_only (test_asr_lifecycle_settlement.DailyNetTests.test_partial_net_sell_taxes_net_only) ... ok\ntest_primary_code_change_keeps_both_lot_ages (test_asr_lifecycle_settlement.DailyNetTests.test_primary_code_change_keeps_both_lot_ages) ... ok\ntest_same_day_rebuy_preserves_tax_age_without_debit (test_asr_lifecycle_settlement.DailyNetTests.test_same_day_rebuy_preserves_tax_age_without_debit) ... ok\ntest_t_plus_one_uses_physical_not_tax_lots (test_asr_lifecycle_settlement.DailyNetTests.test_t_plus_one_uses_physical_not_tax_lots) ... ok\ntest_unknown_bonus_old_tax_or_unverified_events_reject (test_asr_lifecycle_settlement.DailyNetTests.test_unknown_bonus_old_tax_or_unverified_events_reject) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.010s\n\nOK\n"
+    },
+    {
+      "command": ".venv/bin/python test_execution_v3.py",
+      "exit_code": 0,
+      "tests_run": 5,
+      "output": "test_factor_change_no_explosion (__main__.T.test_factor_change_no_explosion) ... ok\ntest_lot_cash_fee_and_benchmark (__main__.T.test_lot_cash_fee_and_benchmark) ... ok\ntest_no_hfq_without_raw (__main__.T.test_no_hfq_without_raw) ... ok\ntest_suspended_and_unknown_large_gap_block (__main__.T.test_suspended_and_unknown_large_gap_block) ... /Users/diegozhou/Desktop/炒股致富/ashare-signal-research/test_execution_v3.py:26: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise an error in a future version of pandas. Value '21.6' has dtype incompatible with int64, please explicitly cast to a compatible dtype first.\n  b['sh600001'].loc[1,'open']=20*1.08;b['sh600001'].loc[1,'raw_open']=20*1.08\n/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/test_execution_v3.py:26: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise an error in a future version of pandas. Value '21.6' has dtype incompatible with int64, please explicitly cast to a compatible dtype first.\n  b['sh600001'].loc[1,'open']=20*1.08;b['sh600001'].loc[1,'raw_open']=20*1.08\nok\ntest_t1_and_no_today_volume_lookahead (__main__.T.test_t1_and_no_today_volume_lookahead) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.051s\n\nOK\n"
+    },
+    {
+      "command": ".venv/bin/python test_calendar_v3.py",
+      "exit_code": 0,
+      "tests_run": 3,
+      "output": "test_count (__main__.T.test_count) ... ok\ntest_holiday_weekend (__main__.T.test_holiday_weekend) ... ok\ntest_unknown (__main__.T.test_unknown) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.006s\n\nOK\n"
+    },
+    {
+      "command": ".venv/bin/python test_safety.py",
+      "exit_code": 0,
+      "tests_run": 4,
+      "output": "test_board (__main__.Tests.test_board) ... ok\ntest_causality (__main__.Tests.test_causality) ... ok\ntest_quote_guards (__main__.Tests.test_quote_guards) ... ok\ntest_zero_volume (__main__.Tests.test_zero_volume) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.024s\n\nOK\n"
+    }
+  ],
+  "prior_880_regression_repeated": false,
+  "new_market_backtest": false,
+  "qualified_win_rate": null
+}

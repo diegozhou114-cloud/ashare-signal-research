@@ -1,0 +1,136 @@
+{
+  "name": "asr",
+  "phase": "v33-targeted-source-gap-repair",
+  "registration_commit": "2ef1bf9",
+  "status": "PAPER_ONLY_BLOCKED",
+  "source_events": 216,
+  "source_associations": 770,
+  "source_associations_by_model": {
+    "asr": 630,
+    "ridge": 128,
+    "tsp_reversal_adapted": 12
+  },
+  "full_associations": 2038,
+  "full_observed_events": 662,
+  "full_coverage_states": {
+    "LOCAL_SCENARIO_PASS": 76,
+    "EXPLICIT_REJECTION": 39,
+    "PRIMARY_DATES_ONLY": 809,
+    "LOCAL_REFERENCE_SCENARIO_PASS": 6,
+    "PROVIDER_CANDIDATE_ONLY": 1099,
+    "CONTRACT_ONLY": 9
+  },
+  "review_states": {
+    "PARTIAL_SOURCE_FIELDS": 169,
+    "ISSUER_TERMS_COMPLETE": 47
+  },
+  "verified_ratio_fields": 367,
+  "missing_ratios": {
+    "bonus_per_share": 154,
+    "transfer_per_share": 123,
+    "gross_cash_per_share": 4
+  },
+  "date_statuses": {
+    "cash_pay_date_announced": {
+      "SOURCE_VERIFIED_ISSUER_TERMS_ONLY": 213,
+      "UNKNOWN": 3
+    },
+    "share_credit_date_announced": {
+      "UNKNOWN": 145,
+      "NOT_APPLICABLE_EXPLICIT_ZERO_SHARES": 50,
+      "SOURCE_VERIFIED_ISSUER_TERMS_ONLY": 21
+    },
+    "first_trading_date_announced": {
+      "UNKNOWN": 128,
+      "SOURCE_VERIFIED_ISSUER_TERMS_ONLY": 38,
+      "NOT_APPLICABLE_EXPLICIT_ZERO_SHARES": 50
+    }
+  },
+  "public_evidence_gap_event_counts": {
+    "ALL_DOCUMENT_REVIEW_ATTESTATION_NOT_RECORDED": 68,
+    "ASSOCIATED_SOURCE_UNAVAILABLE": 1,
+    "DATE_UNKNOWN:cash_pay_date_announced": 3,
+    "DATE_UNKNOWN:first_trading_date_announced": 128,
+    "DATE_UNKNOWN:share_credit_date_announced": 145,
+    "FINAL_TAX_RATES_UNKNOWN": 27,
+    "GROSS_AMOUNT_CONFLICT_UNRESOLVED": 1,
+    "INITIAL_TAX_RATE_UNKNOWN": 5,
+    "POSITIVE_BONUS_TAX_BASIS_UNKNOWN": 9,
+    "POSITIVE_SHARES_ROUNDING_NOT_RECORDED": 18,
+    "POSITIVE_TRANSFER_TAX_STATUS_UNKNOWN": 30,
+    "RATIO_UNKNOWN:bonus_per_share": 154,
+    "RATIO_UNKNOWN:gross_cash_per_share": 4,
+    "RATIO_UNKNOWN:transfer_per_share": 123,
+    "RECORDED_SOURCE_CONFLICT_UNRESOLVED": 11
+  },
+  "legacy_review_indices": [],
+  "all_document_review_attestations": {
+    "true": 147,
+    "false": 1,
+    "not_recorded": 68
+  },
+  "unavailable_sources": [
+    {
+      "index": 80,
+      "symbol": "sh601800",
+      "announcement_id": "1200008448"
+    }
+  ],
+  "account_allocation_unverified_events": 216,
+  "source_complete_is_not_account_or_full_replay_certification": true,
+  "initial_traversal_only": true,
+  "all_event_terms_complete": false,
+  "new_source_fields_verified": 10,
+  "new_settlement_passes": 0,
+  "original_overdue_batches_closed": 0,
+  "model_retrained": false,
+  "new_market_backtest": false,
+  "new_pnl_computed": false,
+  "qualified_win_rate": null,
+  "real_brokerage_reconciliation": false,
+  "real_settlement_error_cny": null,
+  "live_trading_approved": false,
+  "network_requests": 0,
+  "input_sha256": {
+    "reports_v3/asr_v30/batch09/term_review_progress.json": "b18777a79f4514b2390f39e0c7c5f1387275390a79efc696facd58ffde85a798",
+    "reports_v3/asr_v25/event_candidates.json": "0af891a201a8c2be281456af46ae35ba6f50d43c440c655c792ea174e5f4b9ae",
+    "reports_v3/asr_v25/document_candidates.json": "3f8f10286f73920f6c8463315d95ae816932d5d81facf8a2b9fe6ad48fcc83c9",
+    "reports_v3/asr_v25/cases.json": "9496f58be4c4b1d2949f031348edab6593b6e9709d7545370ca06a639a2dd55e",
+    "reports_v3/asr_v24/coverage.csv": "90022fda12be6d59e058b717af1215ae1b58386b296b0c290dad99c69dd32c86",
+    "reports_v3/asr_v30/batch09/evidence_audit.json": "d4a1b9e679118f2e5bbfbac5c087666f882ab7ebacf62cc610ca4ad11b84f79b",
+    "reports_v3/asr_v30/batch09/release_verification.json": "85f993caa9b1830c249615bffed2af143f06eb771455ae04a134427efc42b9d2",
+    "models_v3/bundle.joblib": "a4da94dfb2471fee6c15a5373a7dc9edac56a9d67b4482b0b2c1567d868a9d37",
+    "reports_v3/asr_v25/conflict_review.json": "a1ea13770e3eb33d1d57c6609338ccc3ac13c69feea074d81217850d94e40b3b",
+    "reports_v3/asr_v26/stage1_source_review.json": "813997b7395bbf0cd33527b3b95a321fdf11bc770e14b35642da4f793da17b65",
+    "reports_v3/asr_v26/stage2/source_review.json": "3aa3916fde5d86abbd39e12676b0ad0f6cd99b255a3c831f9c207526b0ba111f",
+    "reports_v3/asr_v30/batch01/source_review.json": "a8c9c4d62711ba0200f37ea62ff82b7a097021e945da4caae40589feea6140a0",
+    "reports_v3/asr_v30/batch02/source_review.json": "a05b7529c5a0f4526140b4841a9bff01ab310496f2f52fee70b890c206d90a4e",
+    "reports_v3/asr_v30/batch03/source_review.json": "6ccf04bc252c16bb18001184cd05281ce281a8b00ac1cf1ade98b40aa7dc745c",
+    "reports_v3/asr_v30/batch04/source_review.json": "1f59681476e99647959f7a873ba843ec5b390ec103b8a8bc4c8b32f195280f3c",
+    "reports_v3/asr_v30/batch05/source_review.json": "c96abee2ba680191618431dcdc1ebed3dae6fbb351342a6c740692214e1da6b4",
+    "reports_v3/asr_v30/batch06/source_review.json": "e667b24a36d750060fd62f347d9f254ea18e7957fd35dd5a213565b8cbd5c938",
+    "reports_v3/asr_v30/batch07/source_review.json": "0d65f2cef8ee1f94966c2e0131f1f81764fac383a2dddd044abc452506f0d9f6",
+    "reports_v3/asr_v30/batch08/source_review.json": "6be680c6951b62e6e175e50387d48b0e53c51e81df4d76ac44b08b7f77cb9dba",
+    "reports_v3/asr_v30/batch09/source_review.json": "dc941a8792ea8188480548c633afa75c75cf9f88a69b6197b5de6ca884eb87c8",
+    "reports_v3/asr_v32/association_gaps.csv": "b7aa9a8e26df5cf0015b044d2990a6f84e0af8efb4322944f014d8b98ae35cf9",
+    "reports_v3/asr_v32/event_gaps.csv": "dc5a98efee4a8e10287e36aa69b585f57976a6fbd133287f2deb06ac4265b9f9",
+    "reports_v3/asr_v32/event_gaps.json": "6651281b0633b21a2631569ddeb07510740cfca7cb895a6fe93337e5025888ad",
+    "reports_v3/asr_v32/repair_queue.json": "80643299ab652f5be1ec36e557bbbcc2678aee0914bd92fe0f7a575ff02a35ab"
+  },
+  "repair_events": 11,
+  "repair_associations": 41,
+  "associated_document_records": 15,
+  "readable_pdfs_reviewed": 14,
+  "readable_pages_reviewed": 47,
+  "reading_sheets_reviewed": 16,
+  "unavailable_document_records": 1,
+  "new_ratio_fields_verified": 0,
+  "new_announced_date_values": 10,
+  "new_explicit_not_applicable_date_classifications": 10,
+  "new_initial_tax_rate_records": 7,
+  "new_final_tax_band_sets": 2,
+  "new_issuer_complete_events": 2,
+  "source_quote_spans_checked": 100,
+  "source_overlay_only": true,
+  "registered_http_budget": 0
+}
