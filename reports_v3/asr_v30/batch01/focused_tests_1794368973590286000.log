@@ -1,0 +1,19 @@
+..F..........................
+======================================================================
+FAIL: test_complete_twenty_event_source_review (test_source_terms_v30.SourceTermsTests.test_complete_twenty_event_source_review) (index=41)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/test_source_terms_v30.py", line 26, in test_complete_twenty_event_source_review
+    self.assertEqual(verify_event(event, self.originals[i]), i == 24)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/asr_source_terms_v30.py", line 140, in verify_event
+    tax_terms(e, documents)
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/asr_source_terms_v30.py", line 110, in tax_terms
+    assert re.search(pattern, text), ('No personal initial amount', e['index'], net)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('No personal initial amount', 41, '0.20')
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.013s
+
+FAILED (failures=1)

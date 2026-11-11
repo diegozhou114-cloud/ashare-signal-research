@@ -1,0 +1,33 @@
+..F..............F...........
+======================================================================
+FAIL: test_complete_twenty_event_source_review (test_source_terms_v30.SourceTermsTests.test_complete_twenty_event_source_review) (index=41)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/test_source_terms_v30.py", line 26, in test_complete_twenty_event_source_review
+    self.assertEqual(verify_event(event, self.originals[i]), i == 24)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/asr_source_terms_v30.py", line 138, in verify_event
+    tax_terms(e, documents)
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/asr_source_terms_v30.py", line 82, in tax_terms
+    text = natural_person_text(t, documents, e['implementation_source_id'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/asr_source_terms_v30.py", line 70, in natural_person_text
+    assert start, 'Missing applicable personal tax scope'
+           ^^^^^
+AssertionError: Missing applicable personal tax scope
+
+======================================================================
+FAIL: test_qfii_cash_is_not_personal_initial_cash (test_source_terms_v30.SourceTermsTests.test_qfii_cash_is_not_personal_initial_cash)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/test_source_terms_v30.py", line 66, in test_qfii_cash_is_not_personal_initial_cash
+    self.reject(30, lambda e: e['tax_terms'].update(initial_net_cash_per_share_announced='0.1044'))
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/test_source_terms_v30.py", line 20, in reject
+    with self.assertRaises((AssertionError, ValueError, KeyError, TypeError)):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'AssertionError'>, <class 'ValueError'>, <class 'KeyError'>, <class 'TypeError'>) not raised
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.014s
+
+FAILED (failures=2)
