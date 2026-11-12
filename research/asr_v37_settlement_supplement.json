@@ -1,0 +1,91 @@
+{
+  "phase": "v37-targeted-settlement-supplement",
+  "registered_at": "2026-11-12T02:37:41.400620+00:00",
+  "reason": "All currently entitled first-interruption accounts: Ridge1100永泰 and volume700神剑. No PnL selection.",
+  "input_sha256": {
+    "reports_v3/asr_v37/source_review.json": "edce3b20e5289693483a19cbcf36cdda9148b1bf095f3539cedcc939165e92e1",
+    "reports_v3/asr_v37/directories.json": "13c31f28d6f9f8fd4c8e96e5eead07ccffeabc748cc0ae4695d14946c6897ba5",
+    "physical_replay_v36.py": "ecc70a36179735f67247d0a7d3fff874e7d3106e4ee3b48ce7f41d49bb895921"
+  },
+  "documents": [
+    {
+      "symbol": "sh600157",
+      "announcement_id": "62197115",
+      "published_date": "2013-03-09",
+      "title": "2012年年度报告摘要",
+      "url": "https://static.cninfo.com.cn/finalpage/2013-03-09/62197115.PDF"
+    },
+    {
+      "symbol": "sh600157",
+      "announcement_id": "62305294",
+      "published_date": "2013-03-30",
+      "title": "2012年度股东大会决议公告",
+      "url": "https://static.cninfo.com.cn/finalpage/2013-03-30/62305294.PDF"
+    },
+    {
+      "symbol": "sz002361",
+      "announcement_id": "62163074",
+      "published_date": "2013-02-28",
+      "title": "2012年年度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2013-02-28/62163074.PDF"
+    }
+  ],
+  "collection": {
+    "maximum_requests": 40,
+    "maximum_pdf_documents": 5,
+    "max_pages_per_issuer": 10,
+    "page_size": 30,
+    "attempts_per_unique_request": 2,
+    "timeout_seconds": 18,
+    "workers": 1,
+    "allow_paid_sources": false,
+    "announcement_endpoint": "https://www.cninfo.com.cn/new/hisAnnouncement/query",
+    "stock_map_file": "data_research/asr_v12/http/stock_map__4fe433f8f52b.bin",
+    "issuer_subjects": [
+      "权益分派",
+      "分红派息",
+      "利润分配",
+      "利润分派",
+      "分配实施",
+      "资本公积金转增",
+      "资本公积转增"
+    ],
+    "issuer_actions": [
+      "方案",
+      "预案",
+      "实施",
+      "更正",
+      "补充",
+      "修订"
+    ],
+    "approved_source_hosts": [
+      "www.cninfo.com.cn",
+      "static.cninfo.com.cn",
+      "www.sse.com.cn",
+      "www.szse.cn",
+      "html.duckduckgo.com",
+      "www.chinaclear.cn",
+      "chinaclear.cn",
+      "www.chinatax.gov.cn",
+      "fgk.chinatax.gov.cn",
+      "www.csrc.gov.cn",
+      "www.sac.net.cn"
+    ],
+    "search_engines_allowed": true,
+    "redirects_count_as_requests": true,
+    "reuse_frozen_documents": true
+  },
+  "queries": [
+    "送转股 持股期限 取得日期 中国结算",
+    "送红股 转增股 股息红利税 原股票 持有期限",
+    "site:chinaclear.cn 股息 红股 持股期限"
+  ],
+  "rules": [
+    "Extract all supplementary PDF text. Review exact relevant pages visually; never claim full annual report visual review.",
+    "Same-event approved complete plan may verify no-bonus/no-transfer only when literal. Silence remains unknown.",
+    "No assumed nominal value, tax-free transfer status, or inherited new-share tax age.",
+    "Issuer literal per-old-share net and supplement coefficients may support an explicitly scoped diagnostic; do not back-infer component tax status.",
+    "Do not change weights, factors, candidate ranks, costs, portfolio rules, or start dates. Separate new implementation assumptions before replay."
+  ],
+  "qualified_win_rate": null
+}
