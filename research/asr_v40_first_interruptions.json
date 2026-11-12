@@ -1,0 +1,119 @@
+{
+  "name": "asr",
+  "phase": "v40-next-physical-interruptions-primary-and-replay",
+  "registered_at": "2026-11-12T03:26:12.809376+00:00",
+  "selection_rule": "Every distinct first chronological v39 interruption, never selected by PnL.",
+  "events": [
+    {
+      "symbol": "sh600433",
+      "ex_date": "2013-04-22",
+      "first_interruption_date": "2013-04-22",
+      "clock": "PRE_OPEN",
+      "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+      "accounts": [
+        "asr__5bps",
+        "asr__10bps",
+        "asr__20bps",
+        "ridge__5bps",
+        "ridge__10bps",
+        "ridge__20bps"
+      ],
+      "index": 0,
+      "query_start": "2012-12-23",
+      "query_end": "2013-06-06",
+      "new_issuer_discovery": true
+    },
+    {
+      "symbol": "sz002272",
+      "ex_date": "2013-05-31",
+      "first_interruption_date": "2013-05-31",
+      "clock": "PRE_OPEN",
+      "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+      "accounts": [
+        "tsp_reversal_adapted__5bps",
+        "tsp_reversal_adapted__10bps",
+        "tsp_reversal_adapted__20bps"
+      ],
+      "index": 1,
+      "query_start": "2013-01-31",
+      "query_end": "2013-07-15",
+      "new_issuer_discovery": true
+    },
+    {
+      "symbol": "sz002292",
+      "ex_date": "2013-04-18",
+      "first_interruption_date": "2013-04-18",
+      "clock": "PRE_OPEN",
+      "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+      "accounts": [
+        "tsp_volume_adapted__5bps",
+        "tsp_volume_adapted__10bps",
+        "tsp_volume_adapted__20bps"
+      ],
+      "index": 2,
+      "query_start": "2012-12-19",
+      "query_end": "2013-06-02",
+      "new_issuer_discovery": true
+    }
+  ],
+  "collection": {
+    "maximum_requests": 60,
+    "maximum_pdf_documents": 20,
+    "max_pages_per_issuer": 10,
+    "page_size": 30,
+    "attempts_per_unique_request": 2,
+    "timeout_seconds": 18,
+    "workers": 1,
+    "allow_paid_sources": false,
+    "announcement_endpoint": "https://www.cninfo.com.cn/new/hisAnnouncement/query",
+    "stock_map_file": "data_research/asr_v12/http/stock_map__4fe433f8f52b.bin",
+    "issuer_subjects": [
+      "权益分派",
+      "分红派息",
+      "利润分配",
+      "利润分派",
+      "分配实施",
+      "资本公积金转增",
+      "资本公积转增"
+    ],
+    "issuer_actions": [
+      "方案",
+      "预案",
+      "实施",
+      "更正",
+      "补充",
+      "修订"
+    ],
+    "approved_source_hosts": [
+      "www.cninfo.com.cn",
+      "static.cninfo.com.cn",
+      "www.sse.com.cn",
+      "www.szse.cn"
+    ],
+    "search_engines_allowed": false,
+    "redirects_count_as_requests": true,
+    "reuse_frozen_documents": true
+  },
+  "input_sha256": {
+    "reports_v3/asr_v39/summary.json": "81a61dc0db14cd85b1f9565622a432138731889d9516dfdac4ae2a8e73f24b85",
+    "reports_v3/asr_v39/event_readiness.csv": "56d9e8c44202dce0981549209f3b4bbaa34e1ac881bb02bb314443f77b381fbd",
+    "reports_v3/asr_v39/verification.json": "63929c9b8f50dc184a5b284f4f4b7429c6671f4549d6db3a24d5a163163df6fb",
+    "reports_v3/asr_v39/execution_causality.json": "d4c9ff1229e550d27a778aa9e23dd3d1b5993629172182775de127fdad40ca1a",
+    "reports_v3/asr_v39/next_event_queue.json": "4cd9e5d7562cc4fd56922f25499bf3bf37137af83e0169d9b3b3ada33909c695",
+    "data_research/asr_v39/added_events.json": "331bf6516cd46e1de0c6fc47a1daa595dcf23704db4a26a9145b67617c60bf1c",
+    "physical_replay_v37.py": "b14fda49a1ed0b34fc28aff0cbe19288e340963f1e9126f58fcf9fcc7c05bdec",
+    "mixed_settlement_v37.py": "dc423ae5507ca730ba54b3caef35434088c4f48de1c9ea00ea93393791036f6c",
+    "models_v3/bundle.joblib": "a4da94dfb2471fee6c15a5373a7dc9edac56a9d67b4482b0b2c1567d868a9d37"
+  },
+  "rules": [
+    "Only original same-event implementation/correction controls settlement; proposals and other periods do not overwrite it.",
+    "Read all selected accessible PDFs in text and rendered pages; preserve exact quotes and source fingerprints.",
+    "Unknown ratios/dates remain unknown; no fabricated receipts,account allocation or new-share tax ages.",
+    "Use unchanged v37 executor if event scope permits. Freeze new plan and any additional supported domain before running.",
+    "Replay all12 from2013-01-04 on3350 sessions,unchanged4 strategies and5/10/20bps. Old inputs must reproduce full v39 outputs,old known prefixes and all choices remain.",
+    "Preserve all9 settled existing claims and9 simulated tax disposals/debits (3 issuer events across3 cost scenarios). Distinguish one issuer event in3 cost scenarios from independent evidence. Actual broker reconciliation remains false.",
+    "Next repairs selected by all first interruptions,never by profits. No search or retraining before comparable full settlement.",
+    "Historical diagnostic simulation may use explicitly registered public rules/scenarios without broker receipts; unknown action amounts are hard null."
+  ],
+  "qualified_win_rate": null
+}
