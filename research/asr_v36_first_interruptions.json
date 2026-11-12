@@ -1,0 +1,120 @@
+{
+  "name": "asr",
+  "phase": "v36-first-physical-interruptions-primary-and-replay",
+  "registered_at": "2026-11-12T02:07:35.809590+00:00",
+  "base_commit": "765991077ba7b5bc4a20310e067e568d8a60f057",
+  "selection_rule": "All distinct first chronological account interruptions across all12; no selection on returns or wins",
+  "events": [
+    {
+      "index": 0,
+      "symbol": "sz002269",
+      "ex_date": "2013-04-01",
+      "query_start": "2012-12-02",
+      "query_end": "2013-05-16",
+      "new_issuer_discovery": true,
+      "accounts": [
+        "asr__5bps",
+        "asr__10bps",
+        "asr__20bps",
+        "ridge__5bps",
+        "ridge__10bps",
+        "ridge__20bps"
+      ]
+    },
+    {
+      "index": 1,
+      "symbol": "sz002137",
+      "ex_date": "2013-05-06",
+      "query_start": "2013-01-06",
+      "query_end": "2013-06-20",
+      "new_issuer_discovery": true,
+      "accounts": [
+        "tsp_reversal_adapted__5bps",
+        "tsp_reversal_adapted__10bps",
+        "tsp_reversal_adapted__20bps"
+      ]
+    },
+    {
+      "index": 2,
+      "symbol": "sz002492",
+      "ex_date": "2013-03-22",
+      "query_start": "2012-11-22",
+      "query_end": "2013-05-06",
+      "new_issuer_discovery": true,
+      "accounts": [
+        "tsp_volume_adapted__5bps",
+        "tsp_volume_adapted__10bps",
+        "tsp_volume_adapted__20bps"
+      ]
+    }
+  ],
+  "collection": {
+    "maximum_requests": 48,
+    "maximum_pdf_documents": 16,
+    "max_pages_per_issuer": 3,
+    "page_size": 100,
+    "attempts_per_unique_request": 2,
+    "timeout_seconds": 18,
+    "workers": 1,
+    "allow_paid_sources": false,
+    "announcement_endpoint": "https://www.cninfo.com.cn/new/hisAnnouncement/query",
+    "stock_map_file": "data_research/asr_v12/http/stock_map__4fe433f8f52b.bin",
+    "issuer_subjects": [
+      "权益分派",
+      "分红派息",
+      "利润分配",
+      "利润分派",
+      "分配实施",
+      "资本公积金转增",
+      "资本公积转增"
+    ],
+    "issuer_actions": [
+      "方案",
+      "预案",
+      "实施",
+      "更正",
+      "补充",
+      "修订"
+    ],
+    "approved_source_hosts": [
+      "www.cninfo.com.cn",
+      "static.cninfo.com.cn",
+      "www.sse.com.cn",
+      "www.szse.cn"
+    ],
+    "search_engines_allowed": false,
+    "redirects_count_as_requests": true,
+    "reuse_frozen_documents": true
+  },
+  "input_sha256": {
+    "reports_v3/asr_v35/next_event_queue.json": "446352be93f8c3a2e583112fdd1c1cedeb0bc68007471ddf8f7c4194b141a6f5",
+    "reports_v3/asr_v35/summary.json": "a0afb7b719fa04eefe13875aea37fa75a320032be6669fa063d68feb0ad3fdea",
+    "reports_v3/asr_v35/input_readiness.json": "87f5afa7707c1ceb3ae74e3a8fedcbc0de20af6525957cabbb3fa531df7103d0",
+    "reports_v3/asr_v35/event_readiness.csv": "82a9362b5f3647820d49ef4a530f6b39cc4685b6e0417dfa5a721f1f9e9fd717",
+    "reports_v3/asr_v35/factor_observations.csv": "c9e921bffe88d3a0350f71adde2708050343cc9f5f1d8f3e8dbffad46dc58009",
+    "reports_v3/asr_v35/retained_associations.csv": "b3c846f10335231bded2f88b47abd3c08bf622a9655a9f9464553b604077952d",
+    "reports_v3/asr_v35/verification.json": "a87a804278d6226946bfff84fe20a7946a1ee31371dad082966cf5f91aaf5d49",
+    "data_research/asr_v35/cash_events.json": "66d829fdc0872da3fe4bc391cd4612b953708b2205634aff28baf0f10aa420e5",
+    "data_research/asr_v35/scores.parquet": "11d58306fda4d0c1be974db50b885a0c68e1c3b2b46de5c8bf0ae5ade9056279",
+    "collect_primary_repair_v34.py": "66f6c899087fe13dcd141d1a1e7caaeb5e368a4a0a31021e1e7150ed722f9df9",
+    "physical_replay_v35.py": "ffafad33cc8d679d216f994e773aa0d83d7074ab99a1e2ebcc5e6575df5915fc",
+    "holding_tax_v20.py": "584bcc945e737fcd873030cf2a72ca208274aece9e05e08a8ef5a1e13096e291",
+    "settlement_v7.py": "f6f5d19d0bb2570d4e56fa1bef2c5e78b4c61e54c9cb4a26b6875cab26834659",
+    "models_v3/bundle.joblib": "a4da94dfb2471fee6c15a5373a7dc9edac56a9d67b4482b0b2c1567d868a9d37",
+    "data_research/asr_v12/http/stock_map__4fe433f8f52b.bin": "86464b841220cc497fa8dc9db3e44b034985f5b66e27c4bd5de129da01fd3580",
+    "research/asr_common_replay_contract_v35.json": "5be0e2f8cdb27d97bdb64dfa155d57e42d63cb2a0b174db323e22b0af48ff577"
+  },
+  "rules": [
+    "Only original same-event implementation/correction controls settlement; proposals and other periods do not overwrite it.",
+    "Read all selected accessible PDFs in text and rendered pages; preserve exact quotes and source fingerprints.",
+    "Unknown ratios/dates remain unknown. Do not synthesize receipts or account allocation facts.",
+    "Update event settlement information only at its effective historical clock; earlier picks remain identical.",
+    "After source review, rerun all12 from2013-01-04 with unchanged policies/costs and new output namespace; unsupported cash/noncash events keep explicit interrupts.",
+    "Expand next queue using every new first chronological interruption, never profits.",
+    "Preserve all v35 and earlier files and weights."
+  ],
+  "network_paid_sources": false,
+  "model_retrained": false,
+  "parameter_search": false,
+  "qualified_win_rate": null
+}
