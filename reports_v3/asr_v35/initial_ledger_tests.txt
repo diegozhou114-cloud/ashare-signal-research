@@ -1,0 +1,38 @@
+/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/test_physical_replay_v35.py:50: SyntaxWarning: invalid escape sequence '\+'
+  with self.assertRaisesRegex(ValueError, 'T\+1'):
+test_ambiguous_record_detects_already_sold_possible_entitlement (test_physical_replay_v35.PhysicalReplayTests.test_ambiguous_record_detects_already_sold_possible_entitlement) ... ok
+test_cash_dividend_does_not_rebase_physical_quantity (test_physical_replay_v35.PhysicalReplayTests.test_cash_dividend_does_not_rebase_physical_quantity) ... FAIL
+test_claim_ownership_survives_sell_rebuy (test_physical_replay_v35.PhysicalReplayTests.test_claim_ownership_survives_sell_rebuy) ... ok
+test_dated_stamp_and_transfer_boundary (test_physical_replay_v35.PhysicalReplayTests.test_dated_stamp_and_transfer_boundary) ... ok
+test_delayed_exit_can_sell_even_entry_ineligible (test_physical_replay_v35.PhysicalReplayTests.test_delayed_exit_can_sell_even_entry_ineligible) ... ok
+test_exact_previous_session_capacity_and_not_current_amount (test_physical_replay_v35.PhysicalReplayTests.test_exact_previous_session_capacity_and_not_current_amount) ... ok
+test_future_evidence_cannot_filter_earlier_buys (test_physical_replay_v35.PhysicalReplayTests.test_future_evidence_cannot_filter_earlier_buys) ... ok
+test_future_price_perturbation_leaves_earlier_execution_equal (test_physical_replay_v35.PhysicalReplayTests.test_future_price_perturbation_leaves_earlier_execution_equal) ... ok
+test_gap_uses_adjusted_open_no_intraday_path (test_physical_replay_v35.PhysicalReplayTests.test_gap_uses_adjusted_open_no_intraday_path) ... ok
+test_insufficient_cash_tax_is_liability_not_negative_cash (test_physical_replay_v35.PhysicalReplayTests.test_insufficient_cash_tax_is_liability_not_negative_cash) ... ok
+test_minimum_commission_rounded_buy_budget (test_physical_replay_v35.PhysicalReplayTests.test_minimum_commission_rounded_buy_budget) ... ok
+test_non_cash_magnitude_cannot_enter_cash_ledger (test_physical_replay_v35.PhysicalReplayTests.test_non_cash_magnitude_cannot_enter_cash_ledger) ... ok
+test_partial_sale_rebuy_keeps_daily_net_fifo (test_physical_replay_v35.PhysicalReplayTests.test_partial_sale_rebuy_keeps_daily_net_fifo) ... ok
+test_payment_after_sale_tax_debit_conserves_nav (test_physical_replay_v35.PhysicalReplayTests.test_payment_after_sale_tax_debit_conserves_nav) ... ok
+test_reserve_age_release_is_not_cash_refund (test_physical_replay_v35.PhysicalReplayTests.test_reserve_age_release_is_not_cash_refund) ... ok
+test_suspension_delays_exit_without_terminal_liquidation (test_physical_replay_v35.PhysicalReplayTests.test_suspension_delays_exit_without_terminal_liquidation) ... ok
+test_t1_partial_and_odd_lot_rejection (test_physical_replay_v35.PhysicalReplayTests.test_t1_partial_and_odd_lot_rejection) ... ok
+test_top20_ties_and_no_reanchoring (test_physical_replay_v35.PhysicalReplayTests.test_top20_ties_and_no_reanchoring) ... ok
+test_two_dividends_have_separate_claims (test_physical_replay_v35.PhysicalReplayTests.test_two_dividends_have_separate_claims) ... ok
+test_unknown_event_interrupts_preserves_full_calendar_and_signals (test_physical_replay_v35.PhysicalReplayTests.test_unknown_event_interrupts_preserves_full_calendar_and_signals) ... ok
+
+======================================================================
+FAIL: test_cash_dividend_does_not_rebase_physical_quantity (test_physical_replay_v35.PhysicalReplayTests.test_cash_dividend_does_not_rebase_physical_quantity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/test_physical_replay_v35.py", line 178, in test_cash_dividend_does_not_rebase_physical_quantity
+    self.assertEqual(result[3].iloc[0].net_pnl_cny, '-193.72')
+AssertionError: '-202.77' != '-193.72'
+- -202.77
++ -193.72
+
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.097s
+
+FAILED (failures=1)

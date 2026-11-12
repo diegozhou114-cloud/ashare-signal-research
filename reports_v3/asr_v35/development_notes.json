@@ -1,0 +1,7 @@
+{
+  "initial_test_failure": "One fixture hand calculation omitted the minimum commission and part of selling costs. Corrected independently to entry9009.59, net sale8086.82, net dividend720, net PnL -202.77; original failing output retained.",
+  "opening_guard_causality_fix": "Before historical execution, removed source_row_valid opening gate because it uses same-day high/low/amount. Dedicated mutation test added. Frozen old execution_v3 unchanged.",
+  "initial_causality_audit_failure": "CSV representation of overdue_batches differed as 0 vs0.0 between complete-prefix and full-calendar-with-unknown-suffix exports. Auditor normalizes that integer field; input data, orders, account results and executor unchanged. Initial auditor and log retained. Future amount perturbation explicitly casts float to avoid pandas dtype warning.",
+  "review_scope": "Same agent, independent arithmetic path. No Jev or subagents.",
+  "historical_claim_limit": "All12 known prefixes interrupt before any supported historical cash claim; tax accounting validation is synthetic tests, not historical dividend reconciliation."
+}
