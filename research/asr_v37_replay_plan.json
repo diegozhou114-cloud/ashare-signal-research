@@ -1,0 +1,43 @@
+{
+  "registered_at": "2026-11-12T02:45:29.200661+00:00",
+  "phase": "v37-literal-short-mixed-and-cash-replay",
+  "base_executor": "physical_replay_v36.py",
+  "base_sha256": "ecc70a36179735f67247d0a7d3fff874e7d3106e4ee3b48ce7f41d49bb895921",
+  "input_sha256": {
+    "reports_v3/asr_v37/source_review.json": "edce3b20e5289693483a19cbcf36cdda9148b1bf095f3539cedcc939165e92e1",
+    "reports_v3/asr_v37/supplement/source_review.json": "9540209624d67c46866e4cc372f18aad9a34122cc74d7a0bf9dcea8ef68d631f",
+    "reports_v3/asr_v36/summary.json": "365d20c5604d1e59ded0891dc941fd3720f237abe7080d636d759cdf4ee6a5b6",
+    "reports_v3/asr_v36/event_readiness.csv": "e046e09a270442c67188e9bf5f66a2251617fc074d9fb83f58713e3e6660bcd6",
+    "data_research/asr_v35/scores.parquet": "11d58306fda4d0c1be974db50b885a0c68e1c3b2b46de5c8bf0ae5ade9056279",
+    "data_research/asr_v35/cash_events.json": "66d829fdc0872da3fe4bc391cd4612b953708b2205634aff28baf0f10aa420e5"
+  },
+  "changes": [
+    "Overlay all4 primary record dates, preserving existing v36 flags and all30414 events.",
+    "Add sh600157 pure cash event with explicit approved same-year zeros, .30 gross/.285 upfront net and 20/10/5 legacy law rates.",
+    "Add only sz002361 mixed adapter: .2 cash/.2bonus/.8transfer, .18 announced initial net and .06/.02/0 announced supplement per OLD share. Do not infer separate transfer tax status.",
+    "Mixed adapter initially supports one existing unrestricted tax lot/physical batch per symbol; exact-integer bonus and transfer quantities only; record/ex/credit/list/pay dates verified and credit/list/pay must equal ex.",
+    "All mixed-original lots must remain SHORT by natural calendar month; pre-open checks stop before leaving that domain. No partial mixed liquidation or same-day sell/rebuy; stop rather than choose tax-share identity.",
+    "No credit-date tax-age assumption: new tax lots have acquired=None and explicit unknown tax age. Reject another event record while an unknown-age new lot remains. Fully disposed new shares without another entitlement need no future dividend tax age.",
+    "Record claim belongs to old economic batch; credit raw bonus/transfer shares before first trading open and increment its remaining quantity. Physical sale availability uses announced listing clock, separately from tax age.",
+    "For mixed disposal charge announced .06 per original entitled share; pure cash rules remain unchanged. Payment and simulated deduction use existing conservative close convention and never fabricate broker receipts.",
+    "New executor first reproduces all12 v36 accounts using OLD inputs exactly; then all12 replay from2013-01-04 on all3350 sessions with frozen scores/costs and unchanged choices. No retraining or parameter search.",
+    "Keep prior known daily rows and orders unchanged before each prior interruption; allow batch attribution to change only when earlier ambiguity was resolved.",
+    "Unknown action/new-age-dependent/rounding scopes remain explicit interrupts; preserve all future candidates/calendar and null metrics. Validate new path with meaningful edge cases, independent arithmetic and future perturbation."
+  ],
+  "capital_cny": 200000,
+  "exposure_cap": 1,
+  "strategies": [
+    "asr",
+    "ridge",
+    "tsp_reversal_adapted",
+    "tsp_volume_adapted"
+  ],
+  "costs_bps": [
+    5,
+    10,
+    20
+  ],
+  "diagnostic_only": true,
+  "actual_broker_reconciled": false,
+  "qualified_win_rate": null
+}
