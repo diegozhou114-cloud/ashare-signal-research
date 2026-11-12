@@ -1,0 +1,45 @@
+{
+  "registered_at": "2026-11-12T03:23:40.699133+00:00",
+  "phase": "v39-primary-record-dates-only-common-replay",
+  "input_sha256": {
+    "reports_v3/asr_v39/source_review.json": "b168acc6a1eefacbdda1b8da9975b694bc95d8a37e3e800ab930d424d922ea19",
+    "reports_v3/asr_v39/visual_manifest.json": "252d3b150555305d8a45d6bd58b162047bb22eabbcd4da163d1e379396447119",
+    "reports_v3/asr_v39/documents.json": "d839413a19309da864958bc8d9ada9a2825e091d6a66028246342af4e8370bd7",
+    "reports_v3/asr_v39/directories.json": "03ce744d69bac76ca35e8a73d7fa82d40a88f55c572c6bf47be1a2b70cc3c87f",
+    "reports_v3/asr_v39/requests.json": "c48529f5f14817c2c01eb97a1fa6abf89f38c375fa06e2d1ae4d1cca079f9fed",
+    "reports_v3/asr_v38/summary.json": "1e134f49742b9985e9749f6998826667f3c0d31665b3f34500d9f2e1c786351d",
+    "reports_v3/asr_v38/event_readiness.csv": "9ff1cc4e288f5a9e7911b035ccc897fd858ab15ae86477bb3cbe13c6b55bdeba",
+    "data_research/asr_v38/added_events.json": "331bf6516cd46e1de0c6fc47a1daa595dcf23704db4a26a9145b67617c60bf1c",
+    "data_research/asr_v35/scores.parquet": "11d58306fda4d0c1be974db50b885a0c68e1c3b2b46de5c8bf0ae5ade9056279",
+    "data_research/asr_v35/cash_events.json": "66d829fdc0872da3fe4bc391cd4612b953708b2205634aff28baf0f10aa420e5",
+    "physical_replay_v37.py": "b14fda49a1ed0b34fc28aff0cbe19288e340963f1e9126f58fcf9fcc7c05bdec",
+    "mixed_settlement_v37.py": "dc423ae5507ca730ba54b3caef35434088c4f48de1c9ea00ea93393791036f6c"
+  },
+  "changes": [
+    "Overlay all3 registered primary record dates;30414 rows retained. No selection by PnL.",
+    "No new cash/mixed adapter:retain74 pure cash and2 bounded mixed events. Missing bonus/transfer zeros are not silently inferred from omissions. Huahai listing and relative credit language remain separate.",
+    "Use byte-unchanged physical_replay_v37 and mixed_settlement_v37. Old inputs must reproduce full v38 summaries and all12 complete equity/orders/batches/candidate CSVs.",
+    "Run all12 on3350 sessions from2013-01-04 with frozen scores,fees,capacity,T+1 and candidate choices;prior known rows and orders before interruptions unchanged.",
+    "Retain all9 old claims and3 prior tax disposals;new quantities/cash and additional realized settlement are results,never model-selection criteria.",
+    "Independently reconstruct complete known account paths including original-share disposals,announced mixed supplements,deferred cash and simulated debits. Actual brokerage reconciliation remains false.",
+    "Future perturbation cutoff2013-04-22 registered before results,covering prior scheduledApr18 payment if the account reaches it;all later prices/status/scores perturbed,all12 earlier prefixes unchanged.",
+    "Unknown rights and new-share-tax-age dependencies still interrupt,null suffix retained. No retraining or parameter search. Register every new first interruption union after audit."
+  ],
+  "capital_cny": 200000,
+  "short_term_cap_fraction": 1,
+  "strategies": [
+    "asr",
+    "ridge",
+    "tsp_reversal_adapted",
+    "tsp_volume_adapted"
+  ],
+  "costs_bps": [
+    5,
+    10,
+    20
+  ],
+  "diagnostic_only": true,
+  "new_final_holdout": false,
+  "actual_broker_reconciled": false,
+  "qualified_win_rate": null
+}
