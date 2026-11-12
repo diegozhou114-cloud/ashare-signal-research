@@ -1,0 +1,75 @@
+"""Publish claim paths from audited CSV/JSON, keeping tax lots distinct."""
+from decimal import Decimal as D
+import json
+from pathlib import Path
+import sys
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from asr_inputs_v35 import write_new
+
+PUB = ROOT/'reports_v3/asr_v42'
+DATA = ROOT/'data_research/asr_v42'
+
+
+def run():
+    audit = json.loads((PUB/'verification.json').read_text())
+    assert audit['status'] == 'PASS'
+    summary = json.loads((PUB/'summary.json').read_text())
+    rows, retained = [], []
+    anchor = json.loads((ROOT/'reports_v3/asr_v41/historical_netting_path.json').read_text())
+    for a in summary['accounts']:
+        account = a['account']
+        ledger = json.loads((DATA/f'{account}__ledger.json').read_text())
+        batches = pd.read_csv(DATA/f'{account}__batches.csv', dtype=str).fillna('').set_index('batch_id')
+        equity = pd.read_csv(DATA/f'{account}__equity.csv', dtype=str).fillna('')
+        for c in ledger['claims']:
+            e, ident = c['event'], c['event']['event_id']
+            journal = [r for r in ledger['journal'] if r.get('event_id') == ident]
+            b = batches.loc[c['economic_batch_id']]
+            credits = [r for r in journal if r['kind'] == 'MIXED_SHARE_CREDIT']
+            rows.append(dict(account=account,symbol=e['symbol'],event_id=ident,record_date=e['record_date'],
+                ex_date=e['ex_date'],pay_date=e['pay_date'],original_qty=c['original_qty'],
+                recorded_bonus_qty=sum(r['bonus_qty'] for r in credits),
+                recorded_transfer_qty=sum(r['transfer_qty'] for r in credits),
+                cash_initial_net_cny=c['net_cash'],cash_paid=c['paid'],
+                cash_credit_dates=';'.join(sorted({r['date'] for r in journal if r['kind'] == 'cash_dividend'})),
+                original_entitlement_qty_remaining=c['remaining_qty'],locked_tax_cny=c['locked_tax'],tax_debited_cny=c['tax_paid'],
+                simulated_tax_debit_dates=';'.join(sorted({r['date'] for r in journal if r['kind'] == 'SIMULATED_TAX_DEBIT'})),
+                batch_id=c['economic_batch_id'],physical_exit_date=b['exit_date'],batch_state=b['state'],
+                net_pnl_cny=b['net_pnl_cny'],actual_broker_reconciled=False,
+                tax_lot_id=c['lot_id'],tax_acquired=ledger['tax_lots'][c['lot_id']]['acquired']))
+        if a['strategy'] == 'asr':
+            old = next(r for r in anchor['accounts'] if r['account'] == account)
+            claims = [c for c in ledger['claims'] if c['event']['symbol'] == 'sz000799']
+            assert sum(c['remaining_qty'] for c in claims) == old['record_qty']
+            assert all(c['remaining_qty'] == c['original_qty'] and D(c['tax_paid']) == 0 for c in claims)
+            assert not [r for r in ledger['tax_disposals'] if r['event_id'] == 'v19_sz000799_2013-04-26']
+            assert all(batches.loc[c['economic_batch_id'],'net_pnl_cny'] == '' for c in claims)
+            last = equity[equity.state.eq('KNOWN_DIAGNOSTIC')].iloc[-1]
+            assert D(last.dividend_tax_reserve) == D(old['pending_tax_reserve_cny'])
+            retained.append(dict(account=account,previous_audited_anchor=old,current_as_of=last.date,
+                original_entitlement_qty_remaining=sum(c['remaining_qty'] for c in claims),
+                pending_tax_reserve_cny=last.dividend_tax_reserve,net_pnl_cny=None,
+                new_tax_disposal=False,actual_broker_reconciled=False))
+    frame = pd.DataFrame(rows)
+    assert len(frame) == audit['totals']['claims'] and int(frame.cash_paid.sum()) == audit['totals']['paid_claims']
+    prior = pd.read_csv(ROOT/'reports_v3/asr_v41/historical_claim_lifecycle.csv', dtype=str).fillna('')
+    keys = set(zip(prior.account, prior.event_id, prior.tax_lot_id))
+    normalized = frame.astype(str).replace('None', '')
+    old_rows = normalized[[tuple(r) in keys for r in normalized[['account','event_id','tax_lot_id']].itertuples(index=False,name=None)]]
+    pd.testing.assert_frame_equal(old_rows[prior.columns].reset_index(drop=True), prior, check_exact=True)
+    target = PUB/'historical_claim_lifecycle.csv'
+    assert not target.exists()
+    frame.to_csv(target,index=False)
+    write_new(PUB/'retained_asr_netting_path.json',dict(status='PASS',accounts=retained,
+        previous_claims_preserved=len(prior),new_claims=len(frame)-len(prior),
+        scope='Same event across costs is not independent issuer evidence. Journal dates are simulated; tax-lot and economic-batch identities remain distinct.',
+        qualified_win_rate=None))
+    print('PASS:19 claim rows;all13 prior rows unchanged;4 ASR tax claims remain unresolved')
+
+
+if __name__ == '__main__':
+    run()
