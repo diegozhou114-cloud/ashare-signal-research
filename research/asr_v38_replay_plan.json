@@ -1,0 +1,46 @@
+{
+  "registered_at": "2026-11-12T03:11:38.516366+00:00",
+  "phase": "v38-source-only-common-account-replay",
+  "input_sha256": {
+    "reports_v3/asr_v38/source_review.json": "f82b31be9e01bc3e6390565ac4f6c9480a348c692d1a20e07d8cb35594808bc1",
+    "reports_v3/asr_v38/visual_manifest.json": "0df65c87aca008be73e0791afdcaca3d202946608c59243108d89fb6797fc1c2",
+    "reports_v3/asr_v38/documents.json": "3409d6b2fa0bfe97607a46f8698598788b6663a13b01f71ccd47b0c110fc0c84",
+    "reports_v3/asr_v38/directories.json": "c0cf15909809279f25ddcea1f8d1f5158ea9fa744410b2cd4b45186ec6f6eddd",
+    "reports_v3/asr_v38/requests.json": "6e6ef1ba5188d762cba21a27dd64cd081cbd5260570bf90d8229a483e6a0228d",
+    "reports_v3/asr_v37/summary.json": "ad68da831f18eb2327c582354bcc995601e65a6823d91fa75c8d36d50d3810b6",
+    "reports_v3/asr_v37/event_readiness.csv": "636a9783eea0f2e7f3c0e2e68875ef072285e482aecade5f53af6d2d57cdd4f3",
+    "data_research/asr_v37/added_events.json": "063655bc6e277b6199baf0a59d723cbb376e22e24004a0c222dd7f92ee78e9ce",
+    "data_research/asr_v35/scores.parquet": "11d58306fda4d0c1be974db50b885a0c68e1c3b2b46de5c8bf0ae5ade9056279",
+    "data_research/asr_v35/cash_events.json": "66d829fdc0872da3fe4bc391cd4612b953708b2205634aff28baf0f10aa420e5",
+    "physical_replay_v37.py": "b14fda49a1ed0b34fc28aff0cbe19288e340963f1e9126f58fcf9fcc7c05bdec",
+    "mixed_settlement_v37.py": "dc423ae5507ca730ba54b3caef35434088c4f48de1c9ea00ea93393791036f6c"
+  },
+  "changes": [
+    "All4 registered events receive primary record dates;30414 rows retained. Never select by PnL.",
+    "Retain inherited73 pure cash and1 mixed event. Add sh600310 pure cash with explicit no-bonus/no-transfer: .30 gross,.285 initial net,May17 record,May20 ex,May24 cash. Supplement .045/.015/0 derived from20/10/5 minus initial5% rather than issuer-quoted amounts.",
+    "Add sz002018 mixed with .12 cash,.45 bonus,.15 transfer,.0915 initial net,.0855/.0285 announced supplemental tax per OLD share. RecordApr15;ex/credit/list/payApr16. Existing v37 mixed scope exactly preserved.",
+    "sz002236 transfer-zero and sz002521 bonus-zero remain unknown. No new adapter for either. A verified zero record holding disclaims only that account entitlement, not missing issuer terms.",
+    "Use unchanged physical_replay_v37 and mixed_settlement_v37. Old inputs must reproduce all12 v37 complete CSVs and summaries. New input run from2013-01-04 all3350 sessions,12 accounts,all candidate ranks and scores exactly unchanged.",
+    "Preserve old known daily rows/orders before prior interruption. New unknown event still interrupts at original clock; never remove suffix rows or label unknown cash zero.",
+    "Audit physical shares,receivables,withholding,reserves,tax disposal and simulated debits independently using CSV/Decimal. A historical disposal is certified only if reached and reconstructed. Actual brokerage reconciliation remains false.",
+    "Perturb future bars/status/scores after a cutoff chosen to include existingApr17 scheduled exits andApr18 scheduled payment; compare all12 prefixes. If interrupted earlier, retain that interruption.",
+    "Keep all old output/weight hashes. No retraining,parameter search,score changes or shifting start. Next queue includes union of all new first interruptions."
+  ],
+  "capital_cny": 200000,
+  "short_term_cap_fraction": 1,
+  "strategies": [
+    "asr",
+    "ridge",
+    "tsp_reversal_adapted",
+    "tsp_volume_adapted"
+  ],
+  "costs_bps": [
+    5,
+    10,
+    20
+  ],
+  "diagnostic_only": true,
+  "new_final_holdout": false,
+  "actual_broker_reconciled": false,
+  "qualified_win_rate": null
+}
