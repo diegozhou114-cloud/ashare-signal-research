@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/research/verify_physical_v36.py", line 290, in <module>
+    verify()
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/research/verify_physical_v36.py", line 123, in verify
+    score = pd.read_parquet(DATA/'scores.parquet')
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/.venv/lib/python3.12/site-packages/pandas/io/parquet.py", line 667, in read_parquet
+    return impl.read(
+           ^^^^^^^^^^
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/.venv/lib/python3.12/site-packages/pandas/io/parquet.py", line 267, in read
+    path_or_handle, handles, filesystem = _get_path_or_handle(
+                                          ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/.venv/lib/python3.12/site-packages/pandas/io/parquet.py", line 140, in _get_path_or_handle
+    handles = get_handle(
+              ^^^^^^^^^^^
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/.venv/lib/python3.12/site-packages/pandas/io/common.py", line 882, in get_handle
+    handle = open(handle, ioargs.mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/data_research/asr_v36/scores.parquet'
