@@ -1,0 +1,18 @@
+{
+  "base_executor": "physical_replay_v35.py",
+  "base_sha256": "ffafad33cc8d679d216f994e773aa0d83d7074ab99a1e2ebcc5e6575df5915fc",
+  "source_review_commit": "085e9a5",
+  "source_review_sha256": "376d9273f7cb6652e18a5c4bd5ce150dafeafd59e41803e243a7663a5c27680c",
+  "scope": "Same full12 accounts and3350 sessions; only new three reviewed record dates and their original ex dates applied to settlement, no buy filters.",
+  "adapter_rule": "Generic primary-date flag preserves v12 provenance, no falsely labeling v36 evidence as v12.",
+  "performance_change": "Interrupted-suffix handling examines only candidate rows added in the current day, instead of rescanning all prior candidate rows. No decision or financial formula change.",
+  "acceptance": [
+    "Run v36 executor with all old v35 inputs and require all12 original summaries, orders, batches, full-calendar equity and candidates equal after CSV representation normalization.",
+    "Then apply source-reviewed three date updates; require every earlier known v35 order/NAV/candidate row unchanged, all later calendar/signals retained.",
+    "No new cash adapter events until all required magnitude fields pass; missing zero ratios remain unknown.",
+    "Original83 results,56 weights and bundle unchanged."
+  ],
+  "historical_results_already_observed": true,
+  "parameter_search": false,
+  "qualified_win_rate": null
+}
