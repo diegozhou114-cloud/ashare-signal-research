@@ -1,0 +1,79 @@
+{
+  "phase": "v51-source-driven-one-off-followup-before-any-new-market-output",
+  "registered_at": "2026-11-13T06:26:14.346202+00:00",
+  "input_sha256": {
+    "research/asr_v51_collection_plan.json": "eb572ea908102765081e944921c4bfd58f2dda090da61383ff3ea9035eee2398",
+    "reports_v3/asr_v51/requests.json": "a2f602733392d095fbe312bd50e625d203ab6206d81e5b9e8a500a80cbe6377e",
+    "reports_v3/asr_v51/documents.json": "f207e8873542e407ca693cdc10169e61edf1f8611713ae3d13acf3c2fb9f5fef",
+    "reports_v3/asr_v51/collection_verification.json": "e3654f5cb8d8c54be0e417f31ff996ea9f59b1451b10448ed2198343045aba7c",
+    "reports_v3/asr_v51/render_manifest.json": "3cc9ae63aacbd663924ff8a4435172c0e70cdee9e54dec7ccf1143e54d2a257a",
+    "collect_primary_v51_followup.py": "0d08181f0827bde5f3ff5b01b00e5c9062f993192a4826fc2140646ec39fc535",
+    "collect_primary_repair_v34.py": "66f6c899087fe13dcd141d1a1e7caaeb5e368a4a0a31021e1e7150ed722f9df9",
+    "reports_v3/asr_v51/initial_source_observations.json": "bfeb38283ef9582aea92edffe6614279429abe4d840512f0a856ae8560f6fcfe"
+  },
+  "prior_requests": "reports_v3/asr_v51/requests.json",
+  "cumulative_maximum_requests": 24,
+  "cumulative_maximum_pdf_responses": 8,
+  "events": [
+    {
+      "index": 0,
+      "symbol": "sh600277",
+      "query_start": "2014-03-01",
+      "query_end": "2014-04-30"
+    }
+  ],
+  "collection": {
+    "maximum_requests": 9,
+    "maximum_pdf_documents": 2,
+    "max_pages_per_issuer": 3,
+    "page_size": 30,
+    "attempts_per_unique_request": 2,
+    "timeout_seconds": 18,
+    "workers": 1,
+    "announcement_endpoint": "https://www.cninfo.com.cn/new/hisAnnouncement/query",
+    "stock_map_file": "data_research/asr_v12/http/stock_map__4fe433f8f52b.bin",
+    "approved_source_hosts": [
+      "www.cninfo.com.cn",
+      "static.cninfo.com.cn",
+      "query.sse.com.cn",
+      "static.sse.com.cn"
+    ],
+    "issuer_subjects": [
+      "权益分派",
+      "分红派息",
+      "利润分配",
+      "利润分派",
+      "分配实施",
+      "资本公积金转增",
+      "资本公积转增"
+    ],
+    "issuer_actions": [
+      "方案",
+      "预案",
+      "实施",
+      "更正",
+      "补充",
+      "修订"
+    ],
+    "allow_paid_sources": false,
+    "search_engines_allowed": false,
+    "sse_endpoint": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+    "correction_titles": [
+      "更正",
+      "补充",
+      "修订"
+    ]
+  },
+  "selection": "Complete exact-code CNINFO directory; select every 2013 annual summary plus all generic correction/supplement/revision titles. Preserve unavailable selections when budget prevents completion; no title/content/outcome cherry-picking.",
+  "reason": "2013 annual summary is a new source lead for completed2012 distribution and the later retrospective date conflict.",
+  "rules": [
+    "No extension of original24 HTTP/8 PDF ceiling; no further broadening in this round.",
+    "Read every selected available page as text and image before final source review.",
+    "Retain both literal date years. A later recap alone is not an explicit correction; absent an explicit repair canonical conflicting dates remain null.",
+    "Explicit numeric zeros in annual plan table stay plan-scoped unless independent implementation evidence establishes the same terms.",
+    "Later filings are forensic settlement context only, never 2013 signal inputs.",
+    "If no new canonical fields qualify, do not rerun identical market inputs; report source-only progress and unchanged last verified account results."
+  ],
+  "new_market_replay": false,
+  "qualified_win_rate": null
+}

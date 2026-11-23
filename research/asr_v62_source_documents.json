@@ -1,0 +1,38 @@
+{
+  "phase": "v62-all1734-source-documents-acquisition-before-semantic-review",
+  "registered_at": "2026-11-16T01:48:30.533958+00:00",
+  "preserve_base_commit": "c2d1ded",
+  "candidate_queue": "reports_v3/asr_v61/candidate_documents.csv",
+  "cache_manifest": "research/asr_v62_existing_pdf_cache.json",
+  "input_sha256": {
+    "reports_v3/asr_v61/candidate_documents.csv": "4e441b4ae3866590a2402f33527f95baad076bfb5328b75757d28da13c5f15e4",
+    "research/asr_v62_existing_pdf_cache.json": "476cab2228628134277c182886a1c5acc4f40d47a390d8ca67c9f00e89557b10",
+    "asr_gap_sources_v60.py": "cbc38ef35f9712a2231d5a218938d21388b9119725fda3bd8e8f60cdb8194226",
+    "reports_v3/asr_v61/publication_verification.json": "94d4c950fbb924b7258804610bdab81d3fa91564756312598d7772eecd83688f",
+    "research/asr_v61_gap_catalog.json": "7fe898d50287aac17e7c2da83d53f180950d43795bed945d262b84c9b93819cf",
+    "reports_v3/asr_v61/summary.json": "30cd190511e20650430f70e32ee55233a3adde41c44d883527a6b829e724b084"
+  },
+  "expected_documents": 1734,
+  "existing_exact_url_cache_count": 17,
+  "maximum_network_requests": 1717,
+  "attempts_per_unique_url": 1,
+  "workers": 1,
+  "minimum_request_interval_seconds": 1,
+  "consecutive_pdf_failure_stop": 3,
+  "source_selection": "All1734 documents in v61 queue, chronological published_date then symbol and announcement_id. No truncation by model selection, effect, returns, page count or findings. Cached source reuse requires exact frozen URL and SHA256; no nearest or mirrored replacement.",
+  "extraction": "PyMuPDF all pages, with explicit password/empty/not-PDF refusal. Preserve original source bytes, page numbers, text, hashes, exact term spans and every failure. Text matches are candidates only, never inferred suspension/ST dates, closed intervals, or reviewed facts. Scanned text absence remains known limitation; no claim of complete semantic review.",
+  "runtime": {
+    "pymupdf": "2.1"
+  },
+  "stop_policy": "Any transport/access/validation/redirect stop from PilotHTTP prohibits further network requests for this run. Three consecutive PDF format/extraction failures also stop further requests. Preserve all unattempted tasks; no restart or budget reset to evade the stop. Every individual outcome is written once as a checkpoint, no automatic retries.",
+  "output": "reports_v3/asr_v62",
+  "data_output": "data_research/asr_v62",
+  "no_model_change": true,
+  "no_new_market_replay": true,
+  "qualified_win_rate": null,
+  "whole_history_net_metrics": null,
+  "source_budget_note": "Exact historical primary-document URLs only; no Baostock, Tencent or SSE calls. November16 closing capture still gated by existing15:10 clock; do not backdate.",
+  "prior_evidence_preserved": true,
+  "no_git_push": true,
+  "no_jev": true
+}

@@ -1,0 +1,16 @@
+{
+  "status": "FAILED_NO_ECONOMIC_VERIFICATION_OR_CLASSIFICATIONS_WRITTEN",
+  "failed_at": "2026-11-19T06:01:18.398668+00:00",
+  "registration_commit": "e3049240b",
+  "command": ".venv/bin/python research/verify_modern_replay_v137.py research/asr_v137_modern_replay_audit.json",
+  "error": "AssertionError: Accepted negative: nonexistent_entitlement",
+  "cause": "For a record-day entry, strict pre-record journal is empty; deleting all journal rows escaped the prefix-only change checker. Economic checker runs independently, but this individual negative control did not reach it.",
+  "amendment": "Require positive actual record-close holding in both traces and equality of all buy/sell journal rows through record close, then rerun unchanged27 producer cases and all6030 lineage.",
+  "partial_directories": [
+    "reports_v3/asr_v137/modern_rights_audit_20261119",
+    "data_research/asr_v137/modern_rights_audit_20261119"
+  ],
+  "partial_files": [],
+  "source_payloads_changed": false,
+  "producer_replays_changed": false
+}

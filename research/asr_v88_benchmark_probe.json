@@ -1,0 +1,29 @@
+{
+  "phase": "v88-one-request-sina-benchmark-format-diagnostic",
+  "registered_at": "2026-11-18T02:45:50.759937+00:00",
+  "url": "https://finance.sina.com.cn/realstock/company/sh000300/hisdata/klc_kl.js",
+  "params": {
+    "d": "2020_2_4"
+  },
+  "data_directory": "data_research/asr_v88/sina_benchmark_probe_20261118",
+  "report_directory": "reports_v3/asr_v88/sina_benchmark_probe_20261118",
+  "maximum_http_requests": 1,
+  "maximum_runs": 1,
+  "provider_deadline_seconds": 15,
+  "frozen_sha256": {
+    "research/probe_context_sina_v88.py": "00795831198f2d10fa44313fb27698faa2ddc977220c9af83ace92d948aef5a6",
+    "asr_current_context_v80.py": "06de6e7e7f434b77db0b71523f28aa2e6b3665d99189e5fd796bfabd7508b554",
+    "asr_akshare_router_v79.py": "285356c7fe18bed1e17713e5db56ef301b8a191ba3db7a0a4ef9bb8b49e372e3",
+    "asr_source_guard_v54.py": "01de191cc93612522623318ce29d327e93965819a0408dd363fbe85afdc3f34a",
+    "asr_eastmoney_pairs_v78.py": "743ee995a788c8ebd13ccba06e35d2bf70961c7be7ca95816c6fbd5df5831308",
+    "asr_forward_akshare_v80.py": "f67715c4b747da8756dd0a229a3d5cd7f087a01cf1eeab1792f68efbf3c652f3",
+    "asr_forward_v53.py": "fdaac58c9b6f28f179683a74e70b7944e557b9abae1284977e49a6f45947b92d",
+    ".venv/lib/python3.12/site-packages/akshare/index/index_stock_zh.py": "fc217076e71ce6a4a70f8344de0f4c0332b4b4cfa77a71e2ca3bc8a428e39d0a",
+    ".venv/lib/python3.12/site-packages/akshare/index/cons.py": "b2cb71be1b5d1b79b68a722113681e6599c7a8d2d7acae86ba172a7c8ff313a4"
+  },
+  "rules": [
+    "OneactualpublicHTTPSrequestonly;3/5secondHTTPtimeout,15secondchilddeadlineandreap. No retries,redirects,Tencent,proxy,alternatehostnameoraccesscircumvention.",
+    "Formatandavailabilitydiagnosticonlybeforetodayclose;retainallrawresponsesandfailures. Thisisnotan11-17or11-18forwardcontext;neveruseintradayresponseastodaycloseorastockreturnlabel.",
+    "No model fits,parameters,weights,ranking,accountreplay,oldoutputreplacementorpush. Preservepriorfiles. Snapshotcanbefrozenforofflineparserverificationonly. Qualifiedwinratestaysnull."
+  ]
+}

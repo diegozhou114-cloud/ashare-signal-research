@@ -1,0 +1,49 @@
+{
+  "status": "PASS_TRAINING_CONVENTION_SOURCE_AND_THREE_MODEL_PARITY",
+  "verified_at": "2026-11-17T10:42:26.606405+00:00",
+  "verifier_sha256": "c87abe4130ced7bd242d0c511f3b67134f4f2311ea8622748d9cfdcce407cc36",
+  "summary_sha256": "fa32f481799447f0ac639d3ffa23b31613fce4f34196584f4cb50a901980dc92",
+  "source_symbols": 3052,
+  "normalized_rows": 1368069,
+  "feature_rows": 2845,
+  "model_parity_rows": {
+    "asr": 2845,
+    "ridge": 2845,
+    "asr_ranker_v58": 2845
+  },
+  "training_source_compatibility": [
+    {
+      "symbol": "sh600000",
+      "rows": 436,
+      "factor_error": 0.0,
+      "max_price_error": 2.842170943040401e-14
+    },
+    {
+      "symbol": "sh603486",
+      "rows": 436,
+      "factor_error": 0.0,
+      "max_price_error": 2.842170943040401e-14
+    },
+    {
+      "symbol": "sz000001",
+      "rows": 436,
+      "factor_error": 0.0,
+      "max_price_error": 2.2737367544323206e-13
+    }
+  ],
+  "source_rank_changes": {
+    "asr": {
+      "top20_overlap_with_vendor_hfq": 14,
+      "changed_rank_positions": 2838
+    },
+    "ridge": {
+      "top20_overlap_with_vendor_hfq": 19,
+      "changed_rank_positions": 2822
+    },
+    "asr_ranker_v58": {
+      "top20_overlap_with_vendor_hfq": 15,
+      "changed_rank_positions": 2839
+    }
+  },
+  "qualified_win_rate": null
+}

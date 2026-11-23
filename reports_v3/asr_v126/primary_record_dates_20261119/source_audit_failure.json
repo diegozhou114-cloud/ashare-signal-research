@@ -1,0 +1,20 @@
+{
+  "status": "REJECTED_TRUNCATED_TABLE_QUOTES",
+  "recorded_at": "2026-11-19T03:45:48.889142+00:00",
+  "failed_commit": "ce437f8bd",
+  "protocol": "research/asr_v126_record_date_audit.json",
+  "protocol_sha256": "67803414fa11ae5a01111d861b90f2f529fcd713d3dd326077c2d18105c15e77",
+  "command": "PYTHONPATH=. .venv/bin/python research/verify_record_dates_v126.py research/asr_v126_record_date_audit.json",
+  "exit_code": 1,
+  "exception": "AssertionError",
+  "location": "facts_check:121",
+  "original_terminal_log_available": false,
+  "receipt_origin": "Recovered prior tool result and exact four-quote diagnosis from this conversation; not a fabricated raw terminal log",
+  "reason": "1203546059 date-table quotes end in the first digit of the final cash date, failing the independently required full table row.",
+  "affected_announcement_id": "1203546059",
+  "affected_quote_count": 4,
+  "dates_changed": false,
+  "parent_facts_sha256": "122e339b8381e77c1237a8c619cf97be76ba04220dca7f5790c574c92ccafd33",
+  "original_files_preserved": true,
+  "qualified_win_rate": null
+}

@@ -1,0 +1,53 @@
+{
+  "phase": "v53-current-source-probe-preregistered-not-run",
+  "registered_at": "2026-11-13T07:11:18.492582+00:00",
+  "collector_sha256": "822c81e105b4d342108a69ca602e6fed1d6287315e4afbb68c72b20dcde5a336",
+  "maximum_requests": 4,
+  "maximum_attempts_per_request": 1,
+  "requests": [
+    {
+      "name": "quote_clock",
+      "url": "https://qt.gtimg.cn/q=sh000300,sz000001",
+      "params": {}
+    },
+    {
+      "name": "eastmoney_raw",
+      "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get",
+      "params": {
+        "secid": "0.000001",
+        "klt": 101,
+        "fqt": 0,
+        "beg": "20250101",
+        "end": "20261113",
+        "lmt": 320,
+        "fields1": "f1,f2,f3,f4,f5,f6",
+        "fields2": "f51,f52,f53,f54,f55,f56,f57"
+      }
+    },
+    {
+      "name": "tencent_hfq",
+      "symbol": "sz000001",
+      "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+      "params": {
+        "param": "sz000001,day,,,320,hfq"
+      }
+    },
+    {
+      "name": "benchmark_daily",
+      "symbol": "sh000300",
+      "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+      "params": {
+        "param": "sh000300,day,,,320,hfq"
+      }
+    }
+  ],
+  "selection": "Fixed liquid pilot sz000001 and benchmark; connectivity/schema/clock probe only, not a performance sample or stock recommendation.",
+  "rules": [
+    "Freeze collector and this plan before any request.",
+    "Preserve every response, parse failure and provider clock. No stale response substitution.",
+    "Do not create a forward signal until today after15:10 local and matching current provider session are proved.",
+    "Probe results cannot support a win-rate or full-market coverage claim."
+  ],
+  "new_market_replay": false,
+  "qualified_win_rate": null
+}

@@ -1,0 +1,28 @@
+{
+  "phase": "v134-preregistered-independent326-gap-inventory-42PDF131page-date-audit",
+  "registered_at": "2026-11-19T04:56:52.578774+00:00",
+  "inventory_protocol": "research/asr_v131_record_source_inventory.json",
+  "review_protocol": "research/asr_v134_record_date_review.json",
+  "page_manifest": "reports_v3/asr_v132/record_date_pages_20261119/page_manifest.json",
+  "source_facts": "reports_v3/asr_v134/primary_record_dates_20261119/source_facts.json",
+  "visual_receipt": "reports_v3/asr_v134/primary_record_dates_20261119/visual_review_receipt.json",
+  "output": "reports_v3/asr_v134/primary_record_dates_20261119/source_verification.json",
+  "frozen_sha256": {
+    "research/verify_record_dates_v134.py": "9097a52c3802cb551e4662f49c98b90b82a7f3134dcea4939802df94531940cc",
+    "research/asr_v134_record_date_review.json": "098592eefc78f82cd943f78a521a5108da3be75e3c7f81c6aab08672f3aaf86c",
+    "research/asr_v131_record_source_inventory.json": "777e689dbc000b79cfc9a94eb17e65d1a9d6a77788ec7ed8424901b2b6112371",
+    "research/asr_v132_record_pages.json": "4cd72ed597266b8fa65cc0c3253bb46acbe928ca8b99da382373963bb08fb57a",
+    "reports_v3/asr_v132/record_date_pages_20261119/page_manifest.json": "45fb5192415987fd488436eb8e3e05c9590535fdce9506fdbdcaaa486d7b79eb",
+    "reports_v3/asr_v134/primary_record_dates_20261119/source_facts.json": "23e079c5e8b1f4404b1d5901e3f47bc5606e0750c4671d3784f0e74c7b52bb43",
+    "reports_v3/asr_v134/primary_record_dates_20261119/visual_review_receipt.json": "0cccbdf84d5c370c423675148036282b63295de798c16a3d460b9c45a1c42fa9",
+    "reports_v3/asr_v131/local_record_sources_20261119/all_metadata_leads.json": "794c73f1ce564c6508cd1d12020753e9ef8ee16cf8b534c68c299c2fa54c8110",
+    "reports_v3/asr_v131/local_record_sources_20261119/review_documents.json": "eb566bd691a9d895b9e907117ada58d56a4e4702e72177ac3885d07ba38fa8fc",
+    "reports_v3/asr_v134/review_progress_30_documents_20261119.json": "e4ca7dd40bafdd63165ff3fc5176c3b2fd4bc38d8b2c5a8d453fc81868e68a78"
+  },
+  "rules": [
+    "Rebuild326gaps,26metadata arrays,172leads,79local gap keys and earliest40selection without prices or returns. Independently parse42PDF/131pages; verify exact raw-UTF8 offsets, all date tables/sentences and A-share scopes.",
+    "Re-render every original PDF page and43reading sheets; compare decoded pixels with frozen images. This verifies image-source binding, not a separate external human review.",
+    "No producer/executor import. Socket/DNS disabled. Reject actual negative mutations including all40record/ex date pairs, quote/page/offset, provenance and full-term upgrades.",
+    "Preserve bond-conversion contextual notice and tax-only correction, no duplicate events or stock suspension certification. Only date evidence may be used after PASS; economics remain v130 until separately audited replay."
+  ]
+}

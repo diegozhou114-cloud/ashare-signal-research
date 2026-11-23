@@ -1,0 +1,56 @@
+{
+  "capital_cny": 200000,
+  "short_term_cap_fraction": 1,
+  "strategies": [
+    "asr",
+    "ridge",
+    "tsp_reversal_adapted",
+    "tsp_volume_adapted"
+  ],
+  "costs_bps": [
+    5,
+    10,
+    20
+  ],
+  "diagnostic_only": true,
+  "new_final_holdout": false,
+  "actual_broker_reconciled": false,
+  "qualified_win_rate": null,
+  "registered_at": "2026-11-12T10:30:46.346041+00:00",
+  "phase": "v45-explicit-table-zero-source-common-replay",
+  "input_sha256": {
+    "research/asr_v45_primary_batch.json": "601ceae7a76ecd92084323008b0334bcfe1bc60e99eff21b37d9a15b9cdf4f2c",
+    "research/asr_v45_domain_extension.json": "0a159a5e237443539bcf68d58a3f2cde05d4e609477fd6aaedddcb56c530623a",
+    "reports_v3/asr_v45/source_review.json": "cb09551c53f959630d4211aaf2837f03583858e440ef165c53e1f9ad88e83629",
+    "reports_v3/asr_v45/supplement/source_review.json": "4c31748a13d2372275d56e52e6b6ce9c5a8cf1c6ddbbb09f8aec7cbf36a48f16",
+    "reports_v3/asr_v45/source_verification.json": "b088fe4736a3bcd8d021c3e17fc0c52916761139385a079813a2a070a148f08e",
+    "reports_v3/asr_v45/test_results.json": "e363672b96856cbb54c2d5be0a30e8cda22b2b6a8863443a5e8af41011718e7a",
+    "reports_v3/asr_v44/summary.json": "beab82a325c692ebbfd4f14fa6423b2404ccf551f1a6998c7944b5ce49707a5d",
+    "reports_v3/asr_v44/event_readiness.csv": "76c7e3d985de1f57e1a1b01dcbf4cee6c06c84b44fd9bc5430f49af3c31f311a",
+    "reports_v3/asr_v44/historical_claim_lifecycle.csv": "7f9e911aef52cd114a71d484081465a2eeec65da188af9ffaf030c4e7b8c31aa",
+    "data_research/asr_v44/added_events.json": "abf5e7c57389212c21699f083bf6de0ad1f186df911633e90bf9702296786303",
+    "data_research/asr_v35/scores.parquet": "11d58306fda4d0c1be974db50b885a0c68e1c3b2b46de5c8bf0ae5ade9056279",
+    "data_research/asr_v35/cash_events.json": "66d829fdc0872da3fe4bc391cd4612b953708b2205634aff28baf0f10aa420e5",
+    "physical_replay_v37.py": "b14fda49a1ed0b34fc28aff0cbe19288e340963f1e9126f58fcf9fcc7c05bdec",
+    "mixed_settlement_v37.py": "dc423ae5507ca730ba54b3caef35434088c4f48de1c9ea00ea93393791036f6c",
+    "physical_replay_v45.py": "6a34b6efb4e5f751edae5816a9e1951b4da63b9cdba96d1b257704a3f107fa68",
+    "transfer_settlement_v45.py": "18b75179f4250a469e8cf75c77b57a4f0f5ec997eb8beb7c6b67db70af66892d",
+    "run_asr_physical_v45.py": "6234bbffdf5eb61c0aa3155a51e62e22372a9f77db40719d7b3aec610a52ff0e",
+    "test_transfer_settlement_v45.py": "778fa75a60f1e5a736f62177ccad5ac0723c458e254b2a1776ac44daddd83e0d",
+    "research/verify_physical_v45.py": "c10b170160ce9f4e82f9558f37ecdbfa860a076f7a4c8eff8f63df68525c15ca",
+    "research/audit_execution_causality_v45.py": "cf3dbcd87fbd45af02dbc20fb17992923af31373e3a2fb026274892480fcc3d1",
+    "reports_v3/asr_v45/visual_manifest.json": "5fd11503a11095ce5e26909f8c60a6e5518e83827311f0b42426bb3ed33286d3",
+    "research/summarize_claims_v45.py": "f2975005277e01445d8b9df6ef253743f949c52e9fdd501cb24bf1aedd5f0846"
+  },
+  "future_perturbation_cutoff": "2013-06-21",
+  "changes": [
+    "Overlay exactly26 verified same-event dates;exclude identity conflict3 and year conflict4;preserve all30414 catalog events and prior date evidence.",
+    "Admit exactly4 pre-result candidates0,20,21,23:2 pure cash and2 zero-bonus capital transfers. Neither reaching an event nor PnL affects admission. Derived tax supplements explicitly labeled.",
+    "New executor is byte-preserved v37 except header/import. Validator additionally accepts implementation-table literal zero under complete header and total row;old approved-chain route and all settlement/refusal boundaries retained.",
+    "First reproduce all12 v44 summary/equity/orders/batches/candidates on old inputs. Then common-start12 accounts across3350 sessions2013-01-04 through2026-10-23.",
+    "Preserve full score/rank tuples,all old known prefixes,25 prior claim identities/static terms and every journal/disposal prefix. Later states are observations,not required outcomes.",
+    "Independently reconstruct every known day,fill,physical/tax share,cash,receivable,reserve,debit and resolved batch PnL using CSV and Decimal without execution/tax ledger imports.",
+    "Perturb cached price,status,amount and supplied scores after fixed2013-06-21;verify all earlier12-account prefixes. This is not a new holdout or strict-PIT certification.",
+    "No training,parameter search,new signals,changed starts or PnL-driven evidence repair. Whole-history net metrics and qualified win rate remain null. Register every new first barrier plus24 chronological eligible extras."
+  ]
+}

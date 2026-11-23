@@ -1,0 +1,55 @@
+{
+  "phase": "v53-bounded-tencent-extended-schema-probe",
+  "registered_at": "2026-11-13T07:29:57.455694+00:00",
+  "reason": "Installed AKShare stock_zh_a_hist_tx source documents newfqkline/get with turnover and amount, distinct from the six-value fqkline/get already probed. Verify presence/units against preserved Baostock prior-day rows; no performance use.",
+  "requests": [
+    {
+      "name": "sz000001_raw",
+      "symbol": "sz000001",
+      "key": "day",
+      "url": "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/newfqkline/get",
+      "params": {
+        "_var": "kline_day2025",
+        "param": "sz000001,day,2025-01-01,2026-11-13,640,",
+        "r": "0.8205512681390605"
+      }
+    },
+    {
+      "name": "sz000001_hfq",
+      "symbol": "sz000001",
+      "key": "hfqday",
+      "url": "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/newfqkline/get",
+      "params": {
+        "_var": "kline_dayhfq2025",
+        "param": "sz000001,day,2025-01-01,2026-11-13,640,hfq",
+        "r": "0.8205512681390605"
+      }
+    },
+    {
+      "name": "sh600000_raw",
+      "symbol": "sh600000",
+      "key": "day",
+      "url": "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/newfqkline/get",
+      "params": {
+        "_var": "kline_day2025",
+        "param": "sh600000,day,2025-01-01,2026-11-13,640,",
+        "r": "0.8205512681390605"
+      }
+    },
+    {
+      "name": "sh600000_hfq",
+      "symbol": "sh600000",
+      "key": "hfqday",
+      "url": "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/newfqkline/get",
+      "params": {
+        "_var": "kline_dayhfq2025",
+        "param": "sh600000,day,2025-01-01,2026-11-13,640,hfq",
+        "r": "0.8205512681390605"
+      }
+    }
+  ],
+  "maximum_requests": 4,
+  "attempts": 1,
+  "rankings_generated": false,
+  "qualified_win_rate": null
+}

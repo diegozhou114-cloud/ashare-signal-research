@@ -1,0 +1,34 @@
+{
+  "phase": "v141-fresh-final-current-explicit-closed-status-observation",
+  "registered_at": "2026-11-19T07:38:21.944407+00:00",
+  "day": "2026-11-19",
+  "symbols": [
+    "sh600185",
+    "sh600567",
+    "sz000635"
+  ],
+  "url": "https://datacenter-web.eastmoney.com/api/data/v1/get",
+  "params": {
+    "sortColumns": "SUSPEND_START_DATE",
+    "sortTypes": "-1",
+    "pageSize": "500",
+    "pageNumber": "1",
+    "reportName": "RPT_CUSTOM_SUSPEND_DATA_INTERFACE",
+    "columns": "ALL",
+    "source": "WEB",
+    "client": "WEB",
+    "filter": "(MARKET=\"全部\")(DATETIME='2026-11-19')"
+  },
+  "data_directory": "data_research/asr_v141/final_suspension_snapshot_20261119",
+  "report_directory": "reports_v3/asr_v141/final_suspension_snapshot_20261119",
+  "frozen_sha256": {
+    "research/probe_suspension_snapshot_v122.py": "b5c557d1e9d9dfd46ee60f26ac2e72a93247643d66caeb40d5957a5141220ad0",
+    ".venv/lib/python3.12/site-packages/akshare/stock_feature/stock_tfp_em.py": "6378e367be7c0250af9921ebeed953d02324e4c6b06cb967d1c32d97576a60c6",
+    "reports_v3/asr_v120/forward_failover_readiness_20261119/verification_v120b.json": "37383a17b4a425e317184574631e28b1ee1ff0e60e26c81d4e3df3ca1a6ff148"
+  },
+  "rules": [
+    "One GET uses exactly the frozen AKSharestock_tfp_em upstream URL and first-page params; no repeated SDKdiscovery/page1fetch. Twelve-second process deadline,3/5HTTP,2MiB, no retries/redirects, no access bypass. Retain failure even if unavailable.",
+    "Validate complete single page and raw timestamp/type fields before classification. Secondary provider table is not complete historical PIT or proof of when a signal-day observer could know. Corroborate primary originals; no source/protocol/stock-domain/weights/trade changes.",
+    "This is a fresh after-close exact-day vendor statement; expected resume fields cannot define the actual end date. Preserve every raw field and do not change eligibility solely from this collection."
+  ]
+}

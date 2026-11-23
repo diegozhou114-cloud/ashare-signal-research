@@ -1,0 +1,38 @@
+{
+  "observed_at": "2026-11-18T02:03:38.954439+00:00",
+  "installed_akshare_version": "1.18.91",
+  "scope": "Only these installed A-share daily interfaces reviewed; not a universal claim about all open-source or paid providers.",
+  "entries": [
+    {
+      "file": ".venv/lib/python3.12/site-packages/akshare/stock/stock_zh_a_sina.py",
+      "sha256": "80c9d622a9e8cab5324605d63ccce589d4c3e771d259692c5d93cf7da8e99547",
+      "function": "stock_zh_a_daily",
+      "docstring": "新浪财经-A 股-个股的历史行情数据，大量抓取容易封 IP\nhttps://finance.sina.com.cn/realstock/company/sh603843/nc.shtml\n:param symbol: sh600000\n:type symbol: str\n:param start_date: 20201103；开始日期\n:type start_date: str\n:param end_date: 20201103；结束日期\n:type end_date: str\n:param adjust: 默认为空：返回不复权的数据；qfq: 返回前复权后的数据；hfq: 返回后复权后的数据；hfq-factor: 返回后复权因子；qfq-factor: 返回前复权因子\n:type adjust: str\n:return: 行情数据\n:rtype: pandas.DataFrame",
+      "literal_urls": []
+    },
+    {
+      "file": ".venv/lib/python3.12/site-packages/akshare/stock_feature/stock_hist_em.py",
+      "sha256": "d2a4c09d55d9362c8c7e58ec82f78d198cf6d2c2daf004033eef42ded915050d",
+      "function": "stock_zh_a_hist",
+      "docstring": "东方财富网-行情首页-沪深京 A 股-每日行情\nhttps://quote.eastmoney.com/concept/sh603777.html?from=classic\n:param symbol: 股票代码\n:type symbol: str\n:param period: choice of {'daily', 'weekly', 'monthly'}\n:type period: str\n:param start_date: 开始日期\n:type start_date: str\n:param end_date: 结束日期\n:type end_date: str\n:param adjust: choice of {\"qfq\": \"前复权\", \"hfq\": \"后复权\", \"\": \"不复权\"}\n:type adjust: str\n:param timeout: choice of None or a positive float number\n:type timeout: float\n:return: 每日行情\n:rtype: pandas.DataFrame",
+      "literal_urls": [
+        "https://push2his.eastmoney.com/api/qt/stock/kline/get"
+      ]
+    },
+    {
+      "file": ".venv/lib/python3.12/site-packages/akshare/stock_feature/stock_hist_tx.py",
+      "sha256": "aa9199665d356ba3a054297004e349d3926fa83026abfd2d50c4b7f832226d84",
+      "function": "stock_zh_a_hist_tx",
+      "docstring": "腾讯证券-日频-股票历史数据\nhttps://gu.qq.com/sh000919/zs\n:param symbol: 带市场标识的股票或者指数代码\n:type symbol: str\n:param start_date: 开始日期\n:type start_date: str\n:param end_date: 结束日期\n:type end_date: str\n:param adjust: choice of {\"qfq\": \"前复权\", \"hfq\": \"后复权\", \"\": \"不复权\"}\n:type adjust: str\n:param timeout: choice of None or a positive float number\n:type timeout: float\n:return: 历史行情数据，其中 volume 统一为股，amount 统一为元\n:rtype: pandas.DataFrame",
+      "literal_urls": [
+        "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/newfqkline/get"
+      ]
+    }
+  ],
+  "conclusions": [
+    "The installedSinaA-sharedailyinterfaceexplicitlyexposeshfq-factorandqfq-factor. Both are Sina origin, not independent vendors.",
+    "ReviewedEastmoneyandTencentdailyinterfacesexposeadjustedprices, not a certified identical unroundedSinafactorhistory. Tencent is not requested because of priorWAF.",
+    "No new live independent factor source is qualified by this local code inspection. BaoStockhistoricalcache remains a source-sensitivity comparator only."
+  ],
+  "new_http_requests": 0
+}

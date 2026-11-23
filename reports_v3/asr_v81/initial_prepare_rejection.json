@@ -1,0 +1,13 @@
+{
+  "phase": "v81-first-prepare-rejected-before-dated-contract-or-observation",
+  "recorded_at": "2026-11-17T11:25:43.748504+00:00",
+  "protocol": "research/asr_v81_quote_eval.json",
+  "protocol_sha256": "d69a36c3598ddcac971bb7a9d6383bed7e03d4a2934f0a2d8376edae0339b538",
+  "status": "REJECTED_CSV_SCORE_DTYPE_ONLY",
+  "message": "Attributes of DataFrame.iloc[:, 3] (column name=score) are different: left float64 right float32",
+  "new_http_requests": 0,
+  "contract_written": false,
+  "observation_written": false,
+  "model_weights_changed": false,
+  "correction": "Use explicit numpy.asarray(prediction,dtype=float), identical to frozen v80 signal serialization; retain all strict feature, score-tolerance and ranking checks."
+}

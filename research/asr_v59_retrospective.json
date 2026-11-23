@@ -1,0 +1,552 @@
+{
+  "phase": "v59-preregistered-retrospective-fixed-v58-recipe-all28-folds",
+  "registered_at": "2026-11-13T10:24:24.476032+00:00",
+  "base_commit": "6b806ab",
+  "capital_cny": 200000,
+  "short_term_cap_fraction": 1,
+  "top_k": 20,
+  "candidate_training_protocol": "research/asr_v58_ranker_candidate.json",
+  "sealed_candidate": "data_research/asr_v58/training/candidate.joblib",
+  "canonical_scores": "data_research/asr_v35/scores.parquet",
+  "canonical_score_rows": 1412441,
+  "feature_root": "data_research/asr_v8",
+  "feature_manifest": "data_research/asr_v8/feature_manifest.json",
+  "feature_manifest_instruments": 3413,
+  "bars_manifest": "data_research/asr_v8/manifest.json",
+  "benchmark": "data_research/time_extension_v4/bars/sh000300.csv",
+  "evaluation_start": "2013-01-04",
+  "cutoff": "2026-10-23",
+  "folds": [
+    {
+      "key": "2013-01-01",
+      "asr": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2013-01-01.joblib",
+      "ridge": "data_research/time_extension_v4/results/models/linear_full66_h5_2013-01-01.joblib",
+      "fold": {
+        "test_start": "2013-01-04",
+        "test_end": "2013-06-28",
+        "train_start": "2011-01-14",
+        "train_end": "2012-12-21",
+        "last_train_label": "2012-12-31",
+        "train_rows": 124695,
+        "train_dates": 473,
+        "test_rows": 37032
+      }
+    },
+    {
+      "key": "2013-07-01",
+      "asr": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2013-07-01.joblib",
+      "ridge": "data_research/time_extension_v4/results/models/linear_full66_h5_2013-07-01.joblib",
+      "fold": {
+        "test_start": "2013-07-01",
+        "test_end": "2013-12-31",
+        "train_start": "2011-05-20",
+        "train_end": "2013-06-20",
+        "last_train_label": "2013-06-28",
+        "train_rows": 138521,
+        "train_dates": 504,
+        "test_rows": 42896
+      }
+    },
+    {
+      "key": "2014-01-01",
+      "asr": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2014-01-01.joblib",
+      "ridge": "data_research/time_extension_v4/results/models/linear_full66_h5_2014-01-01.joblib",
+      "fold": {
+        "test_start": "2014-01-02",
+        "test_end": "2014-06-30",
+        "train_start": "2011-11-22",
+        "train_end": "2013-12-23",
+        "last_train_label": "2013-12-31",
+        "train_rows": 147289,
+        "train_dates": 504,
+        "test_rows": 39345
+      }
+    },
+    {
+      "key": "2014-07-01",
+      "asr": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2014-07-01.joblib",
+      "ridge": "data_research/time_extension_v4/results/models/linear_full66_h5_2014-07-01.joblib",
+      "fold": {
+        "test_start": "2014-07-01",
+        "test_end": "2014-12-31",
+        "train_start": "2012-05-23",
+        "train_end": "2014-06-20",
+        "last_train_label": "2014-06-30",
+        "train_rows": 154035,
+        "train_dates": 504,
+        "test_rows": 48484
+      }
+    },
+    {
+      "key": "2015-01-01",
+      "asr": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2015-01-01.joblib",
+      "ridge": "data_research/time_extension_v4/results/models/linear_full66_h5_2015-01-01.joblib",
+      "fold": {
+        "test_start": "2015-01-05",
+        "test_end": "2015-06-30",
+        "train_start": "2012-11-23",
+        "train_end": "2014-12-23",
+        "last_train_label": "2014-12-31",
+        "train_rows": 169595,
+        "train_dates": 504,
+        "test_rows": 47606
+      }
+    },
+    {
+      "key": "2015-07-01",
+      "asr": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2015-07-01.joblib",
+      "ridge": "data_research/time_extension_v4/results/models/linear_full66_h5_2015-07-01.joblib",
+      "fold": {
+        "test_start": "2015-07-01",
+        "test_end": "2015-12-31",
+        "train_start": "2013-05-28",
+        "train_end": "2015-06-19",
+        "last_train_label": "2015-06-30",
+        "train_rows": 180327,
+        "train_dates": 504,
+        "test_rows": 48192
+      }
+    },
+    {
+      "key": "2016-01-01",
+      "asr": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2016-01-01.joblib",
+      "ridge": "data_research/time_extension_v4/results/models/linear_full66_h5_2016-01-01.joblib",
+      "fold": {
+        "test_start": "2016-01-04",
+        "test_end": "2016-06-30",
+        "train_start": "2013-12-03",
+        "train_end": "2015-12-23",
+        "last_train_label": "2015-12-31",
+        "train_rows": 185144,
+        "train_dates": 504,
+        "test_rows": 50417
+      }
+    },
+    {
+      "key": "2016-07-01",
+      "asr": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2016-07-01.joblib",
+      "ridge": "data_research/time_extension_v4/results/models/linear_full66_h5_2016-07-01.joblib",
+      "fold": {
+        "test_start": "2016-07-01",
+        "test_end": "2016-12-30",
+        "train_start": "2014-06-03",
+        "train_end": "2016-06-22",
+        "last_train_label": "2016-06-30",
+        "train_rows": 194461,
+        "train_dates": 504,
+        "test_rows": 54387
+      }
+    },
+    {
+      "key": "2017-01-01",
+      "asr": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2017-01-01.joblib",
+      "ridge": "data_research/time_extension_v4/results/models/linear_full66_h5_2017-01-01.joblib",
+      "fold": {
+        "test_start": "2017-01-03",
+        "test_end": "2017-06-30",
+        "train_start": "2014-12-02",
+        "train_end": "2016-12-22",
+        "last_train_label": "2016-12-30",
+        "train_rows": 203091,
+        "train_dates": 504,
+        "test_rows": 51227
+      }
+    },
+    {
+      "key": "2017-07-01",
+      "asr": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2017-07-01.joblib",
+      "ridge": "data_research/time_extension_v4/results/models/linear_full66_h5_2017-07-01.joblib",
+      "fold": {
+        "test_start": "2017-07-03",
+        "test_end": "2017-12-29",
+        "train_start": "2015-05-29",
+        "train_end": "2017-06-22",
+        "last_train_label": "2017-06-30",
+        "train_rows": 207184,
+        "train_dates": 504,
+        "test_rows": 54673
+      }
+    },
+    {
+      "key": "2018-01-01",
+      "asr": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2018-01-01.joblib",
+      "ridge": "data_research/time_extension_v4/results/models/linear_full66_h5_2018-01-01.joblib",
+      "fold": {
+        "test_start": "2018-01-02",
+        "test_end": "2018-06-29",
+        "train_start": "2015-12-02",
+        "train_end": "2017-12-21",
+        "last_train_label": "2017-12-29",
+        "train_rows": 214970,
+        "train_dates": 504,
+        "test_rows": 51612
+      }
+    },
+    {
+      "key": "2018-07-01",
+      "asr": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2018-07-01.joblib",
+      "ridge": "data_research/time_extension_v4/results/models/linear_full66_h5_2018-07-01.joblib",
+      "fold": {
+        "test_start": "2018-07-02",
+        "test_end": "2018-12-28",
+        "train_start": "2016-05-27",
+        "train_end": "2018-06-21",
+        "last_train_label": "2018-06-29",
+        "train_rows": 217421,
+        "train_dates": 504,
+        "test_rows": 51796
+      }
+    },
+    {
+      "key": "2019-01-01",
+      "asr": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2019-01-01.joblib",
+      "ridge": "data_research/time_extension_v4/results/models/linear_full66_h5_2019-01-01.joblib",
+      "fold": {
+        "test_start": "2019-01-02",
+        "test_end": "2019-06-28",
+        "train_start": "2016-11-30",
+        "train_end": "2018-12-20",
+        "last_train_label": "2018-12-28",
+        "train_rows": 215491,
+        "train_dates": 504,
+        "test_rows": 57022
+      }
+    },
+    {
+      "key": "2019-07-01",
+      "asr": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2019-07-01.joblib",
+      "ridge": "data_research/time_extension_v4/results/models/linear_full66_h5_2019-07-01.joblib",
+      "fold": {
+        "test_start": "2019-07-01",
+        "test_end": "2019-12-31",
+        "train_start": "2017-05-26",
+        "train_end": "2019-06-20",
+        "last_train_label": "2019-06-28",
+        "train_rows": 221199,
+        "train_dates": 504,
+        "test_rows": 59623
+      }
+    },
+    {
+      "key": "2020-01-01",
+      "asr": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2020-01-01.joblib",
+      "ridge": "data_research/time_extension_v4/results/models/linear_full66_h5_2020-01-01.joblib",
+      "fold": {
+        "test_start": "2020-01-02",
+        "test_end": "2020-06-30",
+        "train_start": "2017-11-29",
+        "train_end": "2019-12-23",
+        "last_train_label": "2019-12-31",
+        "train_rows": 226292,
+        "train_dates": 504,
+        "test_rows": 59014
+      }
+    },
+    {
+      "key": "2020-07-01",
+      "asr": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2020-07-01.joblib",
+      "ridge": "data_research/time_extension_v4/results/models/linear_full66_h5_2020-07-01.joblib",
+      "fold": {
+        "test_start": "2020-07-01",
+        "test_end": "2020-12-31",
+        "train_start": "2018-05-25",
+        "train_end": "2020-06-18",
+        "last_train_label": "2020-06-30",
+        "train_rows": 234609,
+        "train_dates": 504,
+        "test_rows": 65731
+      }
+    },
+    {
+      "key": "2021-01-01",
+      "asr": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2021-01-01.joblib",
+      "ridge": "data_research/time_extension_v4/results/models/linear_full66_h5_2021-01-01.joblib",
+      "fold": {
+        "test_start": "2021-01-04",
+        "test_end": "2021-06-30",
+        "train_start": "2018-11-28",
+        "train_end": "2020-12-23",
+        "last_train_label": "2020-12-31",
+        "train_rows": 247877,
+        "train_dates": 504,
+        "test_rows": 62853
+      }
+    },
+    {
+      "key": "2021-07-01",
+      "asr": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2021-07-01.joblib",
+      "ridge": "data_research/time_extension_v4/results/models/linear_full66_h5_2021-07-01.joblib",
+      "fold": {
+        "test_start": "2021-07-01",
+        "test_end": "2021-12-31",
+        "train_start": "2019-05-28",
+        "train_end": "2021-06-22",
+        "last_train_label": "2021-06-30",
+        "train_rows": 254554,
+        "train_dates": 504,
+        "test_rows": 68311
+      }
+    },
+    {
+      "key": "2022-01-01",
+      "asr": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2022-01-01.joblib",
+      "ridge": "data_research/time_extension_v4/results/models/linear_full66_h5_2022-01-01.joblib",
+      "fold": {
+        "test_start": "2022-01-04",
+        "test_end": "2022-06-30",
+        "train_start": "2019-11-28",
+        "train_end": "2021-12-23",
+        "last_train_label": "2021-12-31",
+        "train_rows": 263371,
+        "train_dates": 504,
+        "test_rows": 65138
+      }
+    },
+    {
+      "key": "2022-07-01",
+      "asr": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2022-07-01.joblib",
+      "ridge": "data_research/time_extension_v4/results/models/linear_full66_h5_2022-07-01.joblib",
+      "fold": {
+        "test_start": "2022-07-01",
+        "test_end": "2022-12-30",
+        "train_start": "2020-05-26",
+        "train_end": "2022-06-22",
+        "last_train_label": "2022-06-30",
+        "train_rows": 270147,
+        "train_dates": 504,
+        "test_rows": 70078
+      }
+    },
+    {
+      "key": "2023-01-01",
+      "asr": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2023-01-01.joblib",
+      "ridge": "data_research/time_extension_v4/results/models/linear_full66_h5_2023-01-01.joblib",
+      "fold": {
+        "test_start": "2023-01-03",
+        "test_end": "2023-06-30",
+        "train_start": "2020-11-27",
+        "train_end": "2022-12-22",
+        "last_train_label": "2022-12-30",
+        "train_rows": 275775,
+        "train_dates": 504,
+        "test_rows": 66829
+      }
+    },
+    {
+      "key": "2023-07-01",
+      "asr": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2023-07-01.joblib",
+      "ridge": "data_research/time_extension_v4/results/models/linear_full66_h5_2023-07-01.joblib",
+      "fold": {
+        "test_start": "2023-07-03",
+        "test_end": "2023-12-29",
+        "train_start": "2021-05-26",
+        "train_end": "2023-06-20",
+        "last_train_label": "2023-06-30",
+        "train_rows": 280052,
+        "train_dates": 504,
+        "test_rows": 70877
+      }
+    },
+    {
+      "key": "2024-01-01",
+      "asr": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2024-01-01.joblib",
+      "ridge": "data_research/time_extension_v4/results/models/linear_full66_h5_2024-01-01.joblib",
+      "fold": {
+        "test_start": "2024-01-02",
+        "test_end": "2024-06-28",
+        "train_start": "2021-11-26",
+        "train_end": "2023-12-21",
+        "last_train_label": "2023-12-29",
+        "train_rows": 283577,
+        "train_dates": 504,
+        "test_rows": 67619
+      }
+    },
+    {
+      "key": "2024-07-01",
+      "asr": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2024-07-01.joblib",
+      "ridge": "data_research/time_extension_v4/results/models/linear_full66_h5_2024-07-01.joblib",
+      "fold": {
+        "test_start": "2024-07-01",
+        "test_end": "2024-12-31",
+        "train_start": "2022-05-25",
+        "train_end": "2024-06-20",
+        "last_train_label": "2024-06-28",
+        "train_rows": 286296,
+        "train_dates": 504,
+        "test_rows": 72241
+      }
+    },
+    {
+      "key": "2025-01-01",
+      "asr": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2025-01-01.joblib",
+      "ridge": "data_research/time_extension_v4/results/models/linear_full66_h5_2025-01-01.joblib",
+      "fold": {
+        "test_start": "2025-01-02",
+        "test_end": "2025-06-30",
+        "train_start": "2022-11-25",
+        "train_end": "2024-12-23",
+        "last_train_label": "2024-12-31",
+        "train_rows": 288484,
+        "train_dates": 504,
+        "test_rows": 68274
+      }
+    },
+    {
+      "key": "2025-07-01",
+      "asr": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2025-07-01.joblib",
+      "ridge": "data_research/time_extension_v4/results/models/linear_full66_h5_2025-07-01.joblib",
+      "fold": {
+        "test_start": "2025-07-01",
+        "test_end": "2025-12-31",
+        "train_start": "2023-05-23",
+        "train_end": "2025-06-20",
+        "last_train_label": "2025-06-30",
+        "train_rows": 290695,
+        "train_dates": 504,
+        "test_rows": 73619
+      }
+    },
+    {
+      "key": "2026-01-01",
+      "asr": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2026-01-01.joblib",
+      "ridge": "data_research/time_extension_v4/results/models/linear_full66_h5_2026-01-01.joblib",
+      "fold": {
+        "test_start": "2026-01-05",
+        "test_end": "2026-06-30",
+        "train_start": "2023-11-27",
+        "train_end": "2025-12-23",
+        "last_train_label": "2025-12-31",
+        "train_rows": 292349,
+        "train_dates": 504,
+        "test_rows": 67856
+      }
+    },
+    {
+      "key": "2026-07-01",
+      "asr": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2026-07-01.joblib",
+      "ridge": "data_research/time_extension_v4/results/models/linear_full66_h5_2026-07-01.joblib",
+      "fold": {
+        "test_start": "2026-07-01",
+        "test_end": "2026-10-23",
+        "train_start": "2024-05-23",
+        "train_end": "2026-06-22",
+        "last_train_label": "2026-06-30",
+        "train_rows": 293284,
+        "train_dates": 504,
+        "test_rows": 45222
+      }
+    }
+  ],
+  "versions": {
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "lightgbm": "3.3.5",
+    "scikit-learn": "1.5.2"
+  },
+  "rules": [
+    "This is retrospective diagnostic evidence on history already observed by the project. Neither a new untouched holdout nor historically generated forward signals. Do not tune, select versions or promote from it.",
+    "Use all28 original half-year folds from2013 through2026. Training identities/windows exactly those of frozen original asr (first473 eligible dates, others504); label_end strictly before that fold test_start. Retain old599 training pool and incomplete historical ST/PIT status.",
+    "The only candidate recipe is the already frozen v58 LambdaMART100-tree66-feature recipe, including five ordinal grades and seed20261022. No parameter changes, early stopping, hyperparameter search or filtering based on scores/returns.",
+    "Prepare original causal features and label ranks from original fixed599 snapshot, select each original training window, require exact row/date/time counts and exact original asr tree_info reproduction BEFORE each candidate fit. Require final fold tree_info equal already sealed v58 candidate.",
+    "Use all original1412441 canonical v35 decision identities from expanded retained3413-instrument feature manifest. Left-join shared float32 features with no label columns; fail missing/duplicate features rather than shrink candidates. Preserve original22 risk-excluded cache rows as excluded.",
+    "Score each fold only inside its original test interval. Recompute frozen original asr and Ridge on exactly same expanded inputs; original asr exact score parity, Ridge float32 epsilon maximum. All three rank same candidates at each original scheduled date.",
+    "Commit scoring manifest and model/score hashes before invoking quote diagnostics. The frozen recipe remains unchanged regardless of resulting historical relative performance. Separate exclusive stage directories; preserve logs/failures, no silent replacement.",
+    "Freeze observation snapshot at2026-10-23 benchmark data. Historical exact open quote target uses first subsequent benchmark session entry and sixth subsequent session exit. No nearest-date move, fill, delisting write-off assumption or bar carry-forward.",
+    "Known invalid source, zero-volume/suspended, risk-warning or explicitly locked legs unresolved; absent exact legs and invalid prices unresolved. Unknown execution/PIT is never turned into a filled trade. Raw and HFQ quote targets separate; fees/corporate actions/actual credits not simulated by this diagnostic.",
+    "Retain primary schedule every5 observed benchmark sessions from first date, including days with no candidates. Keep extra terminal source dates secondary, never add to primary aggregates. Maturity requires exact sixth future benchmark session within frozen snapshot.",
+    "Every per-cohort top20 mean/positive quote fraction requires ALL THREE model selections union target-ready. All-candidate rankIC requires every candidate target known. If fewer than20 candidates, preserve cohort unresolved rather than reduce topK.",
+    "Report strict all-period and annual means only if every matured planned cohort in that respective range is common-ready; otherwise all three primary means and paired means null. Never drop an unresolved mature cohort and then present a full-period average.",
+    "Separately count, among common-ready cohorts, how often candidate mean quote return exceeds asr/Ridge; keep total planned/mature/ready/unresolved denominators. These are conditional counts, not win probabilities, unbiased population estimates, independent samples or significance.",
+    "No compounded equity, net return, execution win rate, confidence interval, significance test or automatic promotion. Qualified win rate and whole-history net account metrics remain null. Original18 account alternatives, original models/outputs and v55-v58 future comparisons preserved.",
+    "No market HTTP request, source budget reset, retrospective signal backfill, new real signal date or exchange-universe-refresh claim. The full historical normalized universe differs from current frozen3052 requested cohort."
+  ],
+  "tests": 305,
+  "new_synthetic_tests": 19,
+  "status": "PAPER_ONLY_BLOCKED",
+  "untouched_holdout": false,
+  "qualified_win_rate": null,
+  "whole_history_net_metrics": null,
+  "parameter_search": false,
+  "model_promotion_allowed": false,
+  "frozen_sha256": {
+    "asr_retrospective_v59.py": "6c3724baa5f2d94413ccaa666021b32dfd169cc4e1dd2d2c56cf25f88e9822ff",
+    "test_retrospective_v59.py": "211188a9cf308187b35966106fdf70b89cc3e2dbc8f1910af12949864f3a50a5",
+    "asr_ranker_candidate_v58.py": "52d318b5bb41adeb769f72bc08e4ccb926ca6b064018503b493690acb8a4d714",
+    "asr_ranker_comparison_v58.py": "7134287e90aac25c5eaaaa4eb21ada243ccf57a759f3d668ead77b9f63127ee1",
+    "asr_comparison_v56.py": "581adc612b4f4eb77501ec370d512eb8387099ccb3137343d00faa2ecd47d6a6",
+    "asr_forward_v53.py": "fdaac58c9b6f28f179683a74e70b7944e557b9abae1284977e49a6f45947b92d",
+    "model_pipeline_v3.py": "6b5d4b407d95ac8d606fc907c29b1b029d7bf094b5643b9179ae9e68a32d3848",
+    "feature_engine.py": "32c2811ba46763eacb3253b546cd8a185517009f5b8b63a104079d060ee0c44c",
+    "research/asr_v58_ranker_candidate.json": "fa81ee2929b629e2fddc0d588d371f1ff59f6d48734c78ff942dad95c2aa18a2",
+    "research/asr_v58_ranker_comparison.json": "28f305c7c04b6f02660c1bd1e508e979a916f654b26866c9c20d2f05bc2f9c1a",
+    "reports_v3/asr_v58/summary.json": "8f2f2c32f056f4747b6763429622a8d0b5757eedaf645ab640c5b8b2679b7cb6",
+    "reports_v3/asr_v58/verification.json": "e9202daea5840309a078cddf432d9721ac9f0a9f1f9c74a9675a3457257fb70b",
+    "reports_v3/asr_v57/preservation_verification.json": "c9d6ca3f44864345bb35e34dc47fde7f84ee1ba2332876715cce8eda16020fff",
+    "data_research/asr_v8/feature_manifest.json": "f1a84f35e7cdda0291ba2296b82300c13c2aab2a7a4df095e5ed93329a463c4b",
+    "data_research/asr_v8/manifest.json": "3cb5aaa0d945474bd70477821e5c90be45bc760db05bf27e39ca7c2096ac4812",
+    "data_research/asr_v35/scores.parquet": "11d58306fda4d0c1be974db50b885a0c68e1c3b2b46de5c8bf0ae5ade9056279",
+    "data_research/time_extension_v4/bars/sh000300.csv": "384a2f46495e7feaa60108621ae79b836f62f801f7286f6bc0b880120a64975e",
+    "data_research/time_extension_v4/manifest.json": "6b40bb8a81c18de5686307efd347adffed2c9f0e36179e471070c0bb8ad75b76",
+    "data_research/time_extension_v4/frozen_universe.csv": "66b7b2be9d3a3c5d81e38b907888db3ceb4cea2f24cc51ef971eabffbe3d3ec6",
+    "data_research/time_extension_v4/results/metadata.json": "892a6447bee9f7c0d743d937ed376a9a025cc7826b30634092915113591a2684",
+    "data_research/asr_v58/training/candidate.joblib": "f923191f149793fbba28c92b06666be0ce6b618dfbcfa6df7b5e0f6c71130bae",
+    "reports_v3/asr_v59/preregister_test_log.txt": "9654cca9f54b9285e4efa24ad2bf90c71f8d90f03138f246785517402f07c90b",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2013-01-01.joblib": "e5d65eca8f65c39ae94719da25cce776e969d17bce6041e0683b44f58da00a9d",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2013-01-01.joblib": "792a062f2090e81b695ac8efb92ffcc935b79c5eb733439816b33acb423c453a",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2013-07-01.joblib": "283c7cd81f7785246719400351256384c7236c29c44825f849ec2df93dfd8822",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2013-07-01.joblib": "d857a9e1028508bb41d9cfc5d942ac2cd9610ce4c443292cc89065080ccdd262",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2014-01-01.joblib": "1a79afef5d668592073b3010e2ab1a50e19f67195c825745f8fee2e42c2737b7",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2014-01-01.joblib": "648a7ffd8028296d71f5ae5ea8d68299a733549d607cf8985dcd717967bcb993",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2014-07-01.joblib": "bcb338a3dd521f06f2dd222eb0a7df6e54945451a06a6fab0ce55194cfcbbd0f",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2014-07-01.joblib": "aa8b57437625d455a17dfafb3f99d38541bd4bcffd86e75f1ffad3e3140f89f3",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2015-01-01.joblib": "d238f7d80ee0132737853866cc630ec88f5c30376e09c06ea123eca475d69209",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2015-01-01.joblib": "f4c8bbbb3c231427fc51dc7d80af1549703b23e85fbe366937e89099edf183eb",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2015-07-01.joblib": "6ac2601b62ec9ebeb5523fabff3a722197575f648823ebf74c70a8ef7e616ffa",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2015-07-01.joblib": "69e75efe5fe29608202d401f60e53963eb39f058f16061b4b4a3b26570f52b3b",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2016-01-01.joblib": "c20c4c40b0a068fd75759c8aabca13ef2c76bf5de86325944c612ec0e7da0dec",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2016-01-01.joblib": "3ded51b568e40b0c5db4c7141318fe98b1a693be759236b332492465c871c20f",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2016-07-01.joblib": "e28bda947324c3f78fa92a0ef70aed64c01b49190f895139545dfb33f5670abc",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2016-07-01.joblib": "6b6e5f05865e11b2f4017d08ad0e24b783d4960cc77b4125c78ab99a2a4d5295",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2017-01-01.joblib": "cf080ddf43f1bf7086a67fce1512e9c82f04b266f85182d686d3a04e56da00f0",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2017-01-01.joblib": "df6ce2c0f138b1ff9b38892d748fca38b4989fcca631e06e56ec621a9fd6a385",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2017-07-01.joblib": "6b79208e0853200450f1773d879897e4f8e1f6ea3c1b682cdbbfe23df8ba4ba5",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2017-07-01.joblib": "6c47ebde2af765c13f1895308f55a97f3dd4ca67f3051ba3ad8fb4c86630d653",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2018-01-01.joblib": "4a30d33d3af7740dd3745ad3bf31ae3b6d5992adf5b260be3a37489bf4e14a73",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2018-01-01.joblib": "57aa0d6c1c2a3c5d8df57a507646ebe3f7b0f6d6ee54569f630abb85c70f5df7",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2018-07-01.joblib": "e0b2722f2c9df7e74896c8c9ab7bd8b3b11c39e7f26d0191be189d6d7a76ba9a",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2018-07-01.joblib": "7ae14a018f116f20a66049597f63013ddc6be96fa308e1335b354976c2dc8894",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2019-01-01.joblib": "dfb1756acc13386b25778fb3180f34e248dc2e3d29a3db7b63afdbd49ad55e36",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2019-01-01.joblib": "ac7c78ca19a01f79f326a46ba1cacf479ef6d1cab7dea5ab6c24005d9847aaae",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2019-07-01.joblib": "2fd33cf699a3ee45808465522ebf0ae1f9e630531383c129b0f3fafc8080890e",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2019-07-01.joblib": "b43344edf39671119835fcaaaa4b7db9fb339bd0bf44e6a097cb7174a920a370",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2020-01-01.joblib": "957fb1f8702d12264efd7138a047e4064d718af32edeab2cc44f3b65c1a747ab",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2020-01-01.joblib": "81e3c25e8f3bc015a4f27e1dfb173adb4d20422f3e8c0c51960a9ae6c805f309",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2020-07-01.joblib": "01a2b99b7b767703494e3e7e6816b1ae6c82e03f2ae1105b4a732a7bec60c66a",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2020-07-01.joblib": "ad80fb399f8c661b8efd9e26d2cf36a0421b3032aae822f0e0e3a07a211ef98e",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2021-01-01.joblib": "a8ec60d32a6aa5bc63f91f0c3b0c06f01be89ed742c2566383fc41781a327756",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2021-01-01.joblib": "71271cea0401efb251dee9fe0b6093190fc62fd19d76bd0707f4d0e9e4ad7e75",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2021-07-01.joblib": "0d9cd857d0f19d8f6736040c575aeb6445cef99cba760fb3eb2c990b4477ef25",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2021-07-01.joblib": "d6a38a672b4eab28bf236cb0e27575786cffd2c042dfb794be6ff28885134875",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2022-01-01.joblib": "f4b1a0ccc489f80391c172be22041b47b689ea935300a3c4a7a7eaf42f9e03c9",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2022-01-01.joblib": "0b99aa05970bb9f5026bb47d0aa6ccb8f8b7c9a91bf1b0b6e03daf7e377c3561",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2022-07-01.joblib": "7e312c92b055383f3becd418ec9bb403ad135cf694f2f6ae7224ce943ae57fbd",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2022-07-01.joblib": "f9f15a9fb02dd1f221716aefe468e4fcb71c2c358372fc70e003b20a15adda79",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2023-01-01.joblib": "e9162ff43ebe8fa4160e0f564c977726987a9d27e67add746374fae704dbbb02",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2023-01-01.joblib": "830033f3777aa7ee01dcfda480614a145029ab5ccfda91a37fc90bc769db7e10",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2023-07-01.joblib": "eb5ace1f7a88f28a0df28063c40dd6ce7440237c070286ad56b977a922669bd7",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2023-07-01.joblib": "32c551b52bc52ed1b4b7ea46f9efa86f8cbf6800c36f6b0baa0d833b783e166f",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2024-01-01.joblib": "dcb891439797fd4190b86943d2750da6b354a13de6cadb2852cf4aa0fe818339",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2024-01-01.joblib": "0a8c027f75710fdab9bdf6601d4f3bc19499b5522432c07f7d42f10edb61675e",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2024-07-01.joblib": "6bb0848fffdb8050161b7815192c5880c58cb64ac071f6886bb56456722bc0b8",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2024-07-01.joblib": "67fca0193fb11aced74f9aad7a93c6c1b4e8ff95e7298e376b70c875d65cd719",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2025-01-01.joblib": "853b744702eb4ed49fb1ab76101c962de1c05f616d1e51cddc1a840505b94e01",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2025-01-01.joblib": "0e2902dd9f65b496f812bff30c126bb35b79686190e76dc85f458c5d63294f2a",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2025-07-01.joblib": "220b90d64a4cca3659140e9496e9de60b9d30db11961ce471b62533dbc04fc92",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2025-07-01.joblib": "89b68747b19b4feedfe211e0485910cb82aefcd813fdfcae8b4d1fe4af10cf52",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2026-01-01.joblib": "e8addb5cd1a562983c6487a03f48773258c7c53e08866379edd836152954dd5e",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2026-01-01.joblib": "8f24d0f9ac6de80104c4ff05e1e36da93ee0548497ebd17f09afde5ac73a613c",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2026-07-01.joblib": "4af59702aa8955b9992376d124024e1928de90242e4bbda22b61dd7aec05e9f0",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2026-07-01.joblib": "31a80763fe17020e57474bcbc4f16ea61530a6b77f14d462bf55c58620c9a31f"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "phase": "v80-bounded-current-exchange-risk-benchmark-source-validation",
+  "registered_at": "2026-11-17T10:52:49.249057+00:00",
+  "day": "2026-11-17",
+  "data_directory": "data_research/asr_v80/current_context_20261117",
+  "report_directory": "reports_v3/asr_v80/current_context_20261117",
+  "maximum_runs": 1,
+  "maximum_http_requests": 10,
+  "per_job_maximum_requests": {
+    "sse": 1,
+    "szse": 1,
+    "risk": 5,
+    "benchmark_eastmoney": 1,
+    "benchmark_sina": 1,
+    "clocks": 1
+  },
+  "frozen_sha256": {
+    "asr_current_context_v80.py": "06de6e7e7f434b77db0b71523f28aa2e6b3665d99189e5fd796bfabd7508b554",
+    "test_current_context_v80.py": "61f21a2ed32cca603fbac4971e761d3da68239dc054384c221c5e9660f209b19",
+    "asr_forward_v53.py": "fdaac58c9b6f28f179683a74e70b7944e557b9abae1284977e49a6f45947b92d",
+    "asr_akshare_router_v79.py": "285356c7fe18bed1e17713e5db56ef301b8a191ba3db7a0a4ef9bb8b49e372e3",
+    "asr_source_guard_v54.py": "01de191cc93612522623318ce29d327e93965819a0408dd363fbe85afdc3f34a",
+    "asr_eastmoney_pairs_v78.py": "743ee995a788c8ebd13ccba06e35d2bf70961c7be7ca95816c6fbd5df5831308",
+    ".venv/lib/python3.12/site-packages/akshare/stock/stock_info.py": "d3288903d1e8ce7796e051bfbe651cb15aad0b29d4043277b04984f3cec72892",
+    ".venv/lib/python3.12/site-packages/akshare/index/index_stock_zh.py": "fc217076e71ce6a4a70f8344de0f4c0332b4b4cfa77a71e2ca3bc8a428e39d0a",
+    "reports_v3/asr_v80/preregister_context_tests.txt": "7cf55197403e24746302f4666a98ba6027cc2174d1d92ca6bcab88716e00dc52"
+  },
+  "runtime": {
+    "akshare": "1.18.91",
+    "pandas": "2.2.3",
+    "requests": "2.34.2",
+    "numpy": "2.1.3"
+  },
+  "completed_tests": {
+    "command": ".venv/bin/python -m unittest -v test_current_context_v80",
+    "passed": 10
+  },
+  "rules": [
+    "Source-only snapshot of current public exchange listings, current risk-board list, CSI300 daily benchmark and SH/SZ index clocks. No returns or model rankings computed by this acquisition.",
+    "Call actual AKShare stock_info_sh_name_code(main-board A), stock_info_sz_name_code(A shares), stock_zh_index_daily_em(sh000300), with stock_zh_index_daily(sh000300) only after primary failure. All HTTP GETs captured, HTTPS allowlisted hosts only, no redirects or retries. Tencent remains blocked and Baostock is not retried.",
+    "Each source runs in isolated bounded child with3/5second HTTP connection/read timeouts. Source failures remain recorded; benchmark switches to Sina immediately after child failure/reaping. No alternate official host or proxy after an access restriction.",
+    "SSE exact response pagination total required; SZSE entire returned XLSX retained, board/code consistency and unique identities required, without independently certifying the exchange file completeness. Name filters are current screening evidence, not historical ST/PIT proof.",
+    "Eastmoney risk board list capped at5pages of100; total constant, exact per-page count and unique complete identities required. Failure means unknown risk coverage, never absence of risk. Preserve official names separately from provider risk status.",
+    "Current-session guard after15:10 Shanghai before capture. Two quote clocks must be foractualday after15:00 and not beyond5seconds local skew; benchmark latest date must equal actualday. These clocks are source evidence, not independent timestamp attestation.",
+    "Preserve all raw responses/failures and the prior fixed3052 pool without rewriting it. This acquisition never accepts a forward day, fits/searches model parameters, generates labels or changes account history. Qualified win rate remainsnull."
+  ],
+  "new_training_runs": 0,
+  "new_account_replays": 0,
+  "new_full_pool_signal_days": 0,
+  "qualified_win_rate": null
+}

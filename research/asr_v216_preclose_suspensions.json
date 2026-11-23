@@ -1,0 +1,34 @@
+{
+  "phase": "v216-preclose-suspension-availability-diagnostic",
+  "registered_at": "2026-11-20T03:17:59.611440+00:00",
+  "day": "2026-11-20",
+  "symbols": [
+    "sh600185",
+    "sh600567",
+    "sz000635"
+  ],
+  "url": "https://datacenter-web.eastmoney.com/api/data/v1/get",
+  "params": {
+    "sortColumns": "SUSPEND_START_DATE",
+    "sortTypes": "-1",
+    "pageSize": "500",
+    "pageNumber": "1",
+    "reportName": "RPT_CUSTOM_SUSPEND_DATA_INTERFACE",
+    "columns": "ALL",
+    "source": "WEB",
+    "client": "WEB",
+    "filter": "(MARKET=\"全部\")(DATETIME='2026-11-20')"
+  },
+  "data_directory": "data_research/asr_v216/preclose_suspensions_20261120",
+  "report_directory": "reports_v3/asr_v216/preclose_suspensions_20261120",
+  "frozen_sha256": {
+    "research/probe_suspension_snapshot_v122.py": "b5c557d1e9d9dfd46ee60f26ac2e72a93247643d66caeb40d5957a5141220ad0",
+    ".venv/lib/python3.12/site-packages/akshare/stock_feature/stock_tfp_em.py": "6378e367be7c0250af9921ebeed953d02324e4c6b06cb967d1c32d97576a60c6",
+    "reports_v3/asr_v120/forward_failover_readiness_20261119/verification_v120b.json": "37383a17b4a425e317184574631e28b1ee1ff0e60e26c81d4e3df3ca1a6ff148",
+    "research/asr_v141_final_suspension_snapshot.json": "a3c3625b05e609f35fada9c889514dd86a7f6d4c435fb90bdca159d831c1cf9a",
+    "research/asr_v146_suspension_snapshot.json": "1a74f2850f10e8ab983af0ca17afd2f83a44750ca8f075808d2f6adbc3590b9f"
+  },
+  "rules": [
+    "Before-close status discovery. The prospective exclusion gate requires its own after-close evidence."
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "phase": "v57-preregistered-paired-cohort-quote-statistics",
+  "generated_at": "2026-11-13T09:42:12.394547+00:00",
+  "registration_commit": "d5953d4ddc417e601b1b3f17ee3e6170cd43d80f",
+  "spec_sha256": "aad8cd7d8ba435aee98cb02e76fbf256289b04abf9f97885a18b3a832e3a2080",
+  "evaluation_sha256": {
+    "reports_v3/asr_comparison_v56/evaluations/f0ad333980f2fd046ac8809e3f5f1a08e168af2585ac0c6d2a44e9d338f790c9/evaluation.json": "bab290d21e22c5358c88a5252ba9cfd9c3e56f488dbd042e8ece848d024c9dd3"
+  },
+  "canonical_by_asof": {
+    "2026-11-13": "bab290d21e22c5358c88a5252ba9cfd9c3e56f488dbd042e8ece848d024c9dd3"
+  },
+  "snapshots": [
+    {
+      "evaluation_file": "reports_v3/asr_comparison_v56/evaluations/f0ad333980f2fd046ac8809e3f5f1a08e168af2585ac0c6d2a44e9d338f790c9/evaluation.json",
+      "evaluation_sha256": "bab290d21e22c5358c88a5252ba9cfd9c3e56f488dbd042e8ece848d024c9dd3",
+      "market_sha256": "2e5643307373c68367eaf9c44b2239bd23880ed183a8edb2f13eaf29acbdef68",
+      "observed_at": "2026-11-13T07:48:53.307427+00:00",
+      "asof_session": "2026-11-13",
+      "primary_anchor": null,
+      "primary_cohorts": [],
+      "secondary_signals": [
+        {
+          "signal_date": "2026-11-13",
+          "scope": "diagnostic_subset",
+          "candidates": 1252,
+          "horizon": {
+            "status": "WAIT_FUTURE_SESSIONS",
+            "entry_date": null,
+            "exit_date": null,
+            "future_sessions_observed": 0
+          },
+          "pooled": false
+        }
+      ],
+      "primary_statistics": {
+        "scheduled_cohorts": 0,
+        "mature_scheduled_cohorts": 0,
+        "paired_ready_cohorts": 0,
+        "missing_or_unresolved_mature_cohorts": 0,
+        "observation_sessions_since_anchor": 0,
+        "complete_mature_stream": false,
+        "models": {
+          "asr": {
+            "mean_top_k_hfq_quote_return": null,
+            "cohort_mean_sample_std": null,
+            "mean_top_k_raw_quote_return": null,
+            "mean_top_k_positive_hfq_quote_fraction": null
+          },
+          "ridge": {
+            "mean_top_k_hfq_quote_return": null,
+            "cohort_mean_sample_std": null,
+            "mean_top_k_raw_quote_return": null,
+            "mean_top_k_positive_hfq_quote_fraction": null
+          }
+        },
+        "paired_asr_minus_ridge_mean_hfq_quote_return": null,
+        "paired_difference_sample_std": null,
+        "hac_main": null,
+        "hac_sensitivity": {},
+        "uncertainty_status": "WAIT_MATURE_COHORTS",
+        "p_value": null,
+        "confidence_interval": null,
+        "significance_claim": false,
+        "model_promotion_allowed": false,
+        "qualified_win_rate": null,
+        "whole_history_net_metrics": null
+      },
+      "price_diagnostics_only": true,
+      "qualified_win_rate": null,
+      "whole_history_net_metrics": null,
+      "canonical_for_asof": true
+    }
+  ],
+  "snapshots_are_not_independent_samples": true,
+  "pooled_across_vintages": false,
+  "status": "PAPER_ONLY_BLOCKED",
+  "model_retrained": false,
+  "parameter_search": false,
+  "new_market_replay": false,
+  "qualified_win_rate": null,
+  "whole_history_net_metrics": null,
+  "model_promotion_allowed": false,
+  "limitation": "Equal-weight quote-cohort comparisons and asymptotic HAC standard errors are descriptive. No executable net returns, repeated-look significance or multi-model selection correction is claimed."
+}

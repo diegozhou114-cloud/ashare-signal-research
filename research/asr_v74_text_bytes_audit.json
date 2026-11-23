@@ -1,0 +1,24 @@
+{
+  "phase": "v74-text-byte-integrity-audit-repair",
+  "registered_at": "2026-11-17T07:11:06.748106+00:00",
+  "input_sha256": {
+    "research/asr_v74_context_audit.json": "bfc96ebbc16c8f65d0785440d080bd94cbdcb9336863f9a7622364d502a1a802",
+    "research/verify_rights_context_v74.py": "c6b645660b5719a268714dbb6c6499df11303cfe860b4284827c11118899b95c",
+    "reports_v3/asr_v74/source_context_review.json": "5e35fe686f0a683c53f73c48c9491ae91427368b7eb817a805083256273f5f28",
+    "reports_v3/asr_v74/first_context_audit_failure.json": "f3504e31c6dd0eda5e811df3df093036aff062c61408490295979795505c3fc6",
+    "research/verify_rights_context_bytes_v74.py": "fc3628a8c940781b87391af0fa4b52ead91363997e72578174773e019235c43c",
+    "test_rights_context_bytes_v74.py": "3d4911d1578df617fd50c8012812d02b673f09025d2493dfbd9bd132286b7ce0"
+  },
+  "implementation_sha256": {
+    "research/verify_rights_context_bytes_v74.py": "fc3628a8c940781b87391af0fa4b52ead91363997e72578174773e019235c43c",
+    "test_rights_context_bytes_v74.py": "3d4911d1578df617fd50c8012812d02b673f09025d2493dfbd9bd132286b7ce0"
+  },
+  "test_receipt": "reports_v3/asr_v74/byte_tests.json",
+  "rules": [
+    "Preserve failed auditor and actual failure diagnostic. Source PDFs,page texts,images,manifest and manual transcript stay unchanged.",
+    "Verify every saved extracted page against exact UTF-8 bytes from pypdf. Use decoded text only for quotation offsets,whose recorded scope already uses the same text reading semantics. Never normalize raw bytes to make source integrity pass.",
+    "Keep all date roles,unknown dates/components,PIT and settlement boundaries. Run only the appended auditor and2 new synthetic tests. No network or font environment changes."
+  ],
+  "qualified_win_rate": null,
+  "whole_history_net_metrics": null
+}

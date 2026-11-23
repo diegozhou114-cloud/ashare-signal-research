@@ -1,0 +1,71 @@
+{
+  "status": "PASS_61_FEATURE_ABLATION_ARTIFACTS_AND_FOUR_MODEL_SOURCE_DIAGNOSTIC",
+  "verified_at": "2026-11-18T02:06:40.984549+00:00",
+  "verifier_sha256": "f0175637feb87e60f5a6019a734c9bb4bd9f034b49dc815d0a6a11c865f4fdd6",
+  "training_manifest_sha256": "4818327103548f9080305b2d81685b07bd0865158ea7b5648ad2908fe52b5e8c",
+  "diagnostic_summary_sha256": "a9b4200d41e636eb03a48dc47e02d8c2bfb3160d8ab670c736f2e21db6157265",
+  "training_seal_commit": "82c76a66eaaf0c23f296c20f511bc4d5d6b5be4d",
+  "training_rows_checked": 293284,
+  "training_dates_checked": 504,
+  "training_target_scope": "Reused old audited v58 training targets, not newly certified account outcomes.",
+  "original_tree_parity_scope": "Required by frozen trainer; execution receipt checked, not independently refit here.",
+  "candidate_native_training_predictions_exact": true,
+  "original_six_rankings_reproduced": true,
+  "original_three_models_unchanged": true,
+  "metrics": {
+    "asr": {
+      "candidates": 2858,
+      "changed_scores": 11,
+      "max_absolute_score_difference": 0.0028167283943607785,
+      "source_score_spearman": 0.9999817228900946,
+      "changed_rank_positions": 506,
+      "top20_overlap": 20,
+      "predictive_rank_ic": null,
+      "trading_win_rate": null
+    },
+    "ridge": {
+      "candidates": 2858,
+      "changed_scores": 1756,
+      "max_absolute_score_difference": 0.0023199841380119324,
+      "source_score_spearman": 0.9999763028809023,
+      "changed_rank_positions": 1274,
+      "top20_overlap": 20,
+      "predictive_rank_ic": null,
+      "trading_win_rate": null
+    },
+    "asr_ranker_v58": {
+      "candidates": 2858,
+      "changed_scores": 20,
+      "max_absolute_score_difference": 0.048574995961847944,
+      "source_score_spearman": 0.9999655841753183,
+      "changed_rank_positions": 619,
+      "top20_overlap": 20,
+      "predictive_rank_ic": null,
+      "trading_win_rate": null
+    },
+    "asr_no_upfrac_v85": {
+      "candidates": 2858,
+      "changed_scores": 9,
+      "max_absolute_score_difference": 0.001618247895146115,
+      "source_score_spearman": 0.9999940495043238,
+      "changed_rank_positions": 332,
+      "top20_overlap": 20,
+      "predictive_rank_ic": null,
+      "trading_win_rate": null
+    }
+  },
+  "top20_overlap_with_original_asr_on_sina": {
+    "asr": 20,
+    "ridge": 1,
+    "asr_ranker_v58": 1,
+    "asr_no_upfrac_v85": 10
+  },
+  "diagnostic_slices": 1,
+  "new_performance_labels": 0,
+  "new_signal_days": 0,
+  "new_candidate_fits_in_audit": 0,
+  "qualified_win_rate": null,
+  "whole_history_net_metrics": null,
+  "model_promoted": false,
+  "independent_live_factor_fallback_qualified": false
+}

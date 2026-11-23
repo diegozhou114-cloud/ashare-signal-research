@@ -1,0 +1,76 @@
+{
+  "phase": "v110-preregistered-first-three-historical-gap-AKShare-pilot",
+  "registered_at": "2026-11-18T08:27:59.041724+00:00",
+  "source_queue": "reports_v3/asr_v107/exact_opening_no_sale_20261118/source_input_queue.csv",
+  "calendar": "data_research/time_extension_v4/bars/sh000300.csv",
+  "cases": [
+    {
+      "date": "2013-03-18",
+      "symbol": "sh600418",
+      "reasons": [
+        "ENTRY_BAR_MISSING",
+        "MISSING_CURRENT_BAR"
+      ],
+      "required_session": "2013-03-18",
+      "start": "2013-03-04",
+      "end": "2013-04-01"
+    },
+    {
+      "date": "2013-04-10",
+      "symbol": "sh600228",
+      "reasons": [
+        "MISSING_PREVIOUS_SESSION"
+      ],
+      "required_session": "2013-04-09",
+      "start": "2013-03-26",
+      "end": "2013-04-23"
+    },
+    {
+      "date": "2013-06-03",
+      "symbol": "sz002344",
+      "reasons": [
+        "ENTRY_BAR_MISSING",
+        "MISSING_CURRENT_BAR"
+      ],
+      "required_session": "2013-06-03",
+      "start": "2013-05-20",
+      "end": "2013-06-17"
+    }
+  ],
+  "data_directory": "data_research/asr_v110/historical_gap_pilot_20261118",
+  "report_directory": "reports_v3/asr_v110/historical_gap_pilot_20261118",
+  "maximum_http_requests": 21,
+  "provider_order": [
+    "akshare_eastmoney",
+    "akshare_sina"
+  ],
+  "http_connect_read_timeout_seconds": [
+    3,
+    5
+  ],
+  "provider_deadlines_seconds": [
+    12,
+    25
+  ],
+  "frozen_sha256": {
+    "reports_v3/asr_v107/exact_opening_no_sale_20261118/source_input_queue.csv": "6ae5997393c4a8fb5617944efed7dfd289c7b0c039b22c1afed533541fa41643",
+    "data_research/time_extension_v4/bars/sh000300.csv": "384a2f46495e7feaa60108621ae79b836f62f801f7286f6bc0b880120a64975e",
+    "research/probe_historical_gaps_v110.py": "9f860d157bf0deb04702d9f9a5f76f10a6f4c2dff11bc109792113035c9e5537",
+    "test_historical_gaps_v110.py": "3e6f6df29d73ad5259f2b885a81c924f5eb59a1ba7b03a576461bce5e4b9d45a",
+    "asr_akshare_router_live.py": "b45e1c2e0b44c1ce62bfac0110b9b14e344cbcfc87e2b86d1614b37b0ccfc685",
+    "asr_akshare_router_v79.py": "285356c7fe18bed1e17713e5db56ef301b8a191ba3db7a0a4ef9bb8b49e372e3",
+    "asr_forward_v53.py": "fdaac58c9b6f28f179683a74e70b7944e557b9abae1284977e49a6f45947b92d",
+    "asr_eastmoney_pairs_v78.py": "743ee995a788c8ebd13ccba06e35d2bf70961c7be7ca95816c6fbd5df5831308",
+    ".venv/lib/python3.12/site-packages/akshare/stock/stock_zh_a_sina.py": "80c9d622a9e8cab5324605d63ccce589d4c3e771d259692c5d93cf7da8e99547",
+    ".venv/lib/python3.12/site-packages/akshare/stock_feature/stock_hist_em.py": "d2a4c09d55d9362c8c7e58ec82f78d198cf6d2c2daf004033eef42ded915050d"
+  },
+  "rules": [
+    "First three distinct date/symbol keys of the entire v107 primary source queue. Never select by returns or model scores.",
+    "Existing AKShare provider workers and hard-deadline supervisor remain frozen. No retry, redirect, WAF bypass or repeated failed discovery search.",
+    "Primary source failure or valid primary table lacking required session dispatches the backup. A missing target is coverage insufficiency, not a proved network outage.",
+    "MISSING_PREVIOUS_SESSION requires the preceding frozen benchmark date, not the order date.",
+    "Raw quote candidates only. No changes to original data, signals, factors, economic traces, PIT or execution statuses. No synthetic zero/fill and no suspension inferred from missing bars.",
+    "Preserve all worker/raw failure evidence; stop using a provider after an unavailable error. Independent audit is required before any later use."
+  ],
+  "qualified_win_rate": null
+}

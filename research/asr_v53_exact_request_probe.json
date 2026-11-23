@@ -1,0 +1,68 @@
+{
+  "phase": "v53-exact-previously-successful-request-shape-probe",
+  "registered_at": "2026-11-13T07:24:07.256161+00:00",
+  "reason": "Eight-shape repair probe: Tencent lacks actual turnover amount and Eastmoney600 disconnects. Test exact prior successful320 shape on fixed same two symbols. No factor/return inspection or amount proxy.",
+  "requests": [
+    {
+      "name": "sz000001_eastmoney_0",
+      "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get",
+      "params": {
+        "secid": "0.000001",
+        "klt": 101,
+        "fqt": 0,
+        "beg": "20250101",
+        "end": "20261113",
+        "lmt": 320,
+        "fields1": "f1,f2,f3,f4,f5,f6",
+        "fields2": "f51,f52,f53,f54,f55,f56,f57"
+      }
+    },
+    {
+      "name": "sz000001_eastmoney_2",
+      "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get",
+      "params": {
+        "secid": "0.000001",
+        "klt": 101,
+        "fqt": 2,
+        "beg": "20250101",
+        "end": "20261113",
+        "lmt": 320,
+        "fields1": "f1,f2,f3,f4,f5,f6",
+        "fields2": "f51,f52,f53,f54,f55,f56,f57"
+      }
+    },
+    {
+      "name": "sh600000_eastmoney_0",
+      "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get",
+      "params": {
+        "secid": "1.600000",
+        "klt": 101,
+        "fqt": 0,
+        "beg": "20250101",
+        "end": "20261113",
+        "lmt": 320,
+        "fields1": "f1,f2,f3,f4,f5,f6",
+        "fields2": "f51,f52,f53,f54,f55,f56,f57"
+      }
+    },
+    {
+      "name": "sh600000_eastmoney_2",
+      "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get",
+      "params": {
+        "secid": "1.600000",
+        "klt": 101,
+        "fqt": 2,
+        "beg": "20250101",
+        "end": "20261113",
+        "lmt": 320,
+        "fields1": "f1,f2,f3,f4,f5,f6",
+        "fields2": "f51,f52,f53,f54,f55,f56,f57"
+      }
+    }
+  ],
+  "maximum_requests": 4,
+  "attempts": 1,
+  "rankings_generated": false,
+  "qualified_win_rate": null,
+  "protocol": "Freeze exact requests before HTTP; raw/status/timestamps/errors preserved in separate repair_probe directory. No source-failure substitution into original capture."
+}

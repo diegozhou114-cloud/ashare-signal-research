@@ -1,0 +1,92 @@
+{
+  "phase": "v53-fixed-current-source-probe-not-forward-validation",
+  "registration_commit": "36cf41060051acb6ba9c78c4c9bffda4a9d97a7e",
+  "spec_sha256": "c325e045c94e4c0e2791fbdfe3738e18176c518b9f2d30097a200477cc276b99",
+  "records": [
+    {
+      "name": "quote_clock",
+      "started_at": "2026-11-13T07:11:18.737408+00:00",
+      "url": "https://qt.gtimg.cn/q=sh000300,sz000001",
+      "params": {},
+      "response_file": "data_research/asr_v53/probe/quote_clock.bin",
+      "sha256": "023982cd9c758aa3903a067885d1554054f6de3fa7fd23735002e2938565b338",
+      "status": 200,
+      "final_url": "https://qt.gtimg.cn/q=sh000300,sz000001",
+      "http_date": "Fri, 13 Nov 2026 07:11:19 GMT",
+      "provider_clocks": {
+        "sh000300": "20261113151100",
+        "sz000001": "20261113151100"
+      },
+      "parsed": true,
+      "finished_at": "2026-11-13T07:11:18.969846+00:00"
+    },
+    {
+      "name": "eastmoney_raw",
+      "started_at": "2026-11-13T07:11:18.969937+00:00",
+      "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get",
+      "params": {
+        "secid": "0.000001",
+        "klt": 101,
+        "fqt": 0,
+        "beg": "20250101",
+        "end": "20261113",
+        "lmt": 320,
+        "fields1": "f1,f2,f3,f4,f5,f6",
+        "fields2": "f51,f52,f53,f54,f55,f56,f57"
+      },
+      "response_file": "data_research/asr_v53/probe/eastmoney_raw.bin",
+      "sha256": "d3c2ec4d76c683924add83737f214d062b041e3c4acda1f28ea73e1b49edecca",
+      "status": 200,
+      "final_url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.000001&klt=101&fqt=0&beg=20250101&end=20261113&lmt=320&fields1=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6&fields2=f51%2Cf52%2Cf53%2Cf54%2Cf55%2Cf56%2Cf57",
+      "http_date": "Fri, 13 Nov 2026 07:11:19 GMT",
+      "rows": 451,
+      "first_date": "2025-01-02",
+      "last_date": "2026-11-13",
+      "parsed": true,
+      "finished_at": "2026-11-13T07:11:19.209317+00:00"
+    },
+    {
+      "name": "tencent_hfq",
+      "started_at": "2026-11-13T07:11:19.209438+00:00",
+      "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+      "params": {
+        "param": "sz000001,day,,,320,hfq"
+      },
+      "response_file": "data_research/asr_v53/probe/tencent_hfq.bin",
+      "sha256": "cc2597070472035c70f2f545e9815168696520f6f9d077952e7213f637b6d802",
+      "status": 200,
+      "final_url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz000001%2Cday%2C%2C%2C320%2Chfq",
+      "http_date": "Fri, 13 Nov 2026 07:11:19 GMT",
+      "rows": 321,
+      "first_date": "2025-07-18",
+      "last_date": "2026-11-13",
+      "data_key": "hfqday",
+      "parsed": true,
+      "finished_at": "2026-11-13T07:11:19.469220+00:00"
+    },
+    {
+      "name": "benchmark_daily",
+      "started_at": "2026-11-13T07:11:19.469329+00:00",
+      "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+      "params": {
+        "param": "sh000300,day,,,320,hfq"
+      },
+      "response_file": "data_research/asr_v53/probe/benchmark_daily.bin",
+      "sha256": "187091ff3b3e016307b570dfb51bd1587afbb48f0b21fe17d7d33a3b93eda4e4",
+      "status": 200,
+      "final_url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000300%2Cday%2C%2C%2C320%2Chfq",
+      "http_date": "Fri, 13 Nov 2026 07:11:19 GMT",
+      "rows": 321,
+      "first_date": "2025-07-18",
+      "last_date": "2026-11-13",
+      "data_key": "day",
+      "parsed": true,
+      "finished_at": "2026-11-13T07:11:19.674522+00:00"
+    }
+  ],
+  "attempted": 4,
+  "parsed": 4,
+  "rankings_generated": false,
+  "qualified_win_rate": null,
+  "new_market_replay": false
+}

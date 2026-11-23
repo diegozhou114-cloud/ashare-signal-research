@@ -1,0 +1,57 @@
+{
+  "phase": "v47-collection-reuse-and-blocker-search-before-replay",
+  "registered_at": "2026-11-13T01:55:46.100720+00:00",
+  "registration_commit": "216aac1",
+  "input_sha256": {
+    "research/asr_v47_primary_batch.json": "d8e052803623a60b6e9e58324113b3d2c9e4f38e63ef28c10a2fc65f3d0c4229",
+    "reports_v3/asr_v46/requests.json": "e046d71970bd8936c7ed227fc0410d8d7268d785209d79033d880b7b6166c0e5",
+    "reports_v3/asr_v46/documents.json": "ee2e5362cf0d66e804a2748ed27c851720f14ad6d465ae06690936be6c5e4e7f",
+    "reports_v3/asr_v46/source_review.json": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+    "reports_v3/asr_v46/supplement/source_review.json": "37a55676138133e89c5589e4291e790bfa3d780fd3dfca0925a7cbcbd531e897"
+  },
+  "primary_reuse": {
+    "request_manifest": "reports_v3/asr_v46/requests.json",
+    "policy": "Reuse only exact method/URL/body and verified response bytes from v46. Separate cache-reuse receipts from new HTTP;not fresh absence-of-correction evidence. No source review completion implied."
+  },
+  "blocker_search": {
+    "symbols": [
+      "sz002385",
+      "sh600535",
+      "sz002524"
+    ],
+    "execution_window": [
+      "2013-05-01",
+      "2013-06-30"
+    ],
+    "seed_urls": [
+      "https://www.sse.com.cn/disclosure/listedinfo/announcement/",
+      "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=600535",
+      "https://www.szse.cn/disclosure/listed/notice/index.html"
+    ],
+    "approved_source_hosts": [
+      "www.sse.com.cn",
+      "query.sse.com.cn",
+      "static.sse.com.cn",
+      "www.szse.cn",
+      "disc.static.szse.cn",
+      "reportdocs.static.szse.cn",
+      "www.cninfo.com.cn",
+      "static.cninfo.com.cn"
+    ],
+    "maximum_requests": 40,
+    "maximum_pdf_documents": 12,
+    "attempts_per_unique_request": 2,
+    "timeout_seconds": 18,
+    "allow_paid_sources": false,
+    "search_engines_allowed": false,
+    "selection_rule": "Only these3 persistent source blockers. Follow official same-host script/API references to matched issuer distributions,execution dates or correction;do not choose by PnL. HTTP failures,empty API results and duplicate copies do not certify missing facts. Exchange-host copy of same issuer PDF may independently corroborate file identity only when directory independently matches issuer/date;not distinct author evidence or guessed clock."
+  },
+  "settlement_rules": [
+    "No point allocation by floor/nearest rounding;Dabeinong actual transfer0.9989711 remains literal. If no account allocation evidence,any bounded-scenario method needs a separate preregistration and invariant tests before outcomes.",
+    "Tianshili listing date is not precise credit;pay05-28 differs from ex05-22. Correctly supplied timestamps alone do not certify unknown bonus tax age or final supplement.",
+    "Guangzheng code002528 in PDF remains recorded. Need official correction or independently matched execution evidence;annual adoption only corroborates plan."
+  ],
+  "new_replay_run": false,
+  "new_pnl_computed": false,
+  "qualified_win_rate": null
+}

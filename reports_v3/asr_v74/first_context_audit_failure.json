@@ -1,0 +1,31 @@
+{
+  "status": "FAIL",
+  "recorded_at": "2026-11-17T07:11:06.694597+00:00",
+  "command": [
+    ".venv/bin/python",
+    "research/verify_rights_context_v74.py"
+  ],
+  "exit_code": 1,
+  "failing_line": 49,
+  "failing_assertion": "assert (ROOT/page['text_file']).read_text()==text",
+  "actual_tool_output": "AssertionError after read_text compared to pypdf extraction at line49;no verification receipt emitted.",
+  "diagnostic": {
+    "all_pages_compared": 392,
+    "raw_byte_mismatches": 0,
+    "decoded_text_mismatches": 2,
+    "affected_pages": [
+      {
+        "announcement_id": "1202326782",
+        "page": 6,
+        "carriage_returns": 1
+      },
+      {
+        "announcement_id": "1202326782",
+        "page": 26,
+        "carriage_returns": 2
+      }
+    ]
+  },
+  "cause": "Path.read_text performs universal-newline translation on raw CR characters. Frozen page bytes exactly match pypdf output. Source data and transcript are unchanged.",
+  "repair": "Append byte-preserving audit and2 synthetic tests;old auditor and old tests are not rerun."
+}

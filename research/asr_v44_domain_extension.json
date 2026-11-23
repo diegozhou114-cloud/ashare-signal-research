@@ -1,0 +1,37 @@
+{
+  "phase": "v44-explicit-zero-bonus-cash-transfer-domain-before-results",
+  "registered_at": "2026-11-12T09:56:37.535979+00:00",
+  "input_sha256": {
+    "research/asr_v44_term_transcription.json": "95f347292de0f7b2a25e73dbdd8b11262cd0411c260a8d9b5d9d196bc1ca1d16",
+    "reports_v3/asr_v44/source_review.json": "6323cc24dffc894689c200970b9474fc1447fd1c4e4a63bc3688cc4461090a8c",
+    "reports_v3/asr_v44/supplement/source_review.json": "6153b256666b439b8871ce3921721560db84972937c4efb1ad9b24057062656b",
+    "reports_v3/asr_v44/source_verification.json": "63eb38963d2eba254967b2be4f8e09a1e4d07f011446a2cf047a3e0556e180eb",
+    "physical_replay_v37.py": "b14fda49a1ed0b34fc28aff0cbe19288e340963f1e9126f58fcf9fcc7c05bdec",
+    "mixed_settlement_v37.py": "dc423ae5507ca730ba54b3caef35434088c4f48de1c9ea00ea93393791036f6c"
+  },
+  "eligible_event_indices": [
+    0,
+    1,
+    2,
+    3,
+    17,
+    19
+  ],
+  "new_domain_indices": [
+    1,
+    3
+  ],
+  "new_domain": "CASH_PLUS_TRANSFER_EXPLICIT_ZERO_BONUS",
+  "rules": [
+    "Only exact certified bonus=0 and positive transfer,cash,net and literal supplement coefficients. All terms fingerprinted; approved-plan zero linked to unamended same-year AGM and matching implementation before record date.",
+    "Legacy clock announcement<=record<ex==pay==credit==listing. Original tax lot SHORT;one physical lot;integer transfer per lot;full liquidation only. New-share tax acquisition remains null.",
+    "Reuse v37 ledger methods;new subclass initialization/validation only. New executor is a byte-preserved copy except header and ledger import;never mutate v37 globals.",
+    "Reject missing certification,unknown zero,fractional allocations,partial sale,same-day rebuy,unlisted credit,second entitlement with unknown new-share tax age,and original lot outside SHORT.",
+    "Test cash/physical shares/tax/economic-batch conservation and old-path equality before full old12-account parity;freeze all implementation before new results.",
+    "Do not infer transfer tax regime or a new-share tax age. Settlement uses explicit issuer initial cash and supplementary coefficients in bounded domain;not brokerage receipts.",
+    "No training,parameter search,changed score/ranking or result-driven candidate selection. All6 candidates admitted before replay,including events not yet reached."
+  ],
+  "future_perturbation_cutoff": "2013-06-21",
+  "new_replay_run": false,
+  "qualified_win_rate": null
+}

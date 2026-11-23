@@ -1,0 +1,19 @@
+{
+  "status": "FAILED_V117_AUDITOR_ZERO_QUANTITY_SNAPSHOT_REPRESENTATION",
+  "observed_at": "2026-11-18T10:42:59.222362+00:00",
+  "command": ".venv/bin/python research/verify_record_replay_v117.py research/asr_v117_record_replay_audit.json",
+  "exit_code": 1,
+  "session_id": 50385,
+  "auditor_sha256": "ca25a09cbcd7100c5b3228dd85ce3f7a178b90581e3e9aead9759e2c37ac7d6a",
+  "protocol_sha256": "573fb9293741eeacac50552ff74f0d214b55964b92b731cd1f1386c9ae228e45",
+  "error": "check_snapshots line64: qty == physical_shares == tax_shares AssertionError",
+  "first_failure_case": {
+    "signal_date": "2013-06-19",
+    "model": "asr_ranker_v58",
+    "slippage_bps": 5,
+    "date": "2013-06-27"
+  },
+  "diagnosis": "Computed nonzero quantity map is empty. Frozen ledger snapshot retains20zero quantity entries in both physical_shares and tax_shares. No cash, quantity, order or replay source changed.",
+  "audit_output_files_created": false,
+  "account_replay_will_be_repeated": false
+}

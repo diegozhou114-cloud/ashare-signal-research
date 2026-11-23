@@ -1,0 +1,17 @@
+{
+  "status": "FAILED_BEFORE_AUDIT_OUTPUT_PUBLICATION",
+  "exit_code": 1,
+  "command": ".venv/bin/python research/verify_local_rights_v72.py research/asr_v72_source_audit.json",
+  "observed_error": "AssertionError in verify_fields numeric source-literal boundary check",
+  "identified_field": "events/5/fields/bonus_per_share",
+  "identified_claim": "shouhang_zero_bonus_table",
+  "reason": "Whitespace compaction joins adjacent numeric table cells;original literal-zero cells remain separated in source text",
+  "source_review_sha256": "2b3c9026ef131fb54d3f3acc4067fa263a7f5ebb540e77e2c997c7e00f9c65c2",
+  "source_transcription_changed": false,
+  "output_directory_created": false,
+  "recorded_at": "2026-11-17T03:55:04.461142+00:00",
+  "old_auditor_retried": false,
+  "new_http_requests": 0,
+  "new_market_requests": 0,
+  "new_fills": 0
+}

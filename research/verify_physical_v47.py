@@ -1,0 +1,349 @@
+"""Separate CSV/Decimal reconstruction; imports no execution or tax ledger code."""
+import ast
+import calendar
+from collections import defaultdict
+from datetime import date, datetime, timezone
+from decimal import Decimal as D, ROUND_HALF_UP
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import time
+
+import pandas as pd
+from pypdf import PdfReader
+
+ROOT = Path(__file__).resolve().parents[1]
+PUB = ROOT/'reports_v3/asr_v47'
+DATA = ROOT/'data_research/asr_v47'
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def saved(path):
+    return json.loads((ROOT/path).read_text())
+
+
+def cents(value):
+    return D(str(value)).quantize(D('.01'), rounding=ROUND_HALF_UP)
+
+
+def rate(e, acquired, day):
+    a, b = date.fromisoformat(acquired), date.fromisoformat(day)
+    y, m = a.year+(a.month == 12), a.month%12+1
+    month = date(y, m, min(a.day, calendar.monthrange(y, m)[1]))
+    year = date(a.year+1, a.month, min(a.day, calendar.monthrange(a.year+1, a.month)[1]))
+    legacy = e['record_date'] < '2015-09-08'
+    return (D('.20') if b <= month else D('.10') if b <= year else D('.05') if legacy else D(0))-(D('.05') if legacy else D(0))
+
+
+def supplement(c, lots, day, qty):
+    if not qty:
+        return D(0)
+    e, acquired = c['event'], lots[c['lot_id']]['acquired']
+    assert acquired is not None
+    if e.get('literal_mixed_coefficients'):
+        assert rate(e, acquired, day) == D('.15')
+        return cents(D(e['announced_short_supplement_per_old_share'])*qty)
+    return cents(D(e['cash_per_share'])*qty*rate(e, acquired, day))
+
+
+def fee(day, side, gross):
+    return max(D(5),cents(gross*D('.0003')))+cents(gross*D('.00001' if day >= '2022-04-29' else '.00002'))+(cents(gross*D('.0005' if day >= '2023-08-28' else '.001')) if side == 'sell' else D(0))
+
+
+def quantities(lots):
+    result = defaultdict(int)
+    for l in lots:
+        result[l['symbol']] += l['quantity']
+    return {s:q for s,q in result.items() if q}
+
+
+def verify():
+    started = time.monotonic()
+    s = saved('reports_v3/asr_v47/summary.json')
+    for group in ['implementation_sha256','output_sha256']:
+        for p,h in s[group].items():
+            assert sha(ROOT/p) == h, p
+    for name,commit in [('research/asr_v47_primary_batch.json','216aac1'),
+                        ('research/asr_v47_replay_plan.json',s['replay_plan_commit'])]:
+        assert (ROOT/name).read_bytes() == subprocess.check_output(['git','show',commit+':'+name],cwd=ROOT)
+        for p,h in saved(name)['input_sha256'].items():
+            assert sha(ROOT/p) == h, p
+    for v in ['35','36','37','38','39','40','41','42','43','44','45','46']:
+        for p,h in saved('reports_v3/asr_v'+v+'/summary.json')['output_sha256'].items():
+            assert sha(ROOT/p) == h
+    old = saved('data_research/asr_v35/old_output_hashes.json')
+    for p,h in old.items():
+        assert sha(p) == h
+    weights = saved('reports_v3/asr_v8/summary.json')['model_folds']
+    for r in weights:
+        assert sha(ROOT/r['file']) == r['sha256']
+    assert sha(ROOT/'models_v3/bundle.joblib') == 'a4da94dfb2471fee6c15a5373a7dc9edac56a9d67b4482b0b2c1567d868a9d37'
+    pd.testing.assert_frame_equal(pd.read_csv(ROOT/'reports_v3/asr_v24/coverage.csv'), pd.read_csv(ROOT/'reports_v3/asr_v35/retained_associations.csv'))
+    before = pd.read_csv(ROOT/'reports_v3/asr_v46/event_readiness.csv')
+    after = pd.read_csv(PUB/'event_readiness.csv')
+    changed = after.primary_date_source_v47.notna()
+    assert len(after) == 30414 and changed.sum() == 24
+    for col in before:
+        if col in ['record_date','record_date_primary_verified']:
+            pd.testing.assert_series_equal(before.loc[~changed,col], after.loc[~changed,col])
+        else:
+            pd.testing.assert_series_equal(before[col], after[col], check_exact=True)
+    provenance = saved('reports_v3/asr_v47/source_verification.json')
+    assert provenance['status'] == 'PASS_SOURCE_PROVENANCE_AND_SCOPED_TERMS_ONLY'
+    assert provenance['source_review_sha256'] == sha(PUB/'source_review.json')
+    pages, refs = provenance['pages_reextracted'], provenance['exact_references_verified']
+    assert (pages, provenance['usable_primary_date_sets']) == (83,24)
+    assert not provenance['settlement_candidates']
+    prior_added = ROOT/'data_research/asr_v46/added_events.json'
+    assert prior_added.read_bytes() == (DATA/'added_events.json').read_bytes()
+    old_flags = before.loc[changed,'record_date_primary_verified'].eq(True)
+    assert (~old_flags).sum() == s['primary_record_dates_added'] == 22
+    assert s['primary_record_dates_overlaid'] == 24
+    official = saved('reports_v3/asr_v47/official_search/verification.json')
+    assert official['status'] == 'PASS_BOUNDED_OFFICIAL_SEARCH_AUDIT_ONLY'
+    assert not official['resolved_persistent_blockers']
+    requests = saved('reports_v3/asr_v47/requests.json')+saved('reports_v3/asr_v47/official_search/requests.json')
+    assert len(requests) == s['network_requests'] == 94
+    assert sum(r.get('status_code',0) >= 400 for r in requests) == s['failed_network_requests'] == 4
+    for r in requests:
+        assert r['state'] == 'RESPONSE' and sha(ROOT/r['file']) == r['sha256']
+    sessions = pd.read_csv(ROOT/'data_research/time_extension_v4/bars/sh000300.csv').date
+    dates = sessions[sessions.between('2013-01-04','2026-10-23')].tolist()
+    score = pd.read_parquet(ROOT/'data_research/asr_v35/scores.parquet')
+    sources = {r['symbol']:r['bars'] for r in saved('data_research/asr_v8/manifest.json')['results'] if r['ok']}
+    cache = {}
+
+    def bars(symbol):
+        if symbol not in cache:
+            r = sources[symbol]
+            p = ROOT/'data_research/asr_v8'/r['file']
+            assert sha(p) == r['sha256']
+            cache[symbol] = pd.read_parquet(p).set_index('date')
+        return cache[symbol]
+
+    def mark(symbol, day, side):
+        f, d = bars(symbol), pd.Timestamp(day)
+        history = f.loc[:d]
+        assert len(history)
+        return D(str(history.iloc[-1]['raw_'+side] if history.index[-1] == d else history.iloc[-1]['raw_close']))
+
+    events = saved('data_research/asr_v35/cash_events.json')+saved('data_research/asr_v47/added_events.json')
+    totals = dict(known_days=0, fills=0, candidates=0, claims=0, paid_claims=0, mixed_credits=0,tax_disposals=0,tax_debits=0,tax_paid_cny=D(0))
+    results = []
+    for result in s['accounts']:
+        account, strategy = result['account'], result['strategy']
+        equity, orders, batches, candidates = [pd.read_csv(DATA/f'{account}__{k}.csv',dtype=str).fillna('') for k in ['equity','orders','batches','candidates']]
+        ledger = saved(f'data_research/asr_v47/{account}__ledger.json')
+        assert equity.date.tolist() == dates
+        wanted = score[score.date.isin(pd.to_datetime(dates[::5])) & score[strategy].notna()]
+        wanted = wanted.sort_values(['date',strategy,'symbol'],ascending=[True,False,True]).groupby('date').head(20)
+        actual = candidates.sort_values(['signal_date','rank'],key=lambda c:pd.to_numeric(c) if c.name=='rank' else c)
+        assert list(zip(actual.signal_date,actual.symbol)) == [(str(r.date.date()),r.symbol) for r in wanted.itertuples()]
+        assert not candidates.duplicated(['signal_date','symbol']).any()
+        assert len(candidates) == result['candidate_rows'] == result['candidate_rows_preserved']
+        interruption = result['first_interruption']
+        suffix = equity[equity.date.ge(interruption['date'])]
+        assert suffix.state.eq('UNRESOLVED').all()
+        for col in ['cash','available_cash','nav_cny','stock_value','dividend_receivable','dividend_tax_reserve','physical_shares','tax_shares']:
+            assert suffix[col].eq('').all()
+        assert not orders.date.gt(interruption['date']).any()
+        if interruption['clock'] == 'PRE_OPEN':
+            assert not orders.date.eq(interruption['date']).any()
+        cash, physical, tax, claims = D(200000), [], [], []
+        by_day, journal = defaultdict(list), defaultdict(list)
+        costs, sales, active = defaultdict(lambda:D(0)), defaultdict(lambda:D(0)), {}
+        count, credits, disposals, debits = 0, [], [], []
+        for r in orders.to_dict('records'):
+            by_day[r['date']].append(r)
+        for r in ledger['journal']:
+            assert 'receipt_id' not in r
+            journal[r['date']].append(r)
+
+        def reserve(day):
+            return sum((supplement(c,tax,day,c['remaining_qty'])+c['locked_tax']-c['tax_paid'] for c in claims if c['active']), D(0))
+
+        for row in equity.to_dict('records'):
+            day = row['date']
+            known = row['state'] == 'KNOWN_DIAGNOSTIC'
+            if not known and not (day == interruption['date'] and interruption['clock'] == 'RECORD_CLOSE'):
+                continue
+            start_cash = cash
+            for c in claims:
+                if day >= c['event']['ex_date']:
+                    c['active'] = True
+                e = c['event']
+                if e.get('literal_mixed_coefficients') and day == e['credit_date']:
+                    bonus, transfer = D(e['bonus_per_share'])*c['original_qty'], D(e['transfer_per_share'])*c['original_qty']
+                    assert int(bonus) == bonus and int(transfer) == transfer
+                    qty = int(bonus+transfer)
+                    physical.append(dict(symbol=e['symbol'], acquired=day, quantity=qty, listing=e['first_trading_date']))
+                    tax.append(dict(id=len(tax),symbol=e['symbol'],acquired=None,quantity=qty,tax_age_unknown=True))
+                    credits.append(dict(date=day,symbol=e['symbol'],bonus_qty=int(bonus),transfer_qty=int(transfer),quantity=qty))
+            opening = quantities(physical)
+            target, used = None, defaultdict(lambda:D(0))
+            for order in by_day[day]:
+                q = int(order['filled_qty'])
+                if not q:
+                    continue
+                symbol, side = order['symbol'], order['side']
+                raw, price = mark(symbol,day,'open'), D(order['price'])
+                assert price == raw*(1+(1 if side=='buy' else -1)*D(result['slippage_bps'])/10000)
+                charge = fee(day,side,price*q)
+                assert D(order['fees']) == charge and D(order['notional']) == cents(price*q)
+                previous = dates[dates.index(day)-1]
+                f = bars(symbol)
+                assert pd.Timestamp(day) in f.index and pd.Timestamp(previous) in f.index
+                assert not bool(f.at[pd.Timestamp(day),'is_suspended'])
+                used[symbol] += raw*q
+                assert used[symbol] <= D(str(f.at[pd.Timestamp(previous),'amount']))*D('.01')
+                if side == 'buy':
+                    if target is None:
+                        stock = sum((mark(z,day,'open')*n for z,n in quantities(physical).items()),D(0))
+                        recv = sum((c['net_cash'] for c in claims if c['active'] and not c['paid']),D(0))
+                        target = cents(max(D(0),cash+stock+recv-reserve(day))*D('.05'))
+                    cost = cents(price*q+charge)
+                    assert q%100 == 0 and cost <= target and cost <= max(D(0),cash-reserve(day))
+                    assert len(quantities(physical)) < 20 and not quantities(physical).get(symbol,0)
+                    physical.append(dict(symbol=symbol, acquired=day, quantity=q))
+                    cash -= cost
+                    costs[order['batch_id']] += cost
+                    active[symbol] = order['batch_id']
+                else:
+                    total = quantities(physical).get(symbol,0)
+                    assert q <= total and (q%100 == 0 or q==total)
+                    left = q
+                    for lot in physical:
+                        if lot['symbol'] != symbol or (lot.get('listing',day+'z') > day if 'listing' in lot else lot['acquired'] >= day):
+                            continue
+                        take = min(left,lot['quantity']); lot['quantity'] -= take; left -= take
+                        if not left:
+                            break
+                    assert left == 0
+                    proceeds = cents(price*q-charge)
+                    cash += proceeds
+                    sales[order['batch_id']] += proceeds
+                    if not quantities(physical).get(symbol,0):
+                        active.pop(symbol,None)
+                assert cash == D(order['cash_after']) >= 0
+                count += 1
+            if not known:
+                assert cash == start_cash+sum((D(r['cash_delta']) for r in journal[day]),D(0))
+                continue
+            closing = quantities(physical)
+            for symbol in sorted(set(opening)|set(closing)):
+                net = closing.get(symbol,0)-opening.get(symbol,0)
+                if net > 0:
+                    tax.append(dict(id=len(tax),symbol=symbol,acquired=day,quantity=net))
+                elif net < 0:
+                    left = -net
+                    for lot in tax:
+                        if lot['symbol'] != symbol or not lot['quantity']:
+                            continue
+                        take = min(left,lot['quantity'])
+                        for c in claims:
+                            if c['lot_id'] == lot['id']:
+                                qty = min(take,c['remaining_qty'])
+                                amount = supplement(c,tax,day,qty)
+                                c['locked_tax'] += amount
+                                c['remaining_qty'] -= qty
+                                if qty:
+                                    info = dict(event_id=c['event']['event_id'], acquired=lot['acquired'], disposal=day,
+                                        quantity=qty, tier='SHORT' if rate(c['event'],lot['acquired'],day)==D('.15') else 'MEDIUM' if rate(c['event'],lot['acquired'],day)==D('.05') else 'LONG',
+                                        tax_reserve_locked_cny=str(amount),actual_broker_debit=False)
+                                    if c['event'].get('literal_mixed_coefficients'):
+                                        info['announced_supplement_per_old_share']=c['event']['announced_short_supplement_per_old_share']
+                                    else:
+                                        info['supplement_rate']=str(rate(c['event'],lot['acquired'],day))
+                                    disposals.append(info)
+                        lot['quantity'] -= take; left -= take
+                        if not left:
+                            break
+                    assert not left
+            assert quantities(tax) == closing
+            for e in events:
+                if e['record_date'] != day:
+                    continue
+                for lot in tax:
+                    if lot['symbol'] != e['symbol'] or not lot['quantity']:
+                        continue
+                    assert lot['acquired'] is not None
+                    qty = lot['quantity']; gross = cents(D(e['cash_per_share'])*qty)
+                    upfront = (gross-cents(D(e['announced_net_cash_per_share'])*qty) if e.get('literal_mixed_coefficients') else
+                        cents(D(e['cash_per_share'])*qty*D('.05')) if e['record_date']<'2015-09-08' else D(0))
+                    claims.append(dict(event=e,lot_id=lot['id'],original_qty=qty,remaining_qty=qty,gross=gross,upfront_tax=upfront,
+                        net_cash=gross-upfront,locked_tax=D(0),tax_paid=D(0),active=False,paid=False,economic_batch_id=active[e['symbol']]))
+            for c in claims:
+                if c['active'] and not c['paid'] and day >= c['event']['pay_date']:
+                    cash += c['net_cash']; c['paid'] = True
+            for c in claims:
+                if c['active'] and c['paid']:
+                    debit = min(cash,c['locked_tax']-c['tax_paid'])
+                    c['tax_paid'] += debit; cash -= debit
+                    if debit:
+                        debits.append(dict(date=day,event_id=c['event']['event_id'],cash_delta=str(-debit)))
+            stock = cents(sum((mark(z,day,'close')*n for z,n in closing.items()),D(0)))
+            recv = sum((c['net_cash'] for c in claims if c['active'] and not c['paid']),D(0))
+            liability = reserve(day)
+            assert {z:q for z,q in ast.literal_eval(row['physical_shares']).items() if q} == closing
+            assert {z:q for z,q in ast.literal_eval(row['tax_shares']).items() if q} == closing
+            for key,value in dict(cash=cash,available_cash=max(D(0),cash-liability),stock_value=stock,
+                dividend_receivable=recv,dividend_tax_reserve=liability,nav_cny=cents(cash+stock+recv-liability),
+                zero_stock_recovery_stress_cny=cents(cash+recv-liability)).items():
+                assert D(row[key]) == value, (account,day,key,row[key],str(value))
+            assert cash == start_cash+sum((D(r['cash_delta']) for r in journal[day]),D(0))
+            totals['known_days'] += 1
+        assert cash == D(ledger['last_cash'])
+        assert disposals == ledger['tax_disposals'], (account,'tax-disposals')
+        actual_debits=[dict(date=r['date'],event_id=r['event_id'],cash_delta=r['cash_delta']) for r in ledger['journal'] if r['kind']=='SIMULATED_TAX_DEBIT']
+        assert debits == actual_debits, (account,'simulated tax debits')
+        assert len(claims) == len(ledger['claims'])
+        for c,actual_claim in zip(claims,ledger['claims']):
+            for key in ['original_qty','remaining_qty','lot_id','active','paid','economic_batch_id']:
+                assert c[key] == actual_claim[key], (account,key)
+            for key in ['gross','upfront_tax','net_cash','locked_tax','tax_paid']:
+                assert c[key] == D(actual_claim[key]), (account,key)
+        recorded_credits = [r for r in ledger['journal'] if r['kind']=='MIXED_SHARE_CREDIT']
+        assert [{k:r[k] for k in credits[0]} for r in recorded_credits] == credits if credits else not recorded_credits
+        resolved = []
+        for b in batches.to_dict('records'):
+            assert D(b['entry_cost']) == costs[b['batch_id']] and D(b['sale_proceeds']) == sales[b['batch_id']]
+            if b['state']=='RESOLVED_CLOSED_PREFIX':
+                owned = [c for c in claims if c['economic_batch_id']==b['batch_id']]
+                pnl = cents(sales[b['batch_id']]-costs[b['batch_id']]+sum((c['net_cash']-c['locked_tax'] for c in owned),D(0)))
+                assert D(b['net_pnl_cny']) == pnl and b['net_win']==str(pnl>0)
+                resolved.append(pnl)
+            else:
+                assert b['net_pnl_cny'] == b['net_win'] == ''
+        assert len(resolved)==result['financially_resolved_closed_prefix_batches']
+        assert sum(p>0 for p in resolved)==result['prefix_net_wins']
+        assert result['whole_history_win_rate'] is result['qualified_win_rate'] is None
+        assert count==result['actual_fills']
+        totals['fills'] += count; totals['candidates'] += len(candidates); totals['claims'] += len(claims)
+        totals['paid_claims'] += sum(c['paid'] for c in claims); totals['mixed_credits'] += len(credits)
+        totals['tax_disposals'] += len(disposals); totals['tax_debits'] += len(debits)
+        totals['tax_paid_cny'] += sum((c['tax_paid'] for c in claims),D(0))
+        results.append(dict(account=account,status='PASS',known_days=result['known_calendar_rows'],fills=count,claims=len(claims),mixed_credits=len(credits),tax_disposals=len(disposals),simulated_tax_debits=len(debits)))
+    totals['tax_paid_cny'] = str(totals['tax_paid_cny'])
+    output = dict(status='PASS',audited_at=datetime.now(timezone.utc).isoformat(),auditor='Same agent, separate CSV/Decimal path; no external reviewer',
+        accounts=results,totals=totals,full_calendar_rows=40200,source_pdf_pages_reextracted=pages,exact_quotes=refs,
+        visual_scope='Separate source audit re-extracted83 pages;71 new visual pages,12 exact prior-review pages,one visual-only scanned page. This accounting pass is not a second visual review.',
+        old_outputs_unchanged=len(old),historical_weights_unchanged=len(weights),bundle_unchanged=True,
+        historical_claims=totals['claims'],historical_paid_claims=totals['paid_claims'],historical_tax_disposals=totals['tax_disposals'],
+        historical_simulated_tax_debit_verified=bool(totals['tax_debits']),actual_broker_tax_debit_verified=False,mixed_new_share_tax_age_verified=False,qualified_win_rate=None,
+        elapsed_seconds=time.monotonic()-started)
+    with (PUB/'verification.json').open('x') as f:
+        json.dump(output,f,ensure_ascii=False,indent=2); f.write('\n')
+    print(json.dumps(output,ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    try:
+        verify()
+    except Exception as exc:
+        with (PUB/f'audit_failure_{time.time_ns()}.json').open('x') as f:
+            json.dump(dict(error=repr(exc)),f)
+        raise

@@ -1,0 +1,73 @@
+{
+  "phase": "v52-exact-URL-and-source-page-selection-frozen-before-retrieval",
+  "registered_at": "2026-11-13T06:41:03.453431+00:00",
+  "input_sha256": {
+    "research/asr_v52_next_step_protocol.json": "2af98bb34fdfd5f94d5ee29a3eaa39974a07ff884e80bd4bf00f50ee44f66ced",
+    "reports_v3/asr_v51/source_review.json": "6373a97850ae4fcd54b6cdc26f73c8ae71874fbb660de761fb1ebd8740c22e21",
+    "reports_v3/asr_v51/source_verification.json": "095a3b58aee128224af7a2ae3924cbb88d86bc92ce876b449ddc0d30f5e1a6af",
+    "reports_v3/asr_v51/followup/directories.json": "3712cdd2c7d94ce44034534ce95878806bac2239771c1aa1a300630e537ce713",
+    "collect_primary_v52.py": "9710d10a6d3dc2b87a448ee378a59a408fec31d1c076bb977e8d4f3120a87d83",
+    "collect_primary_repair_v34.py": "66f6c899087fe13dcd141d1a1e7caaeb5e368a4a0a31021e1e7150ed722f9df9"
+  },
+  "source_targets": [
+    {
+      "announcement_id": "63778960",
+      "title": "2013年年度报告(修订版)",
+      "url": "https://static.cninfo.com.cn/finalpage/2014-04-03/63778960.PDF",
+      "published_date": "2014-04-03",
+      "reason": "Known exact revised annual source named by correction63778958; unavailable only because original v51 PDF ceiling was reached."
+    },
+    {
+      "announcement_id": "63778961",
+      "title": "2013年年度报告摘要(修订版)",
+      "url": "https://static.cninfo.com.cn/finalpage/2014-04-03/63778961.PDF",
+      "published_date": "2014-04-03",
+      "reason": "Known exact revised annual source named by correction63778958; unavailable only because original v51 PDF ceiling was reached."
+    }
+  ],
+  "collection": {
+    "maximum_requests": 8,
+    "maximum_pdf_documents": 2,
+    "attempts_per_unique_request": 2,
+    "timeout_seconds": 18,
+    "workers": 1,
+    "approved_source_hosts": [
+      "static.cninfo.com.cn"
+    ]
+  },
+  "page_selection": {
+    "normalization": "remove all Unicode whitespace before matching; no market outcomes read",
+    "keywords": [
+      "利润分配",
+      "分红",
+      "派息",
+      "股利",
+      "股本变动",
+      "股本变化",
+      "转增",
+      "除权",
+      "除息",
+      "股权登记",
+      "更正",
+      "2013-030",
+      "2013-036",
+      "2012年6月17日",
+      "2012年6月18日",
+      "2013年6月17日",
+      "2013年6月18日"
+    ],
+    "include_neighbors": 1,
+    "include_first_and_last_page": true,
+    "scope": "All matching pages plus one adjacent page on each side and first/last. Extract and machine-audit complete PDF text; human text/image review covers frozen selected pages. No selected-page truncation or selection by PnL."
+  },
+  "rules": [
+    "Freeze exact-URL collector and source-page selection before retrieval; preserve prior responses.",
+    "Extract complete text,preregister relevant dividend/share-change/correction page scope and render it before qualifying terms.",
+    "Do not silently repair2012/2013 years; later annual recap alone does not override frozen conflict rule.",
+    "Keep annual plan zeros separate from complete executable settlement qualification and actual broker receipts.",
+    "No new signal/model selection until source and all-account replay rules freeze; keep12 deterministic and6 existing conditional paths separate.",
+    "If no explicit repair emerges,close this public-source lead without repeating broader annual searches."
+  ],
+  "new_market_replay": false,
+  "qualified_win_rate": null
+}

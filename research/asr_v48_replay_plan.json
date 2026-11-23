@@ -1,0 +1,76 @@
+{
+  "phase": "v48-freeze-code-tests-and-all-six-cases-before-market-replay",
+  "registered_at": "2026-11-13T02:44:25.775635+00:00",
+  "protocol_commit": "196ef70",
+  "input_sha256": {
+    "research/asr_v48_next_step_protocol.json": "c33a850880e5d007441e819bd37a709468a2b6337492c67b92eb5931530aec87",
+    "fractional_settlement_v48.py": "02bb1cb89aaef493b4782f42f669b445ec97b9a370f74079e94eb96576e505b6",
+    "test_fractional_settlement_v48.py": "ce9d2635dddee8bc254889b2d7bff6aac76ac025a9e31e5c83fce7d206bfece0",
+    "run_asr_scenarios_v48.py": "f1839685617a41f54313b736cef41c12c524ce68a041e9f1e60d57714d6471ea",
+    "research/verify_scenarios_v48.py": "8826d9c36a80ee50d355cf6a97e6e8a03f12f3b7542624a1c6a863af5fffbabe",
+    "research/audit_execution_causality_v48.py": "835133ab909dc98ee65aeb84f390e32f86b1241e0dd529fad94a6a8984a3ff20",
+    "physical_replay_v45.py": "6a34b6efb4e5f751edae5816a9e1951b4da63b9cdba96d1b257704a3f107fa68",
+    "transfer_settlement_v45.py": "18b75179f4250a469e8cf75c77b57a4f0f5ec997eb8beb7c6b67db70af66892d",
+    "mixed_settlement_v37.py": "dc423ae5507ca730ba54b3caef35434088c4f48de1c9ea00ea93393791036f6c",
+    "physical_replay_v36.py": "ecc70a36179735f67247d0a7d3fff874e7d3106e4ee3b48ce7f41d49bb895921",
+    "holding_tax_v20.py": "584bcc945e737fcd873030cf2a72ca208274aece9e05e08a8ef5a1e13096e291",
+    "reports_v3/asr_v47/summary.json": "217fa82d06d29798ce1b2cdca7ee043700ca113682827094e3345f3b3931b727",
+    "reports_v3/asr_v47/verification.json": "e7728b125166923b3d8872b9fc280566df14b2681cef7156b2d0afa321086f5b",
+    "reports_v3/asr_v47/event_readiness.csv": "337bc3fdcd6f18850d0b3fedb4a2e6310720eef606ac98ec00bf0401787862bd",
+    "data_research/asr_v47/added_events.json": "cd4ca8f42a6c5a0582a62ae7a6e48c3d5952e6fbd8c436c16672b48a69a9719a",
+    "data_research/asr_v35/cash_events.json": "66d829fdc0872da3fe4bc391cd4612b953708b2205634aff28baf0f10aa420e5",
+    "data_research/asr_v35/scores.parquet": "11d58306fda4d0c1be974db50b885a0c68e1c3b2b46de5c8bf0ae5ade9056279",
+    "reports_v3/asr_v47/source_review.json": "87b977b575d8264f15bcc13f390fba50f88f79f9db95ad6cd6ab48f953bc78cd",
+    "reports_v3/asr_v47/source_verification.json": "de724161109eea250e93a471e41778569175196a46ddc76c3ac3d2b409b14dc4"
+  },
+  "scenario_cases": [
+    {
+      "base_account": "asr__5bps",
+      "original_qty": 500,
+      "transfer_qty": 499
+    },
+    {
+      "base_account": "asr__5bps",
+      "original_qty": 500,
+      "transfer_qty": 500
+    },
+    {
+      "base_account": "asr__10bps",
+      "original_qty": 400,
+      "transfer_qty": 399
+    },
+    {
+      "base_account": "asr__10bps",
+      "original_qty": 400,
+      "transfer_qty": 400
+    },
+    {
+      "base_account": "asr__20bps",
+      "original_qty": 400,
+      "transfer_qty": 399
+    },
+    {
+      "base_account": "asr__20bps",
+      "original_qty": 400,
+      "transfer_qty": 400
+    }
+  ],
+  "capital_cny": 200000,
+  "short_term_cap_fraction": 1,
+  "scenario_count": 6,
+  "probabilities": null,
+  "new_source_requests": 0,
+  "future_perturbation_cutoff": "2013-06-21",
+  "qualified_win_rate": null,
+  "whole_history_net_metrics": null,
+  "rules": [
+    "Reproduce all12 v47 default-case accounts using the new ScenarioReplay,including exact summary,all4 CSVs and full serialised ledger state. Do not change v47 outputs.",
+    "One isolated subclass overrides record-close fraction refusal and opening share credit only for the registered Dabeinong assumption. Inherit frozen PhysicalReplay.run;no copied or changed signal,fill,fee,capacity,batch or timing policies. Default no-case delegates original guards and on_open.",
+    "Keep target source event and ratio0.9989711 unchanged. Assume only integer transfer credit499/500 for500 old shares,399/400 for400 old shares. No probabilities,no branch selection,no averaging,no global return bounds. These are conservative alternatives,not authenticated global-allocation outcomes.",
+    "Preserve every original asr order through2013-05-27 and earlier known equity;retain all original candidate score/rank tuples. Preserve prior claim identities/static terms and journal/disposal prefixes;later state changes are observations,not required profit outcomes.",
+    "For each scenario rerun from2013-01-04 over3350 sessions to2026-10-23,stop at the first remaining unsupported event exactly as before. Later fractional events are not assigned a value or skipped. No source lookup driven by scenario PnL.",
+    "13 new synthetic tests plus149 prior tests cover both integer endpoints,cash and original tax basis,odd full sale,100-share buys,T+1,listing,minimum commission,reinvestment,old no-case parity,source mismatch,other fractional events and unknown tax-age/short-domain guards. Initial test-only error-message mismatch is retained;executor was not changed to fit it.",
+    "Separate CSV/Decimal accounting without ledger/executor imports verifies every branch against raw bars,fees,cash/physical/tax quantities,claims,reserves,debits and closed batches. Six future perturbation prefixes after2013-06-21 must match.",
+    "Do not tune factors,retrain,claim improved qualified win rate or replace the historical deterministic ledger with a scenario. No real allocation receipts,strict-PIT qualification or broker reconciliation are created."
+  ]
+}

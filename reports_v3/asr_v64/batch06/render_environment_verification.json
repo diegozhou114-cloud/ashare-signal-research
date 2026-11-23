@@ -1,0 +1,16 @@
+{
+  "scope": "Full unchanged cumulative audit under preregistered fixed-page rendering environment",
+  "command": [
+    ".venv/bin/python",
+    "research/verify_primary_review_cumulative_v64.py",
+    "research/asr_v64_audit_batch06.json"
+  ],
+  "environment_contract": "research/asr_v64_render_environment_batch06.json",
+  "environment_contract_sha256": "6c38a5b6539b21082f85b2b4383ad25dd008675baf0eab8f191264d9b813c071",
+  "configuration_sha256": "05b843ab3dbff71dd18cc1ed8dc2568972f05299678aedbd16c5c60acb21a01c",
+  "elapsed_seconds": 1.324,
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/research/verify_primary_review_cumulative_v64.py\", line 36, in <module>\n    audit_cumulative(sys.argv[1])\n  File \"/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/research/verify_primary_review_cumulative_v64.py\", line 27, in audit_cumulative\n    audit(contract_path)\n  File \"/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/research/verify_primary_review_v64.py\", line 179, in audit\n    require(digest(prefix+'.png') == v['visual_sha256'], 'PDF/image binding failed')\n  File \"/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/research/verify_primary_review_v64.py\", line 26, in require\n    raise ValueError(message)\nValueError: PDF/image binding failed\n",
+  "status": "FAIL_EXPERIMENTAL_ENVIRONMENT_NOT_CERTIFIED"
+}

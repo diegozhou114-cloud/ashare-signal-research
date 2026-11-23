@@ -1,0 +1,37 @@
+{
+  "phase": "v54-saved-response-failure-cause-audit",
+  "status": "PASS_WAF_RESPONSE_IDENTIFIED",
+  "generated_at": "2026-11-13T08:05:51.941637+00:00",
+  "new_http_requests": 0,
+  "checked_waf_responses": 3435,
+  "source_capture_sha256": "8294a971297904dfab878d5055a05bbf734bb5f8b362b85028fc6b5d10fc36c4",
+  "source_capture": "reports_v3/asr_v53/tencent_forward/2026-11-13/capture.json",
+  "blocked_hosts": [
+    "web.ifzq.gtimg.cn"
+  ],
+  "first": {
+    "file": "data_research/asr_v53/tencent_forward/2026-11-13/http/sh603373/attempt1/hfq/http0.bin",
+    "sha256": "fdb8f23b860da2833e812bb7a6b1fdea7ae3090110249785a0a6056b3301fd90",
+    "started_at": "2026-11-13T07:35:52.504731+00:00",
+    "status": 501,
+    "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get"
+  },
+  "last": {
+    "file": "data_research/asr_v53/tencent_forward/2026-11-13/http/sz003816/attempt2/hfq/http0.bin",
+    "sha256": "04041fb9c22314c01b4d74eca5745a04eea382faa31d05d2984c140cf87b89ba",
+    "started_at": "2026-11-13T07:48:53.092391+00:00",
+    "status": 501,
+    "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get"
+  },
+  "finding": "All3435 saved501 responses contain Tencent WAF validation-page redirects. This proves access restriction, not a missing Shenzhen market or a specific rate-limit cause.",
+  "ordering_bias": "v53 requested SH first, then SZ; all SZ requests occurred in the later blocked segment. The complete requested pool remains3052 and source failures remain explicit.",
+  "source_repair_rules": [
+    "Do not retry the known blocked host during the v54 run, change identity/IP, solve the challenge or rotate hosts to bypass it.",
+    "Recognize validation responses and stop the host for a run; no queued same-host requests after block recognition.",
+    "Interleave sorted SH/SZ identities deterministically before any scoring to avoid placing an entire exchange last.",
+    "Probe the independent Baostock source update clock before full collection; stale benchmark/pilots stop full work and scoring."
+  ],
+  "qualified_win_rate": null,
+  "new_market_replay": false,
+  "model_retrained": false
+}

@@ -1,0 +1,33 @@
+{
+  "phase": "v72-local-implementation-document-metadata-leads",
+  "registered_at": "2026-11-17T04:03:14.712667+00:00",
+  "targets": "reports_v3/asr_v70/local_archive_capability/candidate_event_overlaps.csv",
+  "coverage": "reports_v3/asr_v72/source_audit/coverage.csv",
+  "document_table": "reports_v3/asr_v62/documents.csv",
+  "supplement_accounting": "reports_v3/asr_v65/all_original_source_accounting.csv",
+  "input_sha256": {
+    "reports_v3/asr_v70/local_archive_capability/candidate_event_overlaps.csv": "31d43e0b169093d1af9bf031a9fb8c8aa00b4d99a585ced6c2642c97ceaab078",
+    "reports_v3/asr_v72/source_audit/coverage.csv": "fb1ace4239c760d61332cee839fb742ad09ee28b2580f9841fdb638b26f3b592",
+    "reports_v3/asr_v72/source_audit/verification.json": "c35e2f2291805c592e1df4c3f88fa06b3bb1abd67f3224654bfdfc5f3b22dfbe",
+    "research/find_local_rights_documents_v72.py": "6e3630812728588b3e9e5c08801f4774d3c038fcd43cdc2c6773b0e6c2421131",
+    "reports_v3/asr_v62/documents.csv": "894b97606c6dbcfe12cf45ee832604bf4942b90d5132b9f1fb8cb8ce1e5d61cc",
+    "reports_v3/asr_v65/all_original_source_accounting.csv": "30d45bfd6476d7adcf5fcdaba5da08c0829658d2c595a568043ceb5bef1b35d7"
+  },
+  "window_before_calendar_days": 370,
+  "window_after_calendar_days": 31,
+  "title_pattern": "(权益分派|利润分配|分红|转增).*实施|实施.*(权益分派|利润分配|分红|转增)",
+  "output": "reports_v3/asr_v72/local_document_leads",
+  "rules": [
+    "All17 original rights candidates;lookup metadata in the prior document table plus its effective local source accounting overlay only. Preserve all matching announcements and failed/unavailable source states. No new HTTP or market requests.",
+    "Window is candidate ex_date minus370 through plus31 calendar days,chosen to retain annual documents and corrections. A title/date lead is not an exact event match or a primary source certification. Read no new financial values.",
+    "Never substitute another annual implementation. Preserve candidate identities and all11 without matching reviews. This search cannot prove global absence or complete company announcement coverage."
+  ],
+  "no_new_http": true,
+  "no_new_market_requests": true,
+  "no_jev": true,
+  "no_subagents": true,
+  "no_git_push": true,
+  "source_requests_used": 1717,
+  "source_request_cap": 1717,
+  "qualified_win_rate": null
+}

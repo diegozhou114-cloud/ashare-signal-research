@@ -1,0 +1,30 @@
+{
+  "phase": "v96a-independent-source-and-economic-trace-audit",
+  "registered_at": "2026-11-18T05:29:46.830792+00:00",
+  "auditor": "research/verify_inherited_pauses_v96a.py",
+  "frozen_sha256": {
+    "research/verify_inherited_pauses_v96.py": "5b2295a3cfb4022c4d3bcd5227889ae2b054ae6cba5020ed7d530bf4fdc64e5e",
+    "research/asr_v96_inherited_pauses.json": "5a32feba5cabacbf4c47f64c72635e55e7d19d56e202003fcc70d67681e963cf",
+    "research/asr_v96_source_bindings.json": "463c99327fa9a916a388202dd7a0ba69cee6a64eaa2d673a931824385f555d44",
+    "data_research/asr_v96/no_sale_classification_20261118/validated_facts.json": "fdd0300246a02f3f9cab041528e557105cd90c9dba70be522c0d0190fbc1d132",
+    "data_research/asr_v96/no_sale_classification_20261118/classifications.jsonl.gz": "8ff3a19ac6a840ec3ba1d93df55cd3ac45f60684caa43075fd9a605d9940f2db",
+    "reports_v3/asr_v96/no_sale_classification_20261118/case_results.json": "2d3fc2bc26fb928f43d3f3812b010a9a0285f72774111724035dbc4c92b7ac45",
+    "reports_v3/asr_v96/no_sale_classification_20261118/summary.json": "658a92f32db918ff7f270056b213647ec95cf249254e88e76686aadc142a1689",
+    "research/verify_inherited_pauses_v96a.py": "9e26bd3ee73fd853c70f1ddaa5ccfbc7b66dc8ab62647a13c20dba1a6b88bf3a",
+    "research/asr_v96_inherited_audit.json": "3453b89d7975f47db3d81f2d969b6854b0a28f4cc31d00fb534da529ceebb6a4"
+  },
+  "imports_classifier_or_executor": false,
+  "read_new_summary_before_auditor_registration": "Original auditor already registered; amendment only missing optional gap-list handling for immature records, no method changes",
+  "network_allowed": false,
+  "outputs_write_once": true,
+  "one_line_amendment": {
+    "before": "for u in r['unknown_execution_inputs']:gaps.append",
+    "after": "for u in r.get('unknown_execution_inputs',[]):gaps.append"
+  },
+  "prior_failure": {
+    "exception": "KeyError",
+    "field": "unknown_execution_inputs",
+    "case_type": "IMMATURE_H5_AT_FROZEN_END",
+    "audit_artifacts_written": false
+  }
+}

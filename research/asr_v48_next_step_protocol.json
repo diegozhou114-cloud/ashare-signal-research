@@ -1,0 +1,111 @@
+{
+  "phase": "v48-registered-next-step-not-executed",
+  "registered_at": "2026-11-13T02:28:53.183126+00:00",
+  "input_sha256": {
+    "reports_v3/asr_v47/summary.json": "217fa82d06d29798ce1b2cdca7ee043700ca113682827094e3345f3b3931b727",
+    "reports_v3/asr_v47/verification.json": "e7728b125166923b3d8872b9fc280566df14b2681cef7156b2d0afa321086f5b",
+    "reports_v3/asr_v47/execution_causality.json": "ecd5218e67bed85b5bf52564cef53577b479d40ede08c4a8d1b3a8824e46ba7f",
+    "reports_v3/asr_v47/claim_transitions.json": "c55906ab8beee2ffaae22625725b6ac38e46b60aa51ade6d52f17f7a57c40054",
+    "reports_v3/asr_v47/source_review.json": "87b977b575d8264f15bcc13f390fba50f88f79f9db95ad6cd6ab48f953bc78cd",
+    "reports_v3/asr_v47/source_verification.json": "de724161109eea250e93a471e41778569175196a46ddc76c3ac3d2b409b14dc4",
+    "reports_v3/asr_v47/official_search/verification.json": "316ad2ea818e7cef21fedc2e4d135ea14600eec5d48bd59a6b5ad3e09cef9aa8",
+    "data_research/asr_v47/added_events.json": "cd4ca8f42a6c5a0582a62ae7a6e48c3d5952e6fbd8c436c16672b48a69a9719a",
+    "data_research/asr_v47/asr__5bps__ledger.json": "ecb7c7d4b9d528f0a38bf5a1f7853d3e4b0ca31c5ef0fb24a43953256afbb92f",
+    "data_research/asr_v47/asr__10bps__ledger.json": "2ac834336c3553f66e59aea0e1a9ca634d16039e399f7e511a6928f1cf297a4b",
+    "data_research/asr_v47/asr__20bps__ledger.json": "22c6bfc93433d097b1994cca1ee055fadd003bc7b26894ef62c30f696652f0b1",
+    "physical_replay_v45.py": "6a34b6efb4e5f751edae5816a9e1951b4da63b9cdba96d1b257704a3f107fa68",
+    "transfer_settlement_v45.py": "18b75179f4250a469e8cf75c77b57a4f0f5ec997eb8beb7c6b67db70af66892d",
+    "mixed_settlement_v37.py": "dc423ae5507ca730ba54b3caef35434088c4f48de1c9ea00ea93393791036f6c",
+    "research/asr_v47_replay_plan.json": "1073a8b9f9209dc69d74c3cd900489e730749e7643ec8154134baed20b3be420"
+  },
+  "capital_cny": 200000,
+  "short_term_cap_fraction": 1,
+  "objective": "Quantify asr sensitivity to unknown fractional transfer allocation without claiming a unique historical account.",
+  "scope": {
+    "symbol": "sz002385",
+    "source_implementation_id": "62512726",
+    "actual_implementation_ratio": "0.9989711",
+    "source_review": "reports_v3/asr_v47/source_review.json",
+    "prior_approved_chain": "reports_v3/asr_v46/supplement/source_review.json",
+    "accounts": [
+      {
+        "account": "asr__5bps",
+        "record_day": "2013-05-27",
+        "record_day_closed": false,
+        "observed_partial_session_old_shares": 500,
+        "literal_transfer_ratio": "0.9989711",
+        "theoretical_transfer_shares": "499.4855500",
+        "conservative_integer_alternatives": [
+          499,
+          500
+        ],
+        "actual_allocation_verified": false,
+        "probabilities": null,
+        "scenario_replayed": false
+      },
+      {
+        "account": "asr__10bps",
+        "record_day": "2013-05-27",
+        "record_day_closed": false,
+        "observed_partial_session_old_shares": 400,
+        "literal_transfer_ratio": "0.9989711",
+        "theoretical_transfer_shares": "399.5884400",
+        "conservative_integer_alternatives": [
+          399,
+          400
+        ],
+        "actual_allocation_verified": false,
+        "probabilities": null,
+        "scenario_replayed": false
+      },
+      {
+        "account": "asr__20bps",
+        "record_day": "2013-05-27",
+        "record_day_closed": false,
+        "observed_partial_session_old_shares": 400,
+        "literal_transfer_ratio": "0.9989711",
+        "theoretical_transfer_shares": "399.5884400",
+        "conservative_integer_alternatives": [
+          399,
+          400
+        ],
+        "actual_allocation_verified": false,
+        "probabilities": null,
+        "scenario_replayed": false
+      }
+    ]
+  },
+  "required_before_any_scenario_pnl": [
+    "Freeze implementation and tests before running scenarios. Keep exact deterministic v47 ledger/output hashes unchanged and repeat old-input parity.",
+    "Use a separately labelled uncertainty-scenario ledger with literal source ratio preserved. Account alternatives are conservative floor/ceiling possibilities under the stated global remainder rule,not individually authenticated allocations. Do not replace the ratio with1 or a rounded effective ratio.",
+    "Enumerate every integer alternative independently for all3 cost accounts. Do not assign probabilities,average outcomes,discard losing branches or select a preferred branch. Costs are scenarios,not independent market samples.",
+    "Validate action credit,odd-lot liquidation,100-share buys,minimum commission,T+1,tax entitlement quantities and re-investment per branch. Taxable cash ratio and actual credited share count are distinct.",
+    "Run every retained branch from the same original start and preserve partial2013-05-27 orders. Existing unsupported-event/tax-age/date/issuer guards still stop each branch at its first unknown. Never skip an event to extend the curve.",
+    "If later unknown fractional allocations arise,expand every retained branch or stop all scenario work before that event. Never prune by PnL. If exhaustive traversal is incomplete,publish no global return/win-rate bounds.",
+    "Per-branch account states and first unknowns are diagnostic conditional results only. A pair of chosen endpoint equity curves is not a general global PnL bound;re-investment,round lots and fees can be non-monotone.",
+    "Separate CSV/Decimal branch reconciliation and future perturbation must pass. Full-history qualified win rate and production promotion remain blocked. No factor tuning using these outcomes."
+  ],
+  "targeted_source_followup": [
+    {
+      "symbol": "sz002500",
+      "ex_date": "2013-06-17",
+      "reason": "New reversal first interruption; issuer primary record date and actual settlement terms needed",
+      "selection": "All3 reversal costs share this first barrier; selected by causal interruption,not PnL"
+    },
+    {
+      "symbol": "sh600535",
+      "ex_date": "2013-05-22",
+      "reason": "Precise share credit and bonus tax-age evidence still missing; no repeated identical PDF search without a new lead"
+    },
+    {
+      "symbol": "sz002524",
+      "ex_date": "2013-05-28",
+      "reason": "Need correction or distinct matched execution evidence; exchange byte-identical copy does not resolve header conflict"
+    }
+  ],
+  "no_repeated_broad_batch_without_new_evidence": true,
+  "model_retrained": false,
+  "scenario_replay_run": false,
+  "new_pnl_computed": false,
+  "qualified_win_rate": null
+}

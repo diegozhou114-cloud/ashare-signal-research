@@ -1,0 +1,69 @@
+{
+  "phase": "v83-bounded-public-dividend-source-probe-protocol",
+  "registered_at": "2026-11-18T01:41:08.558862+00:00",
+  "cases": [
+    {
+      "symbol": "sh601211",
+      "target_date": "2026-10-16"
+    },
+    {
+      "symbol": "sz002111",
+      "target_date": "2026-09-30"
+    },
+    {
+      "symbol": "sz002508",
+      "target_date": "2026-10-14"
+    },
+    {
+      "symbol": "sz002608",
+      "target_date": "2026-10-19"
+    }
+  ],
+  "data_directory": "data_research/asr_v83/dividend_sources_20261118",
+  "report_directory": "reports_v3/asr_v83/dividend_sources_20261118",
+  "maximum_runs": 1,
+  "maximum_http_requests": 12,
+  "provider_order": [
+    "eastmoney",
+    "ths"
+  ],
+  "per_symbol_request_caps": {
+    "eastmoney": 2,
+    "ths": 1
+  },
+  "provider_hard_deadlines_seconds": {
+    "eastmoney": 20,
+    "ths": 15
+  },
+  "http_connect_read_timeout_seconds": [
+    3,
+    5
+  ],
+  "completed_tests": {
+    "command": ".venv/bin/python -m unittest -v test_dividend_probe_v83",
+    "passed": 3
+  },
+  "frozen_sha256": {
+    "asr_dividend_probe_v83.py": "475524f2f2d1faade5284b2d927961dd39c0b1fb0401a37731df0f16c44505e8",
+    "test_dividend_probe_v83.py": "9b7e1b88569680a110033b4c4e8e8bbe5c73bea1aa8ed9c252180c06e290f1ca",
+    "asr_current_context_v80.py": "06de6e7e7f434b77db0b71523f28aa2e6b3665d99189e5fd796bfabd7508b554",
+    "asr_akshare_router_v79.py": "285356c7fe18bed1e17713e5db56ef301b8a191ba3db7a0a4ef9bb8b49e372e3",
+    "asr_eastmoney_pairs_v78.py": "743ee995a788c8ebd13ccba06e35d2bf70961c7be7ca95816c6fbd5df5831308",
+    "asr_forward_akshare_v80.py": "f67715c4b747da8756dd0a229a3d5cd7f087a01cf1eeab1792f68efbf3c652f3",
+    "asr_source_guard_v54.py": "01de191cc93612522623318ce29d327e93965819a0408dd363fbe85afdc3f34a",
+    "asr_forward_v53.py": "fdaac58c9b6f28f179683a74e70b7944e557b9abae1284977e49a6f45947b92d",
+    ".venv/lib/python3.12/site-packages/akshare/stock_feature/stock_fhps_em.py": "131df9e6a8f58ff11fb8cec898e6ee149a1452aa573bbddafb35da0c930a56e5",
+    ".venv/lib/python3.12/site-packages/akshare/stock_feature/stock_fhps_ths.py": "87b35395af99411b72121152f411f387e1d3193e5a8f73a614becbfd9da72880",
+    "reports_v3/asr_v82/factor_parity_20261117/upfrac_source_sensitivity.json": "14863a40a936f18875e24e99d556f6ce206a996188bebfc725f02d70b5b231ff",
+    "reports_v3/asr_v82/factor_parity_20261117/upfrac_trace_audit.json": "b0dfe18f4c12d1d6beabf9b24755c8f1fafd27e23c52bea822742c23d393e2c1",
+    "reports_v3/asr_v83/preregister_tests.txt": "73f2fd77cc4e4b0c91ccfcae5f91d183e34e5cddd92c635ea93309b2c5ef00e8"
+  },
+  "rules": [
+    "Public historical source investigation for exactly the four already documented near-zero up-day disagreements, ordered by symbol/date before newrequests. Cases are post-run data debugging, not a preregistered performance sample or algorithm search.",
+    "Use installedAKSharestock_fhps_detail_em, withstock_fhps_detail_ths only after primary source failure. Capture originalSDKHTTPrequests/responses/failures and complete returnedtables. At most2EastmoneyHTTPand1THSHTTPper case; no pagination beyond registered budget, retries, redirects, bypass, browser automation or token use.",
+    "OnlyHTTPSdatacenter-web.eastmoney.comandbasic.10jqka.com.cn allowed. Each source runs in an isolated3/5secondHTTP,20/15secondharddeadlinechild. Reap expiredchild before backup. Timeouts/access restrictions open same-batch circuit and later cases skip that supplier.",
+    "Preserve duplicate target-date rows, missing fields, absenttargetdatesandfailedidentities. An absent secondary-source row does not prove no event. Do not infer zeros, unit conversions, rights completeness, exact reference price or account entitlement from unreviewedtable fields.",
+    "Corporate-action records are secondary source evidence, not primary issuer term certification, historicalPITor actual account receipts. No price/modelfeature changes, old account replay, fit, search, new signal or trading-win-rate claim. Frozenasr/Ridge/ranker remain unchanged.",
+    "This investigation is allowed during current session because only historical dividend evidence is read. Do not treat intraday volume or prices as completed-day observation or rerun any occupied frozen v80/v81/v82 path."
+  ]
+}

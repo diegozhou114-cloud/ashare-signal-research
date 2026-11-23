@@ -1,0 +1,37 @@
+{
+  "phase": "v62-independent-source-integrity-audit-before-results",
+  "registered_at": "2026-11-16T01:50:52.296063+00:00",
+  "acquisition_registration": "b355dab",
+  "sha256": {
+    "research/asr_v62_source_documents.json": "8673b60da639475387947438bf83bbb43877a634370bba5a7402f810e44f541d",
+    "research/asr_v62_existing_pdf_cache.json": "476cab2228628134277c182886a1c5acc4f40d47a390d8ca67c9f00e89557b10",
+    "asr_gap_documents_v62.py": "097924f020908326da116b4247b2a449ad056e1c18252285c2b0563144ac5e34",
+    "test_gap_documents_v62.py": "4de0011f5fc2b21b8c523cb3f1b616ba8cd9d156f590076ab6ac2e2b91d52fc0",
+    "research/verify_gap_documents_v62.py": "bf7acef92abce5aa857139329a2b5bc9db207cbcba2045c49ca83aff688294e5",
+    "test_gap_documents_audit_v62.py": "9fe30dcdd74d159e7032f7eb25d8c8de39a8598432f02f11fd2c250609d51489"
+  },
+  "checks": [
+    "all1734 identities/order/outcomes",
+    "exact-URL cached source hashes",
+    "all raw HTTP response hashes and URL uniqueness",
+    "all extracted page identities/hash/term offsets",
+    "all PDF page counts with independent pypdf parser; record differences without inventing certainty",
+    "all316 remaining exact dates preserved",
+    "no changed prior models or results"
+  ],
+  "extraction_is_not_semantic_review": true,
+  "qualified_win_rate": null,
+  "whole_history_net_metrics": null,
+  "amendment": {
+    "reason": "The original auditor sorted receipt filenames lexically, so http1000 preceded http101 and falsely reported a missing receipt. Sort by recorded numeric index, retaining missing/duplicate and integer-type checks. Acquisition order, raw bytes, outcomes, budgets and models are unchanged.",
+    "original_contract_commit": "550f42b",
+    "original_contract_sha256": "c612421822eba272a4b00d50d688403503a7d08a15cdcf992bcfede454811b18",
+    "original_auditor_sha256": "379b2a5aecaf3ed3d31e52d8c51b35db7af2ad5444d81b5617f892bfbb362af4",
+    "source_result_commit": "f6609c7",
+    "failed_audit_log": "data_research/asr_v62/audit_attempt1.log",
+    "failed_audit_log_sha256": "0eb1ea3ff4e3d98feb6401badf7d00afa50f552aa5b55d4d9b91da36d15fb660",
+    "regression_tests": 3,
+    "regression_tests_passed": true,
+    "network_requests": 0
+  }
+}

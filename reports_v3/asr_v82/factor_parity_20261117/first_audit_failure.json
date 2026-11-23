@@ -1,0 +1,12 @@
+{
+  "status": "FAILED_VERIFIER_PANDAS_SERIES_ARGUMENT",
+  "recorded_at": "2026-11-17T11:44:15.355653+00:00",
+  "verifier": "research/verify_factor_parity_v82.py",
+  "verifier_sha256": "b4d3ee830d25b7c7b172f43e39ce926f648e104bf8e44fbb8dc2d8be534cb300",
+  "actual_exit_code": 1,
+  "error": "ValueError: The truth value of a Series is ambiguous. Use a.empty, a.bool(), a.item(), a.any() or a.all().",
+  "failed_check": "numpy.testing.assert_equal received two pandas.Series instead of numeric arrays",
+  "preserved_source_and_results_unchanged": true,
+  "replacement_verifier": "research/verify_factor_parity_arrays_v82.py",
+  "correction": "Convert only the two raw-OHLC equality arguments to NumPy arrays. All source, factor, feature, ranking and threshold checks unchanged."
+}

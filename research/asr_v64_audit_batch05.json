@@ -1,0 +1,33 @@
+{
+  "phase": "v64-batch05-cumulative100-independent-audit-before-publication",
+  "registration": "research/asr_v64_primary_review.json",
+  "review": "research/asr_v64_review_batch05.json",
+  "output": "reports_v3/asr_v64/batch05",
+  "sha256": {
+    "research/asr_v64_primary_review.json": "8e7931eedb94d99ee44330e3794958ad405ad4d1c834d2d195299f509896afee",
+    "asr_primary_review_v64.py": "71260e7e8b60a4136171b2e269bc287ddd4f23ea41171f412bb56d1810ca45f2",
+    "test_primary_review_v64.py": "ac527e930833e3cb1da50a8c8810b738e70347df7fe26a9bea4c1f9841efb66d",
+    "research/asr_v64_review_batch04.json": "3c4d05bd9a672df7d4e3969ca880effd988e3c1a599e6673e796003379c71196",
+    "research/asr_v64_review_batch05.json": "83a60288e03056592f8c71a5ea9147fd3284fd4c95109068370221ffbe5b35c0",
+    "research/asr_v64_audit_batch04.json": "ae6d1b65eb9f0d26cc81fe73772fdd061da1d8c8155b1aced4ca9ec47195052a",
+    "reports_v3/asr_v64/batch04/summary.json": "b47a33117c68d858e19b877c83d1497f0365feca83422756568b5a6da0757c41",
+    "research/verify_primary_review_v64.py": "b00e161198f4a8927ab1f063d9a805bcfa33589ddba87745f8fbbc5b01f9a1d7",
+    "test_primary_review_audit_v64.py": "464f65f130a7e22c50eea2da5b414e041fe3e98ee1fbd4d14a74f570c8ef7a55",
+    "research/verify_primary_review_cumulative_v64.py": "c051fd322c27d88e29d324b0c13e4a3f73d7d9aaeb11b3516a4852929976b370",
+    "test_primary_review_cumulative_v64.py": "e811139da25312d76d37ca5c83f4cb37d10c2d16f786c6aebb1b5df8f824accf",
+    "reports_v3/asr_v64/batch03/verification.json": "6bf9ed5355aa67ef66f450b3f7bfaf4b810181f0c6a251df6707c8039c62040b"
+  },
+  "checks": [
+    "entire cumulative80 review rows and75 cited page records retained unchanged",
+    "repeat full independent quote extraction, page rerender and all327-date/860-leg preservation checks for cumulative100",
+    "preserve 13:52 intraday suspension start forsz000788; only reviewed subsequent exact dates receive constraints",
+    "end evidence forsz000788 includes resumption heading and explicit11/21 restore-trading notice together; no claimed original-signal PIT availability",
+    "reject advertised no-later-than2/17 resumption and use separately confirmed2/17 continuation forsz002240"
+  ],
+  "audit_dependency_note": "Batch04 independent audit is still running. This audit does not claim or rely on an unaudited batch04 receipt; it independently rechecks every cumulative source page and preserved result field. Batch03 verified receipt, batch04 sealed review/contract/result summary are bound above. Both audits must finish before describing both batches as audited.",
+  "unchanged_test_implementation_last_run": "631d085",
+  "tests_previously_passed": 26,
+  "no_new_http_requests": true,
+  "no_jev": true,
+  "no_git_push": true
+}

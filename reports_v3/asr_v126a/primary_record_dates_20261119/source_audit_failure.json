@@ -1,0 +1,18 @@
+{
+  "status": "REJECTED_INEFFECTIVE_NEGATIVE_CONTROL",
+  "recorded_at": "2026-11-19T03:46:47.886902+00:00",
+  "failed_commit": "979209c5d",
+  "protocol": "research/asr_v126a_record_date_audit.json",
+  "protocol_sha256": "5ae2010b608ee7a60f0d51d78a50a803dcb1b0d8e391bd827880a99e9cfa736f",
+  "command": "PYTHONPATH=.:research .venv/bin/python research/verify_record_dates_v126.py research/asr_v126a_record_date_audit.json",
+  "exit_code": 1,
+  "exception": "AssertionError: Accepted negative control: wrong_quote_page",
+  "location": "run:186",
+  "reason": "First record_date quote already uses page 2; the hardcoded page=2 negative control left the bundle unchanged.",
+  "full_primary_fact_checks_passed": true,
+  "full_negative_control_audit_passed": false,
+  "original_files_preserved": true,
+  "new_http_requests": 0,
+  "new_account_replays": 0,
+  "qualified_win_rate": null
+}

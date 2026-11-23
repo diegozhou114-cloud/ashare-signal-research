@@ -1,0 +1,8 @@
+{
+  "command": ".venv/bin/python research/verify_preservation_v51.py",
+  "exit_code": 1,
+  "error": "KeyError: 'groups'",
+  "cause": "Auditor read grouped counts from prior summary; grouped counts actually live in verification.json.",
+  "repair": "Read v50 verification groups, keeping every expected file hash and market output unchanged.",
+  "market_rerun": false
+}

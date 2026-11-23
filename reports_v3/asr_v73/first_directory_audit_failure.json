@@ -1,0 +1,17 @@
+{
+  "status": "FAIL",
+  "recorded_at": "2026-11-17T04:20:59.434127+00:00",
+  "command": [
+    ".venv/bin/python",
+    "research/verify_rights_directories_v73.py"
+  ],
+  "exit_code": 1,
+  "publication_commit": "c53bbcb",
+  "failing_file": "research/verify_rights_directories_v73.py",
+  "failing_line": 117,
+  "observed_tool_output": "Traceback (most recent call last):\n  File \"research/verify_rights_directories_v73.py\", line 212, in <module>\n    run()\n  File \"research/verify_rights_directories_v73.py\", line 117, in run\n    assert row['title']==title\nAssertionError\n",
+  "interpretation": "The first auditor stripped every angle-bracket substring as HTML,including literal Chinese document names. Five existing titles differ under that incorrect rule. Sources,leads and all4 published output files remain unchanged.",
+  "verification_file_emitted": false,
+  "old_verifier_rerun": false,
+  "repair": "Append a new verifier that removes only em highlighting tags and add2 synthetic boundary tests."
+}

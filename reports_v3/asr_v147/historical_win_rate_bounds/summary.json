@@ -1,0 +1,241 @@
+{
+  "computed_at": "2026-11-19T08:38:25.750907+00:00",
+  "protocol_sha256": "7c34bb19ab446cc240a48739a4d133b65170ea32cad1d991991920357bbf592d",
+  "source": "independently audited historical reset sleeves for all three models",
+  "scope": "historical finite-sample outcome-completion ranges; no sampling significance, imputation or continuous account",
+  "immature_cases_excluded": 9,
+  "cost_scenarios": [
+    {
+      "slippage_bps": 5,
+      "mature_signal_dates": 669,
+      "models": {
+        "asr": {
+          "settled": 485,
+          "unresolved": 184,
+          "positive_settled": 260,
+          "mature_win_rate_bounds": [
+            0.38863976083707025,
+            0.6636771300448431
+          ]
+        },
+        "ridge": {
+          "settled": 481,
+          "unresolved": 188,
+          "positive_settled": 262,
+          "mature_win_rate_bounds": [
+            0.39162929745889385,
+            0.672645739910314
+          ]
+        },
+        "asr_ranker_v58": {
+          "settled": 495,
+          "unresolved": 174,
+          "positive_settled": 259,
+          "mature_win_rate_bounds": [
+            0.38714499252615847,
+            0.6472346786248132
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "model": "asr",
+          "comparison": "ridge",
+          "common_observed_dates": 398,
+          "fixed_winner_advantage_bounds": [
+            -190,
+            182
+          ],
+          "mature_win_rate_difference_bounds": [
+            -0.28400597907324365,
+            0.27204783258594917
+          ],
+          "sign_identified": false
+        },
+        {
+          "model": "asr",
+          "comparison": "asr_ranker_v58",
+          "common_observed_dates": 408,
+          "fixed_winner_advantage_bounds": [
+            -173,
+            185
+          ],
+          "mature_win_rate_difference_bounds": [
+            -0.2585949177877429,
+            0.2765321375186846
+          ],
+          "sign_identified": false
+        },
+        {
+          "model": "ridge",
+          "comparison": "asr_ranker_v58",
+          "common_observed_dates": 394,
+          "fixed_winner_advantage_bounds": [
+            -171,
+            191
+          ],
+          "mature_win_rate_difference_bounds": [
+            -0.2556053811659193,
+            0.28550074738415543
+          ],
+          "sign_identified": false
+        }
+      ]
+    },
+    {
+      "slippage_bps": 10,
+      "mature_signal_dates": 669,
+      "models": {
+        "asr": {
+          "settled": 485,
+          "unresolved": 184,
+          "positive_settled": 254,
+          "mature_win_rate_bounds": [
+            0.3796711509715994,
+            0.6547085201793722
+          ]
+        },
+        "ridge": {
+          "settled": 481,
+          "unresolved": 188,
+          "positive_settled": 256,
+          "mature_win_rate_bounds": [
+            0.38266068759342303,
+            0.6636771300448431
+          ]
+        },
+        "asr_ranker_v58": {
+          "settled": 495,
+          "unresolved": 174,
+          "positive_settled": 256,
+          "mature_win_rate_bounds": [
+            0.38266068759342303,
+            0.6427503736920778
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "model": "asr",
+          "comparison": "ridge",
+          "common_observed_dates": 398,
+          "fixed_winner_advantage_bounds": [
+            -190,
+            182
+          ],
+          "mature_win_rate_difference_bounds": [
+            -0.28400597907324365,
+            0.27204783258594917
+          ],
+          "sign_identified": false
+        },
+        {
+          "model": "asr",
+          "comparison": "asr_ranker_v58",
+          "common_observed_dates": 408,
+          "fixed_winner_advantage_bounds": [
+            -176,
+            182
+          ],
+          "mature_win_rate_difference_bounds": [
+            -0.26307922272047835,
+            0.27204783258594917
+          ],
+          "sign_identified": false
+        },
+        {
+          "model": "ridge",
+          "comparison": "asr_ranker_v58",
+          "common_observed_dates": 394,
+          "fixed_winner_advantage_bounds": [
+            -174,
+            188
+          ],
+          "mature_win_rate_difference_bounds": [
+            -0.2600896860986547,
+            0.28101644245142005
+          ],
+          "sign_identified": false
+        }
+      ]
+    },
+    {
+      "slippage_bps": 20,
+      "mature_signal_dates": 669,
+      "models": {
+        "asr": {
+          "settled": 485,
+          "unresolved": 184,
+          "positive_settled": 239,
+          "mature_win_rate_bounds": [
+            0.3572496263079223,
+            0.6322869955156951
+          ]
+        },
+        "ridge": {
+          "settled": 481,
+          "unresolved": 188,
+          "positive_settled": 249,
+          "mature_win_rate_bounds": [
+            0.3721973094170404,
+            0.6532137518684604
+          ]
+        },
+        "asr_ranker_v58": {
+          "settled": 495,
+          "unresolved": 174,
+          "positive_settled": 244,
+          "mature_win_rate_bounds": [
+            0.36472346786248133,
+            0.624813153961136
+          ]
+        }
+      },
+      "pairs": [
+        {
+          "model": "asr",
+          "comparison": "ridge",
+          "common_observed_dates": 398,
+          "fixed_winner_advantage_bounds": [
+            -198,
+            174
+          ],
+          "mature_win_rate_difference_bounds": [
+            -0.29596412556053814,
+            0.2600896860986547
+          ],
+          "sign_identified": false
+        },
+        {
+          "model": "asr",
+          "comparison": "asr_ranker_v58",
+          "common_observed_dates": 408,
+          "fixed_winner_advantage_bounds": [
+            -179,
+            179
+          ],
+          "mature_win_rate_difference_bounds": [
+            -0.26756352765321373,
+            0.26756352765321373
+          ],
+          "sign_identified": false
+        },
+        {
+          "model": "ridge",
+          "comparison": "asr_ranker_v58",
+          "common_observed_dates": 394,
+          "fixed_winner_advantage_bounds": [
+            -169,
+            193
+          ],
+          "mature_win_rate_difference_bounds": [
+            -0.2526158445440957,
+            0.2884902840059791
+          ],
+          "sign_identified": false
+        }
+      ]
+    }
+  ],
+  "qualified_win_rate": null
+}

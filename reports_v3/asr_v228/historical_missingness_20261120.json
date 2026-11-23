@@ -1,0 +1,160 @@
+{
+  "status": "PASS_MATURE_COHORT_IDENTIFICATION_BOUNDS",
+  "created_at": "2026-11-20T03:43:21.203066+00:00",
+  "historical_only": true,
+  "comparison_source": "reports_v3/asr_v226/one_day_resumption_audit_20261120/verification.json",
+  "source_sha256": {
+    "research/asr_v226_one_day_resumption.json": "a624accf46f9f60d05b9a2dd21cc2504a770c516e048f65484f94ce91a1b7a30",
+    "reports_v3/asr_v226/one_day_resumption_audit_20261120/verification.json": "09422842a5db1e5a21ed8ebf5ff08fab88816431b58a39a82f4bb5547dd03e65",
+    "data_research/asr_v226/one_day_resumption_audit_20261120/classifications.jsonl.gz": "ce5d64a7c54c65ea6d03806bcbdaa705598a7894bacb0bb86d09c93cc4bf29d2"
+  },
+  "bounds_formula": "Count every matured scheduled date, vary unresolved positive indicators between zero and one while retaining all known indicators.",
+  "selection_only_known": false,
+  "qualified_win_rate": null,
+  "by_cost": [
+    {
+      "slippage_bps_per_side": 5,
+      "scheduled_mature_signal_dates": 669,
+      "common_settled_dates": 388,
+      "models": {
+        "asr": {
+          "known_positive": 262,
+          "known_nonpositive": 233,
+          "missing": 174,
+          "full_mature_historical_positive_fraction_identification_bound": [
+            0.39162929745889385,
+            0.6517189835575485
+          ]
+        },
+        "ridge": {
+          "known_positive": 275,
+          "known_nonpositive": 229,
+          "missing": 165,
+          "full_mature_historical_positive_fraction_identification_bound": [
+            0.4110612855007474,
+            0.6576980568011959
+          ]
+        },
+        "asr_ranker_v58": {
+          "known_positive": 263,
+          "known_nonpositive": 245,
+          "missing": 161,
+          "full_mature_historical_positive_fraction_identification_bound": [
+            0.3931240657698057,
+            0.6337817638266069
+          ]
+        }
+      },
+      "paired_full_mature_bounds": {
+        "asr_minus_ridge": [
+          -0.26606875934230195,
+          0.2406576980568012
+        ],
+        "asr_minus_asr_ranker_v58": [
+          -0.242152466367713,
+          0.2585949177877429
+        ],
+        "ridge_minus_asr_ranker_v58": [
+          -0.2227204783258595,
+          0.2645739910313901
+        ]
+      }
+    },
+    {
+      "slippage_bps_per_side": 10,
+      "scheduled_mature_signal_dates": 669,
+      "common_settled_dates": 388,
+      "models": {
+        "asr": {
+          "known_positive": 256,
+          "known_nonpositive": 239,
+          "missing": 174,
+          "full_mature_historical_positive_fraction_identification_bound": [
+            0.38266068759342303,
+            0.6427503736920778
+          ]
+        },
+        "ridge": {
+          "known_positive": 269,
+          "known_nonpositive": 235,
+          "missing": 165,
+          "full_mature_historical_positive_fraction_identification_bound": [
+            0.4020926756352765,
+            0.648729446935725
+          ]
+        },
+        "asr_ranker_v58": {
+          "known_positive": 260,
+          "known_nonpositive": 248,
+          "missing": 161,
+          "full_mature_historical_positive_fraction_identification_bound": [
+            0.38863976083707025,
+            0.6292974588938715
+          ]
+        }
+      },
+      "paired_full_mature_bounds": {
+        "asr_minus_ridge": [
+          -0.26606875934230195,
+          0.2406576980568012
+        ],
+        "asr_minus_asr_ranker_v58": [
+          -0.24663677130044842,
+          0.25411061285500747
+        ],
+        "ridge_minus_asr_ranker_v58": [
+          -0.22720478325859492,
+          0.2600896860986547
+        ]
+      }
+    },
+    {
+      "slippage_bps_per_side": 20,
+      "scheduled_mature_signal_dates": 669,
+      "common_settled_dates": 388,
+      "models": {
+        "asr": {
+          "known_positive": 241,
+          "known_nonpositive": 254,
+          "missing": 174,
+          "full_mature_historical_positive_fraction_identification_bound": [
+            0.3602391629297459,
+            0.6203288490284006
+          ]
+        },
+        "ridge": {
+          "known_positive": 262,
+          "known_nonpositive": 242,
+          "missing": 165,
+          "full_mature_historical_positive_fraction_identification_bound": [
+            0.39162929745889385,
+            0.6382660687593423
+          ]
+        },
+        "asr_ranker_v58": {
+          "known_positive": 248,
+          "known_nonpositive": 260,
+          "missing": 161,
+          "full_mature_historical_positive_fraction_identification_bound": [
+            0.37070254110612855,
+            0.6113602391629297
+          ]
+        }
+      },
+      "paired_full_mature_bounds": {
+        "asr_minus_ridge": [
+          -0.27802690582959644,
+          0.22869955156950672
+        ],
+        "asr_minus_asr_ranker_v58": [
+          -0.25112107623318386,
+          0.24962630792227206
+        ],
+        "ridge_minus_asr_ranker_v58": [
+          -0.21973094170403587,
+          0.26756352765321373
+        ]
+      }
+    }
+  ]
+}

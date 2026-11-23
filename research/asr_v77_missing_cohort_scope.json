@@ -1,0 +1,72 @@
+{
+  "phase": "v77-offline-missing-cohort-quote-comparison-sensitivity",
+  "registered_at": "2026-11-17T08:05:51.558758+00:00",
+  "preserve_base_commit": "ab5429b6678a50c6f9c933a37ec97bc33d2bfa42",
+  "preserve_previous_head": "8ad0137460279ddf66e0deade6559e15c0d1bec0",
+  "input_sha256": {
+    "reports_v3/asr_v59/all_scheduled_cohorts.csv": "6d0b01aac054163de80ac2528a8d56481beeb92b5686a7049cbdf918ee494001",
+    "reports_v3/asr_v59/annual_coverage_and_conditional_counts.csv": "5ea938a786034124bee91e5567ff838f9db7b4e95e29093cf91c18c3aa32c197",
+    "reports_v3/asr_v59/summary.json": "9e0966c676ce312d328a814e736769bb1f5df11a50fb73f4837f3b49e2d30acd",
+    "reports_v3/asr_v59/verification.json": "712f5e6af7c18571e9bcf2f7ed83ed7e8ed1d4fc504e72ea04fa8394370ca203",
+    "reports_v3/asr_v76/verification.json": "194ac26d011c03f4eb6fb7e4f41839b29b1468bfa129332d58d359b036e4a609",
+    "data_research/asr_v64/continuation_v76_suspension_context_audited.json": "159be4605e4fc9313f34612c023d31238893f2575810c873fdc0f3ca8ec49a7d"
+  },
+  "implementation_sha256": {
+    "research/assess_missing_cohorts_v77.py": "3e8dfc80f531ae31f21ef546c9e2eff2137bdfd08c279409f456ab635e332a44",
+    "research/verify_missing_cohorts_v77.py": "a7d0f35ac9be27f07baa23dc281440c7a70d0f8c5d13d5671a6b58216d989260"
+  },
+  "cohort_file": "reports_v3/asr_v59/all_scheduled_cohorts.csv",
+  "continuation_file": "data_research/asr_v64/continuation_v76_suspension_context_audited.json",
+  "output_dir": "reports_v3/asr_v77",
+  "models": [
+    "asr",
+    "ridge",
+    "asr_ranker_v58"
+  ],
+  "pairs": [
+    {
+      "id": "ranker_vs_asr",
+      "left": "asr_ranker_v58",
+      "right": "asr"
+    },
+    {
+      "id": "ranker_vs_ridge",
+      "left": "asr_ranker_v58",
+      "right": "ridge"
+    },
+    {
+      "id": "asr_vs_ridge",
+      "left": "asr",
+      "right": "ridge"
+    }
+  ],
+  "already_observed": true,
+  "is_blind_experiment": false,
+  "method": [
+    "Use every row of the sealed v59 scheduled-cohort CSV; preserve the common three-model quote-readiness mask.",
+    "Count strict higher/lower/tie from stored per-model top20 mean HFQ quote returns. No epsilon, outcome-based filtering or re-ranking.",
+    "Include every mature scheduled cohort in N; exclude only v59-marked immature cohorts. Let H be known strict-higher count and U be unresolved mature count.",
+    "Report [H/N,(H+U)/N] for ALL and every source year, for all three fixed model pairs. This is an algebraic sensitivity envelope over hypothetical binary resolution, with exact count fractions.",
+    "Compare endpoints to 1/2 only as descriptive strict-majority sensitivity, not a promotion rule, test, p-value or economic significance threshold.",
+    "Write every input cohort/pair classification, including unresolved and immature, plus all annual and ALL envelopes.",
+    "Independently verify from CSV per-model means using Fraction, reconcile stored delta signs and v59 annual counts; enumerate synthetic binary completions for 0..6 missing statuses.",
+    "Do not import or rerun old publishers,auditors,tests,training,data collectors or account replay. Preserve all old files; append-only outputs."
+  ],
+  "interpretation": [
+    "The interval describes possible counts of relative quote-mean comparisons under hypothetical binary completion; it is not a confidence interval or an estimated probability.",
+    "Unresolved includes risk-warning/no-trade constraints and absent quote legs. Some cohorts may remain undefined under the original quote metric. This calculation does not establish that every completion exists or that all cohorts can ultimately be defined.",
+    "No missing outcome is assigned to any real cohort. Endpoint arithmetic changes no source status, price, signal, entitlement or execution record.",
+    "Higher than another mean can still be negative; the frequency is not profitability, trade win rate or net return.",
+    "Quote means do not include actual fills, round lots, commissions, slippage, taxes, share allocation or settlement.",
+    "Previously observed 2013-2026 history remains retrospective. Model weights, factors and selection rules are unchanged; no model is promoted."
+  ],
+  "source_requests_used": 1717,
+  "source_request_cap": 1717,
+  "new_http_requests": 0,
+  "new_market_requests": 0,
+  "new_training_runs": 0,
+  "new_account_replays": 0,
+  "new_fills": 0,
+  "qualified_win_rate": null,
+  "whole_history_net_metrics": null
+}

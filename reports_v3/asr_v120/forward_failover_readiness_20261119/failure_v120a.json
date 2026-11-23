@@ -1,0 +1,11 @@
+{
+  "status": "FAIL_V120A_SYNTHETIC_ROUTE_MISSING_POLICY_METADATA",
+  "recorded_at": "2026-11-19T02:15:58.619819+00:00",
+  "command": "PYTHONPATH=. .venv/bin/python research/verify_forward_readiness_v120a.py research/asr_v120a_readiness_audit.json",
+  "error_type": "KeyError",
+  "error": "'absence_proves_suspension'",
+  "source_sha256": "d79322a4b56d3a7174a82d67b23e8b9401f19ba27db48440e338e65bcdf83db1",
+  "cause": "The original legacy route has none of start/end/absence_proves_suspension. v120a supplied start/end; successor explicitly supplies the remaining policy flag only in memory.",
+  "verification_written": false,
+  "new_http_requests": 0
+}

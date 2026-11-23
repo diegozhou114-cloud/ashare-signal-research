@@ -1,0 +1,48 @@
+{
+  "phase": "v151-bounded-Tencent-in-original-two-source-historical-gap-controls",
+  "registered_at": "2026-11-19T09:07:08.512360+00:00",
+  "cases": [
+    {
+      "date": "2013-03-18",
+      "symbol": "sh600418",
+      "reasons": [
+        "ENTRY_BAR_MISSING",
+        "MISSING_CURRENT_BAR"
+      ],
+      "required_session": "2013-03-18",
+      "start": "2013-03-04",
+      "end": "2013-04-01"
+    },
+    {
+      "date": "2013-04-10",
+      "symbol": "sh600228",
+      "reasons": [
+        "MISSING_PREVIOUS_SESSION"
+      ],
+      "required_session": "2013-04-09",
+      "start": "2013-03-26",
+      "end": "2013-04-23"
+    },
+    {
+      "date": "2013-06-03",
+      "symbol": "sz002344",
+      "reasons": [
+        "ENTRY_BAR_MISSING",
+        "MISSING_CURRENT_BAR"
+      ],
+      "required_session": "2013-06-03",
+      "start": "2013-05-20",
+      "end": "2013-06-17"
+    }
+  ],
+  "maximum_http_requests": 3,
+  "data_directory": "data_research/asr_v151/tencent_historical_20261119",
+  "report_directory": "reports_v3/asr_v151/tencent_historical_20261119",
+  "frozen_sha256": {
+    "asr_market_data_v145.py": "0dbc6c4941988b669d07856a5bd723999d48527587deba87b42f632c9a947d0f",
+    "research/probe_tencent_historical_v151.py": "e3c418cce109d97173f00b0cc6422fe7ece6445b9bf9dd70173b81ccf286f912",
+    "research/asr_v110_historical_gap_pilot.json": "2fb47c59849e40b765a9798793ac59f2a0f0f7a34c52acede02c41a38e9c0eb6",
+    "reports_v3/asr_v110/historical_gap_pilot_20261118/source_verification.json": "d03967a71bd83b04b06ae57128d61cadad3eb4770b32e8598779b2b37e2003d9"
+  },
+  "scope": "First three frozen historical gaps. Request the same instrument and date windows through the independently tested third raw history endpoint."
+}

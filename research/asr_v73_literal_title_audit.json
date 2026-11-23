@@ -1,0 +1,32 @@
+{
+  "phase": "v73-literal-title-source-audit-repair",
+  "registered_at": "2026-11-17T04:21:30.152864+00:00",
+  "input_sha256": {
+    "reports_v3/asr_v73/directory_leads/cached_source_links.json": "b011b9631ce987a53612b535e67cee0bc45bf5d735607191f5dab6934e263434",
+    "reports_v3/asr_v73/directory_leads/coverage.csv": "99390eb3ccf26535379af630a27872438460e2380d64e33faebca88361ec091b",
+    "reports_v3/asr_v73/directory_leads/directory_leads.csv": "92ef74fe828e22a9afc230dfd9ce0a98114481066245ffbf6f21cfb29203bdb8",
+    "reports_v3/asr_v73/directory_leads/summary.json": "2a27667909b0b405ef467213285f34cf085d45b87bb86a1d121ca584467f4afe",
+    "reports_v3/asr_v73/first_directory_audit_failure.json": "80fe90c586429be2d3a6aa84fe2f6966aa2be2153ed335f09314e4668ed0e49f",
+    "reports_v3/asr_v73/test_log.txt": "34bbfd9113e8a614836ce98c10038fde71e1afc1381e9546ca3a8e354a1af3f8",
+    "reports_v3/asr_v73/tests.json": "e50f5b635c6d09157d66f7883f2319ae11174581ca7ed55278c3b704a48f2c81",
+    "research/asr_v73_cached_directory_leads.json": "db0269e2415a9e8315e39da65fb7fcbb3720892ca6fca6a20bd0fe0dc03f73c4",
+    "research/verify_rights_directories_v73.py": "85a016a08dfe118f74d7920edf79448ae58ee43b9339c26c99bf5317e1b6a077",
+    "research/verify_rights_titles_v73.py": "d404844d73ce40bd16199b755eb79590ee14e7d15f8228b6bf272b80aa03ba06",
+    "test_rights_titles_v73.py": "888a799a59e78a0dcaa08c8fd261f2d6673b919d25f77e3e27818a4bfcbea25e"
+  },
+  "implementation_sha256": {
+    "research/verify_rights_titles_v73.py": "d404844d73ce40bd16199b755eb79590ee14e7d15f8228b6bf272b80aa03ba06",
+    "test_rights_titles_v73.py": "888a799a59e78a0dcaa08c8fd261f2d6673b919d25f77e3e27818a4bfcbea25e"
+  },
+  "test_receipt": "reports_v3/asr_v73/title_tests.json",
+  "rules": [
+    "Preserve the original failed auditor and failure record. Do not rerun old tests or the old auditor. Do not alter any catalog,source,protocol or published lead output.",
+    "Fix only title normalization:remove em highlighting tags and decode entities;literal Chinese angle-bracket names remain intact. Check every original raw response with the new independent audit path.",
+    "Add2 synthetic tests and seal actual results before running the appended auditor. All original17 candidates and all source/settlement uncertainty remain unchanged."
+  ],
+  "new_http_requests": 0,
+  "new_market_requests": 0,
+  "new_fills": 0,
+  "new_account_replays": 0,
+  "qualified_win_rate": null
+}

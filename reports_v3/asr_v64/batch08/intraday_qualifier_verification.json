@@ -1,0 +1,35 @@
+{
+  "status": "PASS_INTRADAY_QUALIFIERS_ONLY",
+  "review": "research/asr_v64_review_batch08.json",
+  "review_sha256": "e146397af3649fcdf98e0f8bbd293ab16744aa5cf04a012b3312a76eb8710466",
+  "checked_exact_dates": [
+    {
+      "symbol": "sz002289",
+      "exact_date": "2015-11-19",
+      "start_date": "2015-11-17",
+      "start_time_local": "13:00",
+      "applies_to_start_date_as_full_day": false,
+      "end_date": "2015-11-24",
+      "announcement_id": "1201784667",
+      "page": 1,
+      "source_sha256": "ab4c7ff10c9fb4dc75a0f0f021ed168b842f7d2c132b74a9a07d985c3813665a",
+      "independently_extracted_exact_compact_text": "已于2015年11月17日（星期二）下午13:00起停牌"
+    },
+    {
+      "symbol": "sz002240",
+      "exact_date": "2015-12-31",
+      "start_date": "2015-12-25",
+      "start_time_local": "13:00",
+      "applies_to_start_date_as_full_day": false,
+      "end_date": "2016-01-04",
+      "announcement_id": "1201883507",
+      "page": 1,
+      "source_sha256": "a029caa41754ed2559bf48d33dd5a84ca9b1b7a2a2a2ac37f484fb008f2d5671",
+      "independently_extracted_exact_compact_text": "已于2015年12月25日（周五）下午13：00开市起停牌"
+    }
+  ],
+  "method": "Independently extract the identified raw PDF page using pypdf; check literal source time, original quote, later target date, and preserved precision",
+  "does_not_replace_full_independent_audit": true,
+  "qualified_win_rate": null,
+  "whole_history_net_metrics": null
+}

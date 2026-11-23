@@ -1,0 +1,11 @@
+{
+  "status": "UNREGISTERED_TEST_FIXTURE_FAILURE_PRODUCTION_GUARD_CORRECT",
+  "command": ".venv/bin/python -m unittest test_derived_rights_v137 test_derived_rights_v129 -v",
+  "tests_run": 9,
+  "errors": 1,
+  "error": "ValueError: Buy requires round lots",
+  "location": "test_fractional_allocation_remains_unknown used prepare(quantity=101)",
+  "cause": "The order API correctly rejects new purchases outside100-share lots; the fixture did not reach the fractional guard.",
+  "correction": "A synthetic pre-existing101-share custody balance isolates the record-close fractional guard. No real market input or frozen code changed.",
+  "final_verification": "reports_v3/asr_v137/ledger_unit_verification_20261119.json"
+}

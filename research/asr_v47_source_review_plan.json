@@ -1,0 +1,67 @@
+{
+  "phase": "v47-complete-selected-source-review-before-replay",
+  "registered_at": "2026-11-13T02:03:04.962607+00:00",
+  "input_sha256": {
+    "research/asr_v47_primary_batch.json": "d8e052803623a60b6e9e58324113b3d2c9e4f38e63ef28c10a2fc65f3d0c4229",
+    "reports_v3/asr_v47/documents.json": "9dbc58a1417dcd402f02a6798e5591ef6973cb03e070b5ffe1129c7fbca77098",
+    "reports_v3/asr_v47/directories.json": "14ce539f920d87d1bb69464cd676aeb6b5f280138bbff8670396f59d642fc7e1",
+    "reports_v3/asr_v47/requests.json": "6ca81ca3884c28ca0436c38118b9f1e306422a85154aa1c0f7f255ff304c2d19",
+    "reports_v3/asr_v47/cache_reuse.json": "fac1b297b643ac58fbe5def7934a9256e0bb23ffe9a22e40a5ec2e977e32861d",
+    "reports_v3/asr_v46/source_review.json": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+    "reports_v3/asr_v46/visual_manifest.json": "8e15b44e11592ccc43447320c1f33dbfc2b26015af89dd3d528e12485a58754e"
+  },
+  "documents": 31,
+  "pages": 83,
+  "new_text_and_visual_pages": 71,
+  "exact_prior_review_pages": 12,
+  "reused_documents": [
+    {
+      "announcement_id": "62495268",
+      "source_sha256": "c3b190c757ad228edf97ffaf8856d093a07340654398f27d9f53dc9a00379f57",
+      "pages": 4,
+      "prior_review": "reports_v3/asr_v46/source_review.json",
+      "prior_visual_manifest": "reports_v3/asr_v46/visual_manifest.json",
+      "new_visual_review": false
+    },
+    {
+      "announcement_id": "62512358",
+      "source_sha256": "27558d7f2ad9bc50f57c635a5757b75cf4e6f3bc5f549312af3f348bb8fc8757",
+      "pages": 3,
+      "prior_review": "reports_v3/asr_v46/source_review.json",
+      "prior_visual_manifest": "reports_v3/asr_v46/visual_manifest.json",
+      "new_visual_review": false
+    },
+    {
+      "announcement_id": "62512459",
+      "source_sha256": "4164d565c428a962b26cd583fa64f6a2743a92620e33782bf70d0d137d540cd6",
+      "pages": 2,
+      "prior_review": "reports_v3/asr_v46/source_review.json",
+      "prior_visual_manifest": "reports_v3/asr_v46/visual_manifest.json",
+      "new_visual_review": false
+    },
+    {
+      "announcement_id": "62512726",
+      "source_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+      "pages": 3,
+      "prior_review": "reports_v3/asr_v46/source_review.json",
+      "prior_visual_manifest": "reports_v3/asr_v46/visual_manifest.json",
+      "new_visual_review": false
+    }
+  ],
+  "empty_text_pages": [
+    {
+      "announcement_id": "62294348",
+      "page": 2,
+      "source_sha256": "b49d511a2f05b6a0669d139c46df0f9110b911455d5fb0edb410a22604f83d78",
+      "reason": "No non-whitespace text extracted; visual review mandatory; content not yet classified"
+    }
+  ],
+  "rules": [
+    "Review all new71 pages of27 PDFs; reuse only12 exact-hash pages of4 prior PDFs. Reuse is not new HTTP or new review.",
+    "Keep implementation,proposal,opinion and financing price adjustment distinct. Literal missing fields remain null. Same-author exchange copy only corroborates identity.",
+    "Cash,share,clock,issuer and tax gaps require evidence; no guessed zero,rounding or date. Source audit does not change settlement. No new PnL before frozen replay contract."
+  ],
+  "source_reviewed": false,
+  "new_replay_run": false,
+  "qualified_win_rate": null
+}

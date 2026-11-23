@@ -1,0 +1,18 @@
+........F....
+======================================================================
+FAIL: test_ordinary_t1_and_hundred_share_buys_remain_enforced (test_fractional_settlement_v48.FractionalCases.test_ordinary_t1_and_hundred_share_buys_remain_enforced)
+----------------------------------------------------------------------
+ValueError: Buy requires round lots
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/test_fractional_settlement_v48.py", line 119, in test_ordinary_t1_and_hundred_share_buys_remain_enforced
+    with self.assertRaisesRegex(ValueError,'100-share'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "100-share" does not match "Buy requires round lots"
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.046s
+
+FAILED (failures=1)

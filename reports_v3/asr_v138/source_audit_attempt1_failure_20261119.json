@@ -1,0 +1,10 @@
+{
+  "status": "FAILED_NO_SOURCE_VERIFICATION_WRITTEN",
+  "failed_at": "2026-11-19T06:47:47.973524+00:00",
+  "registration_commit": "477fdcd3c",
+  "command": ".venv/bin/python research/verify_cash_conservation_v138.py research/asr_v138_cash_conservation_audit.json",
+  "error": "KeyError: 'source_sha256'",
+  "cause": "Initial metadata array stores its original PDF digest under sha256; the recorder document already carries the same digest under source_sha256.",
+  "amendment": "Read the two existing schema keys via explicit fallback and require exact equality with source bytes. No zero-domain, event, selection or financial change.",
+  "new_account_replays": 0
+}

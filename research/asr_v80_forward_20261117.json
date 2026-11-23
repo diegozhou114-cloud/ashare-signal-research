@@ -1,0 +1,68 @@
+{
+  "phase": "v80-current-screened-three-model-forward-protocol",
+  "registered_at": "2026-11-17T11:01:41.237595+00:00",
+  "day": "2026-11-17",
+  "data_directory": "data_research/asr_v80/forward_20261117",
+  "report_directory": "reports_v3/asr_v80/forward/2026-11-17",
+  "context_protocol": "research/asr_v80_current_context.json",
+  "canonical_cache": {
+    "protocol": "research/asr_v79_canonical_repaired.json"
+  },
+  "factor_profile": "research/asr_v79_factor_repair.json",
+  "history_start": "2025-01-01",
+  "models": {
+    "asr": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2026-07-01.joblib",
+    "ridge": "data_research/time_extension_v4/results/models/linear_full66_h5_2026-07-01.joblib",
+    "asr_ranker_v58": "data_research/asr_v58/training/candidate.joblib"
+  },
+  "horizons": [
+    1,
+    3,
+    5
+  ],
+  "primary_horizon": 5,
+  "top_k": 20,
+  "capital_cny": 200000,
+  "short_term_cap_fraction": 1,
+  "maximum_runs": 1,
+  "maximum_http_requests": 0,
+  "completed_tests": {
+    "command": ".venv/bin/python -m unittest -v test_forward_akshare_v80",
+    "passed": 8
+  },
+  "frozen_sha256": {
+    "asr_forward_akshare_v80.py": "f67715c4b747da8756dd0a229a3d5cd7f087a01cf1eeab1792f68efbf3c652f3",
+    "test_forward_akshare_v80.py": "a77512823321caa780bf6732b0a8e91b3e417a80d1fbbe0cbd6c15ef171a12b9",
+    "asr_market_data.py": "37f79f8fc0db1d93eea6994ffcc66e7c4b35adacef1a70634707209c0db6b413",
+    "asr_akshare_router_live.py": "b45e1c2e0b44c1ce62bfac0110b9b14e344cbcfc87e2b86d1614b37b0ccfc685",
+    "asr_sina_factors_v79.py": "256283cf958b53c5d35973ec1f0da8d128d247b18101ae5400e6502ddd5a3cc8",
+    "asr_forward_v53.py": "fdaac58c9b6f28f179683a74e70b7944e557b9abae1284977e49a6f45947b92d",
+    "feature_engine.py": "32c2811ba46763eacb3253b546cd8a185517009f5b8b63a104079d060ee0c44c",
+    "asr_eastmoney_pairs_v78.py": "743ee995a788c8ebd13ccba06e35d2bf70961c7be7ca95816c6fbd5df5831308",
+    "research/asr_v80_current_context.json": "184090438a85261a88b49e42f2bdad588b97599e6392484f623b922f3476939a",
+    "research/verify_current_context_v80.py": "7c458e34839e963e2cff2f720726c3bbda9bff22eb491f7dddb356b77a9a3e75",
+    "reports_v3/asr_v80/current_context_20261117/summary.json": "0cb2630b24dd6021d1b35a01fba1ed055063e5737bda37b78b09f838a683bee7",
+    "reports_v3/asr_v80/current_context_20261117/context_audit.json": "0b032002f9873ed9e4a1e654fa89d749e18dbe12a6733f25868c84ccd9799c23",
+    "reports_v3/asr_v80/current_context_20261117/current_universe.json": "d2f949e8a9825cb57ed318b37d9715eda7549789d411eca66acbed97da8c8451",
+    "research/asr_v79_canonical_repaired.json": "55ee00561c360ebd37a315867f604fa688a9220039bec80e0612140f9513d201",
+    "reports_v3/asr_v79/canonical_repaired_20261117/summary.json": "fa32f481799447f0ac639d3ffa23b31613fce4f34196584f4cb50a901980dc92",
+    "reports_v3/asr_v79/canonical_repaired_20261117/source_and_model_audit.json": "3dec4365b2cb2bd047d5d295649efcf8387b29163d6c1179370290687750b96c",
+    "reports_v3/asr_v80/preregister_forward_tests.txt": "01b3f55665fb4d470ed9684a11852195aa1f8eb131d463d2c997a350a914cac2",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2026-07-01.joblib": "4af59702aa8955b9992376d124024e1928de90242e4bbda22b61dd7aec05e9f0",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2026-07-01.joblib": "31a80763fe17020e57474bcbc4f16ea61530a6b77f14d462bf55c58620c9a31f",
+    "data_research/asr_v58/training/candidate.joblib": "f923191f149793fbba28c92b06666be0ce6b618dfbcfa6df7b5e0f6c71130bae"
+  },
+  "rules": [
+    "Register this new current-screened series on the actual Shanghai signal day after15:10 and strictly before next observed session09:30. Models and feature formulas remain unchanged. Do not replace missing November13 or old primary-stream signals.",
+    "Require separately audited current official returned SSE/SZSE listings, exact current main-board symbols and current-name/risk-board agreement, same-date benchmark and both quote clocks. Completeness is relative to returned official listings; SZSE independent file completeness and historical ST/PIT remain uncertified.",
+    "This particular dated acquisition uses the complete audited same-day3052 canonical cache, plus freshly fetched current context. Exactly0additional HTTP; reject prior-date or identity-mismatched cache and any source fingerprint change. New-day collection code uses one ASRDataClient for batch failover, but this registration does not authorize or execute another same-day full run.",
+    "Every requested eligible identity must have valid source bars before scoring. Preserve missing signal-day bars and technical/name exclusions with reasons; never infer suspension or silently shrink because a source request failed. Three consecutive new-source failures stop that batch without a signal.",
+    "Preserve original251bar/current-positive-volume/20dayCNY30million conditions and rawOHLC times asof unrounded Sina factor. All three models receive exactly the same66float32 matrix. OriginalJuly2026asr/Ridge and frozenv58LambdaMART weights; score descending and symbol ascending; no fit/search/threshold selection.",
+    "Seal actual generation time, complete rankings, top20, candidates, exclusions, source hashes and model hashes. A signal score is not a probability. Today ranking inputs have already been observed as diagnostics, but no future return labels beyond this close have been observed or used.",
+    "Primary horizonH5, secondaryH1/H3 fixed before future sessions. Entry is first subsequent actually observed CSI300 session open; exit is horizonplus1th subsequent session open. No calendar-date guessing, same-close fills, nearest-bar replacement or backfilled registrations.",
+    "Future evaluation must preserve observation vintage and unchanged original signal matrix/model weights. Entry and exit need exact valid original and canonical opens at correct times. Known risk, suspension, locked limits or missing bars retain unresolved execution status. Quote diagnostics remain separate from trades and net profit.",
+    "For any horizon, require the union of all three models top20 targets before any top20 mean or positivequote fraction. All-candidate RankIC requires all original candidates. Missing targets cannot be dropped asymmetrically; retain all planned cohorts and failed/missing dates.",
+    "The primary nonoverlapping comparison schedule starts at this actual sealed series anchor and uses every5observed benchmark sessions. Other days andH1/H3 are secondary, not extra independentH5samples. Cross-cohort inference/model selection requires its frozen statistical protocol and sufficient future observations; no winner or promotion from this first day.",
+    "20W/100percent is a short-term capital scenario only. No order execution, fills, commissions, tax or corporate-action settlement is simulated by this capture. Qualified win rate and whole-history net metrics staynull."
+  ]
+}

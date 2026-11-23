@@ -1,0 +1,116 @@
+{
+  "phase": "v44-all4-first-barriers-approved-plan-evidence",
+  "registered_at": "2026-11-12T06:49:34.462529+00:00",
+  "reason": "All4 first barriers,not selected by holdings or PnL; seek literal bonus/transfer zeros and shareholder approval,not assumptions from implementation silence.",
+  "input_sha256": {
+    "research/asr_v44_primary_batch.json": "462a13020891028e1c6cf16c99e82d2514da5d650d912da1cf6c6539071d9f7e",
+    "reports_v3/asr_v44/directories.json": "3e2e2a4cc4648ef7cba33e454a0cda509d1deec54d6c5fa2dfd4af6de838d68e",
+    "reports_v3/asr_v44/documents.json": "51b33d5b1bcec02657889f03c48fbd3b52ce7c45fda0f719e0f6d55fd4ec24a1",
+    "mixed_settlement_v37.py": "dc423ae5507ca730ba54b3caef35434088c4f48de1c9ea00ea93393791036f6c"
+  },
+  "documents": [
+    {
+      "symbol": "sh600750",
+      "announcement_id": "62365037",
+      "published_date": "2013-04-16",
+      "title": "2012年年度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2013-04-16/62365037.PDF"
+    },
+    {
+      "symbol": "sh600750",
+      "announcement_id": "62468773",
+      "published_date": "2013-05-08",
+      "title": "2012年度股东大会决议公告",
+      "url": "https://static.cninfo.com.cn/finalpage/2013-05-08/62468773.PDF"
+    },
+    {
+      "symbol": "sz002570",
+      "announcement_id": "62365420",
+      "published_date": "2013-04-16",
+      "title": "2012年年度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2013-04-16/62365420.PDF"
+    },
+    {
+      "symbol": "sz002570",
+      "announcement_id": "62479192",
+      "published_date": "2013-05-11",
+      "title": "2012年度股东大会决议公告",
+      "url": "https://static.cninfo.com.cn/finalpage/2013-05-11/62479192.PDF"
+    },
+    {
+      "symbol": "sz002157",
+      "announcement_id": "62415007",
+      "published_date": "2013-04-24",
+      "title": "2012年年度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2013-04-24/62415007.PDF"
+    },
+    {
+      "symbol": "sz002157",
+      "announcement_id": "62498097",
+      "published_date": "2013-05-17",
+      "title": "2012年年度股东大会决议公告",
+      "url": "https://static.cninfo.com.cn/finalpage/2013-05-17/62498097.PDF"
+    },
+    {
+      "symbol": "sz002431",
+      "announcement_id": "62278139",
+      "published_date": "2013-03-27",
+      "title": "2012年年度报告",
+      "url": "https://static.cninfo.com.cn/finalpage/2013-03-27/62278139.PDF"
+    },
+    {
+      "symbol": "sz002431",
+      "announcement_id": "62374752",
+      "published_date": "2013-04-18",
+      "title": "2012年年度股东大会决议公告",
+      "url": "https://static.cninfo.com.cn/finalpage/2013-04-18/62374752.PDF"
+    }
+  ],
+  "collection": {
+    "maximum_requests": 24,
+    "maximum_pdf_documents": 8,
+    "max_pages_per_issuer": 10,
+    "page_size": 30,
+    "attempts_per_unique_request": 2,
+    "timeout_seconds": 18,
+    "workers": 1,
+    "allow_paid_sources": false,
+    "announcement_endpoint": "https://www.cninfo.com.cn/new/hisAnnouncement/query",
+    "stock_map_file": "data_research/asr_v12/http/stock_map__4fe433f8f52b.bin",
+    "issuer_subjects": [
+      "权益分派",
+      "分红派息",
+      "利润分配",
+      "利润分派",
+      "分配实施",
+      "资本公积金转增",
+      "资本公积转增"
+    ],
+    "issuer_actions": [
+      "方案",
+      "预案",
+      "实施",
+      "更正",
+      "补充",
+      "修订"
+    ],
+    "approved_source_hosts": [
+      "www.cninfo.com.cn",
+      "static.cninfo.com.cn",
+      "www.sse.com.cn",
+      "www.szse.cn"
+    ],
+    "search_engines_allowed": false,
+    "redirects_count_as_requests": true,
+    "reuse_frozen_documents": true
+  },
+  "review_scope": "Extract all supplementary PDFs; read and render exact relevant profit-distribution table,approval,amendment and implementation-linkage pages. No claim of complete annual-report visual review.",
+  "rules": [
+    "Annual/proposal literal zero requires same-year shareholder adoption without relevant amendment and matching implementation before record date.",
+    "Capture table headers together with values; absence of a bonus line is not zero. Missing credit clock,new-share tax age and transfer tax source stay null.",
+    "Cash plus capital transfer with explicitly certified zero bonus requires a separately registered domain extension and meaningful synthetic tests before replay.",
+    "No new results,retraining,parameter search or winner selection. Preserve all19 prior claim identities and ledger prefixes."
+  ],
+  "qualified_win_rate": null,
+  "new_replay_run": false
+}

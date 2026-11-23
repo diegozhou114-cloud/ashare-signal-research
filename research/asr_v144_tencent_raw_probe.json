@@ -1,0 +1,41 @@
+{
+  "phase": "v144-bounded-akshare-tencent-raw-date-and-amount-compatibility",
+  "registered_at": "2026-11-19T08:19:39.631155+00:00",
+  "day": "2026-11-19",
+  "start": "2025-01-01",
+  "requests": [
+    {
+      "symbol": "sh600000",
+      "sina_reference": "data_research/asr_v86/cohorts/2026-11-19/live/vendor/sh600000/akshare_sina/bars.parquet",
+      "params": {
+        "_var": "kline_day2025",
+        "param": "sh600000,day,2025-01-01,2026-11-19,640,",
+        "r": "0.8205512681390605"
+      }
+    },
+    {
+      "symbol": "sz000001",
+      "sina_reference": "data_research/asr_v133/live_sources_20261119/default/live/vendor/sz000001/akshare_sina/bars.parquet",
+      "params": {
+        "_var": "kline_day2025",
+        "param": "sz000001,day,2025-01-01,2026-11-19,640,",
+        "r": "0.8205512681390605"
+      }
+    }
+  ],
+  "maximum_requests": 2,
+  "data_directory": "data_research/asr_v144/tencent_raw_20261119",
+  "report_directory": "reports_v3/asr_v144/tencent_raw_20261119",
+  "frozen_sha256": {
+    "research/probe_tencent_raw_v144.py": "c66889476fbf9c648d8720c9bd1ef7c5c0fe3f9ac306f3f7b5c44252401e17f2",
+    "asr_forward_tencent_v53.py": "931a05478d644ca1027b4b32bfda26e700f2c857835d4cd6b7b4969547642bbe",
+    "research/asr_v53_extended_schema_probe.json": "681e002274a346f0b6940aad956552b519a5a8b5647b0198eb7fafcb6c1e4c15",
+    "data_research/asr_v86/cohorts/2026-11-19/live/vendor/sh600000/akshare_sina/bars.parquet": "e092d3f5ccf783ab591bd1b6f456e96362bf1bb3a87ece45bc690297adc78e23",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sz000001/akshare_sina/bars.parquet": "122c45f618c7f05556363a1afb13787f1f739d3324c11aa69bf8f6514e4a8cae"
+  },
+  "rules": [
+    "Two fixed Shanghai/Shenzhen liquid stock controls from the prior extended schema probe without inspecting scores.",
+    "Use only the documented AKShare raw-and-amount endpoint, which is distinct from the previous standard fqkline endpoint. Stop after the first failed or restricted response. No altered headers, identity, redirect or attempts against the standard endpoint.",
+    "Compare all overlapping raw OHLC, volume and actual turnover against recorded Sina rows. A probe is evidence of availability and schema only."
+  ]
+}

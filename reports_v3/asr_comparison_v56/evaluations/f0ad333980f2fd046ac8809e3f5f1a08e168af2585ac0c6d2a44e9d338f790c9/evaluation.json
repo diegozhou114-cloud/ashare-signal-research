@@ -1,0 +1,64 @@
+{
+  "phase": "v56-daily-source-prospective-comparison-maturity",
+  "generated_at": "2026-11-13T09:24:05.736351+00:00",
+  "registration_commit": "6cebd4b2d7217817ba3e1d454fcb9ca75f92aef7",
+  "spec_sha256": "c1a6751d6b254bc4cd292a8f7a1fe16d3f271967edb6fe3f19f78e04cf252aa3",
+  "market_file": "reports_v3/asr_comparison_v56/observations/8294a971297904dfab878d5055a05bbf734bb5f8b362b85028fc6b5d10fc36c4.json",
+  "market_sha256": "2e5643307373c68367eaf9c44b2239bd23880ed183a8edb2f13eaf29acbdef68",
+  "asof_session": "2026-11-13",
+  "signal_record_sha256": {
+    "reports_v3/asr_v55/signals/2026-11-13__diagnostic_subset/record.json": "6a1e36a37126afb49d9b74d06f17794fed14540c83da04ea77a98d7e19940536"
+  },
+  "signals": [
+    {
+      "signal_date": "2026-11-13",
+      "scope": "diagnostic_subset",
+      "candidates": 1252,
+      "status": "WAIT_FUTURE_SESSIONS",
+      "entry_date": null,
+      "exit_date": null,
+      "future_sessions_observed": 0,
+      "quoted_targets_ready": 0,
+      "targets_file": "reports_v3/asr_comparison_v56/evaluations/f0ad333980f2fd046ac8809e3f5f1a08e168af2585ac0c6d2a44e9d338f790c9/2026-11-13__diagnostic_subset_targets.json",
+      "targets_sha256": "fa7407376264ea177d40e4c372a20bc492f1bb6022754dfec99e518d2fe6f0e0",
+      "quote_prediction_diagnostics": {
+        "top_k": 20,
+        "paired_top_k_quotes_ready": false,
+        "models": {
+          "asr": {
+            "selected_count": 20,
+            "selected_quote_targets_ready": 0,
+            "top_k_mean_hfq_quote_return": null,
+            "top_k_positive_hfq_quote_fraction": null,
+            "all_candidate_spearman": null
+          },
+          "ridge": {
+            "selected_count": 20,
+            "selected_quote_targets_ready": 0,
+            "top_k_mean_hfq_quote_return": null,
+            "top_k_positive_hfq_quote_fraction": null,
+            "all_candidate_spearman": null
+          }
+        },
+        "qualified_win_rate": null,
+        "whole_history_net_metrics": null,
+        "paired_asr_minus_ridge_mean_quote_return": null
+      }
+    }
+  ],
+  "primary_schedule": {
+    "anchor": null,
+    "scheduled": [],
+    "missing_signals": [],
+    "primary_captured_days": 0
+  },
+  "minimum_primary_observation_sessions": 120,
+  "status": "PAPER_ONLY_BLOCKED",
+  "new_market_replay": false,
+  "model_retrained": false,
+  "parameter_search": false,
+  "qualified_win_rate": null,
+  "whole_history_net_metrics": null,
+  "model_promotion_allowed": false,
+  "limitation": "Quote-return prediction diagnostics are not fills, account profit or a qualified win rate; each observation vintage remains separate."
+}

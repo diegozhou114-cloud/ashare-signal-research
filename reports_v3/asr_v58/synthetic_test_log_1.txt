@@ -1,0 +1,30 @@
+test_existing_training_directory_cannot_be_overwritten (test_ranker_candidate_v58.RankerFreezeTests.test_existing_training_directory_cannot_be_overwritten) ... ok
+test_score_rejects_prior_day_before_reading_candidate (test_ranker_candidate_v58.RankerFreezeTests.test_score_rejects_prior_day_before_reading_candidate) ... ok
+test_uncommitted_rules_rejected (test_ranker_candidate_v58.RankerFreezeTests.test_uncommitted_rules_rejected) ... ok
+test_duplicate_identity_rejected (test_ranker_candidate_v58.RankerGroupTests.test_duplicate_identity_rejected) ... ok
+test_groups_are_contiguous_dates_and_permutation_invariant (test_ranker_candidate_v58.RankerGroupTests.test_groups_are_contiguous_dates_and_permutation_invariant) ... ok
+test_hand_calculated_five_grades_and_constant_day (test_ranker_candidate_v58.RankerGroupTests.test_hand_calculated_five_grades_and_constant_day) ... ok
+test_missing_features_are_native_nan_but_infinity_rejected (test_ranker_candidate_v58.RankerGroupTests.test_missing_features_are_native_nan_but_infinity_rejected) ... ok
+test_missing_outcome_rejected_instead_of_dropping (test_ranker_candidate_v58.RankerGroupTests.test_missing_outcome_rejected_instead_of_dropping) ... ok
+test_other_query_outcomes_do_not_change_first_query_labels (test_ranker_candidate_v58.RankerGroupTests.test_other_query_outcomes_do_not_change_first_query_labels) ... ok
+test_outcome_metadata_never_enters_feature_matrix (test_ranker_candidate_v58.RankerGroupTests.test_outcome_metadata_never_enters_feature_matrix) ... ok
+test_ties_do_not_depend_on_security_code (test_ranker_candidate_v58.RankerGroupTests.test_ties_do_not_depend_on_security_code) ... ok
+test_full_history_age_and_rolling_context_retained (test_ranker_candidate_v58.RankerInputTests.test_full_history_age_and_rolling_context_retained) ... FAIL
+test_future_prices_volume_and_amount_do_not_change_training (test_ranker_candidate_v58.RankerInputTests.test_future_prices_volume_and_amount_do_not_change_training) ... ok
+test_ineligible_stock_retained_for_original_cross_section_target (test_ranker_candidate_v58.RankerInputTests.test_ineligible_stock_retained_for_original_cross_section_target) ... ok
+test_label_is_exact_next_open_to_sixth_open (test_ranker_candidate_v58.RankerInputTests.test_label_is_exact_next_open_to_sixth_open) ... ok
+test_streamed_inputs_match_original_all_stock_prepare (test_ranker_candidate_v58.RankerInputTests.test_streamed_inputs_match_original_all_stock_prepare) ... ok
+test_training_dates_stop_before_label_cutoff (test_ranker_candidate_v58.RankerInputTests.test_training_dates_stop_before_label_cutoff) ... ok
+
+======================================================================
+FAIL: test_full_history_age_and_rolling_context_retained (test_ranker_candidate_v58.RankerInputTests.test_full_history_age_and_rolling_context_retained)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/test_ranker_candidate_v58.py", line 66, in test_full_history_age_and_rolling_context_retained
+    self.assertTrue(panel[features].iloc[0].notna().all())
+AssertionError: np.False_ is not true
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.355s
+
+FAILED (failures=1)

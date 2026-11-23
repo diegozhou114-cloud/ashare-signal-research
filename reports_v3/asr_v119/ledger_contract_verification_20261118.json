@@ -1,0 +1,20 @@
+{
+  "status": "PASS_V119A_THREE_SEALED_LEDGER_TESTS_AND_EXACT_EXECUTION_CONTRACT",
+  "verified_at": "2026-11-18T11:08:00.608242+00:00",
+  "protocol_sha256": "3fb2e1017067cefa3f0e18e50235d34dfc34e5f49a198791187f81f2c1c89230",
+  "auditor_sha256": "5400bb4dc0a3a1ec12b93e5cb935051539c28f57afc7e453e122e3845688259c",
+  "prior_report_sha256": "70ee415d2ab13cbfc046f36bdec4677833b2fc6a96a00b8c7365a828398f4ddd",
+  "retained_passing_tests": [
+    "new_actual_coefficients_conserve_cash_shares_and_short_tax",
+    "new_events_keep_partial_sale_rebuy_and_short_domain_guards",
+    "prior_terms_preserved_and_changed_source_payloads_rejected"
+  ],
+  "new_ast_checks": [
+    "execute",
+    "no_trade_fact"
+  ],
+  "physical_executor_import_only": true,
+  "correction": "The failed v119 test compared every v95a module function, including unrelated prefix/main helpers. Contract applies only to execute and no_trade_fact, as previously registered. No executor or ledger changed; no prior tests rerun.",
+  "new_market_replays": 0,
+  "new_http_requests": 0
+}

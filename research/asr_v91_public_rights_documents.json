@@ -1,0 +1,125 @@
+{
+  "phase": "v91-bounded-public-rights-originals",
+  "registered_at": "2026-11-18T03:56:04.656004+00:00",
+  "purpose": "Supplement historical issuer-announced entitlement evidence; never backfill original signal PIT, account credits or model outcomes",
+  "selection": "All nine unique IMPLEMENTATION_TITLE URLs already present in frozen v73 for the eleven v72 unmatched targets; fixed chronological order, no post-download selection",
+  "documents": [
+    {
+      "announcement_id": "1200313308",
+      "symbol": "sz002296",
+      "published_date": "2014-10-21",
+      "title": "2014年半年度权益分派实施公告",
+      "url": "https://static.cninfo.com.cn/finalpage/2014-10-21/1200313308.PDF",
+      "target_indices": [
+        4
+      ]
+    },
+    {
+      "announcement_id": "1201213313",
+      "symbol": "sh600759",
+      "published_date": "2015-06-30",
+      "title": "2014年度资本公积金转增股本实施公告",
+      "url": "https://static.cninfo.com.cn/finalpage/2015-06-30/1201213313.PDF",
+      "target_indices": [
+        7
+      ]
+    },
+    {
+      "announcement_id": "1201407160",
+      "symbol": "sh600530",
+      "published_date": "2015-08-08",
+      "title": "2014年度利润分配实施公告",
+      "url": "https://static.cninfo.com.cn/finalpage/2015-08-08/1201407160.PDF",
+      "target_indices": [
+        8
+      ]
+    },
+    {
+      "announcement_id": "1202299238",
+      "symbol": "sz002655",
+      "published_date": "2016-05-06",
+      "title": "2015年年度权益分派实施公告",
+      "url": "https://static.cninfo.com.cn/finalpage/2016-05-06/1202299238.PDF",
+      "target_indices": [
+        11,
+        12
+      ]
+    },
+    {
+      "announcement_id": "1202331089",
+      "symbol": "sh600200",
+      "published_date": "2016-05-20",
+      "title": "2015年度分红派息实施公告",
+      "url": "https://static.cninfo.com.cn/finalpage/2016-05-20/1202331089.PDF",
+      "target_indices": [
+        13
+      ]
+    },
+    {
+      "announcement_id": "1202344085",
+      "symbol": "sh600200",
+      "published_date": "2016-05-28",
+      "title": "关于实施2015年度利润分配方案后调整发行股份及支付现金购买资产并募集配套资金的股票发行价格及发行数量的公告",
+      "url": "https://static.cninfo.com.cn/finalpage/2016-05-28/1202344085.PDF",
+      "target_indices": [
+        13
+      ]
+    },
+    {
+      "announcement_id": "1202456323",
+      "symbol": "sh601818",
+      "published_date": "2016-07-07",
+      "title": "2015年度A股分红派息实施公告",
+      "url": "https://static.cninfo.com.cn/finalpage/2016-07-07/1202456323.PDF",
+      "target_indices": [
+        14
+      ]
+    },
+    {
+      "announcement_id": "1203485638",
+      "symbol": "sz002499",
+      "published_date": "2017-05-09",
+      "title": "2016年度权益分派实施公告",
+      "url": "https://static.cninfo.com.cn/finalpage/2017-05-09/1203485638.PDF",
+      "target_indices": [
+        15
+      ]
+    },
+    {
+      "announcement_id": "1203594910",
+      "symbol": "sh600959",
+      "published_date": "2017-06-07",
+      "title": "2016年年度权益分派实施公告",
+      "url": "https://static.cninfo.com.cn/finalpage/2017-06-07/1203594910.PDF",
+      "target_indices": [
+        16
+      ]
+    }
+  ],
+  "maximum_http_requests": 9,
+  "attempts_per_url": 1,
+  "redirects": false,
+  "connect_timeout_seconds": 3,
+  "read_timeout_seconds": 5,
+  "child_hard_timeout_seconds": 12,
+  "terminate_grace_seconds": 1,
+  "kill_reap_seconds": 1,
+  "maximum_response_bytes": 10485760,
+  "output_directory": "data_research/asr_v91/public_rights_originals_20261118",
+  "old_v62_request_budget_unchanged": true,
+  "review_rules": [
+    "Retain every failure and redirect; no access-restriction bypass, retries, alternative URLs or new directory discovery in this protocol",
+    "Review full relevant pages plus rendered visuals; preserve literal quote, page, PDF SHA and extraction SHA",
+    "Report dates, cash, bonus, capital-transfer, tax and rounding only when supported; unknown stays null",
+    "Candidate ex-date is a supplier observation, not certified legal ex-date; an implementation title alone does not match the event",
+    "Record exact-date match or mismatch against all existing linked targets, with no automatic mutation of frozen candidate rows",
+    "Announced dates do not establish account-specific share/cash credits or tax lots; real broker receipts never existed for historical synthetic accounts",
+    "No historical ST/PIT certification, model training, account replay, return inference or model promotion"
+  ],
+  "input_sha256": {
+    "reports_v3/asr_v73/directory_leads/directory_leads.csv": "92ef74fe828e22a9afc230dfd9ce0a98114481066245ffbf6f21cfb29203bdb8",
+    "reports_v3/asr_v70/local_archive_capability/candidate_event_overlaps.csv": "31d43e0b169093d1af9bf031a9fb8c8aa00b4d99a585ced6c2642c97ceaab078",
+    "reports_v3/asr_v72/source_review.json": "2b3c9026ef131fb54d3f3acc4067fa263a7f5ebb540e77e2c997c7e00f9c65c2",
+    "reports_v3/asr_v74/source_context_review.json": "5e35fe686f0a683c53f73c48c9491ae91427368b7eb817a805083256273f5f28"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "status": "PASS_V130_REBOUND_SOURCES_UNCHANGED_ECONOMICS_ALL6030",
+  "verified_at": "2026-11-19T04:31:10.439040+00:00",
+  "protocol_sha256": "2bcc498b9fa9ada2003437ad1d8d142b74c532c8a2d89bdbaf5dbd1fbbd48cf0",
+  "auditor_sha256": "48c4acb864fb193381b45068ad9b24506927c549eb80d0e9980639afdeca62b8",
+  "imports_classifier_or_executor": false,
+  "all_cases_census_verified": 6030,
+  "source_totals": {
+    "source_documents": 18,
+    "source_pages": 19,
+    "quote_spans": 20
+  },
+  "changed_classifications": 3,
+  "explained_unknown_inputs": 18,
+  "prior_resolved_preserved": 4374,
+  "newly_resolved_cases": [
+    {
+      "signal_date": "2015-04-16",
+      "model": "asr",
+      "slippage_bps": 5
+    },
+    {
+      "signal_date": "2015-04-16",
+      "model": "asr",
+      "slippage_bps": 10
+    },
+    {
+      "signal_date": "2015-04-16",
+      "model": "asr",
+      "slippage_bps": 20
+    }
+  ],
+  "totals": {
+    "resolved": 4377,
+    "unresolved_mature": 1644,
+    "immature": 9
+  },
+  "economic_source_case_counts": {
+    "v95a": 5634,
+    "v113": 18,
+    "v117": 171,
+    "v119": 18,
+    "v129": 18,
+    "v127": 171
+  },
+  "primary_gap_stage_counts": {
+    "UNSOLD_POSITION": 6726,
+    "SOURCE_INPUT": 3766,
+    "ACCOUNT_INTERRUPTION": 421,
+    "UNSETTLED_RIGHT_OR_TAX": 16
+  },
+  "primary_queues": {
+    "SOURCE_INPUT": {
+      "primary_rows": 3766,
+      "unique_date_symbol_reason": 3257
+    },
+    "ACCOUNT_INTERRUPTION": {
+      "primary_rows": 421,
+      "unique_date_symbol_reason": 369
+    }
+  },
+  "negative_controls_rejected": [
+    "fake_return",
+    "fake_proof",
+    "fake_state",
+    "broker_upgrade",
+    "fake_replay",
+    "buy_not_exempt",
+    "filled_sell_not_exempt",
+    "priced_order_not_exempt",
+    "duplicate_order_not_exempt",
+    "outside_interval_not_exempt",
+    "cash",
+    "share_quantity",
+    "claim_tax"
+  ],
+  "account_replays": 0,
+  "new_fills": 0,
+  "new_quotes": 0,
+  "new_model_fits": 0,
+  "new_http_requests": 0,
+  "new_unseen_return_samples": 0,
+  "qualified_win_rate": null,
+  "whole_history_net_metrics": null,
+  "model_promoted": false,
+  "output_sha256": {
+    "reports_v3/asr_v130/no_sale_rebinding_audit_20261119/interruption_queue.csv": "af26055678a480a4d38b664fed53f1abea10be39f36127c9e107bd2a43e49b3b",
+    "reports_v3/asr_v130/no_sale_rebinding_audit_20261119/source_input_queue.csv": "a9dd2a750d7636b44ec8457155f97cf786f48239088f337f601e77c5c049f928",
+    "reports_v3/asr_v130/no_sale_rebinding_audit_20261119/ordered_gap_queue.csv": "97f3e4106fab36d34f8fb23aaec04c323abb1943c783b87e8e19e0dfd976ba1e"
+  }
+}

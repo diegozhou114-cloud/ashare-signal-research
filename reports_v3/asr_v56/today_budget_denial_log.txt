@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/asr_daily_source_v56.py", line 263, in <module>
+    if args.action=='prepare':print(prepare(args.date))
+                                    ^^^^^^^^^^^^^^^^^^
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/asr_daily_source_v56.py", line 85, in prepare
+    require_budget(day,profile,now())
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/asr_daily_source_v56.py", line 78, in require_budget
+    if state['attempts_remaining']==0:raise ValueError('Shared daily source budget exhausted; changing contracts cannot reset it')
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Shared daily source budget exhausted; changing contracts cannot reset it

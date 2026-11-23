@@ -1,0 +1,53 @@
+{
+  "phase": "v133-preregistered-repeat-live-AKShare-failover-check",
+  "registered_at": "2026-11-19T04:40:20.050206+00:00",
+  "symbols": [
+    "sh600000",
+    "sz000001"
+  ],
+  "start": "2025-01-01",
+  "end": "2026-11-18",
+  "maximum_new_http_requests": 19,
+  "data_directory": "data_research/asr_v133/live_sources_20261119",
+  "report_directory": "reports_v3/asr_v133/live_sources_20261119",
+  "versions": {
+    "akshare": "1.18.91",
+    "pandas": "2.2.3",
+    "numpy": "2.1.3",
+    "requests": "2.34.2",
+    "pyarrow": "23.0.1"
+  },
+  "frozen_sha256": {
+    "research/probe_forward_sources_v121.py": "23e8651ab7f46e07bee1760b0f1c62116cb73eaeec79a79b3917b0f894b86ebb",
+    "research/probe_akshare_live_v93.py": "8bb1bd9a944c695ca4b840224e8c4420f9656fd0652d3b1d3ddafb5b192b8b56",
+    "asr_forward_collect_v120.py": "1d5798bdd4785f6206bd50ea15c3a92ecfae87150aaa6397b89359870e3bc8b3",
+    "asr_market_data_v111.py": "5e5ff02ea0d27cc806843790dd0dad2e95777567b5a756909b3f28832b98c7aa",
+    "asr_market_data.py": "37f79f8fc0db1d93eea6994ffcc66e7c4b35adacef1a70634707209c0db6b413",
+    "asr_akshare_router_live.py": "b45e1c2e0b44c1ce62bfac0110b9b14e344cbcfc87e2b86d1614b37b0ccfc685",
+    "asr_akshare_router_v79.py": "285356c7fe18bed1e17713e5db56ef301b8a191ba3db7a0a4ef9bb8b49e372e3",
+    "asr_sina_factors_v79.py": "256283cf958b53c5d35973ec1f0da8d128d247b18101ae5400e6502ddd5a3cc8",
+    "asr_quote_eval_v81.py": "fba0c12e9dd0f81a436e5642991fd9b5bcf6a1b643fe9967effc90ce5ab1b4fd",
+    "research/asr_v120_forward_failover.json": "a071c5e0f26efbefd9a92c9ac13047a60ce2c36b240a07d5bd53a046dbf5a90d",
+    "asr_four_model_forward_v125.py": "6d663d0fb7b299d2077c6d1b566eae05a7c63d0cc15274b815a6f7a38e8842b3",
+    "test_market_data_v111.py": "80572674be3210361fdf600bf31fb6aaa698300e0ce72b298a47e45f59205f58",
+    "test_forward_failover_v120.py": "3c44e660f053d8f1357c03871aee7187c4490f16640c518b3d490a1a75f06c7a",
+    "test_akshare_router_v79.py": "c9555761847e9a7ad04fcef3098ceaf4f1e94d18161a790e42a0712882f347e6",
+    "test_akshare_router_live.py": "33764b32b69927cf8e25aa1ce324549258e322f996a145e0c565d5523d8287f7",
+    "data_research/asr_v64/continuation_v130_pause_rebinding_20261119.json": "cfbe5ba86286189ce1b93e54e2131c71b7ef9c4666c810eb398bcb80a61ca8e6",
+    "reports_v3/asr_v132/record_date_pages_20261119/page_manifest.json": "45fb5192415987fd488436eb8e3e05c9590535fdce9506fdbdcaaa486d7b79eb"
+  },
+  "rules": [
+    "Commit plan before acquisition. Fixed two symbols from both exchanges; completed Nov18 session, no intraday Nov19 quotes or backdated signals. Exact v120 collector invokes v111 required-session source routing, minimum source rows1, no factor cache.",
+    "Two default identities maximum14requests; only if both validate on primary with no raw fallback, one controlled primary skip fetches first identity through real Sina maximum5requests. This skip is not a real timeout. Total19; no retries, access bypass or further attempts.",
+    "Preserve 3/5second HTTP,12/25provider and10factor worker deadlines, circuit state and child reaping. Preserve every response and failure in new write-once outputs. Compare original OHLC and Sina canonical factors without forcing amount/features agreement.",
+    "Readiness repair and real probe are source validation only. Zero signal/model fits/account replays/unknown return observations. No qualified win rate, promotion, independent live factor fallback claim, Jev or subagents.",
+    "Reuse the already implemented v120 collector and v121 diagnostic runner without source edits. Its legacy phase label does not define the scope: this v133 protocol SHA, registration commit and fresh output paths do. No duplicated router or speculative third provider.",
+    "Two fixed identities and the already completed Nov18 window are a repeat availability check, not new out-of-sample model evidence. Record actual failure classes, rows and request counts; never relabel a connection failure as a measured timeout.",
+    "The independently registered subsequent audit must reconstruct all qualified tables from preserved HTTP bytes, current canonical unrounded factors, routes and batch circuit. Do not assume the prior v121 outage repeats.",
+    "The 42PDF/131page v132 review remains pending. No dates, rights, known economic paths or v130 settlement classifications change in this source diagnostic."
+  ],
+  "additions_only_base": "fe9d2abf8",
+  "parent_continuation": "data_research/asr_v64/continuation_v130_pause_rebinding_20261119.json",
+  "source_runner": "research/probe_forward_sources_v121.py",
+  "pending_page_manifest": "reports_v3/asr_v132/record_date_pages_20261119/page_manifest.json"
+}

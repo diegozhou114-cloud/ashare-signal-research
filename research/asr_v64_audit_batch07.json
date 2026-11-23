@@ -1,0 +1,36 @@
+{
+  "phase": "v64-batch07-cumulative140-independent-audit-before-publication",
+  "registration": "research/asr_v64_primary_review.json",
+  "review": "research/asr_v64_review_batch07.json",
+  "output": "reports_v3/asr_v64/batch07",
+  "sha256": {
+    "research/asr_v64_primary_review.json": "8e7931eedb94d99ee44330e3794958ad405ad4d1c834d2d195299f509896afee",
+    "asr_primary_review_v64.py": "71260e7e8b60a4136171b2e269bc287ddd4f23ea41171f412bb56d1810ca45f2",
+    "test_primary_review_v64.py": "ac527e930833e3cb1da50a8c8810b738e70347df7fe26a9bea4c1f9841efb66d",
+    "research/asr_v64_review_batch06.json": "0223575794ad39ec92ebf374941d46bff0b344e88209de9372b940b00b38b016",
+    "research/asr_v64_review_batch07.json": "dd3234a7b1712c7e2e83f442832c2f7567cbc1df4190733e636193091a436fd1",
+    "research/asr_v64_audit_batch06.json": "9075ff8fb74ceb154e2a5c319ab72784d643c19973ba57a8ea165611ebf13090",
+    "reports_v3/asr_v64/batch06/summary.json": "1a48db24d892740e8635b49fd62bf9da105ebe851d1c98bf445ae6858ba29ab4",
+    "reports_v3/asr_v64/batch06/verification.json": "a42464b5bc6f21f76cd7c3374c7029ca1fcf3e3fd3d66c429b6219516fc2a263",
+    "research/verify_primary_review_v64.py": "b00e161198f4a8927ab1f063d9a805bcfa33589ddba87745f8fbbc5b01f9a1d7",
+    "test_primary_review_audit_v64.py": "464f65f130a7e22c50eea2da5b414e041fe3e98ee1fbd4d14a74f570c8ef7a55",
+    "research/verify_primary_review_cumulative_v64.py": "c051fd322c27d88e29d324b0c13e4a3f73d7d9aaeb11b3516a4852929976b370",
+    "test_primary_review_cumulative_v64.py": "e811139da25312d76d37ca5c83f4cb37d10c2d16f786c6aebb1b5df8f824accf"
+  },
+  "checks": [
+    "entire cumulative120 review rows and111 cited page records retained unchanged",
+    "independently reextract and rerender every cumulative131 cited page in inherited original environment; retain all327 exact dates and860 original legs",
+    "retain afternoon start time or afternoon-session precision; each of four new intraday targets strictly follows its start date",
+    "explicitly dated confirmed start and continuation or resumption; two concrete merger-review event pairs linked by their specific review result, no generic event extrapolation",
+    "do not adopt rejected batch06 font configuration; no FONTCONFIG_FILE override or experimental image reuse",
+    "three insufficient exact-date or event-continuity cases remain unresolved; forecasts, publication dates and undated continuation do not close intervals"
+  ],
+  "tests_to_run": [
+    "test_primary_review_v64.py",
+    "test_primary_review_audit_v64.py",
+    "test_primary_review_cumulative_v64.py"
+  ],
+  "no_new_http_requests": true,
+  "no_jev": true,
+  "no_git_push": true
+}

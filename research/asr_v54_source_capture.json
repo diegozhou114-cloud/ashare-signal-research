@@ -1,0 +1,92 @@
+{
+  "phase": "v54-preregistered-serialized-free-source-clock-gated-capture",
+  "registered_at": "2026-11-13T08:06:24.555979+00:00",
+  "signal_date": "2026-11-13",
+  "capital_cny": 200000,
+  "short_term_cap_fraction": 1,
+  "models": {
+    "asr": {
+      "file": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2026-07-01.joblib"
+    },
+    "ridge": {
+      "file": "data_research/time_extension_v4/results/models/linear_full66_h5_2026-07-01.joblib"
+    }
+  },
+  "frozen_sha256": {
+    "asr_forward_baostock_v54.py": "ed731417abd0b97ff312912d3dd4e57fd17077a4bc1fe1f09f11e4eb7104b110",
+    "asr_source_guard_v54.py": "01de191cc93612522623318ce29d327e93965819a0408dd363fbe85afdc3f34a",
+    "asr_forward_v53.py": "fdaac58c9b6f28f179683a74e70b7944e557b9abae1284977e49a6f45947b92d",
+    "feature_engine.py": "32c2811ba46763eacb3253b546cd8a185517009f5b8b63a104079d060ee0c44c",
+    "test_source_guard_v54.py": "779c72034db803d72c96bf14caa566a0dda19438343184069a97e9529b074be7",
+    "test_forward_baostock_v54.py": "dda94b622d68b9b7a417ce4945646747e411635aa79f61913407738d55523add",
+    "reports_v3/asr_v54/preregister_tests.json": "72a18c126990f06b47e336bb7b9ad1ca9471ecaf03748d5b422e0ae205368a24",
+    "reports_v3/asr_v54/failure_audit.json": "72c49988dc029a51c4b5eaa8fcb519b5cf73efcf8e9736499f06dc3fb94d1e98",
+    "research/asr_v54_next_step_protocol.json": "b6f7507e20a3bfc25d0c95538aab71b419d574795069c3c52af7798e3ac161f6",
+    "reports_v3/asr_v53/tencent_forward/2026-11-13/universe.json": "07e6e746ceeb9d30a2f06a0e4397dcf82febe59fcdaa73eae4af0538d1087682",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2026-07-01.joblib": "4af59702aa8955b9992376d124024e1928de90242e4bbda22b61dd7aec05e9f0",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2026-07-01.joblib": "31a80763fe17020e57474bcbc4f16ea61530a6b77f14d462bf55c58620c9a31f"
+  },
+  "runtime": {
+    "baostock": "0.9.4",
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "lightgbm": "3.3.5",
+    "scikit-learn": "1.5.2",
+    "joblib": "1.4.2",
+    "requests": "2.34.2",
+    "pyarrow": "23.0.1"
+  },
+  "universe": "reports_v3/asr_v53/tencent_forward/2026-11-13/universe.json",
+  "history_start": "2025-01-01",
+  "pilot_symbols": [
+    "sh600000",
+    "sz000001",
+    "sh603486",
+    "sz002385"
+  ],
+  "blocked_http_hosts": [
+    "web.ifzq.gtimg.cn"
+  ],
+  "max_runs_per_date": 2,
+  "minimum_recheck_seconds": 1800,
+  "minimum_query_gap_seconds": 0.25,
+  "consecutive_failure_stop": 3,
+  "network_budget": {
+    "http_quote_calls_per_run": 1,
+    "baostock_login_sessions_per_run": 1,
+    "preflight_max_history_queries": 9,
+    "full_queries_only_if_preflight_current": "At most1 benchmark plus2 per3052 requested symbols, reusing pilots; exactly one serialized connection.",
+    "attempts_per_query": 1,
+    "stop_policy": "Any stale benchmark stops before stock requests; all4 paired pilots must be current; after3 consecutive per-symbol failures stop full collection and mark remaining unattempted. No WAF-host retry or host/identity/IP rotation."
+  },
+  "request_order": "Deterministically interleave sorted SH and SZ candidates, including final remainder. Preserve all3052 in outcomes; unattempted is distinct from source failure and normal filter exclusion.",
+  "inputs": "Same-day frozen current exchange lists from v53, with its original risk-name filter. Baostock raw flag3 and hfq flag1 same dates/volume; preserve original fields/rows/status/timestamps. Use hfq OHLC and raw actual CNY amount, raw shares/100 hands. Current ST/suspension flags additionally exclude current risk/zero trade, not full historical PIT certification.",
+  "model_rules": [
+    "At least251 rows; current positive volume; trailing20 mean actual amount>=30000000 CNY.",
+    "No source/schema failures permitted for a full requested-pool signal; missing/stale signal-day bar explicitly excluded, not silently forward-filled or assumed suspension.",
+    "Features use causal66 unchanged and float32; trained Ridge imputer only, no fit or cross-section refit; same row/feature matrix for both.",
+    "Scores descending, symbol ascending; full ranking and top20 retained. Scores are not probabilities.",
+    "No weight changes, refitting or parameter search; same frozen causal66,float32 and scoring helper for asr/Ridge. Original supplied strict fold window is not rewritten.",
+    "No new ranking unless the whole attempted pool has source-complete collection; stale/no signal-day bars explicitly excluded without price filling.",
+    "Only same Shanghai date after15:10 with both provider quote clocks and Baostock benchmark same day; recheck at scoring.",
+    "Exclusive run directories preserve failed preflight; maximum2 runs with at least1800 seconds between terminal results; completed-date signal marker prohibits replacement."
+  ],
+  "prospective_evaluation": {
+    "minimum_observation_sessions": 120,
+    "minimum_is_not_statistical_proof": true,
+    "first_signal_date": "first complete capture under this contract",
+    "primary_horizon_sessions": 5,
+    "signal_at": "after signal-day close",
+    "earliest_entry": "next observed benchmark trading-session open, never same close",
+    "exit": "sixth subsequent observed benchmark session open; missing/suspended/limit/nonexecutable bars remain unresolved, never replace with nearest price",
+    "primary_nonoverlapping_cohorts": "first capture, then every5 benchmark sessions; every captured day retained, overlapping daily rows secondary only",
+    "comparison": "Frozen asr versus frozen Ridge on identical candidates; report both, paired differences, dispersion, turnover and coverage; no pooling costs as independent samples.",
+    "metrics": "Future price-only prediction diagnostics separately labelled from account net return. Qualified win rate/full account metrics remain null until contemporaneous eligibility, executable orders, fees, corporate actions and actual settlement evidenced. Do not infer a positive price return equals executable profit.",
+    "algorithm_change": "No factor/weight/hyperparameter changes from future observations in this capture series; any candidate change requires new preregistration and untouched later holdout."
+  },
+  "status": "PAPER_ONLY_BLOCKED",
+  "qualified_win_rate": null,
+  "whole_history_net_metrics": null,
+  "model_retrained": false,
+  "new_market_replay": false
+}

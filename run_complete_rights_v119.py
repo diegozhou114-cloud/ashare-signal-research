@@ -1,0 +1,137 @@
+"""Replay the source-defined affected anchors with four source-audited events."""
+from datetime import datetime, timezone
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import socket
+import subprocess
+import sys
+from unittest.mock import patch
+
+import pandas as pd
+
+from asr_net_cohorts_v94 import BoundedFrames, COSTS, MODELS, cash_event, common_comparisons
+from deferred_sleeve_v119 import execute
+from derived_rights_settlement_v119 import audited_events
+from run_record_date_replay_v117 import classify, rows
+from run_rights_replay_v113 import same_trace
+
+ROOT = Path(__file__).resolve().parent
+
+
+def read(path): return json.loads((ROOT / path).read_text())
+def sha(path): return hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
+def key(row): return tuple(row[k] for k in ('signal_date','model','slippage_bps'))
+
+
+def write(path, value):
+    with path.open('x') as stream:
+        json.dump(value,stream,ensure_ascii=False,indent=2,allow_nan=False); stream.write('\n')
+
+
+def current_cases(spec):
+    replacements = {}
+    for field, kind in [('rights_cases','v113'),('record_cases','v117')]:
+        with gzip.open(ROOT / spec[field],'rt') as stream:
+            for line in stream:
+                row = json.loads(line)
+                replacements[key(row['result'])] = (row['replay_detail'],hashlib.sha256(line.encode()).hexdigest(),kind)
+    with gzip.open(ROOT / spec['original_cases'],'rt') as original, gzip.open(ROOT / spec['parent_classifications'],'rt') as parents:
+        for line, parent_line in zip(original,parents,strict=True):
+            old,parent = json.loads(line),json.loads(parent_line)
+            assert key(old['result']) == key(parent['result'])
+            detail,digest,kind = replacements.get(key(parent['result']),(old,hashlib.sha256(line.encode()).hexdigest(),'v95a'))
+            assert parent['economic_case_line_sha256'] == digest and parent['economic_source_kind'] == kind
+            yield detail,parent,digest,hashlib.sha256(parent_line.encode()).hexdigest(),kind
+
+
+def census(spec, events):
+    possible, stops, scanned = [],[],0
+    for detail,parent,digest,parent_sha,kind in current_cases(spec):
+        result = parent['result']; scanned += 1
+        symbols = {r['symbol'] for r in detail.get('candidates',[])}
+        targets = [e['symbol'] + ':' + e['ex_date'] for e in events if e['symbol'] in symbols
+                   and result['signal_date'] <= e['record_date'] <= result['end_date']]
+        if targets: possible.append(dict(signal_date=result['signal_date'],model=result['model'],slippage_bps=result['slippage_bps'],event_keys=targets))
+        stop = result.get('first_interruption')
+        if stop and any((stop.get('symbol'),stop.get('ex_date')) == (e['symbol'],e['ex_date']) for e in events):
+            stops.append(dict(signal_date=result['signal_date'],model=result['model'],slippage_bps=result['slippage_bps'],stop=stop))
+    return dict(scanned_cases=scanned,possible_cases=possible,target_interruptions=stops,anchors=sorted({r['signal_date'] for r in possible}))
+
+
+def run(protocol):
+    spec = read(protocol)
+    assert subprocess.check_output(['git','show','HEAD:' + protocol],cwd=ROOT) == (ROOT / protocol).read_bytes()
+    for path,digest in spec['frozen_sha256'].items(): assert sha(path) == digest,path
+    assert spec['models'] == MODELS and spec['cost_scenarios_bps'] == COSTS
+    source_audit = read(spec['source_audit'])
+    assert source_audit['status'] == 'PASS_V118A_ALL26_REVIEWED_TWO_COMPLETE_DERIVED_ZERO_EVENTS'
+    events = source_audit['accepted_events']
+    scope = census(spec,events)
+    assert scope == read(spec['census']) and scope['scanned_cases'] == 6030
+    assert scope['anchors'] == spec['anchors'] and len(spec['anchors']) * 9 == spec['expected_replays']
+    output,public = ROOT / spec['data_directory'],ROOT / spec['report_directory']
+    if output.exists() or public.exists(): raise FileExistsError('Write-once source-bound replay')
+    output.mkdir(parents=True); public.mkdir(parents=True)
+    source = read(spec['v94_protocol'])
+    sessions = pd.DatetimeIndex(pd.read_csv(ROOT / source['calendar'],parse_dates=['date']).date)
+    sessions = sessions[(sessions >= source['start']) & (sessions <= source['end'])]
+    scores = pd.read_parquet(ROOT / source['scores']); catalog = pd.read_csv(ROOT / spec['catalog'])
+    factor,added = pd.read_csv(ROOT / source['factor_observations']),read(source['added_events'])
+    cash = read(source['cash_events']) + [e for e in added if not e.get('literal_mixed_coefficients')]
+    cash.append(cash_event(read(source['new_cash_review'])))
+    mixed = [e for e in added if e.get('literal_mixed_coefficients')] + audited_events()
+    evidence = pd.read_csv(ROOT / spec['suspension_evidence']).fillna('')
+    evidence = evidence[evidence.leg.eq('exit') & evidence.exit_evidence_origin.isin(['PRIMARY','SUPPLEMENT']) & evidence.exit_scope.eq('AUDITED_DEFERRED_EXIT_OBSERVATION_ONLY')]
+    suspension = {k:g.to_dict('records') for k,g in evidence.groupby(['signal_date','symbol'])}
+    buy_facts,sell_facts,interval = read(spec['buy_facts']),read(spec['sell_facts']),read(spec['interval_audit'])['fact']
+    event_map = {e['symbol'] + ':' + e['ex_date']:e for e in events}
+    potential = {key(r):r['event_keys'] for r in scope['possible_cases']}
+    frames,records,merged = BoundedFrames(),[],[]
+    for old,parent,economic_sha,parent_sha,kind in current_cases(spec):
+        prior = parent['result']; ident = key(prior); anchor,model,bps = ident
+        if anchor not in spec['anchors']: merged.append(prior); continue
+        index = sessions.get_loc(pd.Timestamp(anchor)); assert index % 5 == 0
+        picks = scores[scores.date.eq(anchor)]
+        symbols = set().union(*(set(picks.sort_values([m,'symbol'],ascending=[False,True]).head(20).symbol) for m in MODELS))
+        ce = [e for e in cash if e['symbol'] in symbols and e['record_date'] >= anchor]
+        me = [e for e in mixed if e['symbol'] in symbols and e['record_date'] >= anchor]
+        observations = factor[factor.symbol.isin(symbols) & factor.observed_date.ge(anchor)].to_dict('records')
+        _,detail = execute(sessions[index:],picks,model,bps,frames,catalog[catalog.symbol.isin(symbols)],ce,me,observations,suspension)
+        same = same_trace(old,detail)
+        cutoff = min((event_map[e]['record_date'] for e in potential.get(ident,[])),default=None)
+        if same: result,proofs = prior,dict(buy=[],sell=[],interval=[])
+        else:
+            assert cutoff is not None and old['candidates'] == detail['candidates']
+            for field in ('orders','equity'):
+                assert rows([r for r in old[field] if r['date'] < cutoff]) == rows([r for r in detail[field] if r['date'] < cutoff])
+            assert [j for j in old['simulated_journal'] if j['date'] < cutoff] == [j for j in detail['simulated_journal'] if j['date'] < cutoff]
+            result,proofs = classify(detail,buy_facts,sell_facts,interval)
+            if result['net_return'] is not None: result['state'] = 'RESOLVED_V119_COMPLETE_RIGHTS'
+        if prior['net_return'] is not None: assert same and result == prior
+        records.append(dict(result=result,replay_detail=detail,parent_classification_line_sha256=parent_sha,
+            prior_economic_source_kind=kind,prior_economic_case_line_sha256=economic_sha,original_economic_trace_unchanged=same,
+            earliest_possible_change_record_close=cutoff,freshly_checked_opening_explanations=proofs))
+        merged.append(result)
+        if len(records) % 9 == 0: print(dict(completed_replays=len(records),anchor=anchor),flush=True)
+    assert len(records) == spec['expected_replays'] and len(merged) == 6030
+    with (output / 'cases.jsonl.gz').open('xb') as raw,gzip.GzipFile(fileobj=raw,mode='wb',mtime=0) as stream:
+        for record in records: stream.write((json.dumps(record,ensure_ascii=False,allow_nan=False,separators=(',',':'))+'\n').encode())
+    write(public / 'case_results.json',merged)
+    summary = dict(phase=spec['phase'],finished_at=datetime.now(timezone.utc).isoformat(),protocol_sha256=sha(protocol),
+        account_replays=len(records),traces_unchanged=sum(r['original_economic_trace_unchanged'] for r in records),
+        changed_traces=sum(not r['original_economic_trace_unchanged'] for r in records),total_cases=len(merged),
+        resolved_cases=sum(r['net_return'] is not None for r in merged),comparisons=common_comparisons(merged),
+        added_complete_rights_events=2,total_derived_rights_events=4,new_http_requests=0,new_model_fits=0,
+        new_unseen_return_samples=0,original_signals_unchanged=True,continuous_account=False,
+        qualified_win_rate=None,whole_history_net_metrics=None,model_promoted=False,
+        output_sha256={str(p.relative_to(ROOT)):sha(p) for folder in (output,public) for p in folder.rglob('*') if p.is_file()})
+    write(public / 'summary.json',summary)
+    for path,digest in spec['frozen_sha256'].items(): assert sha(path) == digest,path
+    print({k:v for k,v in summary.items() if k not in ('output_sha256','comparisons')})
+
+
+if __name__ == '__main__':
+    def offline(*args,**kwargs): raise AssertionError('Historical replay is offline')
+    with patch.object(socket.socket,'connect',offline),patch.object(socket.socket,'connect_ex',offline),patch.object(socket,'getaddrinfo',offline): run(sys.argv[1])

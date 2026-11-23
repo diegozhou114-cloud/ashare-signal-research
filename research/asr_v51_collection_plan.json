@@ -1,0 +1,70 @@
+{
+  "phase": "v51-new-same-day-first-interruption-official-source-collection-before-replay",
+  "registered_at": "2026-11-13T06:17:30.051796+00:00",
+  "input_sha256": {
+    "research/asr_v51_next_step_protocol.json": "582bbc5c5d19aef9dd426326d0572b5f34d3ef7f0fbf3e261c8125e1b6a7556a",
+    "collect_primary_v51.py": "5960e76463e9e3b5e5138f68e37da47a131ca14bbf742194022c5c8be0f048e3",
+    "collect_primary_v49.py": "ae848e78d43ed76ffcbc35add2f76161bcb94f709b02f3ac9db4e93fc65e960d",
+    "collect_primary_repair_v34.py": "66f6c899087fe13dcd141d1a1e7caaeb5e368a4a0a31021e1e7150ed722f9df9",
+    "data_research/asr_v12/http/stock_map__4fe433f8f52b.bin": "86464b841220cc497fa8dc9db3e44b034985f5b66e27c4bd5de129da01fd3580",
+    "reports_v3/asr_v47/requests.json": "6ca81ca3884c28ca0436c38118b9f1e306422a85154aa1c0f7f255ff304c2d19"
+  },
+  "cache_manifests": [
+    "reports_v3/asr_v47/requests.json"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "symbol": "sh600277",
+      "ex_date_candidate": "2013-06-18",
+      "query_start": "2013-03-01",
+      "query_end": "2013-08-31"
+    }
+  ],
+  "collection": {
+    "maximum_requests": 24,
+    "maximum_pdf_documents": 8,
+    "max_pages_per_issuer": 10,
+    "page_size": 30,
+    "attempts_per_unique_request": 2,
+    "timeout_seconds": 18,
+    "workers": 1,
+    "announcement_endpoint": "https://www.cninfo.com.cn/new/hisAnnouncement/query",
+    "stock_map_file": "data_research/asr_v12/http/stock_map__4fe433f8f52b.bin",
+    "approved_source_hosts": [
+      "www.cninfo.com.cn",
+      "static.cninfo.com.cn",
+      "query.sse.com.cn",
+      "static.sse.com.cn"
+    ],
+    "issuer_subjects": [
+      "权益分派",
+      "分红派息",
+      "利润分配",
+      "利润分派",
+      "分配实施",
+      "资本公积金转增",
+      "资本公积转增"
+    ],
+    "issuer_actions": [
+      "方案",
+      "预案",
+      "实施",
+      "更正",
+      "补充",
+      "修订"
+    ],
+    "allow_paid_sources": false,
+    "search_engines_allowed": false,
+    "sse_endpoint": "https://query.sse.com.cn/security/stock/queryCompanyBulletinNew.do",
+    "correction_titles": [
+      "更正",
+      "补充",
+      "修订"
+    ]
+  },
+  "selection": "Complete exact-code directory in both channels. All distribution-subject titles,any generic correction/supplement/revision title,2012 annual AGM resolution and2012 annual summary. Keep failures if budget prevents completeness;never truncate selection or choose by returns.",
+  "source_review_required": true,
+  "new_replay_run": false,
+  "qualified_win_rate": null
+}

@@ -1,0 +1,52 @@
+{
+  "status": "FAILED_V123_AUDIT_SDK_PYTHON_PARAMETER_TYPE_EQUALITY",
+  "recorded_at": "2026-11-19T02:42:03.410056+00:00",
+  "commit": "0b4eb8dab0aeb50586264306c72c76d45605f8ec",
+  "protocol": "research/asr_v123_snapshot_review.json",
+  "protocol_sha256": "67013c622b8a3de0fa74d9d9d1af47965a4a0a1692964f627a85935077164836",
+  "failure": "research/verify_market_status_v123.py:115 AssertionError: strict dictionary equality compares SDK first pageNumber string 1 with second pageNumber integer 1",
+  "offline_diagnostic_calls": [
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get",
+      "params": {
+        "sortColumns": "SUSPEND_START_DATE",
+        "sortTypes": "-1",
+        "pageSize": "500",
+        "pageNumber": "1",
+        "reportName": "RPT_CUSTOM_SUSPEND_DATA_INTERFACE",
+        "columns": "ALL",
+        "source": "WEB",
+        "client": "WEB",
+        "filter": "(MARKET=\"全部\")(DATETIME='2026-11-18')"
+      },
+      "prepared_url": "https://datacenter-web.eastmoney.com/api/data/v1/get?sortColumns=SUSPEND_START_DATE&sortTypes=-1&pageSize=500&pageNumber=1&reportName=RPT_CUSTOM_SUSPEND_DATA_INTERFACE&columns=ALL&source=WEB&client=WEB&filter=%28MARKET%3D%22%E5%85%A8%E9%83%A8%22%29%28DATETIME%3D%272026-11-18%27%29"
+    },
+    {
+      "url": "https://datacenter-web.eastmoney.com/api/data/v1/get",
+      "params": {
+        "sortColumns": "SUSPEND_START_DATE",
+        "sortTypes": "-1",
+        "pageSize": "500",
+        "pageNumber": 1,
+        "reportName": "RPT_CUSTOM_SUSPEND_DATA_INTERFACE",
+        "columns": "ALL",
+        "source": "WEB",
+        "client": "WEB",
+        "filter": "(MARKET=\"全部\")(DATETIME='2026-11-18')"
+      },
+      "prepared_url": "https://datacenter-web.eastmoney.com/api/data/v1/get?sortColumns=SUSPEND_START_DATE&sortTypes=-1&pageSize=500&pageNumber=1&reportName=RPT_CUSTOM_SUSPEND_DATA_INTERFACE&columns=ALL&source=WEB&client=WEB&filter=%28MARKET%3D%22%E5%85%A8%E9%83%A8%22%29%28DATETIME%3D%272026-11-18%27%29"
+    }
+  ],
+  "expected_prepared_url": "https://datacenter-web.eastmoney.com/api/data/v1/get?sortColumns=SUSPEND_START_DATE&sortTypes=-1&pageSize=500&pageNumber=1&reportName=RPT_CUSTOM_SUSPEND_DATA_INTERFACE&columns=ALL&source=WEB&client=WEB&filter=%28MARKET%3D%22%E5%85%A8%E9%83%A8%22%29%28DATETIME%3D%272026-11-18%27%29",
+  "new_http_requests": 0,
+  "source_data_changed": false,
+  "earlier_assertions_completed": [
+    "94 frozen hashes",
+    "inherited evidence hashes and unrelated Swift",
+    "6 catalog directories and 17 rows",
+    "5 PDF files, 19 re-extracted and re-rendered pages",
+    "6 exact quotes",
+    "original snapshot HTTP bytes"
+  ],
+  "tests_passed": 7
+}

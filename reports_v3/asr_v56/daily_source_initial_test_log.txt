@@ -1,0 +1,74 @@
+test_backfill_and_future_preparation_fail_before_profile_or_network (test_daily_source_v56.DailySourceTests.test_backfill_and_future_preparation_fail_before_profile_or_network) ... ok
+test_complete_synthetic_capture_scores_real_frozen_models_on_identical_features (test_daily_source_v56.DailySourceTests.test_complete_synthetic_capture_scores_real_frozen_models_on_identical_features) ... ok
+test_completed_signal_and_wrong_prior_clocks_are_rejected (test_daily_source_v56.DailySourceTests.test_completed_signal_and_wrong_prior_clocks_are_rejected) ... ok
+test_contract_requires_commit_and_unchanged_profile_rules (test_daily_source_v56.DailySourceTests.test_contract_requires_commit_and_unchanged_profile_rules) ... ok
+test_current_st_is_excluded_from_scoring_but_not_source_coverage (test_daily_source_v56.DailySourceTests.test_current_st_is_excluded_from_scoring_but_not_source_coverage) ... FAIL
+test_failed_pilot_prevents_full_collection (test_daily_source_v56.DailySourceTests.test_failed_pilot_prevents_full_collection) ... FAIL
+test_legacy_and_new_attempts_share_one_budget (test_daily_source_v56.DailySourceTests.test_legacy_and_new_attempts_share_one_budget) ... ok
+test_login_failure_retains_all_unattempted_with_no_history (test_daily_source_v56.DailySourceTests.test_login_failure_retains_all_unattempted_with_no_history) ... ok
+test_midnight_before_scoring_never_creates_a_completed_signal (test_daily_source_v56.DailySourceTests.test_midnight_before_scoring_never_creates_a_completed_signal) ... FAIL
+test_next_date_has_a_distinct_budget_without_touching_old_date (test_daily_source_v56.DailySourceTests.test_next_date_has_a_distinct_budget_without_touching_old_date) ... ok
+test_prepare_is_exclusive_and_preserves_daily_profile (test_daily_source_v56.DailySourceTests.test_prepare_is_exclusive_and_preserves_daily_profile) ... ok
+test_process_lock_blocks_simultaneous_capture_and_releases (test_daily_source_v56.DailySourceTests.test_process_lock_blocks_simultaneous_capture_and_releases) ... ok
+test_recheck_uses_prior_terminal_time_and_exact_interval (test_daily_source_v56.DailySourceTests.test_recheck_uses_prior_terminal_time_and_exact_interval) ... ok
+test_serial_gap_applies_between_all_history_queries (test_daily_source_v56.DailySourceTests.test_serial_gap_applies_between_all_history_queries) ... ok
+test_stale_benchmark_stops_before_pilots_or_scoring (test_daily_source_v56.DailySourceTests.test_stale_benchmark_stops_before_pilots_or_scoring) ... ok
+test_three_consecutive_full_collection_failures_preserve_tail_unattempted (test_daily_source_v56.DailySourceTests.test_three_consecutive_full_collection_failures_preserve_tail_unattempted) ... FAIL
+test_unfinished_run_needs_investigation_not_an_automatic_retry (test_daily_source_v56.DailySourceTests.test_unfinished_run_needs_investigation_not_an_automatic_retry) ... ok
+
+======================================================================
+FAIL: test_current_st_is_excluded_from_scoring_but_not_source_coverage (test_daily_source_v56.DailySourceTests.test_current_st_is_excluded_from_scoring_but_not_source_coverage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/test_daily_source_v56.py", line 215, in test_current_st_is_excluded_from_scoring_but_not_source_coverage
+    self.assertTrue(result['full_pool_capture_complete']);self.assertEqual(result['feature_eligible'],5)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_failed_pilot_prevents_full_collection (test_daily_source_v56.DailySourceTests.test_failed_pilot_prevents_full_collection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/test_daily_source_v56.py", line 177, in test_failed_pilot_prevents_full_collection
+    self.assertEqual((result['attempted_symbols'],result['source_failed'],result['unattempted_symbols']),(4,1,2))
+AssertionError: Tuples differ: (4, 4, 2) != (4, 1, 2)
+
+First differing element 1:
+4
+1
+
+- (4, 4, 2)
+?     ^
+
++ (4, 1, 2)
+?     ^
+
+
+======================================================================
+FAIL: test_midnight_before_scoring_never_creates_a_completed_signal (test_daily_source_v56.DailySourceTests.test_midnight_before_scoring_never_creates_a_completed_signal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/test_daily_source_v56.py", line 224, in test_midnight_before_scoring_never_creates_a_completed_signal
+    self.assertTrue(result['full_pool_capture_complete']);self.assertFalse(result['rankings_generated'])
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_three_consecutive_full_collection_failures_preserve_tail_unattempted (test_daily_source_v56.DailySourceTests.test_three_consecutive_full_collection_failures_preserve_tail_unattempted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/test_daily_source_v56.py", line 189, in test_three_consecutive_full_collection_failures_preserve_tail_unattempted
+    self.assertEqual((result['attempted_symbols'],result['source_failed'],result['unattempted_symbols']),(7,3,1))
+AssertionError: Tuples differ: (4, 4, 4) != (7, 3, 1)
+
+First differing element 0:
+4
+7
+
+- (4, 4, 4)
++ (7, 3, 1)
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.074s
+
+FAILED (failures=4)

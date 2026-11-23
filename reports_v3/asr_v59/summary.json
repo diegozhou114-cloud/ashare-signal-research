@@ -1,0 +1,358 @@
+{
+  "name": "asr",
+  "phase": "v59-all28-folds-retrospective-fixed-ranker-recipe-diagnostics",
+  "generated_at": "2026-11-13T10:40:26.958516+00:00",
+  "status": "PAPER_ONLY_BLOCKED",
+  "capital_cny": 200000,
+  "short_term_cap_fraction": 1,
+  "candidate_recipe": "asr_ranker_v58",
+  "method_registration_commit": "54d8c45",
+  "scoring_seal_commit": "587784e",
+  "quote_seal_commit": "c5671d5",
+  "evaluation_start": "2013-01-04",
+  "cutoff": "2026-10-23",
+  "historical_benchmark_sessions": 3350,
+  "original_training_pool": 599,
+  "retained_historical_feature_instruments": 3413,
+  "historically_scored_symbols": 3374,
+  "common_scoring_rows": 1412441,
+  "historical_score_dates": 671,
+  "rolling_folds": 28,
+  "ranker_fold_fits": 28,
+  "original_parity_refits": 28,
+  "original28_tree_parities_passed": true,
+  "all_original_scores_reproduced": true,
+  "last_candidate_identical_to_v58": true,
+  "scoring_elapsed_seconds": 263.20392733300105,
+  "historical_scheduled_cohorts": 670,
+  "historical_mature_cohorts": 669,
+  "common_ready_historical_cohorts": 451,
+  "unresolved_mature_historical_cohorts": 218,
+  "candidate_quote_mean_higher_than_asr_count": 222,
+  "candidate_quote_mean_higher_than_ridge_count": 218,
+  "conditional_counts_are_not_win_rates": true,
+  "strict_all_period_and_annual_means_available": false,
+  "paired_quote_target_rows_ready": 1397280,
+  "unready_target_status_counts": {
+    "EXACT_LEG_MISSING": 8653,
+    "UNMATURED_EXACT_HORIZON": 5708,
+    "KNOWN_RISK_WARNING": 544,
+    "KNOWN_NO_TRADE": 244,
+    "INVALID_SOURCE_LEG": 12
+  },
+  "affected_signal_symbol_pairs": 430,
+  "selected_leg_queue_rows": 860,
+  "missing_exact_leg_rows": 351,
+  "unique_missing_symbol_dates": 327,
+  "old599_alternate_positive_observations": 0,
+  "older_archive_crosscheck_status_counts": {
+    "OUTSIDE_OLD599_ARCHIVE": 267,
+    "EXACT_DATE_ALSO_ABSENT_IN_OLD599": 60
+  },
+  "tests": 305,
+  "new_synthetic_tests": 19,
+  "independent_synthetic_quote_status_cases": 8,
+  "targets_independently_recomputed": 1412441,
+  "preserved_file_count": 1417,
+  "v58_forward_artifacts_unchanged": true,
+  "market_data_requests": 0,
+  "literature_http_requests": 0,
+  "new_source_runs": 0,
+  "new_market_signal_dates": 0,
+  "prospective_primary_cohorts": 0,
+  "new_execution_account_replay": false,
+  "new_historical_quote_diagnostic": true,
+  "original_model_weights_modified": false,
+  "parameter_search": false,
+  "untouched_holdout": false,
+  "statistical_significance_claim": false,
+  "model_promoted": false,
+  "full_current_exchange_universe": false,
+  "strict_pit_qualified": false,
+  "actual_broker_reconciled": false,
+  "all_six_conditional_alternatives_preserved": true,
+  "november13_source_attempts_remaining": 0,
+  "qualified_win_rate": null,
+  "whole_history_net_metrics": null,
+  "probabilities": null,
+  "weighted_result": null,
+  "global_return_bounds": null,
+  "last_verified_replay": "asr_v50",
+  "last_verified_accounts": 18,
+  "last_verified_groups": {
+    "deterministic": {
+      "known_days": 1122,
+      "fills": 5923,
+      "candidates": 126639,
+      "claims": 28,
+      "paid_claims": 25,
+      "mixed_credits": 12,
+      "tax_disposals": 21,
+      "simulated_tax_debits": 21,
+      "accounts": 12,
+      "full_calendar_rows": 40200,
+      "tax_paid_cny": "685.20"
+    },
+    "conditional": {
+      "known_days": 558,
+      "fills": 4394,
+      "candidates": 80400,
+      "claims": 26,
+      "paid_claims": 20,
+      "mixed_credits": 6,
+      "tax_disposals": 6,
+      "simulated_tax_debits": 0,
+      "accounts": 6,
+      "full_calendar_rows": 20100,
+      "tax_paid_cny": "0"
+    }
+  },
+  "last_verified_account_progress": [
+    {
+      "account": "asr__5bps",
+      "known_calendar_rows": 91,
+      "first_interruption": {
+        "date": "2013-05-27",
+        "clock": "RECORD_CLOSE",
+        "reason": "MIXED_FRACTIONAL_ALLOCATION_UNKNOWN",
+        "symbol": "sz002385"
+      }
+    },
+    {
+      "account": "asr__10bps",
+      "known_calendar_rows": 91,
+      "first_interruption": {
+        "date": "2013-05-27",
+        "clock": "RECORD_CLOSE",
+        "reason": "MIXED_FRACTIONAL_ALLOCATION_UNKNOWN",
+        "symbol": "sz002385"
+      }
+    },
+    {
+      "account": "asr__20bps",
+      "known_calendar_rows": 91,
+      "first_interruption": {
+        "date": "2013-05-27",
+        "clock": "RECORD_CLOSE",
+        "reason": "MIXED_FRACTIONAL_ALLOCATION_UNKNOWN",
+        "symbol": "sz002385"
+      }
+    },
+    {
+      "account": "ridge__5bps",
+      "known_calendar_rows": 87,
+      "first_interruption": {
+        "date": "2013-05-21",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sh600535",
+        "record_date": "2013-05-21",
+        "ex_date": "2013-05-22"
+      }
+    },
+    {
+      "account": "ridge__10bps",
+      "known_calendar_rows": 87,
+      "first_interruption": {
+        "date": "2013-05-21",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sh600535",
+        "record_date": "2013-05-21",
+        "ex_date": "2013-05-22"
+      }
+    },
+    {
+      "account": "ridge__20bps",
+      "known_calendar_rows": 87,
+      "first_interruption": {
+        "date": "2013-05-21",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sh600535",
+        "record_date": "2013-05-21",
+        "ex_date": "2013-05-22"
+      }
+    },
+    {
+      "account": "tsp_reversal_adapted__5bps",
+      "known_calendar_rows": 104,
+      "first_interruption": {
+        "date": "2013-06-18",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sh600277",
+        "ex_date": "2013-06-18",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-01-04"
+      }
+    },
+    {
+      "account": "tsp_reversal_adapted__10bps",
+      "known_calendar_rows": 104,
+      "first_interruption": {
+        "date": "2013-06-18",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sh600277",
+        "ex_date": "2013-06-18",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-01-04"
+      }
+    },
+    {
+      "account": "tsp_reversal_adapted__20bps",
+      "known_calendar_rows": 104,
+      "first_interruption": {
+        "date": "2013-06-18",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sh600277",
+        "ex_date": "2013-06-18",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-01-04"
+      }
+    },
+    {
+      "account": "tsp_volume_adapted__5bps",
+      "known_calendar_rows": 92,
+      "first_interruption": {
+        "date": "2013-05-28",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002524",
+        "ex_date": "2013-05-28",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-01-04"
+      }
+    },
+    {
+      "account": "tsp_volume_adapted__10bps",
+      "known_calendar_rows": 92,
+      "first_interruption": {
+        "date": "2013-05-28",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002524",
+        "ex_date": "2013-05-28",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-01-04"
+      }
+    },
+    {
+      "account": "tsp_volume_adapted__20bps",
+      "known_calendar_rows": 92,
+      "first_interruption": {
+        "date": "2013-05-28",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002524",
+        "ex_date": "2013-05-28",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-01-04"
+      }
+    },
+    {
+      "account": "asr__5bps__transfer499",
+      "known_calendar_rows": 93,
+      "first_interruption": {
+        "date": "2013-05-29",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002028",
+        "ex_date": "2013-05-29",
+        "record_date": "2013-05-28",
+        "action_type": "unknown",
+        "possible_holding_since": "2013-01-04"
+      }
+    },
+    {
+      "account": "asr__5bps__transfer500",
+      "known_calendar_rows": 93,
+      "first_interruption": {
+        "date": "2013-05-29",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002028",
+        "ex_date": "2013-05-29",
+        "record_date": "2013-05-28",
+        "action_type": "unknown",
+        "possible_holding_since": "2013-01-04"
+      }
+    },
+    {
+      "account": "asr__10bps__transfer399",
+      "known_calendar_rows": 93,
+      "first_interruption": {
+        "date": "2013-05-29",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002028",
+        "ex_date": "2013-05-29",
+        "record_date": "2013-05-28",
+        "action_type": "unknown",
+        "possible_holding_since": "2013-01-04"
+      }
+    },
+    {
+      "account": "asr__10bps__transfer400",
+      "known_calendar_rows": 93,
+      "first_interruption": {
+        "date": "2013-05-29",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002028",
+        "ex_date": "2013-05-29",
+        "record_date": "2013-05-28",
+        "action_type": "unknown",
+        "possible_holding_since": "2013-01-04"
+      }
+    },
+    {
+      "account": "asr__20bps__transfer399",
+      "known_calendar_rows": 93,
+      "first_interruption": {
+        "date": "2013-05-29",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002028",
+        "ex_date": "2013-05-29",
+        "record_date": "2013-05-28",
+        "action_type": "unknown",
+        "possible_holding_since": "2013-01-04"
+      }
+    },
+    {
+      "account": "asr__20bps__transfer400",
+      "known_calendar_rows": 93,
+      "first_interruption": {
+        "date": "2013-05-29",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002028",
+        "ex_date": "2013-05-29",
+        "record_date": "2013-05-28",
+        "action_type": "unknown",
+        "possible_holding_since": "2013-01-04"
+      }
+    }
+  ],
+  "output_sha256": {
+    "reports_v3/asr_v59/scoring/manifest.json": "6e96458a19ab68eb4b350720f5e027fa43eef93c132226cadba563999c5e9fd4",
+    "reports_v3/asr_v59/quotes/diagnostics.json": "153abc5717c18f0cb559a88c9afcb98ce04706c03be6326e48e2e4996adefbed",
+    "reports_v3/asr_v59/verification.json": "712f5e6af7c18571e9bcf2f7ed83ed7e8ed1d4fc504e72ea04fa8394370ca203",
+    "reports_v3/asr_v59/annual_coverage_and_conditional_counts.csv": "5ea938a786034124bee91e5567ff838f9db7b4e95e29093cf91c18c3aa32c197",
+    "reports_v3/asr_v59/all_scheduled_cohorts.csv": "6d0b01aac054163de80ac2528a8d56481beeb92b5686a7049cbdf918ee494001",
+    "reports_v3/asr_v59/unresolved_top20_legs.csv": "178929d63cb82013fc0e41d91ef4bc0e9663e6aa13363916ef91d72c7173823b",
+    "reports_v3/asr_v59/evidence_queue_summary.json": "caf2776199e4c1b12df296d23bd38057e556906c7668dcddf847fe6ca7797473",
+    "reports_v3/asr_v59/older_archive_crosscheck.json": "e7e966a9b74f13d434f883af26813883eb290808dae09e17f4b2f0b4409bf3e2",
+    "reports_v3/asr_v59/missing_legs_older_archive.csv": "73b062fb146568e78fa2d62e163a4febacefb3f1bf9edd03c4764b132ff44424",
+    "reports_v3/asr_v59/source_status.json": "e64927e1ebc3ec6e1804a6720286a87d643dafc42b125c4c359335ac32b89c06"
+  }
+}

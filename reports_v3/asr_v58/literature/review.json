@@ -1,0 +1,38 @@
+{
+  "reviewed_at": "2026-11-13T10:01:37.476851+00:00",
+  "literature_http_requests": 3,
+  "market_data_requests": 0,
+  "references": [
+    {
+      "title": "From RankNet to LambdaRank to LambdaMART: An Overview",
+      "author": "Christopher J.C. Burges",
+      "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/MSR-TR-2010-82.pdf",
+      "report": "MSR-TR-2010-82",
+      "response_verified": "19-page PDF",
+      "actually_reviewed": "abstract/introduction; sections4.1 and5; section7 and algorithm, printed pages16-17",
+      "applied": "Within-query relevance pairs weighted by change in ranking utility; boosted trees fit lambda gradients. One signal date is one query.",
+      "limitation": "A web-ranking method; paper does not establish profitability, five-grade optimality or A-share execution."
+    },
+    {
+      "url": "https://lightgbm.readthedocs.io/en/v3.3.5/Parameters.html",
+      "applied": "Integer relevance grades and gain array; truncation slightly higher than topK (k+3 example); lambdarank_norm default true."
+    },
+    {
+      "url": "https://lightgbm.readthedocs.io/en/v3.3.5/pythonapi/lightgbm.LGBMRanker.html",
+      "applied": "Contiguous group blocks, sum(group)=n_samples; fit with integer y and group sizes."
+    }
+  ],
+  "engineering_choices": [
+    "Five relevance grades0..4 from within-eligible-date average percentile rank, ceil(5*pct)-1 clipped0..4; not a result claimed by the paper.",
+    "One candidate, no tuning, original66 causal features and original504-session training window.",
+    "Keep tree capacity/regularization/subsampling/seed of original fitted asr; ordinal labels and ranking objective differ.",
+    "No claim NDCG equals realized profit or score equals win probability."
+  ],
+  "raw_sha256": {
+    "reports_v3/asr_v58/literature/burges_lambdamart.pdf": "503278232a70b4ec03713f820482b7c3d7bd493a933a1c37e6ffc7f5325ca1e5",
+    "reports_v3/asr_v58/literature/lightgbm_parameters.html": "0dfff221a2576182d09ee8442cf2dd231b5f5b2cab70dc1a026a62ee408d4fe9",
+    "reports_v3/asr_v58/literature/lightgbm_ranker.html": "cf99e70cd00aff66bc1377637e0b9632358a498fe326df724b9b17167c57841b",
+    "reports_v3/asr_v58/literature/paper_text.json": "0349f9e92af219dd5fbe1e8cb0d427e39e9ab37a303b54d822ba8a0fa59a65c3",
+    "reports_v3/asr_v58/literature/requests.json": "1fde6db6ebbaa70643a1377fa423ee251d276cbeb48cea345f30874341b8c5f0"
+  }
+}

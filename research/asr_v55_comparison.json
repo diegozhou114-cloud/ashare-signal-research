@@ -1,0 +1,92 @@
+{
+  "phase": "v55-preregistered-immutable-prospective-comparison",
+  "registered_at": "2026-11-13T08:35:13.151593+00:00",
+  "capital_cny": 200000,
+  "short_term_cap_fraction": 1,
+  "top_k": 20,
+  "models": {
+    "asr": {
+      "file": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2026-07-01.joblib"
+    },
+    "ridge": {
+      "file": "data_research/time_extension_v4/results/models/linear_full66_h5_2026-07-01.joblib"
+    }
+  },
+  "model_sha256": {
+    "asr": "4af59702aa8955b9992376d124024e1928de90242e4bbda22b61dd7aec05e9f0",
+    "ridge": "31a80763fe17020e57474bcbc4f16ea61530a6b77f14d462bf55c58620c9a31f"
+  },
+  "source_profiles": {
+    "v53-prospective-source-available-subset-diagnostic": {
+      "implementation": "asr_diagnostic_capture_v53.py",
+      "sha256": "451f524d74cae26d1e513db23f75b6828b1d667f1be8cd5a07f43d340e2cc1d6",
+      "scope": "diagnostic_subset"
+    },
+    "v54-serialized-baostock-clock-gated-capture": {
+      "implementation": "asr_forward_baostock_v54.py",
+      "sha256": "ed731417abd0b97ff312912d3dd4e57fd17077a4bc1fe1f09f11e4eb7104b110",
+      "scope": "primary_source_complete"
+    }
+  },
+  "observation_specs": {
+    "v53-tencent-source-repair-prospective-capture": {
+      "file": "research/asr_v53_tencent_capture.json",
+      "sha256": "96c912e48ee9cea815268c868f7be59699c5ad91c5900ab967b9d10135d1a7ed"
+    },
+    "v54-serialized-baostock-clock-gated-capture": {
+      "file": "research/asr_v54_source_capture.json",
+      "sha256": "77e0111815292e0a9ba1352b530c792b3efd872b6db215138ac2d215d7884724"
+    }
+  },
+  "frozen_sha256": {
+    "asr_comparison_v55.py": "cc40d1abd2b7317cfb75c8f79b38d1207ac53ebe0e4e2c85ff4c6b499c00483d",
+    "test_comparison_v55.py": "2033a079d170e6f609ff37bd1949ad46144b89f7e12ef3a8f5bfd12f048e2269",
+    "asr_forward_v53.py": "fdaac58c9b6f28f179683a74e70b7944e557b9abae1284977e49a6f45947b92d",
+    "asr_diagnostic_capture_v53.py": "451f524d74cae26d1e513db23f75b6828b1d667f1be8cd5a07f43d340e2cc1d6",
+    "asr_forward_baostock_v54.py": "ed731417abd0b97ff312912d3dd4e57fd17077a4bc1fe1f09f11e4eb7104b110",
+    "feature_engine.py": "32c2811ba46763eacb3253b546cd8a185517009f5b8b63a104079d060ee0c44c",
+    "research/asr_v55_next_step_protocol.json": "136ce71bec287bab594e04ea1ad4e2f0513e035145303cdf4a466252e40045c5",
+    "research/asr_v53_diagnostic_capture.json": "e60bc4a1b7d7ab2f12dff37d69e36e586289008513de1570d68707555e006743",
+    "research/asr_v53_tencent_capture.json": "96c912e48ee9cea815268c868f7be59699c5ad91c5900ab967b9d10135d1a7ed",
+    "research/asr_v54_source_capture.json": "77e0111815292e0a9ba1352b530c792b3efd872b6db215138ac2d215d7884724",
+    "reports_v3/asr_v55/preregister_tests.json": "816b361b2895169bd3c089fdefb77efa4c5c6b8836f4c42f7ce775ce8d36b6d9",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2026-07-01.joblib": "4af59702aa8955b9992376d124024e1928de90242e4bbda22b61dd7aec05e9f0",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2026-07-01.joblib": "31a80763fe17020e57474bcbc4f16ea61530a6b77f14d462bf55c58620c9a31f"
+  },
+  "rules": [
+    "Signal capture and model rankings must already be committed, match fixed original model weights and a shared float32 feature matrix; recompute predictions at registration.",
+    "Only register same Shanghai signal date after15:10; original generation must also be after15:10. Record exact generation and registration times, reject backfill or post-entry registration.",
+    "One exclusive registration per date/scope; diagnostic subset never anchors or counts toward the primary source-complete stream. No old ledger/model/market output changes.",
+    "Observed benchmark calendar defines next1st and6th session opens; never manufacture weekdays/holiday dates, skip missing slots, carry prices/factors or move to a nearest bar. Existing known benchmark sessions must persist in new calendar vintages.",
+    "Use both entry/exit quotes from the same archived observation vintage; raw and hfq quote returns are separate mathematical diagnostics, not account net returns.",
+    "Known no-trade, risk-warning or locked-limit legs remain unresolved; unknown execution status cannot be promoted to a filled order. Fees, lot sizes, taxes and corporate actions/actual credits still block qualified trading metrics.",
+    "Every candidate and missing target remains in the ledger. Both models top20 quote means/positive fractions are null unless all symbols in their union have targets; full-universe rankIC is null until every candidate has a target. No asymmetric missing-data winner selection.",
+    "Primary source-complete comparison uses first primary signal anchor then every5 observed benchmark sessions; missing scheduled signals remain missing and do not move the schedule. Retain diagnostic subset and overlapping days separately.",
+    "Each evaluation is exclusive and keyed by all sealed signal-record hashes, market-bundle hash and this contract; identical-input reruns fail before replacing any result. Distinct data vintages remain separate, not independent market samples.",
+    "This version reports per-signal quote diagnostics and maturity only; no pooled performance selection, significance/winner claim or model promotion. Minimum120 primary complete observation sessions is not proof. Any aggregate selector or candidate algorithm change requires a separate preregistration before its relevant future outcomes."
+  ],
+  "future_label_formula": {
+    "hfq_open_return_5": "hfq_open(sixth following benchmark session)/hfq_open(first following benchmark session)-1",
+    "raw_open_return_5": "raw_open(sixth following benchmark session)/raw_open(first following benchmark session)-1",
+    "positive_quote_fraction": "fraction of strictly positive hfq quote targets in frozen top20; explicitly NOT qualified trading win rate",
+    "rank_ic": "Spearman between frozen model scores and same-cohort hfq quote targets, only if all candidates known and variances nonzero"
+  },
+  "prospective_evaluation": {
+    "minimum_observation_sessions": 120,
+    "minimum_is_not_statistical_proof": true,
+    "first_signal_date": "first complete capture under this contract",
+    "primary_horizon_sessions": 5,
+    "signal_at": "after signal-day close",
+    "earliest_entry": "next observed benchmark trading-session open, never same close",
+    "exit": "sixth subsequent observed benchmark session open; missing/suspended/limit/nonexecutable bars remain unresolved, never replace with nearest price",
+    "primary_nonoverlapping_cohorts": "first capture, then every5 benchmark sessions; every captured day retained, overlapping daily rows secondary only",
+    "comparison": "Frozen asr versus frozen Ridge on identical candidates; report both, paired differences, dispersion, turnover and coverage; no pooling costs as independent samples.",
+    "metrics": "Future price-only prediction diagnostics separately labelled from account net return. Qualified win rate/full account metrics remain null until contemporaneous eligibility, executable orders, fees, corporate actions and actual settlement evidenced. Do not infer a positive price return equals executable profit.",
+    "algorithm_change": "No factor/weight/hyperparameter changes from future observations in this capture series; any candidate change requires new preregistration and untouched later holdout."
+  },
+  "qualified_win_rate": null,
+  "whole_history_net_metrics": null,
+  "status": "PAPER_ONLY_BLOCKED",
+  "model_retrained": false,
+  "new_market_replay": false
+}

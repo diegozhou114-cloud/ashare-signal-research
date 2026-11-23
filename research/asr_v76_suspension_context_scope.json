@@ -1,0 +1,88 @@
+{
+  "phase": "v76-all-remaining-local-pdf-context-from-v73",
+  "registered_at": "2026-11-17T07:50:29.108239+00:00",
+  "preserve_base_commit": "ab5429b6678a50c6f9c933a37ec97bc33d2bfa42",
+  "preserve_previous_head": "eeaad22c510a6a67128773aabfdf46f25452119e",
+  "selection_rule": "All unique(announcement_id,sha256)PDF links in v73 absent from both v72 and v74 page manifests;not chosen by returns or model preference. Earlier v64 text references are retained;v76 completes full page text+visual rights/execution context.",
+  "documents": [
+    {
+      "announcement_id": "1201573049",
+      "sha256": "6d4a6f87566cdcbf647883635679b186ff09373497df4bf6fde9879d85f4024b",
+      "target_index": 9,
+      "symbol": "sz002639",
+      "file": "data_research/asr_v62/http/http674.bin",
+      "published_date": "2015-09-10",
+      "title": "关于筹划发行股份购买资产事项的停牌公告",
+      "page_count": 2
+    },
+    {
+      "announcement_id": "1201603873",
+      "sha256": "3cdbc19f00cce1bb6bed4b40f0445aeccf8d1a10fda48cfa899187bdd1b73d44",
+      "target_index": 9,
+      "symbol": "sz002639",
+      "file": "data_research/asr_v62/http/http693.bin",
+      "published_date": "2015-09-17",
+      "title": "关于筹划发行股份购买资产事项的停牌进展公告",
+      "page_count": 1
+    },
+    {
+      "announcement_id": "1201630304",
+      "sha256": "af1e92e56082734dc8642c3050705554f1f824829eb27b5bfb467997b1e3e3c9",
+      "target_index": 9,
+      "symbol": "sz002639",
+      "file": "data_research/asr_v62/http/http716.bin",
+      "published_date": "2015-09-24",
+      "title": "关于筹划发行股份购买资产事项的停牌进展公告",
+      "page_count": 2
+    },
+    {
+      "announcement_id": "1201660817",
+      "sha256": "bc4f215187f9e38572e08009fc14ab8831ad8318820480cfbd06a2f464cc351e",
+      "target_index": 9,
+      "symbol": "sz002639",
+      "file": "data_research/asr_v62/http/http723.bin",
+      "published_date": "2015-10-08",
+      "title": "关于筹划发行股份购买资产事项的停牌进展公告",
+      "page_count": 2
+    },
+    {
+      "announcement_id": "1201694567",
+      "sha256": "a63f8f94c8b592eb8a1c569444804a9602d5e4869a13307e0c867030d0154756",
+      "target_index": 9,
+      "symbol": "sz002639",
+      "file": "data_research/asr_v62/http/http733.bin",
+      "published_date": "2015-10-15",
+      "title": "关于筹划发行股份购买资产事项的停牌进展公告",
+      "page_count": 2
+    }
+  ],
+  "input_sha256": {
+    "reports_v3/asr_v73/directory_leads/cached_source_links.json": "b011b9631ce987a53612b535e67cee0bc45bf5d735607191f5dab6934e263434",
+    "reports_v3/asr_v73/directory_leads/directory_leads.csv": "92ef74fe828e22a9afc230dfd9ce0a98114481066245ffbf6f21cfb29203bdb8",
+    "reports_v3/asr_v72/page_manifest.json": "efe6fc4f4f289f6df4b6f65d5fdf5f229e30375476a2a913f9bf6f79e5afa870",
+    "reports_v3/asr_v74/page_manifest.json": "72cc4588b172dce3fad22cb50ce879a31b615cb68d2c8811373da2a2e659b59c",
+    "reports_v3/asr_v75/legal_visual_review.json": "6c758fbac8f9c04d16bbbd663e87794ce2731545ef5ed779045843527b597685",
+    "reports_v3/asr_v75/verification.json": "d816bd2a975f474efccde799ce394866df36c8d1c328303132db7b9ef5ae2dee",
+    "reports_v3/asr_v70/local_archive_capability/diagnostic_legs.csv": "d26013e36f0d9959c5a340a03018909c8986aaa6df11b0448f56f8d316af8c8f",
+    "research/prepare_suspension_context_v76.py": "9534454943b55aacdf7bfcb576ee108f376932157dd46825d7c6e29cdbddb461",
+    "data_research/asr_v62/http/http674.bin": "6d4a6f87566cdcbf647883635679b186ff09373497df4bf6fde9879d85f4024b",
+    "data_research/asr_v62/http/http693.bin": "3cdbc19f00cce1bb6bed4b40f0445aeccf8d1a10fda48cfa899187bdd1b73d44",
+    "data_research/asr_v62/http/http716.bin": "af1e92e56082734dc8642c3050705554f1f824829eb27b5bfb467997b1e3e3c9",
+    "data_research/asr_v62/http/http723.bin": "bc4f215187f9e38572e08009fc14ab8831ad8318820480cfbd06a2f464cc351e",
+    "data_research/asr_v62/http/http733.bin": "a63f8f94c8b592eb8a1c569444804a9602d5e4869a13307e0c867030d0154756"
+  },
+  "manifest": "reports_v3/asr_v76/page_manifest.json",
+  "local_output": "data_research/asr_v76/pages",
+  "rules": [
+    "Read every page of every selected PDF,not only keyword hits. Quote issuer identifiers and explicit dated suspension clauses with offsets and page hashes.",
+    "Retain all17 candidates by hash-linked reference to v75. Distinguish announced rights credit/listing,announced suspension,observed quotes,and actual account execution.",
+    "Record only explicit dated suspension points;do not interpolate unmentioned sessions or turn conditional/expected resumption into realized resumption. No signal PIT recertification from post-signal disclosures.",
+    "No new HTTP,market requests,retries,downloads,old publishers/auditors/tests,Jev,subagents,push or font environment changes."
+  ],
+  "source_requests_used": 1717,
+  "source_request_cap": 1717,
+  "new_http_requests": 0,
+  "new_market_requests": 0,
+  "qualified_win_rate": null,
+  "whole_history_net_metrics": null
+}

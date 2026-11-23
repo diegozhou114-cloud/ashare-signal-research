@@ -1,0 +1,181 @@
+{
+  "status": "PASS_V168_XINGFA_CASH_REPLAY_AND_6030_CASE_MERGE",
+  "verified_at": "2026-11-19T10:22:35.806888+00:00",
+  "protocol_sha256": "33dafce7a8c366672431dc30a579bc129ac96d289caaa22cb17b49cdcd8a01f2",
+  "totals": {
+    "resolved": 4383,
+    "unresolved_mature": 1638,
+    "immature": 9
+  },
+  "account_replays": 9,
+  "changed_traces": 3,
+  "prior_resolved_preserved": 4383,
+  "newly_resolved_cases": 0,
+  "checked_claims": [
+    {
+      "signal_date": "2013-06-07",
+      "model": "ridge",
+      "slippage_bps": 5,
+      "event_id": "v167_sh600141_2013-06-18",
+      "original_qty": 700,
+      "paid": false,
+      "remaining_qty": 700,
+      "gross": "210.00",
+      "initial_net": "199.50",
+      "supplement_paid": "0"
+    },
+    {
+      "signal_date": "2013-06-07",
+      "model": "ridge",
+      "slippage_bps": 10,
+      "event_id": "v167_sh600141_2013-06-18",
+      "original_qty": 700,
+      "paid": false,
+      "remaining_qty": 700,
+      "gross": "210.00",
+      "initial_net": "199.50",
+      "supplement_paid": "0"
+    },
+    {
+      "signal_date": "2013-06-07",
+      "model": "ridge",
+      "slippage_bps": 20,
+      "event_id": "v167_sh600141_2013-06-18",
+      "original_qty": 700,
+      "paid": false,
+      "remaining_qty": 700,
+      "gross": "210.00",
+      "initial_net": "199.50",
+      "supplement_paid": "0"
+    }
+  ],
+  "economic_source_case_counts": {
+    "v95a": 5256,
+    "v149": 9,
+    "v113": 18,
+    "v168": 9,
+    "v117": 171,
+    "v119": 18,
+    "v129": 18,
+    "v127": 144,
+    "v139": 18,
+    "v135": 342,
+    "v137": 27
+  },
+  "comparisons": [
+    {
+      "slippage_bps": 5,
+      "scheduled_cohorts": 670,
+      "common_resolved_cohorts": 347,
+      "unresolved_or_immature_cohorts": 323,
+      "complete_case_means_are_conditional_not_full_period": true,
+      "conditional_mean_net_returns": {
+        "asr": 0.0029112002881844378,
+        "ridge": 0.0021775572046109507,
+        "asr_ranker_v58": 0.0009096621037463975
+      },
+      "conditional_positive_sleeve_frequencies": {
+        "asr": 0.5417867435158501,
+        "ridge": 0.5302593659942363,
+        "asr_ranker_v58": 0.5014409221902018
+      },
+      "conditional_mean_paired_differences": {
+        "asr__minus__ridge": 0.0007336430835734865,
+        "asr_ranker_v58__minus__asr": -0.00200153818443804,
+        "asr_ranker_v58__minus__ridge": -0.0012678951008645537
+      },
+      "full_period_mean_net_returns": null,
+      "continuous_account_return": null,
+      "statistical_significance": null,
+      "qualified_win_rate": null
+    },
+    {
+      "slippage_bps": 10,
+      "scheduled_cohorts": 670,
+      "common_resolved_cohorts": 347,
+      "unresolved_or_immature_cohorts": 323,
+      "complete_case_means_are_conditional_not_full_period": true,
+      "conditional_mean_net_returns": {
+        "asr": 0.002038112968299711,
+        "ridge": 0.0013172782420749277,
+        "asr_ranker_v58": 8.793328530259344e-05
+      },
+      "conditional_positive_sleeve_frequencies": {
+        "asr": 0.5331412103746398,
+        "ridge": 0.521613832853026,
+        "asr_ranker_v58": 0.4956772334293948
+      },
+      "conditional_mean_paired_differences": {
+        "asr__minus__ridge": 0.0007208347262247841,
+        "asr_ranker_v58__minus__asr": -0.001950179682997118,
+        "asr_ranker_v58__minus__ridge": -0.001229344956772334
+      },
+      "full_period_mean_net_returns": null,
+      "continuous_account_return": null,
+      "statistical_significance": null,
+      "qualified_win_rate": null
+    },
+    {
+      "slippage_bps": 20,
+      "scheduled_cohorts": 670,
+      "common_resolved_cohorts": 347,
+      "unresolved_or_immature_cohorts": 323,
+      "complete_case_means_are_conditional_not_full_period": true,
+      "conditional_mean_net_returns": {
+        "asr": 0.0002964396253602314,
+        "ridge": -0.00039630475504322775,
+        "asr_ranker_v58": -0.0015394135446685877
+      },
+      "conditional_positive_sleeve_frequencies": {
+        "asr": 0.49855907780979825,
+        "ridge": 0.5043227665706052,
+        "asr_ranker_v58": 0.47262247838616717
+      },
+      "conditional_mean_paired_differences": {
+        "asr__minus__ridge": 0.0006927443804034584,
+        "asr_ranker_v58__minus__asr": -0.0018358531700288189,
+        "asr_ranker_v58__minus__ridge": -0.0011431087896253606
+      },
+      "full_period_mean_net_returns": null,
+      "continuous_account_return": null,
+      "statistical_significance": null,
+      "qualified_win_rate": null
+    }
+  ],
+  "primary_queues": {
+    "SOURCE_INPUT": {
+      "unique_date_symbol_reason": 3286,
+      "reasons": {
+        "ENTRY_BAR_MISSING": 51,
+        "MISSING_CURRENT_BAR": 3135,
+        "MISSING_PREVIOUS_SESSION": 100
+      }
+    },
+    "ACCOUNT_INTERRUPTION": {
+      "unique_date_symbol_reason": 366,
+      "reasons": {
+        "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE": 77,
+        "MIXED_FRACTIONAL_ALLOCATION_UNKNOWN": 1,
+        "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT": 288
+      }
+    }
+  },
+  "next_stop": {
+    "date": "2013-06-19",
+    "clock": "PRE_OPEN",
+    "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+    "symbol": "sh600765",
+    "ex_date": "2013-06-19",
+    "record_date": "2013-06-18",
+    "action_type": "unknown",
+    "possible_holding_since": "2013-06-07"
+  },
+  "qualified_win_rate": null,
+  "model_promoted": false,
+  "output_sha256": {
+    "reports_v3/asr_v168/xingfa_cash_audit_20261119/ordered_gap_queue.csv": "ba69270b496eb66b526d671453c627f2360c1f181f88e93138ada1a312dceb85",
+    "reports_v3/asr_v168/xingfa_cash_audit_20261119/source_input_queue.csv": "142920e4cc06037f39a6d251c434bf8400833b543d51df7aab5faaf25c7f1588",
+    "reports_v3/asr_v168/xingfa_cash_audit_20261119/interruption_queue.csv": "a30205005e6b77933d8cb38109cd1e6e2a75db72725a0ce546dc0864eb1c33d2",
+    "data_research/asr_v168/xingfa_cash_audit_20261119/classifications.jsonl.gz": "89a3134503c73f40dbb7efe3fd7ef3746ab40da9f73414343673891f71411969"
+  }
+}

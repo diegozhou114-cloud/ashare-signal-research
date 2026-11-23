@@ -1,0 +1,74 @@
+{
+  "status": "PASS_BOUNDARY_QUALIFIERS_ONLY_NOT_A_CUMULATIVE_SOURCE_AUDIT",
+  "review_file": "research/asr_v64_review_batch12.json",
+  "review_sha256": "3fea886059250a207519efc998f2b74a6a6305e48be5ac3a2470c183ffbbab43",
+  "independent_pdf_quote_checks": [
+    {
+      "announcement_id": "1203301186",
+      "page": 1,
+      "source_file": "data_research/asr_v62/http/http1253.bin",
+      "source_sha256": "b298513f17bbc884e2f18f05e82221bec0c625f5d487d7b0943ef662da5ed0d1",
+      "independently_verified_text": "公司股票于2017年4月13日起停牌",
+      "role": "explicit_start_only"
+    },
+    {
+      "announcement_id": "1203301186",
+      "page": 1,
+      "source_file": "data_research/asr_v62/http/http1253.bin",
+      "source_sha256": "b298513f17bbc884e2f18f05e82221bec0c625f5d487d7b0943ef662da5ed0d1",
+      "independently_verified_text": "公司A股股票于2016年4月17日开市起复牌",
+      "role": "source_year_error_not_repaired_or_adopted_as_end"
+    },
+    {
+      "announcement_id": "1203300910",
+      "page": 1,
+      "source_file": "data_research/asr_v62/http/http1246.bin",
+      "source_sha256": "8bb0367ee6ca5c17ff5a540163123b3bab709a28c9ec8c73d4ff026d3849c927",
+      "independently_verified_text": "现申请公司股票于2017年4月17日起复牌",
+      "role": "application_not_adopted_as_confirmed_end"
+    },
+    {
+      "announcement_id": "1203482530",
+      "page": 1,
+      "source_file": "data_research/asr_v62/http/http1295.bin",
+      "source_sha256": "143fd00b9deb62cb79a751905fbcac8e01d1d3a8457336dad1ca3193af6545ad",
+      "independently_verified_text": "公司股票需待审计机构发表明确结论性意见后申请复牌",
+      "role": "conditional_resumption_not_confirmed_boundary"
+    },
+    {
+      "announcement_id": "1203482530",
+      "page": 1,
+      "source_file": "data_research/asr_v62/http/http1295.bin",
+      "source_sha256": "143fd00b9deb62cb79a751905fbcac8e01d1d3a8457336dad1ca3193af6545ad",
+      "independently_verified_text": "因此公司股票暂不复牌",
+      "role": "undated_nonresumption_not_dated_end"
+    },
+    {
+      "announcement_id": "1203487558",
+      "page": 1,
+      "source_file": "data_research/asr_v62/http/http1297.bin",
+      "source_sha256": "a4e481324deb745e4bb3f9a0d4ab12b74d4027f9e040da606a387934d6f6d1b4",
+      "independently_verified_text": "经申请，公司股票于2017年5月10日起继续停牌",
+      "role": "affirmative_dated_continuation"
+    },
+    {
+      "announcement_id": "1203112038",
+      "page": 1,
+      "source_file": "data_research/asr_v62/http/http1185.bin",
+      "source_sha256": "607410d39adc466600819341a4e4c1d8057ac85ba8efef28731a77ce2842b108",
+      "independently_verified_text": "公司股票自2017年3月1日起被实行“退市风险警示”处理",
+      "role": "st_effective_date_separate_from_resumption"
+    }
+  ],
+  "source_year_error_preserved": true,
+  "resumption_application_not_promoted_to_confirmed_end": true,
+  "conditional_and_undated_resumption_not_promoted_to_boundary": true,
+  "affirmative_dated_continuation_kept": true,
+  "st_status_not_replaced_by_resumption": true,
+  "previous_intraday_qualifier_preserved": true,
+  "new_fills": 0,
+  "new_account_replays": 0,
+  "new_http_requests": 0,
+  "qualified_win_rate": null,
+  "whole_history_net_metrics": null
+}

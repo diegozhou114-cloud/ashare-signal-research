@@ -1,0 +1,29 @@
+{
+  "phase": "v47-collection-audit-and-official-host-amendment",
+  "registered_at": "2026-11-13T02:03:04.961877+00:00",
+  "input_sha256": {
+    "research/asr_v47_collection_protocol.json": "9130bbf139b10a95a1f6e38fc67154db2079d24907630731902253324b37bee1",
+    "reports_v3/asr_v47/documents.json": "9dbc58a1417dcd402f02a6798e5591ef6973cb03e070b5ffe1129c7fbca77098",
+    "reports_v3/asr_v47/collection_verification_log.txt": "4fa3daa1ebe6f104c086b091e471b86530db6a9da4677962f800bb98578decbe",
+    "reports_v3/asr_v47/official_search/requests_before_amendment.json": "e5596d036919be2d3e671f582dc48099f4811ca3b921ff99d5f460c58601f300"
+  },
+  "collection_verification_change": "Separate exact text reextraction equality from text completeness. Require exact preregistered empty-page list. PASS_COLLECTION_ONLY does not certify semantic review. Retain failed verification log. No OCR text invented or inserted.",
+  "empty_text_pages": [
+    {
+      "announcement_id": "62294348",
+      "page": 2,
+      "source_sha256": "b49d511a2f05b6a0669d139c46df0f9110b911455d5fb0edb410a22604f83d78",
+      "reason": "No non-whitespace text extracted; visual review mandatory; content not yet classified"
+    }
+  ],
+  "added_official_host": "res.szse.cn",
+  "host_evidence_file": "data_research/asr_v47/official_search/http/official_984b758b03b72e0e__4bdf8270ab05.bin",
+  "host_evidence_quote": "var _path = 'https://res.szse.cn';",
+  "request_budget_unchanged": 40,
+  "pdf_budget_unchanged": 12,
+  "header_policy": "Record method, content-type and referer for each official request; referer uses exchange origin. For POST JSON save exact serialized data string in request key. Do not treat failed or empty query as absence evidence.",
+  "new_replay_run": false,
+  "new_pnl_computed": false,
+  "qualified_win_rate": null,
+  "host_evidence_sha256": "daa3e4920de1cc56773ee423ecfe607c45f226b6a6e1ed0fa65e538ac12c38c0"
+}

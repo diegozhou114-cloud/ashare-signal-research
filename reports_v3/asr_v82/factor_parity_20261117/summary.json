@@ -1,0 +1,110 @@
+{
+  "phase": "v82-preserved-independent-factor-compatibility-diagnostic",
+  "generated_at": "2026-11-17T11:39:37.934751+00:00",
+  "protocol": "research/asr_v82_factor_parity.json",
+  "protocol_sha256": "4c7dab1341195883d54355cb0bd2f973455ded435972dea7f3c5d047ff21298b",
+  "requested": 3052,
+  "records": 3052,
+  "comparison_start": "2025-01-01",
+  "comparison_end": "2026-10-23",
+  "current_day": "2026-11-17",
+  "preserved_independent_sources": 3051,
+  "factor_overlap_symbols": 3051,
+  "factor_overlap_rows": 1316242,
+  "uncovered_factor_rows": 2,
+  "exact_factor_equal_symbols": 17,
+  "anchor_shape_close_symbols": 680,
+  "common_feature_symbols": 2858,
+  "comparisons": {
+    "asr": {
+      "candidates": 2858,
+      "exact_equal_scores": 2847,
+      "max_absolute_score_difference": 0.0028167283943607785,
+      "spearman_score_correlation": 0.9999817228900946,
+      "complete_ranking_equal": false,
+      "top20_overlap": 20,
+      "future_return_rank_ic": null,
+      "trading_win_rate": null
+    },
+    "ridge": {
+      "candidates": 2858,
+      "exact_equal_scores": 1102,
+      "max_absolute_score_difference": 0.0023199841380119324,
+      "spearman_score_correlation": 0.9999763028809023,
+      "complete_ranking_equal": false,
+      "top20_overlap": 20,
+      "future_return_rank_ic": null,
+      "trading_win_rate": null
+    },
+    "asr_ranker_v58": {
+      "candidates": 2858,
+      "exact_equal_scores": 2838,
+      "max_absolute_score_difference": 0.048574995961847944,
+      "spearman_score_correlation": 0.9999655841753183,
+      "complete_ranking_equal": false,
+      "top20_overlap": 20,
+      "future_return_rank_ic": null,
+      "trading_win_rate": null
+    }
+  },
+  "panels": {
+    "sina_reference": {
+      "file": "data_research/asr_v82/factor_parity_20261117/sina_reference_features.parquet",
+      "sha256": "ee11a8664a3d3e235217ee4fe3c48eece1a1e736a9f69718635091212fab1cf8",
+      "rows": 2858
+    },
+    "baostock_historical": {
+      "file": "data_research/asr_v82/factor_parity_20261117/baostock_historical_features.parquet",
+      "sha256": "78078d91f4abab9c20ced1f4fe9f2edffd403da5a208ffe6ef8d94db71077414",
+      "rows": 2858
+    }
+  },
+  "rankings": {
+    "asr__sina_reference": {
+      "file": "reports_v3/asr_v82/factor_parity_20261117/asr__sina_reference_ranking.csv",
+      "sha256": "60bdcc256c04e70a99d41d1548447895a969144b72216ba4a5d15d16c988522f"
+    },
+    "asr__baostock_historical": {
+      "file": "reports_v3/asr_v82/factor_parity_20261117/asr__baostock_historical_ranking.csv",
+      "sha256": "9e6432e4aa703d1d82fb9951e9509b0385d36c40230c2eceb429914d37e4ee4c"
+    },
+    "ridge__sina_reference": {
+      "file": "reports_v3/asr_v82/factor_parity_20261117/ridge__sina_reference_ranking.csv",
+      "sha256": "81aafb3e16d438bd97441475658bd460bc45d73d2c2b5def42c6c9dfac598a45"
+    },
+    "ridge__baostock_historical": {
+      "file": "reports_v3/asr_v82/factor_parity_20261117/ridge__baostock_historical_ranking.csv",
+      "sha256": "fa465ec76ba70a9fa5d4a023a742ebac2e4a39dc958fe320f0dab6faa43afad4"
+    },
+    "asr_ranker_v58__sina_reference": {
+      "file": "reports_v3/asr_v82/factor_parity_20261117/asr_ranker_v58__sina_reference_ranking.csv",
+      "sha256": "55d5064c3c6e98162efd883de129ade06383898abaf3453dd8d386a267bb993e"
+    },
+    "asr_ranker_v58__baostock_historical": {
+      "file": "reports_v3/asr_v82/factor_parity_20261117/asr_ranker_v58__baostock_historical_ranking.csv",
+      "sha256": "5fef4a2371b43f171c667b7ff4db49b485f366a98cdf71c61925fb1c1e215605"
+    }
+  },
+  "evidence_sha256": {
+    "data_research/asr_v82/factor_parity_20261117/baostock_historical_features.parquet": "78078d91f4abab9c20ced1f4fe9f2edffd403da5a208ffe6ef8d94db71077414",
+    "data_research/asr_v82/factor_parity_20261117/sina_reference_features.parquet": "ee11a8664a3d3e235217ee4fe3c48eece1a1e736a9f69718635091212fab1cf8",
+    "data_research/asr_v82/factor_parity_20261117/factor_overlap.parquet": "e2eae7f651597a48c50ea5424f1c79faaa705e39083cba43a9491a51cec41def",
+    "reports_v3/asr_v82/factor_parity_20261117/coverage.csv": "8762aff049365b8e0d576c4d257907244e884cc8638e31809d7b8f4692f1650d",
+    "reports_v3/asr_v82/factor_parity_20261117/ridge__baostock_historical_ranking.csv": "fa465ec76ba70a9fa5d4a023a742ebac2e4a39dc958fe320f0dab6faa43afad4",
+    "reports_v3/asr_v82/factor_parity_20261117/asr_ranker_v58__sina_reference_ranking.csv": "55d5064c3c6e98162efd883de129ade06383898abaf3453dd8d386a267bb993e",
+    "reports_v3/asr_v82/factor_parity_20261117/progress.jsonl": "9c1aeb3854450ae4d8374067a02dd9275411eae73f92bc0426b56f6c4fa64479",
+    "reports_v3/asr_v82/factor_parity_20261117/asr__sina_reference_ranking.csv": "60bdcc256c04e70a99d41d1548447895a969144b72216ba4a5d15d16c988522f",
+    "reports_v3/asr_v82/factor_parity_20261117/asr_ranker_v58__baostock_historical_ranking.csv": "5fef4a2371b43f171c667b7ff4db49b485f366a98cdf71c61925fb1c1e215605",
+    "reports_v3/asr_v82/factor_parity_20261117/asr__baostock_historical_ranking.csv": "9e6432e4aa703d1d82fb9951e9509b0385d36c40230c2eceb429914d37e4ee4c",
+    "reports_v3/asr_v82/factor_parity_20261117/ridge__sina_reference_ranking.csv": "81aafb3e16d438bd97441475658bd460bc45d73d2c2b5def42c6c9dfac598a45"
+  },
+  "independent_factor_live_fallback_qualified": false,
+  "source_replacement_enabled": false,
+  "known_current_20261117_factor_coverage": false,
+  "new_http_requests": 0,
+  "new_training_runs": 0,
+  "new_account_replays": 0,
+  "new_signal_days": 0,
+  "qualified_win_rate": null,
+  "whole_history_net_metrics": null
+}

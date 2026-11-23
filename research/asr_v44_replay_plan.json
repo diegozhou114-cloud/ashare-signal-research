@@ -1,0 +1,54 @@
+{
+  "capital_cny": 200000,
+  "short_term_cap_fraction": 1,
+  "strategies": [
+    "asr",
+    "ridge",
+    "tsp_reversal_adapted",
+    "tsp_volume_adapted"
+  ],
+  "costs_bps": [
+    5,
+    10,
+    20
+  ],
+  "diagnostic_only": true,
+  "new_final_holdout": false,
+  "actual_broker_reconciled": false,
+  "qualified_win_rate": null,
+  "registered_at": "2026-11-12T10:01:07.436156+00:00",
+  "phase": "v44-source-and-explicit-zero-bonus-cash-transfer-common-replay",
+  "input_sha256": {
+    "research/asr_v44_primary_batch.json": "462a13020891028e1c6cf16c99e82d2514da5d650d912da1cf6c6539071d9f7e",
+    "research/asr_v44_domain_extension.json": "c437987a8164ef3058bd643c6fd79d2d8d11aa217b8d3879fb0edc58fe7c0abb",
+    "reports_v3/asr_v44/source_review.json": "6323cc24dffc894689c200970b9474fc1447fd1c4e4a63bc3688cc4461090a8c",
+    "reports_v3/asr_v44/supplement/source_review.json": "6153b256666b439b8871ce3921721560db84972937c4efb1ad9b24057062656b",
+    "reports_v3/asr_v44/source_verification.json": "63eb38963d2eba254967b2be4f8e09a1e4d07f011446a2cf047a3e0556e180eb",
+    "reports_v3/asr_v44/test_results.json": "d7f2aeef78cb9939ff3422a29f197f1eeef65f21c46d5aca5b8ea121845700da",
+    "reports_v3/asr_v43/summary.json": "599e59530dad112acdaadd0d3cbaa4fec74859eefc7f90ca9f067d0a63eb568e",
+    "reports_v3/asr_v43/event_readiness.csv": "e04ca95b72f82f58a6506cf079b7011f1a6732c857a9af94621e32138f6e2017",
+    "reports_v3/asr_v43/historical_claim_lifecycle.csv": "dadbe1aa34c5bdb56a9536f436c2d6a12aa7f4aab5c09b2a122d25fe9dc53141",
+    "data_research/asr_v43/added_events.json": "331bf6516cd46e1de0c6fc47a1daa595dcf23704db4a26a9145b67617c60bf1c",
+    "data_research/asr_v35/scores.parquet": "11d58306fda4d0c1be974db50b885a0c68e1c3b2b46de5c8bf0ae5ade9056279",
+    "data_research/asr_v35/cash_events.json": "66d829fdc0872da3fe4bc391cd4612b953708b2205634aff28baf0f10aa420e5",
+    "physical_replay_v37.py": "b14fda49a1ed0b34fc28aff0cbe19288e340963f1e9126f58fcf9fcc7c05bdec",
+    "mixed_settlement_v37.py": "dc423ae5507ca730ba54b3caef35434088c4f48de1c9ea00ea93393791036f6c",
+    "physical_replay_v44.py": "64e5e601022eb92f3bbd4aa55be5bcff409909ec4f1251c18e3497fb7dc050b1",
+    "transfer_settlement_v44.py": "3cdc37610c4538c7efc917f715796607ecccba8e85b4bf2ca950abbad06fab9f",
+    "run_asr_physical_v44.py": "141636418e90ec2882795eaa41bf8c2d15e37bf6b61dbd53a059b2a31773f189",
+    "test_transfer_settlement_v44.py": "34aaa52d2a23bf1a01e20394433fb7c641e756260588fd0d40b422b92d41163f",
+    "research/verify_physical_v44.py": "6b34d90c88eb438a08cd6e28a07b7fbeb9103a0591b15ec94763832cf3496ff1",
+    "research/audit_execution_causality_v44.py": "fb71b74ad8b93725b138df60eecc8e65e8b9f53546d02942a1453dc1af592a99"
+  },
+  "future_perturbation_cutoff": "2013-06-21",
+  "changes": [
+    "Overlay only26 verified same-event dates;preserve both identity/year conflicts and all30414 catalog events.",
+    "Admit exactly6 source-certified candidates indices0,1,2,3,17,19;3 pure cash,1 existing positive-bonus mixed,2 new explicit-zero-bonus transfers. Never select by PnL or whether positions reach the event.",
+    "Use v44 executor differing from v37 only header/import;new subclass retains old methods and all refusal boundaries. Old v37 files byte-unchanged.",
+    "First reproduce all12 v43 account summaries,equity,orders,batches,candidates with new executor on old inputs;then common-start12 accounts over3350 sessions2013-01-04 through2026-10-23.",
+    "Preserve full score/rank tuples and all old known prefixes,19 prior claim identities/static terms and every prior journal/disposal prefix. Later state changes are outcomes,not targets.",
+    "Independently reconstruct every known account-day and all fills,shares,cash,receivables,reserves,tax debits and resolved batch PnL using CSV and Decimal without importing execution or tax ledger code.",
+    "Perturb all source prices,status,amount and supplied scores after fixed2013-06-21;verify all earlier12-account execution prefixes. This does not certify strict PIT or constitute a new holdout.",
+    "Keep missing evidence and whole-history metrics null. No training,parameter search,new signals or different starting dates. Register all new first barriers for next source work."
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "recorded_at": "2026-11-19T03:57:27.808572+00:00",
+  "strict_whitespace": {
+    "command": "git diff --check ce437f8bd HEAD",
+    "exit_code": 2,
+    "stdout": "research/check_economics_v127.py:142: new blank line at EOF.\n",
+    "stderr": ""
+  },
+  "other_whitespace": {
+    "command": "git -c core.whitespace=-blank-at-eof diff --check ce437f8bd HEAD",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "disposition": "Retain the one blank EOF line in the already frozen independent helper; no runtime behavior changes. Strict whitespace did not pass.",
+  "prior_multisource_test_calls": {
+    "origin": "Recovered earlier tool results from this same conversation; raw logs not available for these two calls",
+    "first": {
+      "command": "PYTHONPATH=. .venv/bin/python -m unittest test_forward_failover_v120 test_market_failover_v111",
+      "result": "8 passed and one nonexistent-module loader error; wrong module name"
+    },
+    "corrected": {
+      "command": "PYTHONPATH=. .venv/bin/python -m unittest test_forward_failover_v120 test_market_data_v111",
+      "tests": 21,
+      "passed": 21,
+      "http_requests": 0
+    }
+  },
+  "source_negative_controls_rejected": 21,
+  "economic_negative_controls_rejected": 9,
+  "new_economic_replays": 189,
+  "new_http_requests": 0,
+  "qualified_win_rate": null
+}

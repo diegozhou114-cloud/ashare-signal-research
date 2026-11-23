@@ -1,0 +1,20 @@
+{
+  "phase": "v66-batch01-independent-source-audit",
+  "review": "research/asr_v66_review_batch01.json",
+  "sha256": {
+    "research/asr_v66_supplement_review.json": "e5be8de0aa5cd9c35123e1948bc20f92310f51a3090facffa3101b8ff69413fc",
+    "research/asr_v66_review_batch01.json": "bfe4bf490fb607716ad46bd477d0fc9f89d7723fe2854e9e1f7df189a2a2ece6",
+    "research/verify_supplement_review_v66.py": "831cf43f750a71cafcc7d6272b67778cf40c79488bd12a8f92490cc49b3498d6",
+    "test_supplement_review_v66.py": "89abb7978d2587e354981b5b08ce3857ea7f69f7b2a3d318ec1977e0c2006c99",
+    "research/asr_v66_pre_audit_tests.json": "b6848640ce2acae6b53d0325f8b9e23966c8c08373821cab93d5c92dbe13a39d"
+  },
+  "output": "reports_v3/asr_v66/batch01/verification.json",
+  "checks": [
+    "Independently reextract all adopted quotations from the source PDFs and rerender all18 adopted new pages in the original inherited font environment.",
+    "Preserve original ordered47 dates and all243 supplemental source checkpoints; reject unrelated, non-adjacent or discontinuous cross-page quotations.",
+    "Keep all frozen v64 files and all original inventory/order denominators unchanged; no merged state, inferred fill, account or PIT claim."
+  ],
+  "new_http_requests": 0,
+  "no_jev": true,
+  "no_git_push": true
+}

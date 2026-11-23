@@ -1,0 +1,27 @@
+{
+  "phase": "v70-schema-only-classification-of-unsupported-containers",
+  "registered_at": "2026-11-17T03:30:56.766399+00:00",
+  "base_protocol": "research/asr_v70_local_archive_midnight_repair.json",
+  "schema_rows": "reports_v3/asr_v70/local_archive_capability/source_schemas.csv",
+  "input_sha256": {
+    "research/audit_archive_wrappers_v70.py": "6ac1a6c2d9eaa9cc4c5c663c36db36073184d7346e2af13348c55e1d0e367a43",
+    "research/asr_v70_local_archive_midnight_repair.json": "827e76e9aa78372ce40f572d7d61bb5ca071c447721de93cb933feda3bf93bde",
+    "reports_v3/asr_v70/local_archive_capability/source_schemas.csv": "f66320d3a1fc9a2f1c3da4a1edd602e9f683d4c612e22f1428999118c8506b7d",
+    "reports_v3/asr_v70/local_archive_capability/verification.json": "30affe32b8b2073b28c0aa6a7e133a1030bcad471f6f360d43383837df6544ff"
+  },
+  "output": "reports_v3/asr_v70/wrapper_inspection",
+  "rules": [
+    "Inspect all905 previously unsupported JSON containers;no selection by price,source availability or performance. Read dictionary keys and value types only in nested raw market rows;do not inspect their date/price/factor values.",
+    "Separate nested raw row schemas from collection metadata with numeric row counts. Compare explicit raw/bars file pointers and hashes against the complete preregistered1966-file registry. Preserve unresolved/conflicting pointers;do not follow network URLs or invent provenance.",
+    "No preclose/limits inference,fees,tax,cash,share entitlement,identity,PIT,selection,model or execution promotion. Preserve previous results and source fingerprints."
+  ],
+  "no_new_http": true,
+  "no_new_market_requests": true,
+  "no_jev": true,
+  "no_subagents": true,
+  "no_git_push": true,
+  "new_reference_values_read": 0,
+  "new_fills": 0,
+  "new_account_replays": 0,
+  "qualified_win_rate": null
+}

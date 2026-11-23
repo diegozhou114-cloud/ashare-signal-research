@@ -1,0 +1,56 @@
+{
+  "capital_cny": 200000,
+  "short_term_cap_fraction": 1,
+  "strategies": [
+    "asr",
+    "ridge",
+    "tsp_reversal_adapted",
+    "tsp_volume_adapted"
+  ],
+  "costs_bps": [
+    5,
+    10,
+    20
+  ],
+  "diagnostic_only": true,
+  "new_final_holdout": false,
+  "actual_broker_reconciled": false,
+  "qualified_win_rate": null,
+  "registered_at": "2026-11-12T10:56:35.753358+00:00",
+  "phase": "v46-approved-source-common-replay-unchanged-executor",
+  "input_sha256": {
+    "data_research/asr_v35/cash_events.json": "66d829fdc0872da3fe4bc391cd4612b953708b2205634aff28baf0f10aa420e5",
+    "data_research/asr_v35/scores.parquet": "11d58306fda4d0c1be974db50b885a0c68e1c3b2b46de5c8bf0ae5ade9056279",
+    "data_research/asr_v45/added_events.json": "b92ff22624fc99e55658f73c06cce6abf13440bf4e5e1485a99e5bf128c06d13",
+    "mixed_settlement_v37.py": "dc423ae5507ca730ba54b3caef35434088c4f48de1c9ea00ea93393791036f6c",
+    "physical_replay_v37.py": "b14fda49a1ed0b34fc28aff0cbe19288e340963f1e9126f58fcf9fcc7c05bdec",
+    "physical_replay_v45.py": "6a34b6efb4e5f751edae5816a9e1951b4da63b9cdba96d1b257704a3f107fa68",
+    "reports_v3/asr_v45/event_readiness.csv": "25db0b858a2f00555125aeb1da0ce6718cf53aae2a98dd24abb7766b3f2bb9e9",
+    "reports_v3/asr_v45/historical_claim_lifecycle.csv": "636942ee7fc0e3676b99c0aae9292334aec4284bdb5f96bf1cfcc77a20589688",
+    "reports_v3/asr_v45/summary.json": "1c8621d0aad66e51d934461e7eb91acfbe1c7d318b0ff1a4ff9af7a2926148f3",
+    "reports_v3/asr_v46/source_review.json": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+    "reports_v3/asr_v46/source_verification.json": "fbb70df8d5e5d5100569f0ed8ffc52caae01f0e7278f4d9288a8d0331168e0a5",
+    "reports_v3/asr_v46/supplement/source_review.json": "37a55676138133e89c5589e4291e790bfa3d780fd3dfca0925a7cbcbd531e897",
+    "reports_v3/asr_v46/test_results.json": "01d9f3f2f514d30839a170033ec7f25b2bee3f48319f5e9abcc1c43378797a9f",
+    "reports_v3/asr_v46/visual_manifest.json": "8e15b44e11592ccc43447320c1f33dbfc2b26015af89dd3d528e12485a58754e",
+    "research/asr_v46_primary_batch.json": "a0149540bc9ee34c66ec86aeefb4a4c54c07b607b3123ddd7adadc0dcd840f76",
+    "research/asr_v46_term_transcription.json": "fde064feb780dd1731bfd8515b740455c6b97fe2f5d7e1c3e800b8be18ed1279",
+    "research/audit_execution_causality_v45.py": "cf3dbcd87fbd45af02dbc20fb17992923af31373e3a2fb026274892480fcc3d1",
+    "research/summarize_claims_v45.py": "f2975005277e01445d8b9df6ef253743f949c52e9fdd501cb24bf1aedd5f0846",
+    "research/verify_physical_v45.py": "c10b170160ce9f4e82f9558f37ecdbfa860a076f7a4c8eff8f63df68525c15ca",
+    "run_asr_physical_v45.py": "6234bbffdf5eb61c0aa3155a51e62e22372a9f77db40719d7b3aec610a52ff0e",
+    "test_source_adapters_v46.py": "60330989841e40ef3c48cc00906a5965f1d897792697be41e89e51e51cc879f6",
+    "transfer_settlement_v45.py": "18b75179f4250a469e8cf75c77b57a4f0f5ec997eb8beb7c6b67db70af66892d"
+  },
+  "future_perturbation_cutoff": "2013-06-21",
+  "changes": [
+    "Overlay exactly26 same-event verified record dates;exclude identity-conflict3 and year-conflict4;preserve all30414 catalog identities and old date-evidence columns.",
+    "Admit exactly candidates0,2,16 before outcomes: Dabeinong actual cash0.1798148,transfer0.9989711,explicit approved bonus0;Shandong pure cash with approved explicit0/0;Enhua positive bonus0.25,transfer0.15. Do not use Dabeinong plan transfer1 or round fractional allotment.",
+    "Import existing physical_replay_v45 and transfer_settlement_v45 byte-for-byte. No new executor,validator,domain,tax-law inference or table-zero proof. All refusal boundaries retained.",
+    "First reproduce all12 v45 summary/equity/orders/batches/candidates on old inputs. Then common-start12 accounts across3350 sessions2013-01-04 through2026-10-23.",
+    "Preserve all score/rank tuples,old known prefixes,28 prior claim identities/static terms,every prior journal/disposal prefix. Reaching events and claim changes are observations,not acceptance targets.",
+    "Independent CSV/Decimal reconstruction without execution/tax-ledger imports;verify fills,shares,cash,receivables,reserves,debits and resolved batch PnL. Source re-extraction38 PDFs/764 pages;visual86 primary+28 targeted supplement pages (15 new,13 reused prior review).",
+    "Perturb prices,status,amount and supplied scores strictly after fixed2013-06-21,verify earlier12-account prefixes. No new holdout or strict-PIT claim.",
+    "No training,parameter search,signals,start changes or PnL-driven source choices. Full-history net metrics and qualified win rate remain null. Register all next first barriers plus24 chronological extras."
+  ]
+}

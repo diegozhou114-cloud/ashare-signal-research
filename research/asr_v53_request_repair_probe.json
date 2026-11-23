@@ -1,0 +1,96 @@
+{
+  "phase": "v53-request-shape-connectivity-repair-probe",
+  "registered_at": "2026-11-13T07:22:37.575383+00:00",
+  "reason": "AKShare SDK requests disconnect across the requested pool; earlier simpler endpoint request succeeded. Diagnose transport/schema only, never compare PnL or choose stocks by score.",
+  "requests": [
+    {
+      "name": "sz000001_eastmoney_0",
+      "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get",
+      "params": {
+        "secid": "0.000001",
+        "klt": 101,
+        "fqt": 0,
+        "beg": "20250101",
+        "end": "20261113",
+        "lmt": 600,
+        "fields1": "f1,f2,f3,f4,f5,f6",
+        "fields2": "f51,f52,f53,f54,f55,f56,f57"
+      }
+    },
+    {
+      "name": "sz000001_eastmoney_2",
+      "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get",
+      "params": {
+        "secid": "0.000001",
+        "klt": 101,
+        "fqt": 2,
+        "beg": "20250101",
+        "end": "20261113",
+        "lmt": 600,
+        "fields1": "f1,f2,f3,f4,f5,f6",
+        "fields2": "f51,f52,f53,f54,f55,f56,f57"
+      }
+    },
+    {
+      "name": "sz000001_tencent_raw",
+      "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+      "params": {
+        "param": "sz000001,day,,,600,"
+      }
+    },
+    {
+      "name": "sz000001_tencent_hfq",
+      "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+      "params": {
+        "param": "sz000001,day,,,600,hfq"
+      }
+    },
+    {
+      "name": "sh600000_eastmoney_0",
+      "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get",
+      "params": {
+        "secid": "1.600000",
+        "klt": 101,
+        "fqt": 0,
+        "beg": "20250101",
+        "end": "20261113",
+        "lmt": 600,
+        "fields1": "f1,f2,f3,f4,f5,f6",
+        "fields2": "f51,f52,f53,f54,f55,f56,f57"
+      }
+    },
+    {
+      "name": "sh600000_eastmoney_2",
+      "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get",
+      "params": {
+        "secid": "1.600000",
+        "klt": 101,
+        "fqt": 2,
+        "beg": "20250101",
+        "end": "20261113",
+        "lmt": 600,
+        "fields1": "f1,f2,f3,f4,f5,f6",
+        "fields2": "f51,f52,f53,f54,f55,f56,f57"
+      }
+    },
+    {
+      "name": "sh600000_tencent_raw",
+      "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+      "params": {
+        "param": "sh600000,day,,,600,"
+      }
+    },
+    {
+      "name": "sh600000_tencent_hfq",
+      "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+      "params": {
+        "param": "sh600000,day,,,600,hfq"
+      }
+    }
+  ],
+  "maximum_requests": 8,
+  "attempts": 1,
+  "rankings_generated": false,
+  "qualified_win_rate": null,
+  "protocol": "Freeze exact requests before HTTP; raw/status/timestamps/errors preserved in separate repair_probe directory. No source-failure substitution into original capture."
+}

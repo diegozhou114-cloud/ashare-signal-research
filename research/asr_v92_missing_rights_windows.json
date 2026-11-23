@@ -1,0 +1,59 @@
+{
+  "phase": "v92-missing-rights-window-and-cached-conflict-discovery",
+  "registered_at": "2026-11-18T04:16:58.577569+00:00",
+  "live_query": {
+    "symbol": "sh600637",
+    "org_id": "gssh0600637",
+    "start": "2014-07-15",
+    "end": "2014-11-30",
+    "candidate_target_indices": [
+      0,
+      1
+    ]
+  },
+  "cached_gongda_query": {
+    "symbol": "sz002655",
+    "org_id": "9900022079",
+    "start": "2016-04-02",
+    "end": "2016-07-01",
+    "catalog_file": "data_research/asr_v61/catalogs/152.json"
+  },
+  "maximum_directory_requests": 6,
+  "page_size": 30,
+  "maximum_pdf_requests": 8,
+  "maximum_total_requests": 14,
+  "attempts_per_unique_request": 1,
+  "redirects": false,
+  "timeout_connect_read_seconds": [
+    3,
+    5
+  ],
+  "hard_child_deadline_seconds": 12,
+  "cleanup_grace_each_seconds": 1,
+  "source_hosts": [
+    "www.cninfo.com.cn",
+    "static.cninfo.com.cn"
+  ],
+  "output_directory": "data_research/asr_v92/missing_rights_window_20261118",
+  "selection_rule": "Frozen selected(title) function: distribution subject plus implementation/correction-related action, or any exact suffix更正公告/修正公告; retain all titles and non-PDF leads; PDFs chosen first8chronological(date,id) without using body results",
+  "cached_scope_rule": "Replay and verify all45cached Gongda directory rows against saved original HTTP pages. Do not issue a duplicate network query for this complete window. Meeting/activity correction titles do not certify dividend corrections.",
+  "review_rules": [
+    "Retain failed/partial directory, changed total, duplicate/conflicting identities, unknown fields and omitted over-cap leads",
+    "No retries, redirects or access-restriction bypass; no automatic new URLs or expanded window",
+    "A complete bounded directory without a matching title does not prove announcement absence outside this window or a full-text absence inside it",
+    "Downloaded source availability or exact date matching does not certify historical account rights, signal PIT, tax lots or actual credits",
+    "Review every relevant full PDF page with text and rendered visuals before adding factual claims",
+    "No old1717counterreset, no frozen candidate/source mutation, no modeltraining or accountreplay"
+  ],
+  "input_sha256": {
+    "data_research/asr_v12/http/stock_map__4fe433f8f52b.bin": "86464b841220cc497fa8dc9db3e44b034985f5b66e27c4bd5de129da01fd3580",
+    "data_research/asr_v61/catalogs/036.json": "fc9b38889a93f595a64428fc06fe31439b46353253d72a7d4a134da709ed39ec",
+    "data_research/asr_v61/catalogs/152.json": "74a06b5c7116dac0e3c6e7703416216a3cfff055aa56e1668b8db954cfd99251",
+    "data_research/asr_v61/http/http075.bin": "9c051e1861f44645df335158f3150bd12cf8ff5c018664a6559d68f132fd2850",
+    "data_research/asr_v61/http/http076.bin": "e0e1be49264c5e06d71c21307bda9e1ce2bd945b4c14f9dc58c3666c7e304a8a",
+    "data_research/asr_v61/http/http279.bin": "93d303a8d5b70c132cf273b7c19fabedc95048c3c87f26ea546f0748efcf363d",
+    "data_research/asr_v61/http/http280.bin": "e0081e9f0232c8f36921f0b3a86682e90b2f5d02b9fb1ebd1eb6acb9b62b63db",
+    "reports_v3/asr_v91/source_review_corrected.json": "a664e28156f2a09727d6f58d1eec4692b99cd317566848d3037bd43bfd835f9b",
+    "research/collect_rights_documents_v91.py": "2e23181347e2f28b6eba6e58b6b7d3f8ac582416b85fe802daada7734bbc4303"
+  }
+}

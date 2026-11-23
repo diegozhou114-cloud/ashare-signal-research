@@ -1,0 +1,40 @@
+{
+  "phase": "v53-preregistered-source-available-subset-diagnostic",
+  "registered_at": "2026-11-13T07:36:47.271840+00:00",
+  "signal_date": "2026-11-13",
+  "source_capture": "reports_v3/asr_v53/tencent_forward/2026-11-13/capture.json",
+  "source_registration_commit": "05beaaa4267e31fd7b07669683b5141b0ab33284",
+  "models": {
+    "asr": {
+      "file": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2026-07-01.joblib"
+    },
+    "ridge": {
+      "file": "data_research/time_extension_v4/results/models/linear_full66_h5_2026-07-01.joblib"
+    }
+  },
+  "top_k": 20,
+  "frozen_sha256": {
+    "asr_diagnostic_capture_v53.py": "451f524d74cae26d1e513db23f75b6828b1d667f1be8cd5a07f43d340e2cc1d6",
+    "asr_forward_v53.py": "fdaac58c9b6f28f179683a74e70b7944e557b9abae1284977e49a6f45947b92d",
+    "feature_engine.py": "32c2811ba46763eacb3253b546cd8a185517009f5b8b63a104079d060ee0c44c",
+    "research/asr_v53_tencent_capture.json": "96c912e48ee9cea815268c868f7be59699c5ad91c5900ab967b9d10135d1a7ed",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2026-07-01.joblib": "4af59702aa8955b9992376d124024e1928de90242e4bbda22b61dd7aec05e9f0",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2026-07-01.joblib": "31a80763fe17020e57474bcbc4f16ea61530a6b77f14d462bf55c58620c9a31f"
+  },
+  "rules": [
+    "Original strict full-pool captures stay failed; do not relax or rewrite their zero-source-failure gate.",
+    "Run only if Tencent attempt finishes with documented source failures; check every source hash and complete attempted-candidate identity set.",
+    "All and only source-valid eligible rows from the same original frozen filters; no rank/return-dependent selection, no score inspection has occurred before registration.",
+    "Same unchanged frozen asr/Ridge model weights and float32 feature matrix; full rankings and top20 for both.",
+    "Source failure identities remain explicit in linked original outcomes; missing-source subset bias can affect rankings. Report denominator and failures every time.",
+    "Capture only current Shanghai date after15:10, before next-session entry; never rewrite/backfill date.",
+    "Subset snapshot is prospective diagnostic evidence only; it does not count as a primary complete cohort or certify current full PIT/executable trading.",
+    "No return labels, performance-based tuning, real orders, historical model/account modifications or qualified-win-rate claim.",
+    "Independent date directory and exclusive JSON; no repeated day overwrites."
+  ],
+  "capital_cny": 200000,
+  "short_term_cap_fraction": 1,
+  "status": "PAPER_ONLY_BLOCKED",
+  "qualified_win_rate": null,
+  "whole_history_net_metrics": null
+}

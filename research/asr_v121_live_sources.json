@@ -1,0 +1,38 @@
+{
+  "phase": "v121-preregistered-bounded-session-aware-live-source-check",
+  "registered_at": "2026-11-19T02:13:18.972084+00:00",
+  "symbols": [
+    "sh600000",
+    "sz000001"
+  ],
+  "start": "2025-01-01",
+  "end": "2026-11-18",
+  "maximum_new_http_requests": 19,
+  "data_directory": "data_research/asr_v121/live_sources_20261119",
+  "report_directory": "reports_v3/asr_v121/live_sources_20261119",
+  "versions": {
+    "akshare": "1.18.91",
+    "pandas": "2.2.3",
+    "numpy": "2.1.3",
+    "requests": "2.34.2",
+    "pyarrow": "23.0.1"
+  },
+  "frozen_sha256": {
+    "research/probe_forward_sources_v121.py": "23e8651ab7f46e07bee1760b0f1c62116cb73eaeec79a79b3917b0f894b86ebb",
+    "research/probe_akshare_live_v93.py": "8bb1bd9a944c695ca4b840224e8c4420f9656fd0652d3b1d3ddafb5b192b8b56",
+    "asr_forward_collect_v120.py": "1d5798bdd4785f6206bd50ea15c3a92ecfae87150aaa6397b89359870e3bc8b3",
+    "asr_market_data_v111.py": "5e5ff02ea0d27cc806843790dd0dad2e95777567b5a756909b3f28832b98c7aa",
+    "asr_market_data.py": "37f79f8fc0db1d93eea6994ffcc66e7c4b35adacef1a70634707209c0db6b413",
+    "asr_akshare_router_live.py": "b45e1c2e0b44c1ce62bfac0110b9b14e344cbcfc87e2b86d1614b37b0ccfc685",
+    "asr_akshare_router_v79.py": "285356c7fe18bed1e17713e5db56ef301b8a191ba3db7a0a4ef9bb8b49e372e3",
+    "asr_sina_factors_v79.py": "256283cf958b53c5d35973ec1f0da8d128d247b18101ae5400e6502ddd5a3cc8",
+    "asr_quote_eval_v81.py": "fba0c12e9dd0f81a436e5642991fd9b5bcf6a1b643fe9967effc90ce5ab1b4fd",
+    "research/asr_v120_forward_failover.json": "a071c5e0f26efbefd9a92c9ac13047a60ce2c36b240a07d5bd53a046dbf5a90d"
+  },
+  "rules": [
+    "Commit plan before acquisition. Fixed two symbols from both exchanges; completed Nov18 session, no intraday Nov19 quotes or backdated signals. Exact v120 collector invokes v111 required-session source routing, minimum source rows1, no factor cache.",
+    "Two default identities maximum14requests; only if both validate on primary with no raw fallback, one controlled primary skip fetches first identity through real Sina maximum5requests. This skip is not a real timeout. Total19; no retries, access bypass or further attempts.",
+    "Preserve 3/5second HTTP,12/25provider and10factor worker deadlines, circuit state and child reaping. Preserve every response and failure in new write-once outputs. Compare original OHLC and Sina canonical factors without forcing amount/features agreement.",
+    "Readiness repair and real probe are source validation only. Zero signal/model fits/account replays/unknown return observations. No qualified win rate, promotion, independent live factor fallback claim, Jev or subagents."
+  ]
+}

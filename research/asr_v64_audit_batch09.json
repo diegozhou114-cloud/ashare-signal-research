@@ -1,0 +1,37 @@
+{
+  "phase": "v64-batch09-cumulative180-independent-audit-before-publication",
+  "registration": "research/asr_v64_primary_review.json",
+  "review": "research/asr_v64_review_batch09.json",
+  "output": "reports_v3/asr_v64/batch09",
+  "sha256": {
+    "research/asr_v64_primary_review.json": "8e7931eedb94d99ee44330e3794958ad405ad4d1c834d2d195299f509896afee",
+    "asr_primary_review_v64.py": "71260e7e8b60a4136171b2e269bc287ddd4f23ea41171f412bb56d1810ca45f2",
+    "test_primary_review_v64.py": "ac527e930833e3cb1da50a8c8810b738e70347df7fe26a9bea4c1f9841efb66d",
+    "research/asr_v64_review_batch08.json": "e146397af3649fcdf98e0f8bbd293ab16744aa5cf04a012b3312a76eb8710466",
+    "research/asr_v64_review_batch09.json": "ab23916b7405c30fe38a828e6e5b1f8deaa5ffde3e2d4ea642067a5c3df4ad27",
+    "research/asr_v64_audit_batch08.json": "9cfc4624ac07b5c4bb38a0008e82c880b28ca7ee053b74b644211d91a26277cb",
+    "reports_v3/asr_v64/batch08/summary.json": "cdd5f3d6ba6cfa0ce756897e15b4d4b0eee624f79b3bc20270d2e82c5ad06cc0",
+    "reports_v3/asr_v64/batch08/verification.json": "e664324b22fafae445f92aaa1301e8df5d10a0e478c943d96643219dff61b533",
+    "reports_v3/asr_v64/batch08/next_batch_preparation.json": "6aaca486491b9c4320b6d8d275ebd03289d45fd3485e3a27ac5d54763248efc7",
+    "reports_v3/asr_v64/batch08/test_reuse_verification.json": "e09ca149f1d56d05a47a5efa065771e40015f6d15fcad27ea8d3f6509d1ddfce",
+    "reports_v3/asr_v64/batch07/tests.json": "6e7adb0403c78b6b2209f034c7fe81d2632f492440caf3453b38a04077cde873",
+    "research/verify_primary_review_v64.py": "b00e161198f4a8927ab1f063d9a805bcfa33589ddba87745f8fbbc5b01f9a1d7",
+    "test_primary_review_audit_v64.py": "464f65f130a7e22c50eea2da5b414e041fe3e98ee1fbd4d14a74f570c8ef7a55",
+    "research/verify_primary_review_cumulative_v64.py": "c051fd322c27d88e29d324b0c13e4a3f73d7d9aaeb11b3516a4852929976b370",
+    "test_primary_review_cumulative_v64.py": "e811139da25312d76d37ca5c83f4cb37d10c2d16f786c6aebb1b5df8f824accf"
+  },
+  "checks": [
+    "entire cumulative160 review rows and149 cited page records retained unchanged",
+    "independently reextract and rerender every cumulative169 cited page in inherited original environment;retain327 dates and860 original legs",
+    "preserve 13:00 intraday suspension start and require target strictly after start date;do not mark start date as full-day suspension",
+    "keep separate suspension events apart;source-year typo retained and not used to repair historical boundary",
+    "one case without an explicitly dated confirmed endpoint remains unresolved;no end inferred from publication dates,forecast durations,or report disclosure",
+    "single-day suspension before risk-warning resumption does not certify non-ST eligibility or any subsequent fill",
+    "publisher,audit implementations,and test modules remain frozen;reuse committed26-test PASS receipt after verifying all six fingerprints"
+  ],
+  "tests_previously_passed": 26,
+  "no_new_http_requests": true,
+  "no_jev": true,
+  "no_git_push": true,
+  "previous_test_receipt_commit": "845ec9b"
+}

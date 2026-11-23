@@ -1,0 +1,466 @@
+{
+  "phase": "v121-session-aware-live-source-diagnostic",
+  "registration_commit": "a7003b9dd9caf08b3260ddfdd550fbd11d16100c",
+  "protocol_sha256": "7f3c5d4ed6627be4d86322b1534f93dd3e3585ea74b8c97a0cc0376d3ea7e0c6",
+  "finished_at": "2026-11-19T04:40:54.300473+00:00",
+  "elapsed_seconds": 7.803067875094712,
+  "data_asof": "2026-11-18",
+  "results": [
+    {
+      "result": {
+        "symbol": "sh600000",
+        "start": "2025-01-01",
+        "end": "2026-11-18",
+        "ok": true,
+        "raw_provider": "akshare_sina",
+        "factor_provider": "akshare_sina",
+        "adjustment": "raw_OHLC_times_asof_unrounded_Sina_hfq_factor",
+        "historical_st_complete": false,
+        "historical_pit_complete": false,
+        "current_complete_exchange_eligibility_certified": false,
+        "qualified_win_rate": null,
+        "factor_origin": "SAME_SINA_RESPONSE_SET",
+        "factor_source_sha256": "c39f33e58aff83268797c8f002b13660102d7c882f05e1dd22db465fd5e085f6",
+        "bars": "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/data_research/asr_v133/live_sources_20261119/default/live/canonical/sh600000/bars.parquet",
+        "bars_sha256": "8e4712c66d32d4dcd517dde2efa94713fd9583d6ffdc2be8202cd32020195ce4",
+        "rows": 454,
+        "raw_source_sha256": "e092d3f5ccf783ab591bd1b6f456e96362bf1bb3a87ece45bc690297adc78e23",
+        "provider_name": null,
+        "source_mode": "ASRDataClient"
+      },
+      "route": {
+        "symbol": "sh600000",
+        "start": "2025-01-01",
+        "end": "2026-11-18",
+        "required_sessions": [
+          "2026-11-18"
+        ],
+        "minimum_rows": 1,
+        "ok": true,
+        "selected_provider": "akshare_sina",
+        "attempts": [
+          {
+            "provider": "akshare_eastmoney",
+            "worker": {
+              "provider": "akshare_eastmoney",
+              "symbol": "sh600000",
+              "started_at": "2026-11-19T04:40:46.740927+00:00",
+              "ok": false,
+              "error_type": "ConnectionError",
+              "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+              "category": "UNAVAILABLE",
+              "finished_at": "2026-11-19T04:40:47.032207+00:00"
+            },
+            "accepted": false,
+            "fallback_dispatch_gap_seconds": null,
+            "provider_elapsed_seconds": 0.6232160420622677
+          },
+          {
+            "provider": "akshare_sina",
+            "worker": {
+              "provider": "akshare_sina",
+              "symbol": "sh600000",
+              "started_at": "2026-11-19T04:40:47.367204+00:00",
+              "ok": true,
+              "provider_name": null,
+              "bars": "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_sina/bars.parquet",
+              "bars_sha256": "e092d3f5ccf783ab591bd1b6f456e96362bf1bb3a87ece45bc690297adc78e23",
+              "rows": 454,
+              "first": "2025-01-02",
+              "last": "2026-11-18",
+              "volume_unit": "hands_100_shares",
+              "amount_unit": "CNY_provider_reported",
+              "historical_st_complete": false,
+              "historical_pit_complete": false,
+              "finished_at": "2026-11-19T04:40:50.634728+00:00"
+            },
+            "accepted": true,
+            "fallback_dispatch_gap_seconds": 6.125075742602348e-06,
+            "provider_elapsed_seconds": 3.620643541915342,
+            "coverage": {
+              "accepted": true,
+              "rows": 454,
+              "minimum_rows": 1,
+              "missing_required_sessions": [],
+              "absence_proves_suspension": false
+            }
+          }
+        ],
+        "unavailable_for_remainder_of_run": {
+          "akshare_eastmoney": "ConnectionError"
+        },
+        "whole_pair_from_one_provider": true,
+        "absence_proves_suspension": false,
+        "qualified_win_rate": null
+      },
+      "qualified_source_bars": true,
+      "bar_checks": {
+        "rows": 454,
+        "first": "2025-01-02",
+        "last": "2026-11-18",
+        "last_completed_session_present": true,
+        "training_price_formula_exact": true
+      }
+    },
+    {
+      "result": {
+        "symbol": "sz000001",
+        "start": "2025-01-01",
+        "end": "2026-11-18",
+        "ok": true,
+        "raw_provider": "akshare_sina",
+        "factor_provider": "akshare_sina",
+        "adjustment": "raw_OHLC_times_asof_unrounded_Sina_hfq_factor",
+        "historical_st_complete": false,
+        "historical_pit_complete": false,
+        "current_complete_exchange_eligibility_certified": false,
+        "qualified_win_rate": null,
+        "factor_origin": "SAME_SINA_RESPONSE_SET",
+        "factor_source_sha256": "60aa3b71bd6e860cb2a85a6ec36453344ae7c339f33f3c61dd340e8abc3c4378",
+        "bars": "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/data_research/asr_v133/live_sources_20261119/default/live/canonical/sz000001/bars.parquet",
+        "bars_sha256": "756ff06ed7e2f5cc66d7d616280a17741f4c507c2cee8ea85caa950f4880bb95",
+        "rows": 454,
+        "raw_source_sha256": "122c45f618c7f05556363a1afb13787f1f739d3324c11aa69bf8f6514e4a8cae",
+        "provider_name": null,
+        "source_mode": "ASRDataClient"
+      },
+      "route": {
+        "symbol": "sz000001",
+        "start": "2025-01-01",
+        "end": "2026-11-18",
+        "required_sessions": [
+          "2026-11-18"
+        ],
+        "minimum_rows": 1,
+        "ok": true,
+        "selected_provider": "akshare_sina",
+        "attempts": [
+          {
+            "provider": "akshare_eastmoney",
+            "skipped": true,
+            "reason": "ConnectionError"
+          },
+          {
+            "provider": "akshare_sina",
+            "worker": {
+              "provider": "akshare_sina",
+              "symbol": "sz000001",
+              "started_at": "2026-11-19T04:40:51.015514+00:00",
+              "ok": true,
+              "provider_name": null,
+              "bars": "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/data_research/asr_v133/live_sources_20261119/default/live/vendor/sz000001/akshare_sina/bars.parquet",
+              "bars_sha256": "122c45f618c7f05556363a1afb13787f1f739d3324c11aa69bf8f6514e4a8cae",
+              "rows": 454,
+              "first": "2025-01-02",
+              "last": "2026-11-18",
+              "volume_unit": "hands_100_shares",
+              "amount_unit": "CNY_provider_reported",
+              "historical_st_complete": false,
+              "historical_pit_complete": false,
+              "finished_at": "2026-11-19T04:40:54.199660+00:00"
+            },
+            "accepted": true,
+            "fallback_dispatch_gap_seconds": null,
+            "provider_elapsed_seconds": 3.4998651661444455,
+            "coverage": {
+              "accepted": true,
+              "rows": 454,
+              "minimum_rows": 1,
+              "missing_required_sessions": [],
+              "absence_proves_suspension": false
+            }
+          }
+        ],
+        "unavailable_for_remainder_of_run": {
+          "akshare_eastmoney": "ConnectionError"
+        },
+        "whole_pair_from_one_provider": true,
+        "absence_proves_suspension": false,
+        "qualified_win_rate": null
+      },
+      "qualified_source_bars": true,
+      "bar_checks": {
+        "rows": 454,
+        "first": "2025-01-02",
+        "last": "2026-11-18",
+        "last_completed_session_present": true,
+        "training_price_formula_exact": true
+      }
+    }
+  ],
+  "actual_new_http_requests": 11,
+  "maximum_new_http_requests": 19,
+  "http_receipts": [
+    {
+      "request": "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_eastmoney/http/01/request.json",
+      "receipt": {
+        "sequence": 1,
+        "started_at": "2026-11-19T04:40:46.829080+00:00",
+        "method": "get",
+        "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get",
+        "params": {
+          "fields1": "f1,f2,f3,f4,f5,f6",
+          "fields2": "f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61,f116",
+          "ut": "7eea3edcaed734bea9cbfc24409ed989",
+          "klt": "101",
+          "fqt": "0",
+          "secid": "1.600000",
+          "beg": "20250101",
+          "end": "20261118"
+        },
+        "retries": 0,
+        "redirects_followed": 0,
+        "ok": false,
+        "error_type": "ConnectionError",
+        "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+        "finished_at": "2026-11-19T04:40:47.031790+00:00"
+      }
+    },
+    {
+      "request": "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_sina/http/01/request.json",
+      "receipt": {
+        "sequence": 1,
+        "started_at": "2026-11-19T04:40:47.448112+00:00",
+        "method": "get",
+        "url": "https://finance.sina.com.cn/realstock/company/sh600000/hisdata_klc2/klc_kl.js",
+        "params": null,
+        "retries": 0,
+        "redirects_followed": 0,
+        "http_status": 200,
+        "response_sha256": "6bdf2c6551546ab314fad2550b383d9924eac997a62b935791ba73c9be850755",
+        "ok": true,
+        "finished_at": "2026-11-19T04:40:47.666080+00:00"
+      }
+    },
+    {
+      "request": "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_sina/http/02/request.json",
+      "receipt": {
+        "sequence": 2,
+        "started_at": "2026-11-19T04:40:48.176688+00:00",
+        "method": "get",
+        "url": "https://stock.finance.sina.com.cn/stock/api/jsonp.php/var%20KKE_ShareAmount_sh600000=/StockService.getAmountBySymbol?_=20&symbol=sh600000",
+        "params": null,
+        "retries": 0,
+        "redirects_followed": 0,
+        "http_status": 200,
+        "response_sha256": "59a1a3d5b2a3495a6371fde4ac2c0b32f15f263be1aab9f3a018a5ace29ba8e0",
+        "ok": true,
+        "finished_at": "2026-11-19T04:40:48.460094+00:00"
+      }
+    },
+    {
+      "request": "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_sina/http/03/request.json",
+      "receipt": {
+        "sequence": 3,
+        "started_at": "2026-11-19T04:40:48.970680+00:00",
+        "method": "get",
+        "url": "https://finance.sina.com.cn/realstock/company/sh600000/hisdata_klc2/klc_kl.js",
+        "params": null,
+        "retries": 0,
+        "redirects_followed": 0,
+        "http_status": 200,
+        "response_sha256": "6bdf2c6551546ab314fad2550b383d9924eac997a62b935791ba73c9be850755",
+        "ok": true,
+        "finished_at": "2026-11-19T04:40:49.048149+00:00"
+      }
+    },
+    {
+      "request": "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_sina/http/04/request.json",
+      "receipt": {
+        "sequence": 4,
+        "started_at": "2026-11-19T04:40:49.558674+00:00",
+        "method": "get",
+        "url": "https://stock.finance.sina.com.cn/stock/api/jsonp.php/var%20KKE_ShareAmount_sh600000=/StockService.getAmountBySymbol?_=20&symbol=sh600000",
+        "params": null,
+        "retries": 0,
+        "redirects_followed": 0,
+        "http_status": 200,
+        "response_sha256": "59a1a3d5b2a3495a6371fde4ac2c0b32f15f263be1aab9f3a018a5ace29ba8e0",
+        "ok": true,
+        "finished_at": "2026-11-19T04:40:49.769407+00:00"
+      }
+    },
+    {
+      "request": "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_sina/http/05/request.json",
+      "receipt": {
+        "sequence": 5,
+        "started_at": "2026-11-19T04:40:50.279932+00:00",
+        "method": "get",
+        "url": "https://finance.sina.com.cn/realstock/company/sh600000/hfq.js",
+        "params": null,
+        "retries": 0,
+        "redirects_followed": 0,
+        "http_status": 200,
+        "response_sha256": "c39f33e58aff83268797c8f002b13660102d7c882f05e1dd22db465fd5e085f6",
+        "ok": true,
+        "finished_at": "2026-11-19T04:40:50.512039+00:00"
+      }
+    },
+    {
+      "request": "data_research/asr_v133/live_sources_20261119/default/live/vendor/sz000001/akshare_sina/http/01/request.json",
+      "receipt": {
+        "sequence": 1,
+        "started_at": "2026-11-19T04:40:51.098063+00:00",
+        "method": "get",
+        "url": "https://finance.sina.com.cn/realstock/company/sz000001/hisdata_klc2/klc_kl.js",
+        "params": null,
+        "retries": 0,
+        "redirects_followed": 0,
+        "http_status": 200,
+        "response_sha256": "107b1d5ee0d155ad6c8c577ea112285fc3a076d3c22df43cec3ea6c932f9d161",
+        "ok": true,
+        "finished_at": "2026-11-19T04:40:51.300784+00:00"
+      }
+    },
+    {
+      "request": "data_research/asr_v133/live_sources_20261119/default/live/vendor/sz000001/akshare_sina/http/02/request.json",
+      "receipt": {
+        "sequence": 2,
+        "started_at": "2026-11-19T04:40:51.811326+00:00",
+        "method": "get",
+        "url": "https://stock.finance.sina.com.cn/stock/api/jsonp.php/var%20KKE_ShareAmount_sz000001=/StockService.getAmountBySymbol?_=20&symbol=sz000001",
+        "params": null,
+        "retries": 0,
+        "redirects_followed": 0,
+        "http_status": 200,
+        "response_sha256": "deb4311f47ce5fbe016d1a277e88a755aa70b9e4670169d1602ff325071640ea",
+        "ok": true,
+        "finished_at": "2026-11-19T04:40:52.048805+00:00"
+      }
+    },
+    {
+      "request": "data_research/asr_v133/live_sources_20261119/default/live/vendor/sz000001/akshare_sina/http/03/request.json",
+      "receipt": {
+        "sequence": 3,
+        "started_at": "2026-11-19T04:40:52.559415+00:00",
+        "method": "get",
+        "url": "https://finance.sina.com.cn/realstock/company/sz000001/hisdata_klc2/klc_kl.js",
+        "params": null,
+        "retries": 0,
+        "redirects_followed": 0,
+        "http_status": 200,
+        "response_sha256": "107b1d5ee0d155ad6c8c577ea112285fc3a076d3c22df43cec3ea6c932f9d161",
+        "ok": true,
+        "finished_at": "2026-11-19T04:40:52.635075+00:00"
+      }
+    },
+    {
+      "request": "data_research/asr_v133/live_sources_20261119/default/live/vendor/sz000001/akshare_sina/http/04/request.json",
+      "receipt": {
+        "sequence": 4,
+        "started_at": "2026-11-19T04:40:53.145673+00:00",
+        "method": "get",
+        "url": "https://stock.finance.sina.com.cn/stock/api/jsonp.php/var%20KKE_ShareAmount_sz000001=/StockService.getAmountBySymbol?_=20&symbol=sz000001",
+        "params": null,
+        "retries": 0,
+        "redirects_followed": 0,
+        "http_status": 200,
+        "response_sha256": "deb4311f47ce5fbe016d1a277e88a755aa70b9e4670169d1602ff325071640ea",
+        "ok": true,
+        "finished_at": "2026-11-19T04:40:53.283504+00:00"
+      }
+    },
+    {
+      "request": "data_research/asr_v133/live_sources_20261119/default/live/vendor/sz000001/akshare_sina/http/05/request.json",
+      "receipt": {
+        "sequence": 5,
+        "started_at": "2026-11-19T04:40:53.794251+00:00",
+        "method": "get",
+        "url": "https://finance.sina.com.cn/realstock/company/sz000001/hfq.js",
+        "params": null,
+        "retries": 0,
+        "redirects_followed": 0,
+        "http_status": 200,
+        "response_sha256": "60aa3b71bd6e860cb2a85a6ec36453344ae7c339f33f3c61dd340e8abc3c4378",
+        "ok": true,
+        "finished_at": "2026-11-19T04:40:54.063404+00:00"
+      }
+    }
+  ],
+  "children": [
+    {
+      "pid": 31175,
+      "returncode": 0,
+      "cleanup_needed": false
+    },
+    {
+      "pid": 31179,
+      "returncode": 0,
+      "cleanup_needed": false
+    },
+    {
+      "pid": 31181,
+      "returncode": 0,
+      "cleanup_needed": false
+    }
+  ],
+  "all_children_reaped": true,
+  "controlled_backup_reason": "DEFAULT_PRIMARY_NOT_QUALIFIED_OR_BACKUP_ALREADY_ATTEMPTED",
+  "comparison": null,
+  "live_raw_providers_validated": [
+    "akshare_sina"
+  ],
+  "default_pilot_complete": true,
+  "execution_error": null,
+  "factor_cache_used": false,
+  "independent_live_factor_fallback_qualified": false,
+  "new_forward_signals": 0,
+  "new_training_runs": 0,
+  "new_account_replays": 0,
+  "new_unseen_return_samples": 0,
+  "historical_pit_certified": false,
+  "qualified_win_rate": null,
+  "model_promoted": false,
+  "evidence_sha256": {
+    "data_research/asr_v133/live_sources_20261119/default/live/canonical/sh600000/bars.parquet": "8e4712c66d32d4dcd517dde2efa94713fd9583d6ffdc2be8202cd32020195ce4",
+    "data_research/asr_v133/live_sources_20261119/default/live/canonical/sh600000/result.json": "8e0806b524621a953ed274a07a0f84b7dcfb2b2e82566beaa8333a13ff0e4a91",
+    "data_research/asr_v133/live_sources_20261119/default/live/canonical/sz000001/bars.parquet": "756ff06ed7e2f5cc66d7d616280a17741f4c507c2cee8ea85caa950f4880bb95",
+    "data_research/asr_v133/live_sources_20261119/default/live/canonical/sz000001/result.json": "b490347ca4c1a6eb03d9d6edc79ee2b08ccf2a554ce2cd146eb8debc488c16a6",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_eastmoney/http/01/receipt.json": "3b79e76d1eb4ddd40e249397a6804e7c19281eee341293171f62259c5bcadd2e",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_eastmoney/http/01/request.json": "1b34d1f8cdf0c06fb769fe86829bd3630370613fa95f0ae01c8b52030748771f",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_eastmoney/result.json": "956d2d73f5b0f64e1e80b6c7ff5535800b58c851a251f4d78136df417a6e2a9a",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_eastmoney/worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_eastmoney/worker_request.json": "771ea156295bd998358b76d5af1d48c453dad739bf78c6152568ea2958c5ad26",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_sina/bars.parquet": "e092d3f5ccf783ab591bd1b6f456e96362bf1bb3a87ece45bc690297adc78e23",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_sina/http/01/receipt.json": "0358ad296854cd7832c73929db52b89a35f047d295abc1144bd3f61a88116606",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_sina/http/01/request.json": "c1fe536c692d508cadc56ccb04c4f408da57620057342f2578a7de67f675d281",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_sina/http/01/response.bin": "6bdf2c6551546ab314fad2550b383d9924eac997a62b935791ba73c9be850755",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_sina/http/02/receipt.json": "ab66f5d80b656e7310e0da206e2f230a81d6aeb1482f46dece00b0df5a6c3007",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_sina/http/02/request.json": "9a9aac0cde431da6f350ee606a963959e019786d3ca33f51ab036afaf6bd0210",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_sina/http/02/response.bin": "59a1a3d5b2a3495a6371fde4ac2c0b32f15f263be1aab9f3a018a5ace29ba8e0",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_sina/http/03/receipt.json": "89ae2300e8e115be57ff3fab21baa4248846ff5d4fd290a0259d4b631c751e54",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_sina/http/03/request.json": "a5f6638cfc5f27731840f65aacfd04fb04a15f9e11cba7034cc75715f854136b",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_sina/http/03/response.bin": "6bdf2c6551546ab314fad2550b383d9924eac997a62b935791ba73c9be850755",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_sina/http/04/receipt.json": "d66760e88f5a8a125c435a796b0f62a3a00b04f9dc37b191241913f7b75341cf",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_sina/http/04/request.json": "f0c4b55c552deb0d2c0c209e51e1857816358836b604f7ef7283e244f9c26b9b",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_sina/http/04/response.bin": "59a1a3d5b2a3495a6371fde4ac2c0b32f15f263be1aab9f3a018a5ace29ba8e0",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_sina/http/05/receipt.json": "a7eaf72b58a8fea49495ed30153126cb6610590050c9a1b137bf7760c1290ff3",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_sina/http/05/request.json": "ea6d152b990f2916354e2c9bc175a922d9eedda29d391abe56370b702b168c60",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_sina/http/05/response.bin": "c39f33e58aff83268797c8f002b13660102d7c882f05e1dd22db465fd5e085f6",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_sina/result.json": "e74aa6e8790fea90fce5119fbc83a0fd30697ca273eeb889f74e19d43e124937",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_sina/worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/akshare_sina/worker_request.json": "bee8f39fa7b76cd383ab34a5a72e8ec7490a6b3f0a257c37d34af7f3873ef97e",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sh600000/route.json": "90080f0770d36c6a216736958a63da6f9206c2fd69750266be4766bc1cb52513",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sz000001/akshare_sina/bars.parquet": "122c45f618c7f05556363a1afb13787f1f739d3324c11aa69bf8f6514e4a8cae",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sz000001/akshare_sina/http/01/receipt.json": "f2c67d4920595e1c95567f8328b5471b30148b8b698983342349ce50c7ff71c0",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sz000001/akshare_sina/http/01/request.json": "9cc15cfad83e1e260754ef5afd1c0378a3e3243264e81958c79be4bc66524d7d",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sz000001/akshare_sina/http/01/response.bin": "107b1d5ee0d155ad6c8c577ea112285fc3a076d3c22df43cec3ea6c932f9d161",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sz000001/akshare_sina/http/02/receipt.json": "785bfafcadb568143c2f99643e591e423fad6a5d6d1164d0813e6da6b41a27d1",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sz000001/akshare_sina/http/02/request.json": "a716b81d9cacee019a4b8ae65013b4eae21782c4254b5367506a5ae1a55445e0",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sz000001/akshare_sina/http/02/response.bin": "deb4311f47ce5fbe016d1a277e88a755aa70b9e4670169d1602ff325071640ea",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sz000001/akshare_sina/http/03/receipt.json": "ca7f22e2fdd6734793d772b0626ba381a76156da6de512488ac32c580f054930",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sz000001/akshare_sina/http/03/request.json": "e0f86880cf68837e8e369445328c7a1bffad1e580b3c0d1062ce89f377886bbd",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sz000001/akshare_sina/http/03/response.bin": "107b1d5ee0d155ad6c8c577ea112285fc3a076d3c22df43cec3ea6c932f9d161",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sz000001/akshare_sina/http/04/receipt.json": "d211cc3b6333cf76d1e97bfb3417b333eb41424c983fa26b01d9e36f0f6c9c22",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sz000001/akshare_sina/http/04/request.json": "b3a5f68afd773ad69432502eafd56d26a9c550e6fb556ab10f48688e6fff104a",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sz000001/akshare_sina/http/04/response.bin": "deb4311f47ce5fbe016d1a277e88a755aa70b9e4670169d1602ff325071640ea",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sz000001/akshare_sina/http/05/receipt.json": "3d1d44ca8968f8810a3e187e170f932db09630af99baa413fa13746f284bbb02",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sz000001/akshare_sina/http/05/request.json": "55bf8ed378a5877f0cef4272d80051f54582382edd657b6fdbc6a4b07a23b5d0",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sz000001/akshare_sina/http/05/response.bin": "60aa3b71bd6e860cb2a85a6ec36453344ae7c339f33f3c61dd340e8abc3c4378",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sz000001/akshare_sina/result.json": "e40757519b20496cd08141fe0c3d8e44fae021850123c628379d9caa39be15fe",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sz000001/akshare_sina/worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sz000001/akshare_sina/worker_request.json": "de11d3211b3a1de22f9c3bb4a0c798cb683b62f48a6a92b86886273232838b64",
+    "data_research/asr_v133/live_sources_20261119/default/live/vendor/sz000001/route.json": "323cec33bd2c2cce14b74ae7fd309aa11538591dce0bd6b99bcd8beacc7c92e4",
+    "data_research/asr_v133/live_sources_20261119/started.json": "d2bdcf7eb7d119d37b402eb5093debdacc5ec6e29c0eaaf8905d6ed9f24e601c"
+  }
+}

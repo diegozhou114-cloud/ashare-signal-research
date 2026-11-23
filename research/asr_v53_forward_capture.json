@@ -1,0 +1,78 @@
+{
+  "phase": "v53-preregistered-prospective-same-input-capture",
+  "registered_at": "2026-11-13T07:20:49.435923+00:00",
+  "capital_cny": 200000,
+  "short_term_cap_fraction": 1,
+  "models": {
+    "asr": {
+      "file": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2026-07-01.joblib"
+    },
+    "ridge": {
+      "file": "data_research/time_extension_v4/results/models/linear_full66_h5_2026-07-01.joblib"
+    }
+  },
+  "frozen_sha256": {
+    "asr_forward_v53.py": "fdaac58c9b6f28f179683a74e70b7944e557b9abae1284977e49a6f45947b92d",
+    "test_forward_v53.py": "2dcfcca29e6d6f917e3d2a030393730627e853252769d0485637a3261288ddcd",
+    "feature_engine.py": "32c2811ba46763eacb3253b546cd8a185517009f5b8b63a104079d060ee0c44c",
+    "reports_v3/asr_v53/preregister_tests.json": "356391f1b085ef8c23e9471687b816627ca3d5f49d6d01dc6563f581f03d0bb6",
+    "reports_v3/asr_v53/current_data_probe.json": "34ec7a482065c108ac4dedbadaf847ab18b092a34307cb8d53de1a1874693093",
+    "reports_v3/asr_v53/feasibility_review.json": "4a5ee0b446cf7dd2c14cf87bdade626e037bc4fd575a53ead2a102b0bca28f7f",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2026-07-01.joblib": "4af59702aa8955b9992376d124024e1928de90242e4bbda22b61dd7aec05e9f0",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2026-07-01.joblib": "31a80763fe17020e57474bcbc4f16ea61530a6b77f14d462bf55c58620c9a31f"
+  },
+  "runtime": {
+    "akshare": "1.18.91",
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "lightgbm": "3.3.5",
+    "scikit-learn": "1.5.2",
+    "joblib": "1.4.2",
+    "requests": "2.34.2",
+    "pyarrow": "23.0.1"
+  },
+  "history_start": "2025-01-01",
+  "workers": 4,
+  "attempts_per_symbol": 2,
+  "top_k": 20,
+  "universe": "All returned current SSE main-board A / SZSE A-share listings, code main-board filter, no market-cap/sample cap; raw exchange results preserved. SSE returned pagination total must match; SZSE complete returned XLSX preserved, no independent completeness certification.",
+  "current_name_filter": "Reject blank/unknown, ST, exit names, N/C prefix. Current name is incomplete risk evidence, not full PIT qualification.",
+  "candidate_rules": [
+    "Same-day raw and hfq daily calendars/volume must match; preserve raw OHLC, use hfq OHLC and raw volume in HANDS / amount CNY.",
+    "At least251 rows; current positive volume; trailing20 mean actual amount>=30000000 CNY.",
+    "No source/schema failures permitted for a full requested-pool signal; missing/stale signal-day bar explicitly excluded, not silently forward-filled or assumed suspension.",
+    "Features use causal66 unchanged and float32; trained Ridge imputer only, no fit or cross-section refit; same row/feature matrix for both.",
+    "Scores descending, symbol ascending; full ranking and top20 retained. Scores are not probabilities."
+  ],
+  "clock_rules": [
+    "Only current Shanghai date after15:10; benchmark last session must match, both quote clocks date match and >=15:00.",
+    "Provider clocks may be at most5 seconds ahead of local observation for clock skew; no stale ranking substitution.",
+    "Recheck current date at scoring end. Local clocks/HTTP receipts are evidence, not independent trusted timestamp attestation."
+  ],
+  "immutability": "Exclusive date reservation, including failures; exclusive JSON and independent data/report paths. No re-run overwrites even a failed date; any correction needs a separately versioned preregistration retaining original. No old ranking/ledger/model overwrite.",
+  "prospective_evaluation": {
+    "minimum_observation_sessions": 120,
+    "minimum_is_not_statistical_proof": true,
+    "first_signal_date": "first complete capture under this contract",
+    "primary_horizon_sessions": 5,
+    "signal_at": "after signal-day close",
+    "earliest_entry": "next observed benchmark trading-session open, never same close",
+    "exit": "sixth subsequent observed benchmark session open; missing/suspended/limit/nonexecutable bars remain unresolved, never replace with nearest price",
+    "primary_nonoverlapping_cohorts": "first capture, then every5 benchmark sessions; every captured day retained, overlapping daily rows secondary only",
+    "comparison": "Frozen asr versus frozen Ridge on identical candidates; report both, paired differences, dispersion, turnover and coverage; no pooling costs as independent samples.",
+    "metrics": "Future price-only prediction diagnostics separately labelled from account net return. Qualified win rate/full account metrics remain null until contemporaneous eligibility, executable orders, fees, corporate actions and actual settlement evidenced. Do not infer a positive price return equals executable profit.",
+    "algorithm_change": "No factor/weight/hyperparameter changes from future observations in this capture series; any candidate change requires new preregistration and untouched later holdout."
+  },
+  "limitations": [
+    "Fixed July2026 model weights used beyond their original test_end2026-10-23, not a refit or original fold extension.",
+    "Eastmoney hfq OHLC differs from historical Sina factor input; same-input prospective comparison only.",
+    "Current lists do not reconstruct historical membership; names do not prove complete current ST/exit eligibility.",
+    "Signal capture does not repair historical fractional allocation/date/tax blockers or establish an executable account.",
+    "No return labels computed by capture; no fresh success-rate claim."
+  ],
+  "status": "PAPER_ONLY_BLOCKED",
+  "qualified_win_rate": null,
+  "whole_history_net_metrics": null,
+  "model_retrained": false,
+  "new_market_replay": false
+}

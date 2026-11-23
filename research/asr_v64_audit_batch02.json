@@ -1,0 +1,28 @@
+{
+  "phase": "v64-batch02-cumulative40-independent-audit-before-publication",
+  "registration": "research/asr_v64_primary_review.json",
+  "review": "research/asr_v64_review_batch02.json",
+  "output": "reports_v3/asr_v64/batch02",
+  "sha256": {
+    "research/asr_v64_primary_review.json": "8e7931eedb94d99ee44330e3794958ad405ad4d1c834d2d195299f509896afee",
+    "asr_primary_review_v64.py": "71260e7e8b60a4136171b2e269bc287ddd4f23ea41171f412bb56d1810ca45f2",
+    "test_primary_review_v64.py": "ac527e930833e3cb1da50a8c8810b738e70347df7fe26a9bea4c1f9841efb66d",
+    "research/asr_v64_review_batch01.json": "8831dc219aa774f07914d44ac3b2ca1907b89fd26c5ba1f52fbc757b3a44f32a",
+    "research/asr_v64_review_batch02.json": "552f5128ae896cf4c1ed87fdc2b927be76a6acfcb031415db890dcc967b3c909",
+    "research/verify_primary_review_v64.py": "b00e161198f4a8927ab1f063d9a805bcfa33589ddba87745f8fbbc5b01f9a1d7",
+    "test_primary_review_audit_v64.py": "464f65f130a7e22c50eea2da5b414e041fe3e98ee1fbd4d14a74f570c8ef7a55",
+    "research/verify_primary_review_cumulative_v64.py": "c051fd322c27d88e29d324b0c13e4a3f73d7d9aaeb11b3516a4852929976b370",
+    "test_primary_review_cumulative_v64.py": "e811139da25312d76d37ca5c83f4cb37d10c2d16f786c6aebb1b5df8f824accf",
+    "reports_v3/asr_v64/batch01/verification.json": "6feba7ed94921026ae5409f3263f1a07393180f5166039dba2b6cd65d8e7f0ea"
+  },
+  "checks": [
+    "all batch01 review rows and visually reviewed pages retained byte-for-byte as a prefix",
+    "all frozen batch01 independent audit checks repeated for cumulative40 review",
+    "only affirmative updated issuer announcements support new claims, cancelled/conditional text excluded by manual review"
+  ],
+  "tests_run": "python -m unittest test_primary_review_v64 test_primary_review_audit_v64 test_primary_review_cumulative_v64 -v",
+  "tests_passed": 26,
+  "no_new_http_requests": true,
+  "no_jev": true,
+  "no_git_push": true
+}

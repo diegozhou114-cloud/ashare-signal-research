@@ -1,0 +1,18 @@
+{
+  "status": "FAIL_V120_OFFLINE_READINESS_FIXTURE_MISSING_ROUTE_START",
+  "recorded_at": "2026-11-19T02:11:59.427511+00:00",
+  "command": "PYTHONPATH=. .venv/bin/python research/verify_forward_readiness_v120.py research/asr_v120_readiness_audit.json",
+  "error_type": "KeyError",
+  "error": "'start'",
+  "failed_at": "asr_route_audit_v120.routing",
+  "cause": "Synthetic wrapper copied old route without supplying new start/end keys; original HTTP/source bytes were not changed.",
+  "earlier_launch_error": {
+    "command": ".venv/bin/python research/verify_forward_readiness_v120.py research/asr_v120_readiness_audit.json",
+    "error_type": "ModuleNotFoundError",
+    "error": "No module named 'asr_four_model_forward_v120'",
+    "resolution": "Launch research scripts with PYTHONPATH=."
+  },
+  "verification_written": false,
+  "new_http_requests": 0,
+  "new_signals": 0
+}

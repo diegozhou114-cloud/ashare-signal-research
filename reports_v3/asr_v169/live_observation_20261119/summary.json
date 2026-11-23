@@ -1,0 +1,218 @@
+{
+  "protocol_sha256": "db2fbe6e43670307dd2cc50a0e5face31aa8cfdb293c2bf5af42bf92e2671cf3",
+  "symbols": [
+    "sh600000",
+    "sz000001"
+  ],
+  "complete": 2,
+  "actual_http_requests": 5,
+  "used_cache": false,
+  "rows": [
+    {
+      "symbol": "sh600000",
+      "start": "2025-01-01",
+      "end": "2026-11-19",
+      "ok": true,
+      "raw_provider": "akshare_tencent_raw",
+      "factor_provider": "akshare_sina",
+      "adjustment": "raw_OHLC_times_asof_unrounded_Sina_hfq_factor",
+      "historical_st_complete": false,
+      "historical_pit_complete": false,
+      "current_complete_exchange_eligibility_certified": false,
+      "qualified_win_rate": null,
+      "factor_origin": "NEW_BOUNDED_SINA_FACTOR_CALL",
+      "factor_source_sha256": "c39f33e58aff83268797c8f002b13660102d7c882f05e1dd22db465fd5e085f6",
+      "bars": "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/data_research/asr_v169/live_observation_20261119/live/canonical/sh600000/bars.parquet",
+      "bars_sha256": "a51ae1ac7260fcbb2d3e64d14d483dff0f859f585912b696c5f5be188a812a3d",
+      "rows": 455,
+      "raw_source_sha256": "66aab8d9201c4eba7f1f0a0834cde310cd850ded7177b067cce3f6aba78e38f0",
+      "provider_name": null,
+      "source_mode": "ASRDataClient"
+    },
+    {
+      "symbol": "sz000001",
+      "start": "2025-01-01",
+      "end": "2026-11-19",
+      "ok": true,
+      "raw_provider": "akshare_tencent_raw",
+      "factor_provider": "akshare_sina",
+      "adjustment": "raw_OHLC_times_asof_unrounded_Sina_hfq_factor",
+      "historical_st_complete": false,
+      "historical_pit_complete": false,
+      "current_complete_exchange_eligibility_certified": false,
+      "qualified_win_rate": null,
+      "factor_origin": "NEW_BOUNDED_SINA_FACTOR_CALL",
+      "factor_source_sha256": "60aa3b71bd6e860cb2a85a6ec36453344ae7c339f33f3c61dd340e8abc3c4378",
+      "bars": "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/data_research/asr_v169/live_observation_20261119/live/canonical/sz000001/bars.parquet",
+      "bars_sha256": "166a17173b7d12679e2dbd546a967417097d7aa7630b0ffa7e033d778313f9c8",
+      "rows": 455,
+      "raw_source_sha256": "2be21f8c105eecab2be8411f024852e9720615928d89b5db2dbfcd24f5492a50",
+      "provider_name": null,
+      "source_mode": "ASRDataClient"
+    }
+  ],
+  "routes": [
+    {
+      "symbol": "sh600000",
+      "start": "2025-01-01",
+      "end": "2026-11-19",
+      "required_sessions": [
+        "2026-11-19"
+      ],
+      "minimum_rows": 1,
+      "ok": true,
+      "selected_provider": "akshare_tencent_raw",
+      "attempts": [
+        {
+          "provider": "akshare_eastmoney",
+          "worker": {
+            "provider": "akshare_eastmoney",
+            "symbol": "sh600000",
+            "started_at": "2026-11-19T10:25:15.515849+00:00",
+            "ok": false,
+            "error_type": "ConnectionError",
+            "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+            "category": "UNAVAILABLE",
+            "finished_at": "2026-11-19T10:25:15.899682+00:00"
+          },
+          "accepted": false,
+          "fallback_dispatch_gap_seconds": null,
+          "provider_elapsed_seconds": 0.7639634581282735
+        },
+        {
+          "provider": "akshare_tencent_raw",
+          "worker": {
+            "provider": "akshare_tencent_raw",
+            "symbol": "sh600000",
+            "started_at": "2026-11-19T10:25:16.300912+00:00",
+            "ok": true,
+            "provider_name": null,
+            "bars": "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/data_research/asr_v169/live_observation_20261119/live/vendor/sh600000/akshare_tencent_raw/bars.parquet",
+            "bars_sha256": "66aab8d9201c4eba7f1f0a0834cde310cd850ded7177b067cce3f6aba78e38f0",
+            "rows": 455,
+            "first": "2025-01-02",
+            "last": "2026-11-19",
+            "volume_unit": "hands_100_shares",
+            "amount_unit": "CNY_provider_reported_rounded",
+            "historical_st_complete": false,
+            "historical_pit_complete": false,
+            "finished_at": "2026-11-19T10:25:16.628285+00:00"
+          },
+          "accepted": true,
+          "fallback_dispatch_gap_seconds": 1.591700129210949e-05,
+          "provider_elapsed_seconds": 0.6497415830381215,
+          "coverage": {
+            "accepted": true,
+            "rows": 455,
+            "minimum_rows": 1,
+            "missing_required_sessions": [],
+            "absence_proves_suspension": false
+          }
+        }
+      ],
+      "unavailable_for_remainder_of_run": {
+        "akshare_eastmoney": "ConnectionError"
+      },
+      "whole_pair_from_one_provider": true,
+      "absence_proves_suspension": false,
+      "qualified_win_rate": null
+    },
+    {
+      "symbol": "sz000001",
+      "start": "2025-01-01",
+      "end": "2026-11-19",
+      "required_sessions": [
+        "2026-11-19"
+      ],
+      "minimum_rows": 1,
+      "ok": true,
+      "selected_provider": "akshare_tencent_raw",
+      "attempts": [
+        {
+          "provider": "akshare_eastmoney",
+          "skipped": true,
+          "reason": "ConnectionError"
+        },
+        {
+          "provider": "akshare_tencent_raw",
+          "worker": {
+            "provider": "akshare_tencent_raw",
+            "symbol": "sz000001",
+            "started_at": "2026-11-19T10:25:17.798445+00:00",
+            "ok": true,
+            "provider_name": null,
+            "bars": "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/data_research/asr_v169/live_observation_20261119/live/vendor/sz000001/akshare_tencent_raw/bars.parquet",
+            "bars_sha256": "2be21f8c105eecab2be8411f024852e9720615928d89b5db2dbfcd24f5492a50",
+            "rows": 455,
+            "first": "2025-01-02",
+            "last": "2026-11-19",
+            "volume_unit": "hands_100_shares",
+            "amount_unit": "CNY_provider_reported_rounded",
+            "historical_st_complete": false,
+            "historical_pit_complete": false,
+            "finished_at": "2026-11-19T10:25:18.157165+00:00"
+          },
+          "accepted": true,
+          "fallback_dispatch_gap_seconds": null,
+          "provider_elapsed_seconds": 0.720395625103265,
+          "coverage": {
+            "accepted": true,
+            "rows": 455,
+            "minimum_rows": 1,
+            "missing_required_sessions": [],
+            "absence_proves_suspension": false
+          }
+        }
+      ],
+      "unavailable_for_remainder_of_run": {
+        "akshare_eastmoney": "ConnectionError"
+      },
+      "whole_pair_from_one_provider": true,
+      "absence_proves_suspension": false,
+      "qualified_win_rate": null
+    }
+  ],
+  "rankings_generated": false,
+  "qualified_win_rate": null,
+  "evidence_sha256": {
+    "data_research/asr_v169/live_observation_20261119/live/canonical/sh600000/result.json": "a41fa06c094a19a00e897fac18d0a7cc59be3139e5c9f6500f66355190fd74bd",
+    "data_research/asr_v169/live_observation_20261119/live/canonical/sh600000/bars.parquet": "a51ae1ac7260fcbb2d3e64d14d483dff0f859f585912b696c5f5be188a812a3d",
+    "data_research/asr_v169/live_observation_20261119/live/canonical/sz000001/result.json": "e6c772f5e8aef1e7efd8921c57dbde213f9dc241abf46974cb7db7bdf105aec5",
+    "data_research/asr_v169/live_observation_20261119/live/canonical/sz000001/bars.parquet": "166a17173b7d12679e2dbd546a967417097d7aa7630b0ffa7e033d778313f9c8",
+    "data_research/asr_v169/live_observation_20261119/live/factors/sh600000/result.json": "6b0edb3735e5fcc1f8ee3b18d02243fdce8322463808de45f5c2260fa6754c71",
+    "data_research/asr_v169/live_observation_20261119/live/factors/sh600000/worker_request.json": "8434026cdc737d00c9ef61b000031c13bd8ed50ea1e33bf67f8e35b31c1bccef",
+    "data_research/asr_v169/live_observation_20261119/live/factors/sh600000/worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data_research/asr_v169/live_observation_20261119/live/factors/sh600000/factors.parquet": "5645d116935f4cf9610e9826f5cc07b3af59bc9a8e436968d278fd1b5e34ee67",
+    "data_research/asr_v169/live_observation_20261119/live/factors/sz000001/result.json": "8c06341d990c4bf9b341a1dca9190a295109e0c4f1116592fa49375b160144a0",
+    "data_research/asr_v169/live_observation_20261119/live/factors/sz000001/worker_request.json": "d652ee62accc2ab1e3e4d7d85fb8c310f980069cf52763398e92aacade3d13f3",
+    "data_research/asr_v169/live_observation_20261119/live/factors/sz000001/worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data_research/asr_v169/live_observation_20261119/live/factors/sz000001/factors.parquet": "10facfcbb34d4978e4d1db469cfb215c3f34c1ac312f33404e7aa5d4f905ab06",
+    "data_research/asr_v169/live_observation_20261119/live/factors/sh600000/http/01/request.json": "32eb366770c36a6dacfadc669b734bea7c57e2d1ad9eca1ef238f6475baefe68",
+    "data_research/asr_v169/live_observation_20261119/live/factors/sh600000/http/01/response.bin": "c39f33e58aff83268797c8f002b13660102d7c882f05e1dd22db465fd5e085f6",
+    "data_research/asr_v169/live_observation_20261119/live/factors/sh600000/http/01/receipt.json": "b59f7a76f92fd81d854877aa1cc52fa0575c3b17b8dc727a1975b8e8672eba0d",
+    "data_research/asr_v169/live_observation_20261119/live/factors/sz000001/http/01/request.json": "b5d2ee562621e159de05d32f0d5d8a8068a1cf49af218125bb8efbecc79b807c",
+    "data_research/asr_v169/live_observation_20261119/live/factors/sz000001/http/01/response.bin": "60aa3b71bd6e860cb2a85a6ec36453344ae7c339f33f3c61dd340e8abc3c4378",
+    "data_research/asr_v169/live_observation_20261119/live/factors/sz000001/http/01/receipt.json": "061287fb5593f0f9a751f0a0dcc94b82040b83a4cc2e4ee1274e0d5d1194e4e2",
+    "data_research/asr_v169/live_observation_20261119/live/vendor/sh600000/route.json": "9ab2579bab5c326e275c5c4cb664bcda79fae4b16d57af6cc7a420bb06fd935e",
+    "data_research/asr_v169/live_observation_20261119/live/vendor/sz000001/route.json": "5d2014999498bc1ab6e74251a5a3cde71cdef79d930735e34a6bcfe657cf172e",
+    "data_research/asr_v169/live_observation_20261119/live/vendor/sh600000/akshare_eastmoney/result.json": "c969c8d905d6d5f87ba046ca6d5d5484da4d4a18c1af9d148a969d623d21e811",
+    "data_research/asr_v169/live_observation_20261119/live/vendor/sh600000/akshare_eastmoney/worker_request.json": "ace6d0fd77f50736ec0bcfbf74269d1cf204d3769f8b36d1031a0e679fdec41e",
+    "data_research/asr_v169/live_observation_20261119/live/vendor/sh600000/akshare_eastmoney/worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data_research/asr_v169/live_observation_20261119/live/vendor/sh600000/akshare_tencent_raw/result.json": "1577666fef3f236372c47c1ba3120758da33f2d6c4e45e48bd82a34a4d2ebcad",
+    "data_research/asr_v169/live_observation_20261119/live/vendor/sh600000/akshare_tencent_raw/worker_request.json": "f1daba4eb6880f44dbfcaefd379fa92406d3f95c5456210274c543dcfde6bfb3",
+    "data_research/asr_v169/live_observation_20261119/live/vendor/sh600000/akshare_tencent_raw/bars.parquet": "66aab8d9201c4eba7f1f0a0834cde310cd850ded7177b067cce3f6aba78e38f0",
+    "data_research/asr_v169/live_observation_20261119/live/vendor/sh600000/akshare_tencent_raw/worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data_research/asr_v169/live_observation_20261119/live/vendor/sh600000/akshare_eastmoney/http/01/request.json": "526cdf53f6966b6488e986a8e6ab80a9f0bb59210e58ca7d1e91aabb5b8c481f",
+    "data_research/asr_v169/live_observation_20261119/live/vendor/sh600000/akshare_eastmoney/http/01/receipt.json": "5bde499af45ff857193597b21d9d1fda6d62167a8b8937a10b04ebb030bb28db",
+    "data_research/asr_v169/live_observation_20261119/live/vendor/sh600000/akshare_tencent_raw/http/01/request.json": "be7061992abdaf54eb4325febbbe5efe38dcfed8a985fbca4e1a4c4ad530e84e",
+    "data_research/asr_v169/live_observation_20261119/live/vendor/sh600000/akshare_tencent_raw/http/01/response.bin": "811636050cade29020601400151462fe29a616dfc2d0faddc4d5dca4554c924f",
+    "data_research/asr_v169/live_observation_20261119/live/vendor/sh600000/akshare_tencent_raw/http/01/receipt.json": "e1990ccacb97e4de3944b2f4da4649c035d368ea2048305916459e2edd625442",
+    "data_research/asr_v169/live_observation_20261119/live/vendor/sz000001/akshare_tencent_raw/result.json": "b184654b76e478fc8b7be466f043c608d925ef8465f4dac82b35e82d96dc7546",
+    "data_research/asr_v169/live_observation_20261119/live/vendor/sz000001/akshare_tencent_raw/worker_request.json": "e5851319100bf6eccea5d05b759f5166eccb741939effee38cbfbd71bdf40148",
+    "data_research/asr_v169/live_observation_20261119/live/vendor/sz000001/akshare_tencent_raw/bars.parquet": "2be21f8c105eecab2be8411f024852e9720615928d89b5db2dbfcd24f5492a50",
+    "data_research/asr_v169/live_observation_20261119/live/vendor/sz000001/akshare_tencent_raw/worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data_research/asr_v169/live_observation_20261119/live/vendor/sz000001/akshare_tencent_raw/http/01/request.json": "5c8d4ca498cd14a8497e4afe125d22c94c3b6d5bc28f8bbcfad6524e9282f282",
+    "data_research/asr_v169/live_observation_20261119/live/vendor/sz000001/akshare_tencent_raw/http/01/response.bin": "1e187bd6f708649f09afcb9b9ebf3f068ae78f17a91e4e8237261b2d970a77c3",
+    "data_research/asr_v169/live_observation_20261119/live/vendor/sz000001/akshare_tencent_raw/http/01/receipt.json": "39e2fdb7d0a3c64a4a29946121ad9eae9ecb6f532fa67cc9dc7c44c0b3b2e259"
+  }
+}

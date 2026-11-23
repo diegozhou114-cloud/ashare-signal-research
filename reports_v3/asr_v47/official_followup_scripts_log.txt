@@ -1,0 +1,14 @@
+HTTP 7 official_f2194b99d69093f3 RESPONSE 200
+{"url": "https://www.sse.com.cn/xhtml/js/common/common_table.js?v=V3.6.1_20250626", "file": "data_research/asr_v47/official_search/http/official_f2194b99d69093f3__7288f21257ec.bin", "links": []}
+HTTP 8 official_6559f13375616a69 RESPONSE 404
+HTTP 9 official_6559f13375616a69 RESPONSE 404
+Traceback (most recent call last):
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/research/search_official_v47.py", line 71, in <module>
+    run(args.urls,args.json_body)
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/research/search_official_v47.py", line 44, in run
+    path=collector.request('official_'+token,method,url,body)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/collect_primary_repair_v34.py", line 88, in request
+    if response.status_code not in [301,302,303,307,308]:raise ValueError('Non-success HTTP: '+str(response.status_code))
+                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Non-success HTTP: 404

@@ -1,0 +1,83 @@
+{
+  "phase": "v51-new-same-day-first-interruption-source-followup-registered-not-collected",
+  "registered_at": "2026-11-13T06:14:39.757847+00:00",
+  "input_sha256": {
+    "reports_v3/asr_v50/summary.json": "44f3327b9e27acf7b9006030e244ce7020288434fca28e36b12e129f66f23fc5",
+    "reports_v3/asr_v50/verification.json": "ff834f2e4ab54fc6842b07bbd6d37114b45184a00903cd30f2dc60a621e4ab02",
+    "reports_v3/asr_v50/account_changes.json": "eadba76d5d172dd3e7c616fb0a07dfa82bd4d996e646b8afc1a77bbc38df1137",
+    "reports_v3/asr_v50/execution_causality.json": "52b952badc120b2d4e0ee34f31c9b93bf3698034b9e39a1fa1cf114afc15c4e4",
+    "reports_v3/asr_v50/source_review.json": "64da1a15eec671c586a0cb05110b53f894a52c42431832b9e6e1a1fb8bcd07a5",
+    "reports_v3/asr_v50/source_verification.json": "c22f90f757869b78c4a46e835394112a556684677d276cb05059088c033dc33b",
+    "reports_v3/asr_v50/event_readiness.csv": "b849edd753f6a4075c84bd95fb08f4d21bd665764f52fc5306957aa59c0f9992",
+    "data_research/asr_v47/added_events.json": "cd4ca8f42a6c5a0582a62ae7a6e48c3d5952e6fbd8c436c16672b48a69a9719a"
+  },
+  "capital_cny": 200000,
+  "short_term_cap_fraction": 1,
+  "selection": "New causal first interruption from all frozen paths,never ranked by returns.",
+  "new_priority_source_tasks": [
+    {
+      "symbol": "sh600277",
+      "provider_snapshot_name": null,
+      "historical_name_verified": false,
+      "ex_date": "2013-06-18",
+      "record_date_candidate": null,
+      "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+      "accounts": [
+        "tsp_reversal_adapted__5bps",
+        "tsp_reversal_adapted__10bps",
+        "tsp_reversal_adapted__20bps"
+      ],
+      "window": [
+        "2013-03-01",
+        "2013-08-31"
+      ],
+      "official_channels": [
+        "cninfo",
+        "sse"
+      ],
+      "required": "Implementation,approval chain,explicit share terms,payment/tax clauses and any generic correction titles. Identify historical issuer from official source; unknown fields stay null."
+    }
+  ],
+  "carried_blockers": [
+    {
+      "symbol": "sz002385",
+      "reason": "Actual single-account fractional allocation remains unverified",
+      "repeat_collection_only_with_new_source_lead": true
+    },
+    {
+      "symbol": "sz002028",
+      "reason": "Correction62515134 changes initial net only; literal date conflicts persist",
+      "repeat_collection_only_with_new_source_lead": true
+    },
+    {
+      "symbol": "sh600535",
+      "reason": "Supported date but incomplete actual share credit/settlement terms",
+      "repeat_collection_only_with_new_source_lead": true
+    },
+    {
+      "symbol": "sz002524",
+      "reason": "Primary identity/date qualification incomplete",
+      "repeat_collection_only_with_new_source_lead": true
+    },
+    {
+      "symbol": "sh600059",
+      "reason": "Dates certified,share zeros unknown; all three currently reachable reversal accounts have zero record holding",
+      "repeat_collection_only_with_new_source_lead": true
+    }
+  ],
+  "maximum_new_requests": 24,
+  "maximum_new_pdf_responses": 8,
+  "source_collected": false,
+  "source_reviewed": false,
+  "new_event_adapted": false,
+  "new_replay_run": false,
+  "model_retrained": false,
+  "qualified_win_rate": null,
+  "whole_history_net_metrics": null,
+  "rules": [
+    "Freeze collector/endpoints and complete pagination budget before collection;include generic correction titles,not just dividend keywords.",
+    "Read all selected source pages. Byte-identical aliases are not independent author evidence. Missing fields stay null;do not silently repair years.",
+    "Freeze verified source changes and all18-case replay plan before looking at new account outcomes. Preserve original default and all6 conditional branches.",
+    "Persistent blockers without new leads remain open. No repeated broad search claimed as progress;no new model qualification or broker receipts."
+  ]
+}

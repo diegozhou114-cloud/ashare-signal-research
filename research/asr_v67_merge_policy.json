@@ -1,0 +1,78 @@
+{
+  "phase": "v67-preregistered-historical-state-merge-after-both-source-reviews-close",
+  "registered_at": "2026-11-16T11:30:16.233092+00:00",
+  "preserve_base_commit": "ab5429b6678a50c6f9c933a37ec97bc33d2bfa42",
+  "required_contract_paths": {
+    "policy": "research/asr_v67_merge_policy.json",
+    "primary_registration": "research/asr_v64_primary_review.json",
+    "primary_review": "research/asr_v64_review_batch16.json",
+    "primary_receipt": "reports_v3/asr_v64/batch16/verification.json",
+    "primary_audit_contract": "research/asr_v64_audit_batch16.json",
+    "primary_inventory": "reports_v3/asr_v64/batch16/exact_date_inventory.csv",
+    "primary_legs": "reports_v3/asr_v64/batch16/execution_constraints.csv",
+    "primary_summary": "reports_v3/asr_v64/batch16/summary.json",
+    "supplement_registration": "research/asr_v66_supplement_review.json",
+    "supplement_review": "research/asr_v66_review_batch05.json",
+    "supplement_receipt": "reports_v3/asr_v66/batch05/verification.json",
+    "test_receipt": "reports_v3/asr_v67/tests.json",
+    "merge_implementation": "asr_evidence_merge_v67.py",
+    "merge_tests": "test_evidence_merge_v67.py",
+    "merge_auditor": "research/verify_evidence_merge_v67.py"
+  },
+  "input_sha256": {
+    "asr_evidence_merge_v67.py": "47c6e75a2cf6d772be7649152e2de5a8123b8bf1b0409d66fadc3a4fa1bde52f",
+    "test_evidence_merge_v67.py": "d1ab441d0001fa58299006633a8b4aba35c1ee5169c78711cf056e2d1282d806",
+    "research/verify_evidence_merge_v67.py": "357ba6a8a1404c4fa0b7a2e6041e8f4a7143b7cf4a2848046c4e6a4ac4c74aa4",
+    "asr_primary_review_v64.py": "71260e7e8b60a4136171b2e269bc287ddd4f23ea41171f412bb56d1810ca45f2",
+    "research/verify_primary_review_v64.py": "b00e161198f4a8927ab1f063d9a805bcfa33589ddba87745f8fbbc5b01f9a1d7",
+    "research/verify_primary_review_cumulative_v64.py": "c051fd322c27d88e29d324b0c13e4a3f73d7d9aaeb11b3516a4852929976b370",
+    "test_primary_review_v64.py": "ac527e930833e3cb1da50a8c8810b738e70347df7fe26a9bea4c1f9841efb66d",
+    "test_primary_review_audit_v64.py": "464f65f130a7e22c50eea2da5b414e041fe3e98ee1fbd4d14a74f570c8ef7a55",
+    "test_primary_review_cumulative_v64.py": "e811139da25312d76d37ca5c83f4cb37d10c2d16f786c6aebb1b5df8f824accf",
+    "research/verify_supplement_review_v66.py": "831cf43f750a71cafcc7d6272b67778cf40c79488bd12a8f92490cc49b3498d6",
+    "test_supplement_review_v66.py": "89abb7978d2587e354981b5b08ce3857ea7f69f7b2a3d318ec1977e0c2006c99",
+    "research/asr_v64_primary_review.json": "8e7931eedb94d99ee44330e3794958ad405ad4d1c834d2d195299f509896afee",
+    "research/asr_v66_supplement_review.json": "e5be8de0aa5cd9c35123e1948bc20f92310f51a3090facffa3101b8ff69413fc",
+    "research/asr_v66_review_batch05.json": "20f60451ca9f2dc8fc498dbc06275745e5720f59f17c99553aa2bb42ae06f705",
+    "reports_v3/asr_v66/batch05/verification.json": "8ac6fee19cc5dad964916b236002456323ca357e1d433b14e2670b69477b2a9a",
+    "reports_v3/asr_v65/document_manifest.json": "fb74125a9be7ae6a96563d2cb548c343463f8d4551b3601b86f2c16293ac5bce"
+  },
+  "date_proven_open_unverified": [
+    {
+      "symbol": "sh600309",
+      "exact_date": "2018-09-27"
+    },
+    {
+      "symbol": "sz002280",
+      "exact_date": "2020-06-24"
+    }
+  ],
+  "time_precision_review_notes": [
+    "WanHua start quote says only suspension on2018-09-27; no opening time or full-day duration in the adopted span.",
+    "LianLuo start quote says only suspension on2020-06-24; no opening time or full-day duration in the adopted span.",
+    "These two dates retain bounded date explanations, while opening execution constraints remain unverified. Do not silently extend the adopted quotations or recategorize them as opening suspensions."
+  ],
+  "rules": [
+    "Require actual committed final audits for all316 original registered tasks and all47 supplemental tasks before merge publication. A passing cumulative300 review is insufficient.",
+    "Keep every original field, date order and leg order:327 dates and860 frozen diagnostic legs. Append merged fields in new output files only.",
+    "Adopt only the separately audited positive supplemental claim for an originally unresolved date; preserve every negative or unknown outcome. Provider quote conflicts or already confirmed states require separate adjudication.",
+    "At the start date require opening-time wording or an explicit full-day/single-trading-day suspension. Date-only text without that wording explains the date but does not reject the opening order. Intraday starts do not block the prior morning open.",
+    "A target strictly after the start and before the exclusive resumption boundary is within the continuing suspension; inclusive single-day confirmations end on that confirmed day. Never treat a resumption day as a suspension day.",
+    "Source dates are historical explanations only. No original-signal PIT backfill, order selection change, fill, price, residual-value, cash-zeroing, return or win-rate claim.",
+    "Reuse authenticated source-audit receipts only with unchanged source PDF, image, extraction and checkpoint hashes; record hash reuse separately from fresh extraction or rendering.",
+    "Seal the merge contract, publish and commit all three output files together, then run an independent auditor against original rows and preregistered opening-time decisions."
+  ],
+  "source_requests_used": 1717,
+  "source_request_cap": 1717,
+  "new_http_requests": 0,
+  "new_market_requests": 0,
+  "new_fills": 0,
+  "new_account_replays": 0,
+  "no_jev": true,
+  "no_subagents": true,
+  "no_git_push": true,
+  "no_font_environment_change": true,
+  "qualified_win_rate": null,
+  "whole_history_net_metrics": null,
+  "unrelated_swift_sha256": "e8e18b8080fee29c765e746fed4707d086ecb5498e781940ee12025e1ebcba6b"
+}

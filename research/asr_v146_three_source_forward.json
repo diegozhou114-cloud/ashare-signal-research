@@ -1,0 +1,23 @@
+{
+  "phase": "v146-three-source-current-pool-recapture",
+  "registered_at": "2026-11-19T08:30:16.927999+00:00",
+  "providers": [
+    "akshare_eastmoney",
+    "akshare_tencent_raw",
+    "akshare_sina"
+  ],
+  "raw_amount": "Provider-reported value in yuan with vendor rounding",
+  "frozen_sha256": {
+    "asr_four_model_forward_v146.py": "eb9d450aa0b24f43ff3ca6eff78cada6d628cc3896da2c8b4cfb8e2e63cade9a",
+    "asr_signal_audit_v146.py": "e07333e819279b6f01e5bc5357d62ab1e36e3002154dafcba52693bcba798002",
+    "asr_market_data_v145.py": "0dbc6c4941988b669d07856a5bd723999d48527587deba87b42f632c9a947d0f",
+    "research/asr_v145_three_source_pilot.json": "223250739d74dc9d6323b953b8956272f2643418554b63633d662756cbd1eb17",
+    "reports_v3/asr_v145/live_pilot_20261119/summary.json": "2035376908bda3e56c31abadbbf5a3c18834d5f5052a84238e05e66d16404aff",
+    "research/asr_v141_closed_interval_adapter.json": "6040136ca0a9276f23b733511f97ad5bc75606b4a887f0f7309a910ab2485ffd"
+  },
+  "rules": [
+    "Use Eastmoney then the Tencent extended AKShare raw endpoint then Sina raw. Keep data provenance, date coverage, timeout and circuit accounting.",
+    "Use only the training-convention Sina factor. For Tencent, do not use Tencent adjusted prices or construct turnover.",
+    "Retain one separate attempt after the earlier source-incomplete 2026-11-19 run. Use the full original pool and same-vintage after-close status review. Publish only a complete input matrix."
+  ]
+}

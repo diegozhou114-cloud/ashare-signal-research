@@ -1,0 +1,232 @@
+{
+  "protocol_sha256": "223250739d74dc9d6323b953b8956272f2643418554b63633d662756cbd1eb17",
+  "provider_order": [
+    "akshare_eastmoney",
+    "akshare_tencent_raw",
+    "akshare_sina"
+  ],
+  "records": [
+    {
+      "source": {
+        "symbol": "sh600000",
+        "start": "2025-01-01",
+        "end": "2026-11-19",
+        "ok": true,
+        "raw_provider": "akshare_tencent_raw",
+        "factor_provider": "akshare_sina",
+        "adjustment": "raw_OHLC_times_asof_unrounded_Sina_hfq_factor",
+        "historical_st_complete": false,
+        "historical_pit_complete": false,
+        "current_complete_exchange_eligibility_certified": false,
+        "qualified_win_rate": null,
+        "factor_origin": "NEW_BOUNDED_SINA_FACTOR_CALL",
+        "factor_source_sha256": "c39f33e58aff83268797c8f002b13660102d7c882f05e1dd22db465fd5e085f6",
+        "bars": "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/data_research/asr_v145/live_pilot_20261119/canonical/sh600000/bars.parquet",
+        "bars_sha256": "0edb0c1b57b3cc91d3f2ee3b049318e7b456283545d82b0b4c126969b697d3a8",
+        "rows": 455,
+        "raw_source_sha256": "d33e4804d377156a2d800bbb176a5b28d5bf2190b07e07cdb168047dbfd8d814",
+        "provider_name": null
+      },
+      "route": {
+        "symbol": "sh600000",
+        "start": "2025-01-01",
+        "end": "2026-11-19",
+        "required_sessions": [
+          "2026-11-19"
+        ],
+        "minimum_rows": 251,
+        "ok": true,
+        "selected_provider": "akshare_tencent_raw",
+        "attempts": [
+          {
+            "provider": "akshare_eastmoney",
+            "worker": {
+              "provider": "akshare_eastmoney",
+              "symbol": "sh600000",
+              "started_at": "2026-11-19T08:27:11.332731+00:00",
+              "ok": false,
+              "error_type": "ConnectionError",
+              "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+              "category": "UNAVAILABLE",
+              "finished_at": "2026-11-19T08:27:11.684623+00:00"
+            },
+            "accepted": false,
+            "fallback_dispatch_gap_seconds": null,
+            "provider_elapsed_seconds": 0.6748949999455363
+          },
+          {
+            "provider": "akshare_tencent_raw",
+            "worker": {
+              "provider": "akshare_tencent_raw",
+              "symbol": "sh600000",
+              "started_at": "2026-11-19T08:27:12.019883+00:00",
+              "ok": true,
+              "provider_name": null,
+              "bars": "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/data_research/asr_v145/live_pilot_20261119/vendor/sh600000/akshare_tencent_raw/bars.parquet",
+              "bars_sha256": "d33e4804d377156a2d800bbb176a5b28d5bf2190b07e07cdb168047dbfd8d814",
+              "rows": 455,
+              "first": "2025-01-02",
+              "last": "2026-11-19",
+              "volume_unit": "hands_100_shares",
+              "amount_unit": "CNY_provider_reported_rounded",
+              "historical_st_complete": false,
+              "historical_pit_complete": false,
+              "finished_at": "2026-11-19T08:27:12.270818+00:00"
+            },
+            "accepted": true,
+            "fallback_dispatch_gap_seconds": 9.333016350865364e-06,
+            "provider_elapsed_seconds": 0.5690955000463873,
+            "coverage": {
+              "accepted": true,
+              "rows": 455,
+              "minimum_rows": 251,
+              "missing_required_sessions": [],
+              "absence_proves_suspension": false
+            }
+          }
+        ],
+        "unavailable_for_remainder_of_run": {
+          "akshare_eastmoney": "ConnectionError"
+        },
+        "whole_pair_from_one_provider": true,
+        "absence_proves_suspension": false,
+        "qualified_win_rate": null
+      },
+      "current_session": "2026-11-19",
+      "overlap_rows": 454,
+      "absolute_raw_deviations": {
+        "raw_open": 0.0,
+        "raw_close": 0.0,
+        "raw_high": 0.0,
+        "raw_low": 0.0,
+        "volume": 0.5,
+        "amount": 50.00000023841858
+      },
+      "overlap_feature_changes": {
+        "volratio_5": 3.129243850708008e-07,
+        "volcv_5": 1.4901161193847656e-07,
+        "volratio_10": 2.2223684936761856e-07,
+        "volcv_10": 8.940696716308594e-08,
+        "pv_corr_10": 5.960464477539063e-08,
+        "volratio_20": 1.4901161193847656e-07,
+        "volcv_20": 2.9802322387695312e-08,
+        "pv_corr_20": 4.470348358154297e-07,
+        "volratio_60": 1.2665987014770508e-07,
+        "pv_corr_60": 8.940696716308594e-08,
+        "volratio_120": 1.043081283569336e-07,
+        "volcv_120": 8.940696716308594e-08,
+        "pv_corr_120": 2.682209014892578e-07
+      },
+      "max_absolute_feature_change": 4.470348358154297e-07,
+      "same_overlap_feature_eligibility": true,
+      "common_feature_count": 66
+    },
+    {
+      "source": {
+        "symbol": "sz000001",
+        "start": "2025-01-01",
+        "end": "2026-11-19",
+        "ok": true,
+        "raw_provider": "akshare_tencent_raw",
+        "factor_provider": "akshare_sina",
+        "adjustment": "raw_OHLC_times_asof_unrounded_Sina_hfq_factor",
+        "historical_st_complete": false,
+        "historical_pit_complete": false,
+        "current_complete_exchange_eligibility_certified": false,
+        "qualified_win_rate": null,
+        "factor_origin": "NEW_BOUNDED_SINA_FACTOR_CALL",
+        "factor_source_sha256": "60aa3b71bd6e860cb2a85a6ec36453344ae7c339f33f3c61dd340e8abc3c4378",
+        "bars": "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/data_research/asr_v145/live_pilot_20261119/canonical/sz000001/bars.parquet",
+        "bars_sha256": "eab2ad05d0d326fea7640d3b026a74278d55d8356ea0bf366fb53cfc5df0b41a",
+        "rows": 455,
+        "raw_source_sha256": "5466fe24c7a9124c40087e4f31c0dfbabf1e21420de046be1638048a2e11116d",
+        "provider_name": null
+      },
+      "route": {
+        "symbol": "sz000001",
+        "start": "2025-01-01",
+        "end": "2026-11-19",
+        "required_sessions": [
+          "2026-11-19"
+        ],
+        "minimum_rows": 251,
+        "ok": true,
+        "selected_provider": "akshare_tencent_raw",
+        "attempts": [
+          {
+            "provider": "akshare_eastmoney",
+            "skipped": true,
+            "reason": "ConnectionError"
+          },
+          {
+            "provider": "akshare_tencent_raw",
+            "worker": {
+              "provider": "akshare_tencent_raw",
+              "symbol": "sz000001",
+              "started_at": "2026-11-19T08:27:13.391898+00:00",
+              "ok": true,
+              "provider_name": null,
+              "bars": "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/data_research/asr_v145/live_pilot_20261119/vendor/sz000001/akshare_tencent_raw/bars.parquet",
+              "bars_sha256": "5466fe24c7a9124c40087e4f31c0dfbabf1e21420de046be1638048a2e11116d",
+              "rows": 455,
+              "first": "2025-01-02",
+              "last": "2026-11-19",
+              "volume_unit": "hands_100_shares",
+              "amount_unit": "CNY_provider_reported_rounded",
+              "historical_st_complete": false,
+              "historical_pit_complete": false,
+              "finished_at": "2026-11-19T08:27:13.606370+00:00"
+            },
+            "accepted": true,
+            "fallback_dispatch_gap_seconds": null,
+            "provider_elapsed_seconds": 0.5135557500179857,
+            "coverage": {
+              "accepted": true,
+              "rows": 455,
+              "minimum_rows": 251,
+              "missing_required_sessions": [],
+              "absence_proves_suspension": false
+            }
+          }
+        ],
+        "unavailable_for_remainder_of_run": {
+          "akshare_eastmoney": "ConnectionError"
+        },
+        "whole_pair_from_one_provider": true,
+        "absence_proves_suspension": false,
+        "qualified_win_rate": null
+      },
+      "current_session": "2026-11-19",
+      "overlap_rows": 454,
+      "absolute_raw_deviations": {
+        "raw_open": 0.0,
+        "raw_close": 0.0,
+        "raw_high": 0.0,
+        "raw_low": 0.0,
+        "volume": 0.5,
+        "amount": 50.0
+      },
+      "overlap_feature_changes": {
+        "volratio_5": 7.450580596923828e-08,
+        "volcv_5": 1.1920928955078125e-07,
+        "pv_corr_5": 1.1920928955078125e-07,
+        "volratio_10": 5.21540641784668e-08,
+        "volcv_10": 5.960464477539063e-08,
+        "pv_corr_10": 4.172325134277344e-07,
+        "volratio_20": 8.195638656616211e-08,
+        "volcv_20": 2.9802322387695312e-08,
+        "pv_corr_20": 2.682209014892578e-07,
+        "volratio_60": 1.4901161193847656e-07,
+        "volratio_120": 1.6391277313232422e-07
+      },
+      "max_absolute_feature_change": 4.172325134277344e-07,
+      "same_overlap_feature_eligibility": true,
+      "common_feature_count": 66
+    }
+  ],
+  "market_http_requests": 5,
+  "complete_current_sources": 2,
+  "tencent_selected": 2,
+  "complete_universe_validated": false,
+  "qualified_win_rate": null
+}

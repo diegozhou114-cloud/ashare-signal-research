@@ -1,0 +1,89 @@
+{
+  "phase": "v64-separate-local-delisting-source-supplement",
+  "base_audited_batch": 12,
+  "base_verification_commit": "74103c0",
+  "target_dates": [
+    {
+      "symbol": "sh600321",
+      "exact_date": "2024-06-04"
+    },
+    {
+      "symbol": "sz000511",
+      "exact_date": "2018-07-18"
+    },
+    {
+      "symbol": "sz000511",
+      "exact_date": "2018-07-25"
+    }
+  ],
+  "expected_original_dates": 327,
+  "expected_original_legs": 860,
+  "sources": [
+    {
+      "symbol": "sz000511",
+      "announcement_id": "1205169251",
+      "published_date": "2018-07-17",
+      "title": "关于公司股票进入退市整理期交易的最后一个交易日的风险提示公告",
+      "url": "https://static.cninfo.com.cn/finalpage/2018-07-17/1205169251.PDF",
+      "source_file": "data_research/asr_v62/http/http1472.bin",
+      "source_sha256": "469e86be467d352de1d3d332c29aef4c44078e571e633126e349917515516ac0",
+      "registration_origin": "data_research/asr_v62/documents/1482.json",
+      "registration_origin_sha256": "d3cf1941705e55312e0b29d937e5dd304d58e1133d8b21cce81fdffd4a55a656",
+      "new_download": false,
+      "prior_diagnostic_visual_review": true
+    },
+    {
+      "symbol": "sh600321",
+      "announcement_id": "1220416714",
+      "published_date": "2024-06-21",
+      "title": "关于公司股票终止上市暨摘牌的公告（既有缓存，标题待原文核对）",
+      "url": "https://static.cninfo.com.cn/finalpage/2024-06-21/1220416714.PDF",
+      "source_file": "data_research/asr_v10/http/sh600321_1220416714__2bda8d9a4ffc.pdf",
+      "source_sha256": "ab04b9aa126e89cdfb63561c62cd47772d0de4e8a226e58fbb983a4909c25f92",
+      "registration_origin": "data_research/asr_v10/http/manifest.json",
+      "registration_origin_sha256": "962a0417e490b695e9df2da539bba91579869c08560c4ec25cedd0ad908b2fb7",
+      "new_download": false,
+      "prior_v10_review_exists": true,
+      "not_in_frozen_v64_document_registration": true
+    }
+  ],
+  "input_sha256": {
+    "reports_v3/asr_v64/batch12/verification.json": "620ed7c18499b1e5c8786ce5a8972725bb9459b6dddb8f76d4a66a4ebf789d66",
+    "reports_v3/asr_v64/batch12/exact_date_inventory.csv": "c9a3ad22999a36731d85aa61b422ba2b9b0527f332df2c33cdd1a205ea187234",
+    "reports_v3/asr_v64/batch12/execution_constraints.csv": "e160c90b3c2c059aa6a01d7ce346ae9b03a26415a0d66eb58f1e41b72c3a221f",
+    "research/asr_v64_primary_review.json": "8e7931eedb94d99ee44330e3794958ad405ad4d1c834d2d195299f509896afee",
+    "research/asr_v10_reviewed_evidence.json": "b338d7251033a2f1bc0e6039655bd3459c76f369d0d31af60966f6f177b56605",
+    "reports_v3/asr_v10/source_receipts.json": "61783be137913f9f9dc24dfad931b1e8158d6a9b9717763c260239eaedc38925",
+    "data_research/time_extension_v4/bars/sh000300.csv": "384a2f46495e7feaa60108621ae79b836f62f801f7286f6bc0b880120a64975e",
+    "data_research/asr_v62/http/http1472.bin": "469e86be467d352de1d3d332c29aef4c44078e571e633126e349917515516ac0",
+    "data_research/asr_v10/http/sh600321_1220416714__2bda8d9a4ffc.pdf": "ab04b9aa126e89cdfb63561c62cd47772d0de4e8a226e58fbb983a4909c25f92",
+    "data_research/asr_v62/documents/1482.json": "d3cf1941705e55312e0b29d937e5dd304d58e1133d8b21cce81fdffd4a55a656",
+    "data_research/asr_v10/http/manifest.json": "962a0417e490b695e9df2da539bba91579869c08560c4ec25cedd0ad908b2fb7",
+    "asr_primary_review_v64.py": "71260e7e8b60a4136171b2e269bc287ddd4f23ea41171f412bb56d1810ca45f2",
+    "research/verify_primary_review_v64.py": "b00e161198f4a8927ab1f063d9a805bcfa33589ddba87745f8fbbc5b01f9a1d7",
+    "research/verify_primary_review_cumulative_v64.py": "c051fd322c27d88e29d324b0c13e4a3f73d7d9aaeb11b3516a4852929976b370",
+    "test_primary_review_v64.py": "ac527e930833e3cb1da50a8c8810b738e70347df7fe26a9bea4c1f9841efb66d",
+    "test_primary_review_audit_v64.py": "464f65f130a7e22c50eea2da5b414e041fe3e98ee1fbd4d14a74f570c8ef7a55",
+    "test_primary_review_cumulative_v64.py": "e811139da25312d76d37ca5c83f4cb37d10c2d16f786c6aebb1b5df8f824accf"
+  },
+  "output": "reports_v3/asr_v64/delisting_supplement_batch12",
+  "method": [
+    "Use only the two explicitly registered cached issuer PDFs; no new HTTP, market request or v62 reset. Prior v10 adjudication and prior diagnostic review are disclosed, not a new blind experiment.",
+    "Inspect complete relevant PDF pages visually and quote exact spans; bind source, issuer, date and derived calendar mapping.",
+    "Distinguish a dated delisting notice from a risk warning or planned board transfer. A next-session delisting clause can support an announced schedule when the registered benchmark calendar supplies that next session; it does not independently verify the exchange action or post-delisting settlement.",
+    "An earlier target date is not covered just because a later delisting date is known. Any suspension interval needs explicit same-event continuation or another dated state bound, with uncertainty retained.",
+    "Preserve every base date and leg and original fields; append separate annotations only; keep frozen v64 outputs and six code/test sources byte-identical.",
+    "No source may prove a fill, recover cash, assign a zero asset value, invent post-delisting prices or exit a position. No original-signal PIT eligibility is certified.",
+    "Seal manual source review and publisher before result generation; commit result files together before running independent source/text/image/table verification."
+  ],
+  "expected_outcomes_not_fixed": true,
+  "no_new_http": true,
+  "no_jev": true,
+  "no_git_push": true,
+  "new_quotes": 0,
+  "new_fills": 0,
+  "new_account_replays": 0,
+  "qualified_win_rate": null,
+  "whole_history_net_metrics": null,
+  "preserve_base_commit": "ab5429b6678a50c6f9c933a37ec97bc33d2bfa42"
+}

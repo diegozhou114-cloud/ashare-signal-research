@@ -1,0 +1,59 @@
+{
+  "phase": "v53-existing-evidence-feasibility-audit",
+  "reviewer": "Same agent; no new source collection or PnL",
+  "input_sha256": {
+    "research/asr_v53_next_step_protocol.json": "2f34eadd159878ec280722572afc50a97b3b9eceae7509be727e4f73f6d282e3",
+    "reports_v3/asr_v47/source_review.json": "87b977b575d8264f15bcc13f390fba50f88f79f9db95ad6cd6ab48f953bc78cd",
+    "reports_v3/asr_v49/source_review.json": "d5ef38452eeb5e75cc017246be1696faa1e735a5ee0386832773cb0074b3b7ef",
+    "reports_v3/asr_v52/source_review.json": "f4da4fa3dcc1b79e9baf2ca29787ada1729ac861da728adf7ef9e40ceab7c738",
+    "reports_v3/asr_v50/summary.json": "44f3327b9e27acf7b9006030e244ce7020288434fca28e36b12e129f66f23fc5"
+  },
+  "fractional_rule": {
+    "source_file": "data_research/asr_v46/http/pdf_62512726__b351a1d8a937.pdf",
+    "source_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+    "page": 2,
+    "start": 218,
+    "end": 340,
+    "quote": "1、 本次所转股于2013年5月28日直接记入股东证券账户。在转股过程中产生\n的不足1股的部分， 按小数点后尾数由大到小排序依次向股东派发1股 （若尾数相\n同时则在尾数相同者中由系统随机排序派发） ， 直至实际转股总数与本次转股总\n数一致。 \n"
+  },
+  "conclusions": [
+    {
+      "symbol": "sz002385",
+      "classification": "NOT_IDENTIFIABLE_FOR_HYPOTHETICAL_ACCOUNT_FROM_PUBLISHED_RATIO",
+      "reason": "Published rule ranks fractional entitlements across all holders, with random ordering of ties. A single hypothetical holding and ratio do not identify its integer allocation; an untraded simulated account has no actual broker receipt.",
+      "action": "Preserve original blocked account and all six conditional paths; no deterministic floor/ceiling choice or invented probability."
+    },
+    {
+      "symbol": "sz002028",
+      "classification": "POTENTIALLY_RESOLVABLE_ONLY_WITH_DISTINCT_EXPLICIT_EVIDENCE",
+      "reason": "v49 correction changes initial cash withholding, not conflicting2012/2013 dates.",
+      "action": "Keep date nulls; no new exact repair lead currently registered."
+    },
+    {
+      "symbol": "sh600535",
+      "classification": "PUBLIC_CLOCK_AND_TAX_RULE_EVIDENCE_MISSING",
+      "reason": "Listing/pay dates do not prove exact credit date or all tax-age terms.",
+      "action": "Keep missing fields; current approved source chain insufficient."
+    },
+    {
+      "symbol": "sz002524",
+      "classification": "PUBLIC_IMPLEMENTATION_IDENTITY_CONFLICT",
+      "reason": "Directory002524 and document header002528 disagree; annual/adoption and byte-identical copies do not repair execution identity.",
+      "action": "Keep identity guard until distinct matching evidence or explicit correction."
+    },
+    {
+      "symbol": "sh600277",
+      "classification": "BOUNDED_ANNUAL_LEAD_CLOSED",
+      "reason": "v52 exact revised annual/summary supplied month context only.",
+      "action": "No repeated annual expansion without a new exact repair lead."
+    }
+  ],
+  "selected_route": "Separate prospective same-input frozen asr/Ridge signal capture; historical accounts and all six conditional paths remain unchanged.",
+  "signal_capture_is_account_validation": false,
+  "minimum_observation_sessions": 120,
+  "minimum_sessions_are_not_proof": true,
+  "status": "PAPER_ONLY_BLOCKED",
+  "qualified_win_rate": null,
+  "whole_history_net_metrics": null,
+  "new_market_replay": false
+}

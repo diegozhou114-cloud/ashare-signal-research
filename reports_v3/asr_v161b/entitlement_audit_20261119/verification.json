@@ -1,0 +1,170 @@
+{
+  "status": "PASS_V161B_TWO_DATES_CASH_RECEIVABLE_AND_6030_CASE_MERGE",
+  "verified_at": "2026-11-19T10:00:39.270234+00:00",
+  "auditor_sha256": "d14b3028e31b354b9b54475c1b3f679939c2ef69f4686900839e4525af62dfc6",
+  "protocol_sha256": "4fe36bce941e4829d41490b76f9961d6f18189939a19965c0611a773210ea772",
+  "imports_producer_or_executor": false,
+  "reused_independent_economics_auditor": "research/check_cash_economics_v139.py",
+  "primary_record_dates": 2,
+  "added_cash_events": 1,
+  "verified_effects": [
+    {
+      "model": "asr",
+      "slippage_bps": 5,
+      "tongfang_receivable_cny": "123.50"
+    },
+    {
+      "model": "asr_ranker_v58",
+      "slippage_bps": 5,
+      "camce_record_close_shares": 0
+    },
+    {
+      "model": "asr",
+      "slippage_bps": 10,
+      "tongfang_receivable_cny": "123.50"
+    },
+    {
+      "model": "asr_ranker_v58",
+      "slippage_bps": 10,
+      "camce_record_close_shares": 0
+    },
+    {
+      "model": "asr",
+      "slippage_bps": 20,
+      "tongfang_receivable_cny": "123.50"
+    },
+    {
+      "model": "asr_ranker_v58",
+      "slippage_bps": 20,
+      "camce_record_close_shares": 0
+    }
+  ],
+  "source_pause_totals": {
+    "source_documents": 18,
+    "source_pages": 19,
+    "quote_spans": 20
+  },
+  "all_cases_census_verified": 6030,
+  "replayed_cases": 9,
+  "unchanged_traces": 3,
+  "changed_traces": 6,
+  "interruptions_moved_before_old_stop": 0,
+  "unreplayed_parent_results_preserved": 6021,
+  "prior_resolved_preserved": 4383,
+  "totals": {
+    "resolved": 4383,
+    "unresolved_mature": 1638,
+    "immature": 9
+  },
+  "newly_resolved_cases": 0,
+  "economic_source_case_counts": {
+    "v95a": 5256,
+    "v149": 9,
+    "v113": 18,
+    "v161b": 9,
+    "v117": 171,
+    "v119": 18,
+    "v129": 18,
+    "v127": 144,
+    "v139": 18,
+    "v135": 342,
+    "v137": 27
+  },
+  "simulated_fill_row_count_delta": 0,
+  "freshly_revalidated_no_fill_proofs": {
+    "buy": 0,
+    "sell": 0,
+    "interval": 0,
+    "inherited": 0
+  },
+  "primary_gap_stage_counts": {
+    "UNSOLD_POSITION": 6633,
+    "SOURCE_INPUT": 3805,
+    "ACCOUNT_INTERRUPTION": 417,
+    "UNSETTLED_RIGHT_OR_TAX": 16
+  },
+  "primary_queues": {
+    "SOURCE_INPUT": {
+      "primary_rows": 3805,
+      "unique_date_symbol_reason": 3286
+    },
+    "ACCOUNT_INTERRUPTION": {
+      "primary_rows": 417,
+      "unique_date_symbol_reason": 367
+    }
+  },
+  "negative_controls_rejected": [
+    "prefix_cash",
+    "nonexistent_entitlement",
+    "fake_return",
+    "fake_proof",
+    "end_cash",
+    "order_fee",
+    "share_quantity",
+    "v96_sh600301_2013-01-16_buy",
+    "v96_sh600301_2013-01-16_filled",
+    "v96_sh600301_2013-01-16_priced",
+    "v96_sh600301_2013-01-16_status",
+    "v96_sh600301_2013-01-16_duplicate",
+    "v96_sh600301_2013-01-16_resumption_current_bar",
+    "v96_sz002081_2013-01-17_buy",
+    "v96_sz002081_2013-01-17_filled",
+    "v96_sz002081_2013-01-17_priced",
+    "v96_sz002081_2013-01-17_status",
+    "v96_sz002081_2013-01-17_duplicate",
+    "v96_sz002081_2013-01-17_resumption_current_bar",
+    "v96_sz002437_2014-07-03_buy",
+    "v96_sz002437_2014-07-03_filled",
+    "v96_sz002437_2014-07-03_priced",
+    "v96_sz002437_2014-07-03_status",
+    "v96_sz002437_2014-07-03_duplicate",
+    "v96_sz002437_2014-07-03_resumption_current_bar",
+    "v96_sz002665_2015-04-20_buy",
+    "v96_sz002665_2015-04-20_filled",
+    "v96_sz002665_2015-04-20_priced",
+    "v96_sz002665_2015-04-20_status",
+    "v96_sz002665_2015-04-20_duplicate",
+    "v96_sz002665_2015-04-20_resumption_current_bar",
+    "v96_sz002468_2016-01-06_buy",
+    "v96_sz002468_2016-01-06_filled",
+    "v96_sz002468_2016-01-06_priced",
+    "v96_sz002468_2016-01-06_status",
+    "v96_sz002468_2016-01-06_duplicate",
+    "v96_sz002468_2016-01-06_resumption_current_bar",
+    "v96_sh600226_2016-01-21_buy",
+    "v96_sh600226_2016-01-21_filled",
+    "v96_sh600226_2016-01-21_priced",
+    "v96_sh600226_2016-01-21_status",
+    "v96_sh600226_2016-01-21_duplicate",
+    "v96_sh600226_2016-01-21_resumption_current_bar",
+    "v96_sh601599_2016-04-11_buy",
+    "v96_sh601599_2016-04-11_filled",
+    "v96_sh601599_2016-04-11_priced",
+    "v96_sh601599_2016-04-11_status",
+    "v96_sh601599_2016-04-11_duplicate",
+    "v96_sh601599_2016-04-11_resumption_current_bar",
+    "v96_sh600745_2020-03-12_buy",
+    "v96_sh600745_2020-03-12_filled",
+    "v96_sh600745_2020-03-12_priced",
+    "v96_sh600745_2020-03-12_status",
+    "v96_sh600745_2020-03-12_duplicate",
+    "v96_sh600745_2020-03-12_resumption_current_bar",
+    "v96_sz002308_2024-05-06_buy",
+    "v96_sz002308_2024-05-06_filled",
+    "v96_sz002308_2024-05-06_priced",
+    "v96_sz002308_2024-05-06_status",
+    "v96_sz002308_2024-05-06_duplicate"
+  ],
+  "new_model_fits": 0,
+  "new_http_requests": 0,
+  "new_unseen_return_samples": 0,
+  "qualified_win_rate": null,
+  "whole_history_net_metrics": null,
+  "model_promoted": false,
+  "output_sha256": {
+    "reports_v3/asr_v161b/entitlement_audit_20261119/ordered_gap_queue.csv": "f745ecdd8b023e7b93f7b02099af2dd6a2c7ac576ba04141e9a7837c17733f24",
+    "reports_v3/asr_v161b/entitlement_audit_20261119/source_input_queue.csv": "142920e4cc06037f39a6d251c434bf8400833b543d51df7aab5faaf25c7f1588",
+    "reports_v3/asr_v161b/entitlement_audit_20261119/interruption_queue.csv": "ba9ff579ff82550111304d7e4e328402cda170543ba2de893515222089709096",
+    "data_research/asr_v161b/entitlement_audit_20261119/classifications.jsonl.gz": "023f8101665bd8c1cd0d980d35ef054c7d2bce1f3d473b59c435b3fa5602ce02"
+  }
+}

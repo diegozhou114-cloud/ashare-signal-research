@@ -1,0 +1,70 @@
+{
+  "phase": "v56-daily-fixed-cohort-source-profile",
+  "registered_at": "2026-11-13T09:23:05.770370+00:00",
+  "capital_cny": 200000,
+  "short_term_cap_fraction": 1,
+  "models": {
+    "asr": {
+      "file": "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2026-07-01.joblib"
+    },
+    "ridge": {
+      "file": "data_research/time_extension_v4/results/models/linear_full66_h5_2026-07-01.joblib"
+    }
+  },
+  "runtime": {
+    "baostock": "0.9.4",
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "lightgbm": "3.3.5",
+    "scikit-learn": "1.5.2",
+    "joblib": "1.4.2",
+    "requests": "2.34.2",
+    "pyarrow": "23.0.1"
+  },
+  "frozen_sha256": {
+    "asr_daily_source_v56.py": "1ba9a937970d487436e106dea88e0b252ffb59a20132b647ba94de615a1dd9cf",
+    "test_daily_source_v56.py": "8d74fbd3a08f826785144fc93576587d3543a269f9af250aa8d15e2ccfa4573c",
+    "asr_forward_baostock_v54.py": "ed731417abd0b97ff312912d3dd4e57fd17077a4bc1fe1f09f11e4eb7104b110",
+    "asr_forward_v53.py": "fdaac58c9b6f28f179683a74e70b7944e557b9abae1284977e49a6f45947b92d",
+    "asr_source_guard_v54.py": "01de191cc93612522623318ce29d327e93965819a0408dd363fbe85afdc3f34a",
+    "feature_engine.py": "32c2811ba46763eacb3253b546cd8a185517009f5b8b63a104079d060ee0c44c",
+    "reports_v3/asr_v53/tencent_forward/2026-11-13/universe.json": "07e6e746ceeb9d30a2f06a0e4397dcf82febe59fcdaa73eae4af0538d1087682",
+    "reports_v3/asr_v56/preregister_tests.json": "0d063a5fbe0b5683a65fe8676816c9a64dc192064611758571038d034fa54f6e",
+    "data_research/time_extension_v4/results/models/lightgbm_full66_h5_2026-07-01.joblib": "4af59702aa8955b9992376d124024e1928de90242e4bbda22b61dd7aec05e9f0",
+    "data_research/time_extension_v4/results/models/linear_full66_h5_2026-07-01.joblib": "31a80763fe17020e57474bcbc4f16ea61530a6b77f14d462bf55c58620c9a31f"
+  },
+  "universe": "reports_v3/asr_v53/tencent_forward/2026-11-13/universe.json",
+  "universe_asof": "2026-11-13",
+  "expected_requested": 3052,
+  "universe_scope": "FIXED_2026_11_13_REQUESTED_COHORT",
+  "top_k": 20,
+  "history_start": "2025-01-01",
+  "pilot_symbols": [
+    "sh600000",
+    "sz000001",
+    "sh603486",
+    "sz002385"
+  ],
+  "blocked_http_hosts": [
+    "web.ifzq.gtimg.cn"
+  ],
+  "max_runs_per_date": 2,
+  "minimum_recheck_seconds": 1800,
+  "minimum_query_gap_seconds": 0.25,
+  "consecutive_failure_stop": 3,
+  "budget_roots": [
+    "reports_v3/asr_v54",
+    "reports_v3/asr_daily_v56"
+  ],
+  "rules": [
+    "Prepare and commit a canonical date-bound contract on that Shanghai date after15:10 before capture; never backfill or change the frozen profile in a daily contract.",
+    "At most2 source attempts per date across v54/v56, at least1800seconds after prior terminal time. Fail closed on unfinished runs or an existing complete signal; hold one process lock throughout capture.",
+    "Exactly one serialized Baostock connection; current provider clocks, benchmark and all4 paired pilots before full collection. Stop after3 consecutive full-collection symbol failures, retain all unattempted identities.",
+    "The3052 identities and name exclusions are the frozen November13 cohort, not a refreshed current exchange universe. Current source ST/no-trade flags exclude scoring; complete source coverage means this exact requested cohort only.",
+    "Use unchanged raw/hfq normalization, actual CNY amount, shares/100 hands, causal66 float32 and original asr/Ridge weights. No refit, search or feature change.",
+    "No signal unless every requested identity is source-complete, and completion/scoring still on the same date. Failed attempts, raw responses, features, rankings and clocks remain independent immutable artifacts."
+  ],
+  "status": "PAPER_ONLY_BLOCKED",
+  "qualified_win_rate": null,
+  "whole_history_net_metrics": null
+}

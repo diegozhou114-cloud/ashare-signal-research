@@ -1,0 +1,74 @@
+{
+  "phase": "v49-two-barriers-official-source-collection-before-replay",
+  "registered_at": "2026-11-13T03:02:16.689471+00:00",
+  "protocol_commit": "fcd59fa",
+  "input_sha256": {
+    "research/asr_v49_next_step_protocol.json": "fabc5be58c9c481425a912a336535907c7e960e18fba399cca9af37c430737b8",
+    "collect_primary_v49.py": "ae848e78d43ed76ffcbc35add2f76161bcb94f709b02f3ac9db4e93fc65e960d",
+    "collect_primary_repair_v34.py": "66f6c899087fe13dcd141d1a1e7caaeb5e368a4a0a31021e1e7150ed722f9df9",
+    "data_research/asr_v12/http/stock_map__4fe433f8f52b.bin": "86464b841220cc497fa8dc9db3e44b034985f5b66e27c4bd5de129da01fd3580",
+    "reports_v3/asr_v46/requests.json": "e046d71970bd8936c7ed227fc0410d8d7268d785209d79033d880b7b6166c0e5",
+    "reports_v3/asr_v47/requests.json": "6ca81ca3884c28ca0436c38118b9f1e306422a85154aa1c0f7f255ff304c2d19"
+  },
+  "cache_manifests": [
+    "reports_v3/asr_v46/requests.json",
+    "reports_v3/asr_v47/requests.json"
+  ],
+  "events": [
+    {
+      "index": 0,
+      "symbol": "sz002028",
+      "ex_date_candidate": "2013-05-29",
+      "query_start": "2013-03-01",
+      "query_end": "2013-08-31"
+    },
+    {
+      "index": 1,
+      "symbol": "sz002500",
+      "ex_date_candidate": "2013-06-17",
+      "query_start": "2013-03-01",
+      "query_end": "2013-08-31"
+    }
+  ],
+  "selection": "All exact-code CNINFO and SZSE rows in registered windows; keep every distribution scheme/implementation/correction and2012 annual AGM resolution. No sorting by outcomes. If budget prevents completeness,preserve failure and do not certify completeness.",
+  "collection": {
+    "maximum_requests": 40,
+    "maximum_pdf_documents": 10,
+    "max_pages_per_issuer": 10,
+    "page_size": 30,
+    "attempts_per_unique_request": 2,
+    "timeout_seconds": 18,
+    "workers": 1,
+    "announcement_endpoint": "https://www.cninfo.com.cn/new/hisAnnouncement/query",
+    "szse_endpoint": "https://www.szse.cn/api/disc/announcement/annList",
+    "stock_map_file": "data_research/asr_v12/http/stock_map__4fe433f8f52b.bin",
+    "approved_source_hosts": [
+      "www.cninfo.com.cn",
+      "static.cninfo.com.cn",
+      "www.szse.cn",
+      "disc.static.szse.cn"
+    ],
+    "issuer_subjects": [
+      "权益分派",
+      "分红派息",
+      "利润分配",
+      "利润分派",
+      "分配实施",
+      "资本公积金转增",
+      "资本公积转增"
+    ],
+    "issuer_actions": [
+      "方案",
+      "预案",
+      "实施",
+      "更正",
+      "补充",
+      "修订"
+    ],
+    "allow_paid_sources": false,
+    "search_engines_allowed": false
+  },
+  "source_review_required": true,
+  "new_replay_run": false,
+  "qualified_win_rate": null
+}

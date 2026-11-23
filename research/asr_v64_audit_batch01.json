@@ -1,0 +1,30 @@
+{
+  "phase": "v64-batch01-independent-audit-before-publication",
+  "registration": "research/asr_v64_primary_review.json",
+  "review": "research/asr_v64_review_batch01.json",
+  "output": "reports_v3/asr_v64/batch01",
+  "sha256": {
+    "research/asr_v64_primary_review.json": "8e7931eedb94d99ee44330e3794958ad405ad4d1c834d2d195299f509896afee",
+    "asr_primary_review_v64.py": "71260e7e8b60a4136171b2e269bc287ddd4f23ea41171f412bb56d1810ca45f2",
+    "test_primary_review_v64.py": "ac527e930833e3cb1da50a8c8810b738e70347df7fe26a9bea4c1f9841efb66d",
+    "research/asr_v64_review_batch01.json": "8831dc219aa774f07914d44ac3b2ca1907b89fd26c5ba1f52fbc757b3a44f32a",
+    "research/verify_primary_review_v64.py": "b00e161198f4a8927ab1f063d9a805bcfa33589ddba87745f8fbbc5b01f9a1d7",
+    "test_primary_review_audit_v64.py": "464f65f130a7e22c50eea2da5b414e041fe3e98ee1fbd4d14a74f570c8ef7a55"
+  },
+  "checks": [
+    "sealed chronological prefix of all316 tasks",
+    "exact raw, quote, source and image hashes",
+    "independent pypdf extraction of every citation",
+    "independent rerender of every cited page",
+    "independent bounds and forecast rejection",
+    "all327 dates and860 original leg fields preserved",
+    "provider consistency and independently recomputed execution constraints",
+    "null qualified win rate and whole-history metrics",
+    "all prior tracked files preserved"
+  ],
+  "tests_run": "python -m unittest test_primary_review_v64 test_primary_review_audit_v64 -v",
+  "tests_passed": 22,
+  "no_new_http_requests": true,
+  "no_jev": true,
+  "no_git_push": true
+}
