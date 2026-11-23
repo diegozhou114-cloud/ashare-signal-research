@@ -1,0 +1,73 @@
+{
+  "status": "PRE_ENTRY_FROZEN_SIGNAL_H1_LATE_QUOTE_RECONSTRUCTION",
+  "checked_at": "2026-11-23T02:42:47.448833+00:00",
+  "window": {
+    "horizon_sessions": 1,
+    "status": "QUOTE_WINDOW_OBSERVED",
+    "entry_date": "2026-11-19",
+    "exit_date": "2026-11-20",
+    "future_sessions_observed": 2
+  },
+  "signal_path": "reports_v3/asr_v86/cohorts/2026-11-18/signal.json",
+  "signal_first_commit_at": "2026-11-18T17:02:08+08:00",
+  "signal_audit_sha256": "df3155584f281ff13a7c4d0ab10e166b47301fec5c6fa38120acd7296729c1c5",
+  "source_observed_at": "2026-11-23T02:37:16.529229+00:00",
+  "target_denominator": 2844,
+  "target_states": {
+    "QUOTE_READY_EXECUTION_UNRESOLVED": 2843,
+    "UNRESOLVED_EXACT_BAR_MISSING": 1
+  },
+  "four_model_metrics": {
+    "top_k": 20,
+    "required_union_count": 62,
+    "paired_top_k_quotes_ready": true,
+    "models": {
+      "asr": {
+        "selected_count": 20,
+        "known_selected_targets": 20,
+        "mean_canonical_quote_return": -0.0569213008762778,
+        "positive_canonical_quote_fraction": 0.05,
+        "mean_raw_quote_return": -0.05692130087627778,
+        "all_candidate_rank_ic": null
+      },
+      "ridge": {
+        "selected_count": 20,
+        "known_selected_targets": 20,
+        "mean_canonical_quote_return": -0.042424659875452006,
+        "positive_canonical_quote_fraction": 0.1,
+        "mean_raw_quote_return": -0.042424659875452006,
+        "all_candidate_rank_ic": null
+      },
+      "asr_ranker_v58": {
+        "selected_count": 20,
+        "known_selected_targets": 20,
+        "mean_canonical_quote_return": -0.047556671666124296,
+        "positive_canonical_quote_fraction": 0.1,
+        "mean_raw_quote_return": -0.0475566716661243,
+        "all_candidate_rank_ic": null
+      },
+      "asr_no_upfrac_v85": {
+        "selected_count": 20,
+        "known_selected_targets": 20,
+        "mean_canonical_quote_return": -0.05632189794662442,
+        "positive_canonical_quote_fraction": 0.05,
+        "mean_raw_quote_return": -0.05632189794662442,
+        "all_candidate_rank_ic": null
+      }
+    },
+    "paired_differences": {
+      "asr_minus_ridge": -0.014496641000825795,
+      "asr_minus_asr_ranker_v58": -0.009364629210153505,
+      "asr_minus_asr_no_upfrac_v85": -0.0005994029296533809,
+      "ridge_minus_asr_ranker_v58": 0.00513201179067229,
+      "ridge_minus_asr_no_upfrac_v85": 0.013897238071172414,
+      "asr_ranker_v58_minus_asr_no_upfrac_v85": 0.008765226280500124
+    },
+    "qualified_win_rate": null
+  },
+  "planning_protocol_sha256": "6205df73c3d01e9f3fe4b65e3a5bffa1178ba190b85c1d6c93751c33b8988a32",
+  "targets_sha256": "5363bcc917cdeee63a4819d1755f4c7b7b9282ec3aa5ef9301d15085d726068d",
+  "independent_signal_cohorts": 1,
+  "executed_orders": 0,
+  "qualified_win_rate": null
+}
