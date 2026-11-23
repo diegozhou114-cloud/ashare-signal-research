@@ -1,0 +1,283 @@
+{
+  "status": "PASS_ISSUER_HALT_WINDOWS_AND_ORIGINAL_ORDERS",
+  "checked_at": "2026-11-23T03:59:08.308463+00:00",
+  "protocol_sha256": "c177f9d4c5b5f002f8cfd4ad1fe467d1908d073573770f9adcea69128b475d90",
+  "facts": [
+    {
+      "fact_id": "CNINFO-BAOSTOCK-TICKFLOW-SZ002597-2014-09-30",
+      "symbol": "sz002597",
+      "start_date": "2014-09-30",
+      "start_precision": "OPEN",
+      "end_date": "2014-09-30",
+      "end_kind": "CONFIRMED_THROUGH_INCLUSIVE"
+    }
+  ],
+  "evidence": {
+    "CNINFO-BAOSTOCK-TICKFLOW-SZ002597-2014-09-30": {
+      "issuer": {
+        "2014-09-29": {
+          "file": "data_research/asr_v257/shenzhen_originals_1/1200264939.pdf",
+          "sha256": "ad77d0f0241bd0972cadfb3748c8a6d6af5864ae16d7d46ca6beafc56efbfdec",
+          "page": 1,
+          "compact_start": 686,
+          "compact_end": 701,
+          "quote": "2014年9月29日开市起复牌"
+        },
+        "2014-10-08": {
+          "file": "data_research/asr_v258/jinhe_original/1200278403.pdf",
+          "sha256": "6f025f7b7eb99fb16e8ebd5d959779937971a13e8c1536fe8d2c09824230aeec",
+          "page": 1,
+          "compact_start": 116,
+          "compact_end": 131,
+          "quote": "2014年10月8日开市起复牌"
+        }
+      },
+      "status_receipt": "data_research/asr_v258/source_reconstruction_002597/vendor/sz002597/baostock_raw/raw.json",
+      "tickflow_response": "data_research/asr_v258/jinhe_tickflow/response.bin",
+      "status": "0",
+      "volume": "0",
+      "turnover": "0.0000"
+    }
+  },
+  "totals": {
+    "resolved": 4854,
+    "unresolved_mature": 1167,
+    "immature": 9
+  },
+  "newly_resolved": 3,
+  "checks": [
+    {
+      "signal": "2014-08-22",
+      "model": "asr",
+      "bps": 5,
+      "net_pnl_cny": null,
+      "unresolved": 18,
+      "buy_explanations": [],
+      "sell_explanations": [
+        {
+          "symbol": "sz002597",
+          "date": "2014-09-30",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2014-09-30",
+          "fact_id": "CNINFO-BAOSTOCK-TICKFLOW-SZ002597-2014-09-30",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002597",
+          "date": "2014-10-08",
+          "reason": "MISSING_PREVIOUS_SESSION",
+          "checked_suspended_date": "2014-09-30",
+          "fact_id": "CNINFO-BAOSTOCK-TICKFLOW-SZ002597-2014-09-30",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        }
+      ]
+    },
+    {
+      "signal": "2014-08-22",
+      "model": "asr",
+      "bps": 10,
+      "net_pnl_cny": null,
+      "unresolved": 18,
+      "buy_explanations": [],
+      "sell_explanations": [
+        {
+          "symbol": "sz002597",
+          "date": "2014-09-30",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2014-09-30",
+          "fact_id": "CNINFO-BAOSTOCK-TICKFLOW-SZ002597-2014-09-30",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002597",
+          "date": "2014-10-08",
+          "reason": "MISSING_PREVIOUS_SESSION",
+          "checked_suspended_date": "2014-09-30",
+          "fact_id": "CNINFO-BAOSTOCK-TICKFLOW-SZ002597-2014-09-30",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        }
+      ]
+    },
+    {
+      "signal": "2014-08-22",
+      "model": "asr",
+      "bps": 20,
+      "net_pnl_cny": null,
+      "unresolved": 18,
+      "buy_explanations": [],
+      "sell_explanations": [
+        {
+          "symbol": "sz002597",
+          "date": "2014-09-30",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2014-09-30",
+          "fact_id": "CNINFO-BAOSTOCK-TICKFLOW-SZ002597-2014-09-30",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002597",
+          "date": "2014-10-08",
+          "reason": "MISSING_PREVIOUS_SESSION",
+          "checked_suspended_date": "2014-09-30",
+          "fact_id": "CNINFO-BAOSTOCK-TICKFLOW-SZ002597-2014-09-30",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        }
+      ]
+    },
+    {
+      "signal": "2014-09-29",
+      "model": "asr",
+      "bps": 5,
+      "net_pnl_cny": "7596.15",
+      "unresolved": 0,
+      "buy_explanations": [
+        {
+          "symbol": "sz002597",
+          "date": "2014-09-30",
+          "reason": "ENTRY_BAR_MISSING",
+          "fact_id": "CNINFO-BAOSTOCK-TICKFLOW-SZ002597-2014-09-30",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        },
+        {
+          "symbol": "sz002597",
+          "date": "2014-09-30",
+          "reason": "MISSING_CURRENT_BAR",
+          "fact_id": "CNINFO-BAOSTOCK-TICKFLOW-SZ002597-2014-09-30",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        }
+      ],
+      "sell_explanations": []
+    },
+    {
+      "signal": "2014-09-29",
+      "model": "asr",
+      "bps": 10,
+      "net_pnl_cny": "7420.27",
+      "unresolved": 0,
+      "buy_explanations": [
+        {
+          "symbol": "sz002597",
+          "date": "2014-09-30",
+          "reason": "ENTRY_BAR_MISSING",
+          "fact_id": "CNINFO-BAOSTOCK-TICKFLOW-SZ002597-2014-09-30",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        },
+        {
+          "symbol": "sz002597",
+          "date": "2014-09-30",
+          "reason": "MISSING_CURRENT_BAR",
+          "fact_id": "CNINFO-BAOSTOCK-TICKFLOW-SZ002597-2014-09-30",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        }
+      ],
+      "sell_explanations": []
+    },
+    {
+      "signal": "2014-09-29",
+      "model": "asr",
+      "bps": 20,
+      "net_pnl_cny": "7068.62",
+      "unresolved": 0,
+      "buy_explanations": [
+        {
+          "symbol": "sz002597",
+          "date": "2014-09-30",
+          "reason": "ENTRY_BAR_MISSING",
+          "fact_id": "CNINFO-BAOSTOCK-TICKFLOW-SZ002597-2014-09-30",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        },
+        {
+          "symbol": "sz002597",
+          "date": "2014-09-30",
+          "reason": "MISSING_CURRENT_BAR",
+          "fact_id": "CNINFO-BAOSTOCK-TICKFLOW-SZ002597-2014-09-30",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        }
+      ],
+      "sell_explanations": []
+    }
+  ],
+  "comparisons": [
+    {
+      "slippage_bps": 5,
+      "scheduled_cohorts": 670,
+      "common_resolved_cohorts": 451,
+      "unresolved_or_immature_cohorts": 219,
+      "complete_case_means_are_conditional_not_full_period": true,
+      "conditional_mean_net_returns": {
+        "asr": 0.0025621435698447896,
+        "ridge": 0.0021749034368070954,
+        "asr_ranker_v58": 0.0006276952328159651
+      },
+      "conditional_positive_sleeve_frequencies": {
+        "asr": 0.5254988913525499,
+        "ridge": 0.5299334811529933,
+        "asr_ranker_v58": 0.5033259423503326
+      },
+      "conditional_mean_paired_differences": {
+        "asr__minus__ridge": 0.0003872401330376938,
+        "asr_ranker_v58__minus__asr": -0.0019344483370288244,
+        "asr_ranker_v58__minus__ridge": -0.0015472082039911306
+      },
+      "full_period_mean_net_returns": null,
+      "continuous_account_return": null,
+      "statistical_significance": null,
+      "qualified_win_rate": null
+    },
+    {
+      "slippage_bps": 10,
+      "scheduled_cohorts": 670,
+      "common_resolved_cohorts": 451,
+      "unresolved_or_immature_cohorts": 219,
+      "complete_case_means_are_conditional_not_full_period": true,
+      "conditional_mean_net_returns": {
+        "asr": 0.0016882807095343678,
+        "ridge": 0.0013131145232815964,
+        "asr_ranker_v58": -0.0001979261640798228
+      },
+      "conditional_positive_sleeve_frequencies": {
+        "asr": 0.5188470066518847,
+        "ridge": 0.5210643015521065,
+        "asr_ranker_v58": 0.49445676274944567
+      },
+      "conditional_mean_paired_differences": {
+        "asr__minus__ridge": 0.0003751661862527716,
+        "asr_ranker_v58__minus__asr": -0.0018862068736141904,
+        "asr_ranker_v58__minus__ridge": -0.0015110406873614193
+      },
+      "full_period_mean_net_returns": null,
+      "continuous_account_return": null,
+      "statistical_significance": null,
+      "qualified_win_rate": null
+    },
+    {
+      "slippage_bps": 20,
+      "scheduled_cohorts": 670,
+      "common_resolved_cohorts": 451,
+      "unresolved_or_immature_cohorts": 219,
+      "complete_case_means_are_conditional_not_full_period": true,
+      "conditional_mean_net_returns": {
+        "asr": -5.255299334811575e-05,
+        "ridge": -0.0004047618625277162,
+        "asr_ranker_v58": -0.0018356784922394682
+      },
+      "conditional_positive_sleeve_frequencies": {
+        "asr": 0.4878048780487805,
+        "ridge": 0.5077605321507761,
+        "asr_ranker_v58": 0.4745011086474501
+      },
+      "conditional_mean_paired_differences": {
+        "asr__minus__ridge": 0.00035220886917960124,
+        "asr_ranker_v58__minus__asr": -0.0017831254988913525,
+        "asr_ranker_v58__minus__ridge": -0.0014309166297117519
+      },
+      "full_period_mean_net_returns": null,
+      "continuous_account_return": null,
+      "statistical_significance": null,
+      "qualified_win_rate": null
+    }
+  ],
+  "classifications_sha256": "ea6925cf60f29f1b4bdda3088ba334c4c958c728bb813919334165f89fb06e4a",
+  "new_fills": 0,
+  "qualified_win_rate": null
+}
