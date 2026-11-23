@@ -25,7 +25,7 @@
 
 新的取数入口依次尝试 AKShare 东方财富、腾讯、新浪和 BaoStock。供应方请求失败、超过期限或缺指定交易日时，程序校验返回后立即进入下一个来源，各股采用一份通过覆盖校验的原价表。BaoStock 有独立子进程，硬期限为 12 秒。原 asr 使用未舍入新浪后复权因子，BaoStock 复权因子当前仅作口径对照。 [数据入口](../asr_open_market_data.py)
 
-故障注入测试在前三个源退出后，用真实 BaoStock 返回沪深两只股票的 456 日日线，再用新浪因子进行规范化。两只的开高低收和复权因子都与存档一致。另以普通命令行调用验证东方财富正常可用时直接输出规范行情。81 项数据路由、断点恢复及结算回归测试通过。 [备用源试验](../reports_v3/asr_market_history_recovery/2026-11-20/baostock_live_backup.json)
+故障注入测试在前三个源退出后，用真实 BaoStock 返回沪深两只股票的 456 日日线，再用新浪因子进行规范化。两只的开高低收和复权因子都与存档一致。另以普通命令行调用验证东方财富正常可用时直接输出规范行情。82 项数据路由、断点恢复及结算回归测试通过。 [备用源试验](../reports_v3/asr_market_history_recovery/2026-11-20/baostock_live_backup.json)
 
 ```sh
 .venv/bin/python asr_open_market_data.py \
@@ -41,7 +41,7 @@
 
 再用 BaoStock 核对这 62 只股票的日期、原始价格和供应方交易状态，按 20 万元、整手、前一日成交额限额、佣金、过户费、印花税和 10 bp 单边滑点模拟。原 asr 结清 −9,968.89 元，Ridge −7,729.23 元，消融候选 −11,085.01 元。排序候选有一笔因开盘跌幅触发保守卖出条件，净结果暂缺。 [单队列纸面账本](../reports_v3/asr_market_history_recovery/2026-11-20/prior_signal_h1/paper_replay.json)
 
-TickFlow 免费日线批量接口实测一个请求返回 24 只沪深股票。与独立档案对比，10,869 个股票与交易日组合的日期和原始开高低收全部一致。批量入口会为缺行情的股票调用 AKShare 和 BaoStock 备用链路，整批超时后先回收工作进程，再逐股取数。实际运行时，一个批量原价请求为沪深各两只生成了规范行情。该试验截至 11 月 20 日，实际盘后更新时间仍待新交易日核实。 [24 只交叉核对](../reports_v3/asr_market_history_recovery/2026-11-20/tickflow_batch24_probe.json) · [批量入口](../asr_batch_market_data.py) · [命令行实测](../reports_v3/asr_market_history_recovery/2026-11-20/tickflow_batch_cli_probe.json)
+TickFlow 免费日线批量接口在沪深各 50 只的实测中，用一个请求返回 100 只完整原价日线，日期和开高低收全部与已审计档案一致。整批超时后，程序先回收工作进程，再进入 AKShare 和 BaoStock 逐股链路。可用 `--previous` 从前一批次复用已校验的相同日期范围，实测四只全部复用时发出零次新行情请求。该试验截至 11 月 20 日，实际盘后更新时间仍待新交易日核实。 [100 只交叉核对](../reports_v3/asr_market_history_recovery/2026-11-20/tickflow_batch100_probe.json) · [批量入口](../asr_batch_market_data.py) · [命令行实测](../reports_v3/asr_market_history_recovery/2026-11-20/tickflow_batch_cli_probe.json)
 
 ## 权益和退出
 
@@ -50,3 +50,5 @@ TickFlow 免费日线批量接口实测一个请求返回 24 只沪深股票。�
 格力电器 000651 的 2019 年现金分派也经董事会方案、股东会决议与实施公告核实。补齐后，2019-02-15 信号的三个模型各三档成本共九个情景结清。原三模型历史结算累计 4,719 / 6,030 个情景结清，1,302 个成熟情景仍缺执行或结算证据，9 个尚未成熟。 [最新三模型结算审计](../reports_v3/asr_v249/replay_audit_20261123/verification.json)
 
 顺鑫农业 000860 的 2015 年分派核清每原股派 0.10 元、先到账 0.095 元及短期卖出补税 0.015 元。2015-04-23 信号九个情景通过结算审计。10 bp 下三个模型均亏损。累计共有 4,728 / 6,030 个原三模型情景结清，1,293 个成熟情景仍待核，9 个尚未成熟。 [顺鑫农业回放及税款核验](../reports_v3/asr_v250/shunxin_replay_audit_20261123/verification.json)
+
+继续核对发行人停牌公告、上交所全日停牌记录，以及上交所起始日和 BaoStock 零成交状态的交集。现有订单据此确认当日零成交。累计结清 4,815 / 6,030 个原三模型情景，1,206 个成熟情景待核，9 个尚未成熟。 [最新停牌和结算审计](../reports_v3/asr_v256/opening_audit/verification.json)

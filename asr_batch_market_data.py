@@ -136,27 +136,59 @@ class BatchRouter:
         return self.fallback.fetch(symbol, start, end)
 
 
-def collect(symbols, start, end, output, minimum_rows=251):
+def reusable_rows(previous, symbols, start, end, minimum_rows):
+    previous = Path(previous).resolve()
+    if not previous.is_dir():
+        raise ValueError('Previous capture directory does not exist')
+    bases = previous / 'reused_sources.json'
+    rows = json.loads(bases.read_text()) if bases.exists() else []
+    for symbol in symbols:
+        terminal = previous / 'canonical' / symbol / 'result.json'
+        try:
+            rows.append(json.loads(terminal.read_text()))
+        except (FileNotFoundError, json.JSONDecodeError):
+            continue
+    known = {}
+    for row in rows:
+        if not row['ok'] or row['symbol'] not in symbols or row['start'] != start or row['end'] != end:
+            continue
+        target = Path(row['bars'])
+        if sha(target) != row['bars_sha256']:
+            raise ValueError('Changed source table for ' + row['symbol'])
+        dates = pd.read_parquet(target, columns=['date']).date
+        if (len(dates) >= minimum_rows and len(dates) == row['rows'] and dates.is_unique
+                and dates.is_monotonic_increasing and dates.between(start, end).all() and dates.iloc[-1] == end):
+            known[row['symbol']] = row
+    return known
+
+
+def collect(symbols, start, end, output, minimum_rows=251, previous=None):
     start, end = iso_day(start), iso_day(end)
     if (not symbols or len(symbols) != len(set(symbols)) or not all(map(main_board, symbols))
             or not start <= end or not 1 <= minimum_rows <= 639):
         raise ValueError('Invalid stock identities, range or minimum rows')
+    known = reusable_rows(previous, set(symbols), start, end, minimum_rows) if previous is not None else {}
     output = Path(output).resolve()
     output.mkdir(parents=True, exist_ok=False)
+    if known:
+        write_json(output / 'reused_sources.json', list(known.values()))
     client = FallbackClient(output, minimum_rows=minimum_rows)
     router = BatchRouter(client.router, minimum_rows)
     client.router = router
-    results, batch_available = [], True
-    for offset in range(0, len(symbols), BATCH_SIZE):
-        group = symbols[offset:offset + BATCH_SIZE]
+    results, batch_available = dict(known), True
+    pending = [symbol for symbol in symbols if symbol not in known]
+    for offset in range(0, len(pending), BATCH_SIZE):
+        group = pending[offset:offset + BATCH_SIZE]
         if batch_available:
             batch = fetch_group(output / 'tickflow' / str(offset // BATCH_SIZE), group, start, end)
             batch_available = batch['available']
             router.current = batch['selected'] if batch_available else {}
-        results.extend(client.fetch(symbol, start, end) for symbol in group)
+        for symbol in group:
+            results[symbol] = client.fetch(symbol, start, end)
+    results = [results[symbol] for symbol in symbols]
     write_json(output / 'manifest.json', dict(start=start, end=end, requested=len(symbols),
                completed=sum(r['ok'] for r in results), source_complete=all(r['ok'] for r in results),
-               records=results, qualified_win_rate=None))
+               reused=len(known), records=results, qualified_win_rate=None))
     return results
 
 
@@ -167,6 +199,7 @@ if __name__ == '__main__':
     parser.add_argument('--start')
     parser.add_argument('--end')
     parser.add_argument('--output', type=Path)
+    parser.add_argument('--previous', type=Path, help='Reuse valid stocks from an earlier capture directory')
     args = parser.parse_args()
     if args.worker:
         worker(args.worker)
@@ -174,6 +207,6 @@ if __name__ == '__main__':
         if not all((args.symbols, args.start, args.end, args.output)):
             parser.error('--symbols, --start, --end and --output are required')
         symbols = args.symbols.read_text().split()
-        records = collect(symbols, args.start, args.end, args.output)
+        records = collect(symbols, args.start, args.end, args.output, previous=args.previous)
         print(f'{sum(r["ok"] for r in records)} / {len(records)} stocks')
         raise SystemExit(0 if all(r['ok'] for r in records) else 2)

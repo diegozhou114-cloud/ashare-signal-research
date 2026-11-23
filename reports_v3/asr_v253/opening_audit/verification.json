@@ -1,0 +1,962 @@
+{
+  "status": "PASS_ISSUER_HALT_WINDOWS_AND_ORIGINAL_ORDERS",
+  "checked_at": "2026-11-23T03:25:42.105879+00:00",
+  "protocol_sha256": "7df61046cbbf01be33f98bb52f5e3132c057a5deb3179cc30c9c0cf6208ed2d7",
+  "facts": [
+    {
+      "fact_id": "CNINFO-sz002178-2017-12-06",
+      "symbol": "sz002178",
+      "start_date": "2017-12-06",
+      "start_precision": "OPEN",
+      "end_date": "2017-12-20",
+      "end_kind": "RESUMPTION_EXCLUSIVE"
+    },
+    {
+      "fact_id": "CNINFO-sz002333-2019-04-30",
+      "symbol": "sz002333",
+      "start_date": "2019-04-30",
+      "start_precision": "OPEN",
+      "end_date": "2019-05-06",
+      "end_kind": "RESUMPTION_EXCLUSIVE"
+    }
+  ],
+  "evidence": {
+    "CNINFO-sz002178-2017-12-06": {
+      "start": {
+        "file": "data_research/asr_v253/gap_issuer_originals/1204196549.pdf",
+        "sha256": "eb4ef445e70b233eb01c8942e9e205698b878c62f759a54110d9c4f38652a7b4",
+        "page": 1,
+        "compact_start": 310,
+        "compact_end": 330,
+        "quote": "2017年12月6日（星期三）开市起停牌"
+      },
+      "resume": {
+        "file": "data_research/asr_v253/gap_issuer_originals/1204239361.pdf",
+        "sha256": "4ff29b9b28c00fbc6e0d335334dfa2c460f2438ed1082fbf0b117bcc585b0880",
+        "page": 1,
+        "compact_start": 85,
+        "compact_end": 105,
+        "quote": "2017年12月20日（周三）开市起复牌"
+      }
+    },
+    "CNINFO-sz002333-2019-04-30": {
+      "start": {
+        "file": "data_research/asr_v253/gap_issuer_originals/1206162874.pdf",
+        "sha256": "d8c968aac6bcf221f6e82eba0c98b0874a174506ca6fb5685efed2502a27da80",
+        "page": 1,
+        "compact_start": 79,
+        "compact_end": 93,
+        "quote": "2019年4月30日停牌一天"
+      },
+      "resume": {
+        "file": "data_research/asr_v253/gap_issuer_originals/1206162874.pdf",
+        "sha256": "d8c968aac6bcf221f6e82eba0c98b0874a174506ca6fb5685efed2502a27da80",
+        "page": 1,
+        "compact_start": 96,
+        "compact_end": 110,
+        "quote": "2019年5月6日开市起复牌"
+      }
+    }
+  },
+  "totals": {
+    "resolved": 4752,
+    "unresolved_mature": 1269,
+    "immature": 9
+  },
+  "newly_resolved": 6,
+  "checks": [
+    {
+      "signal": "2017-12-04",
+      "model": "asr",
+      "bps": 5,
+      "net_pnl_cny": null,
+      "unresolved": 53,
+      "buy_explanations": [],
+      "sell_explanations": [
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-12",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-12",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-13",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-13",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-14",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-14",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-15",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-15",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-18",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-18",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-19",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-19",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-20",
+          "reason": "MISSING_PREVIOUS_SESSION",
+          "checked_suspended_date": "2017-12-19",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        }
+      ]
+    },
+    {
+      "signal": "2017-12-04",
+      "model": "ridge",
+      "bps": 5,
+      "net_pnl_cny": null,
+      "unresolved": 53,
+      "buy_explanations": [],
+      "sell_explanations": [
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-12",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-12",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-13",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-13",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-14",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-14",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-15",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-15",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-18",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-18",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-19",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-19",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-20",
+          "reason": "MISSING_PREVIOUS_SESSION",
+          "checked_suspended_date": "2017-12-19",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        }
+      ]
+    },
+    {
+      "signal": "2017-12-04",
+      "model": "asr_ranker_v58",
+      "bps": 5,
+      "net_pnl_cny": "4524.47",
+      "unresolved": 0,
+      "buy_explanations": [],
+      "sell_explanations": [
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-12",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-12",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-13",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-13",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-14",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-14",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-15",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-15",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-18",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-18",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-19",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-19",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-20",
+          "reason": "MISSING_PREVIOUS_SESSION",
+          "checked_suspended_date": "2017-12-19",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        }
+      ]
+    },
+    {
+      "signal": "2017-12-04",
+      "model": "asr",
+      "bps": 10,
+      "net_pnl_cny": null,
+      "unresolved": 53,
+      "buy_explanations": [],
+      "sell_explanations": [
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-12",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-12",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-13",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-13",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-14",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-14",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-15",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-15",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-18",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-18",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-19",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-19",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-20",
+          "reason": "MISSING_PREVIOUS_SESSION",
+          "checked_suspended_date": "2017-12-19",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        }
+      ]
+    },
+    {
+      "signal": "2017-12-04",
+      "model": "ridge",
+      "bps": 10,
+      "net_pnl_cny": null,
+      "unresolved": 53,
+      "buy_explanations": [],
+      "sell_explanations": [
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-12",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-12",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-13",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-13",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-14",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-14",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-15",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-15",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-18",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-18",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-19",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-19",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-20",
+          "reason": "MISSING_PREVIOUS_SESSION",
+          "checked_suspended_date": "2017-12-19",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        }
+      ]
+    },
+    {
+      "signal": "2017-12-04",
+      "model": "asr_ranker_v58",
+      "bps": 10,
+      "net_pnl_cny": "4362.79",
+      "unresolved": 0,
+      "buy_explanations": [],
+      "sell_explanations": [
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-12",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-12",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-13",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-13",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-14",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-14",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-15",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-15",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-18",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-18",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-19",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-19",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-20",
+          "reason": "MISSING_PREVIOUS_SESSION",
+          "checked_suspended_date": "2017-12-19",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        }
+      ]
+    },
+    {
+      "signal": "2017-12-04",
+      "model": "asr",
+      "bps": 20,
+      "net_pnl_cny": null,
+      "unresolved": 53,
+      "buy_explanations": [],
+      "sell_explanations": [
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-12",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-12",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-13",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-13",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-14",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-14",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-15",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-15",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-18",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-18",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-19",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-19",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-20",
+          "reason": "MISSING_PREVIOUS_SESSION",
+          "checked_suspended_date": "2017-12-19",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        }
+      ]
+    },
+    {
+      "signal": "2017-12-04",
+      "model": "ridge",
+      "bps": 20,
+      "net_pnl_cny": null,
+      "unresolved": 53,
+      "buy_explanations": [],
+      "sell_explanations": [
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-12",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-12",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-13",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-13",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-14",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-14",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-15",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-15",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-18",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-18",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-19",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-19",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-20",
+          "reason": "MISSING_PREVIOUS_SESSION",
+          "checked_suspended_date": "2017-12-19",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        }
+      ]
+    },
+    {
+      "signal": "2017-12-04",
+      "model": "asr_ranker_v58",
+      "bps": 20,
+      "net_pnl_cny": "4039.36",
+      "unresolved": 0,
+      "buy_explanations": [],
+      "sell_explanations": [
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-12",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-12",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-13",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-13",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-14",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-14",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-15",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-15",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-18",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-18",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-19",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2017-12-19",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002178",
+          "date": "2017-12-20",
+          "reason": "MISSING_PREVIOUS_SESSION",
+          "checked_suspended_date": "2017-12-19",
+          "fact_id": "CNINFO-sz002178-2017-12-06",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        }
+      ]
+    },
+    {
+      "signal": "2019-04-29",
+      "model": "asr",
+      "bps": 5,
+      "net_pnl_cny": "-4607.25",
+      "unresolved": 0,
+      "buy_explanations": [
+        {
+          "symbol": "sz002333",
+          "date": "2019-04-30",
+          "reason": "ENTRY_BAR_MISSING",
+          "fact_id": "CNINFO-sz002333-2019-04-30",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        },
+        {
+          "symbol": "sz002333",
+          "date": "2019-04-30",
+          "reason": "MISSING_CURRENT_BAR",
+          "fact_id": "CNINFO-sz002333-2019-04-30",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        }
+      ],
+      "sell_explanations": []
+    },
+    {
+      "signal": "2019-04-29",
+      "model": "ridge",
+      "bps": 5,
+      "net_pnl_cny": null,
+      "unresolved": 2,
+      "buy_explanations": [
+        {
+          "symbol": "sz002333",
+          "date": "2019-04-30",
+          "reason": "ENTRY_BAR_MISSING",
+          "fact_id": "CNINFO-sz002333-2019-04-30",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        },
+        {
+          "symbol": "sz002333",
+          "date": "2019-04-30",
+          "reason": "MISSING_CURRENT_BAR",
+          "fact_id": "CNINFO-sz002333-2019-04-30",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        }
+      ],
+      "sell_explanations": []
+    },
+    {
+      "signal": "2019-04-29",
+      "model": "asr_ranker_v58",
+      "bps": 5,
+      "net_pnl_cny": null,
+      "unresolved": 2,
+      "buy_explanations": [
+        {
+          "symbol": "sz002333",
+          "date": "2019-04-30",
+          "reason": "ENTRY_BAR_MISSING",
+          "fact_id": "CNINFO-sz002333-2019-04-30",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        },
+        {
+          "symbol": "sz002333",
+          "date": "2019-04-30",
+          "reason": "MISSING_CURRENT_BAR",
+          "fact_id": "CNINFO-sz002333-2019-04-30",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        }
+      ],
+      "sell_explanations": []
+    },
+    {
+      "signal": "2019-04-29",
+      "model": "asr",
+      "bps": 10,
+      "net_pnl_cny": "-4776.00",
+      "unresolved": 0,
+      "buy_explanations": [
+        {
+          "symbol": "sz002333",
+          "date": "2019-04-30",
+          "reason": "ENTRY_BAR_MISSING",
+          "fact_id": "CNINFO-sz002333-2019-04-30",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        },
+        {
+          "symbol": "sz002333",
+          "date": "2019-04-30",
+          "reason": "MISSING_CURRENT_BAR",
+          "fact_id": "CNINFO-sz002333-2019-04-30",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        }
+      ],
+      "sell_explanations": []
+    },
+    {
+      "signal": "2019-04-29",
+      "model": "ridge",
+      "bps": 10,
+      "net_pnl_cny": null,
+      "unresolved": 2,
+      "buy_explanations": [
+        {
+          "symbol": "sz002333",
+          "date": "2019-04-30",
+          "reason": "ENTRY_BAR_MISSING",
+          "fact_id": "CNINFO-sz002333-2019-04-30",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        },
+        {
+          "symbol": "sz002333",
+          "date": "2019-04-30",
+          "reason": "MISSING_CURRENT_BAR",
+          "fact_id": "CNINFO-sz002333-2019-04-30",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        }
+      ],
+      "sell_explanations": []
+    },
+    {
+      "signal": "2019-04-29",
+      "model": "asr_ranker_v58",
+      "bps": 10,
+      "net_pnl_cny": null,
+      "unresolved": 2,
+      "buy_explanations": [
+        {
+          "symbol": "sz002333",
+          "date": "2019-04-30",
+          "reason": "ENTRY_BAR_MISSING",
+          "fact_id": "CNINFO-sz002333-2019-04-30",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        },
+        {
+          "symbol": "sz002333",
+          "date": "2019-04-30",
+          "reason": "MISSING_CURRENT_BAR",
+          "fact_id": "CNINFO-sz002333-2019-04-30",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        }
+      ],
+      "sell_explanations": []
+    },
+    {
+      "signal": "2019-04-29",
+      "model": "asr",
+      "bps": 20,
+      "net_pnl_cny": "-5113.50",
+      "unresolved": 0,
+      "buy_explanations": [
+        {
+          "symbol": "sz002333",
+          "date": "2019-04-30",
+          "reason": "ENTRY_BAR_MISSING",
+          "fact_id": "CNINFO-sz002333-2019-04-30",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        },
+        {
+          "symbol": "sz002333",
+          "date": "2019-04-30",
+          "reason": "MISSING_CURRENT_BAR",
+          "fact_id": "CNINFO-sz002333-2019-04-30",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        }
+      ],
+      "sell_explanations": []
+    },
+    {
+      "signal": "2019-04-29",
+      "model": "ridge",
+      "bps": 20,
+      "net_pnl_cny": null,
+      "unresolved": 2,
+      "buy_explanations": [
+        {
+          "symbol": "sz002333",
+          "date": "2019-04-30",
+          "reason": "ENTRY_BAR_MISSING",
+          "fact_id": "CNINFO-sz002333-2019-04-30",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        },
+        {
+          "symbol": "sz002333",
+          "date": "2019-04-30",
+          "reason": "MISSING_CURRENT_BAR",
+          "fact_id": "CNINFO-sz002333-2019-04-30",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        }
+      ],
+      "sell_explanations": []
+    },
+    {
+      "signal": "2019-04-29",
+      "model": "asr_ranker_v58",
+      "bps": 20,
+      "net_pnl_cny": null,
+      "unresolved": 2,
+      "buy_explanations": [
+        {
+          "symbol": "sz002333",
+          "date": "2019-04-30",
+          "reason": "ENTRY_BAR_MISSING",
+          "fact_id": "CNINFO-sz002333-2019-04-30",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        },
+        {
+          "symbol": "sz002333",
+          "date": "2019-04-30",
+          "reason": "MISSING_CURRENT_BAR",
+          "fact_id": "CNINFO-sz002333-2019-04-30",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        }
+      ],
+      "sell_explanations": []
+    }
+  ],
+  "comparisons": [
+    {
+      "slippage_bps": 5,
+      "scheduled_cohorts": 670,
+      "common_resolved_cohorts": 437,
+      "unresolved_or_immature_cohorts": 233,
+      "complete_case_means_are_conditional_not_full_period": true,
+      "conditional_mean_net_returns": {
+        "asr": 0.001769146224256293,
+        "ridge": 0.0015736835240274603,
+        "asr_ranker_v58": 0.00017710594965675096
+      },
+      "conditional_positive_sleeve_frequencies": {
+        "asr": 0.5194508009153318,
+        "ridge": 0.5240274599542334,
+        "asr_ranker_v58": 0.4965675057208238
+      },
+      "conditional_mean_paired_differences": {
+        "asr__minus__ridge": 0.0001954627002288324,
+        "asr_ranker_v58__minus__asr": -0.0015920402745995422,
+        "asr_ranker_v58__minus__ridge": -0.0013965775743707098
+      },
+      "full_period_mean_net_returns": null,
+      "continuous_account_return": null,
+      "statistical_significance": null,
+      "qualified_win_rate": null
+    },
+    {
+      "slippage_bps": 10,
+      "scheduled_cohorts": 670,
+      "common_resolved_cohorts": 437,
+      "unresolved_or_immature_cohorts": 233,
+      "complete_case_means_are_conditional_not_full_period": true,
+      "conditional_mean_net_returns": {
+        "asr": 0.0008942506864988558,
+        "ridge": 0.0007100216247139588,
+        "asr_ranker_v58": -0.0006498379862700231
+      },
+      "conditional_positive_sleeve_frequencies": {
+        "asr": 0.5125858123569794,
+        "ridge": 0.5148741418764302,
+        "asr_ranker_v58": 0.4897025171624714
+      },
+      "conditional_mean_paired_differences": {
+        "asr__minus__ridge": 0.00018422906178489716,
+        "asr_ranker_v58__minus__asr": -0.001544088672768879,
+        "asr_ranker_v58__minus__ridge": -0.0013598596109839817
+      },
+      "full_period_mean_net_returns": null,
+      "continuous_account_return": null,
+      "statistical_significance": null,
+      "qualified_win_rate": null
+    },
+    {
+      "slippage_bps": 20,
+      "scheduled_cohorts": 670,
+      "common_resolved_cohorts": 437,
+      "unresolved_or_immature_cohorts": 233,
+      "complete_case_means_are_conditional_not_full_period": true,
+      "conditional_mean_net_returns": {
+        "asr": -0.0008494757437070934,
+        "ridge": -0.0010061989702517167,
+        "asr_ranker_v58": -0.0022890651029748286
+      },
+      "conditional_positive_sleeve_frequencies": {
+        "asr": 0.4805491990846682,
+        "ridge": 0.5011441647597255,
+        "asr_ranker_v58": 0.4691075514874142
+      },
+      "conditional_mean_paired_differences": {
+        "asr__minus__ridge": 0.00015672322654462236,
+        "asr_ranker_v58__minus__asr": -0.0014395893592677345,
+        "asr_ranker_v58__minus__ridge": -0.001282866132723112
+      },
+      "full_period_mean_net_returns": null,
+      "continuous_account_return": null,
+      "statistical_significance": null,
+      "qualified_win_rate": null
+    }
+  ],
+  "classifications_sha256": "7dd99784438745ec157544811c353771d33d726f3db426256cb3c20543dd9717",
+  "new_fills": 0,
+  "qualified_win_rate": null
+}
