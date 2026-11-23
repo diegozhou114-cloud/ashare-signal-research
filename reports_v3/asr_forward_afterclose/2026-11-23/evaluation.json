@@ -1,0 +1,83 @@
+{
+  "status": "PRE_ENTRY_FROZEN_TOP20_OBSERVATION",
+  "observed_at": "2026-11-23T10:02:03.429655+00:00",
+  "day": "2026-11-23",
+  "protocol_sha256": "36d051e59c01977b4b83c10a4619725206e0a10b4659f7f02419774b763e6702",
+  "unique_required_symbols": 58,
+  "known_symbols": 57,
+  "raw_providers": {
+    "tickflow_free_raw": 57
+  },
+  "full_market_quote_collection": false,
+  "physically_settled": false,
+  "assessments": [
+    {
+      "signal": "2026-11-19",
+      "horizon": 1,
+      "window": {
+        "horizon_sessions": 1,
+        "status": "QUOTE_WINDOW_OBSERVED",
+        "entry_date": "2026-11-20",
+        "exit_date": "2026-11-23",
+        "future_sessions_observed": 2
+      },
+      "selected": 58,
+      "full_candidate_denominator": 2842,
+      "coverage": {
+        "OUTSIDE_FROZEN_TOP20_UNION": 2784,
+        "QUOTE_READY_EXECUTION_UNRESOLVED": 57,
+        "UNRESOLVED_EXACT_BAR_MISSING": 1
+      },
+      "targets_sha256": "6a1b51b6e64dd1e40c8c2961d0ef782da7fdc02b4cf301848c04c8c84f2165ab",
+      "metrics": {
+        "top_k": 20,
+        "required_union_count": 58,
+        "paired_top_k_quotes_ready": false,
+        "models": {
+          "asr": {
+            "selected_count": 20,
+            "known_selected_targets": 20,
+            "mean_canonical_quote_return": null,
+            "positive_canonical_quote_fraction": null,
+            "mean_raw_quote_return": null,
+            "all_candidate_rank_ic": null
+          },
+          "ridge": {
+            "selected_count": 20,
+            "known_selected_targets": 20,
+            "mean_canonical_quote_return": null,
+            "positive_canonical_quote_fraction": null,
+            "mean_raw_quote_return": null,
+            "all_candidate_rank_ic": null
+          },
+          "asr_ranker_v58": {
+            "selected_count": 20,
+            "known_selected_targets": 19,
+            "mean_canonical_quote_return": null,
+            "positive_canonical_quote_fraction": null,
+            "mean_raw_quote_return": null,
+            "all_candidate_rank_ic": null
+          },
+          "asr_no_upfrac_v85": {
+            "selected_count": 20,
+            "known_selected_targets": 20,
+            "mean_canonical_quote_return": null,
+            "positive_canonical_quote_fraction": null,
+            "mean_raw_quote_return": null,
+            "all_candidate_rank_ic": null
+          }
+        },
+        "paired_differences": {
+          "asr_minus_ridge": null,
+          "asr_minus_asr_ranker_v58": null,
+          "asr_minus_asr_no_upfrac_v85": null,
+          "ridge_minus_asr_ranker_v58": null,
+          "ridge_minus_asr_no_upfrac_v85": null,
+          "asr_ranker_v58_minus_asr_no_upfrac_v85": null
+        },
+        "qualified_win_rate": null
+      }
+    }
+  ],
+  "qualified_win_rate": null
+}

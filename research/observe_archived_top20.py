@@ -7,6 +7,7 @@ import subprocess
 import pandas as pd
 
 from asr_batch_market_data import collect
+from asr_context_audit_v88 import reconstruct
 from asr_eastmoney_pairs_v78 import utcnow
 from asr_forward_akshare_v80 import current_context
 from asr_forward_v53 import LOCAL, current_session
@@ -15,6 +16,29 @@ from asr_four_model_gate_v147 import scope_for, validated_audit
 from asr_quote_eval_v81 import calendar_extension, quote_target, risk_vintage, stamp, target_window
 from asr_signal_audit_v87 import committed, path, read, sha
 from run_cash_conservation_v139 import ROOT, write
+
+
+def seal_context(protocol):
+    spec = read(protocol)
+    directory = path(spec['report_directory'])
+    paths = [str((directory / name).relative_to(ROOT)) for name in
+             ('summary.json', 'context_audit.json', 'current_universe.json')]
+    tracked = [subprocess.run(['git', 'cat-file', '-e', 'HEAD:' + name], cwd=ROOT,
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+               for name in paths]
+    if all(tracked):
+        return
+    if any(tracked):
+        raise ValueError('Incomplete completed-session context commit')
+    _, _, universe, _, _, _, _ = reconstruct(protocol)
+    audit = read(directory / 'context_audit.json')
+    assert audit['status'] == 'PASS_CURRENT_CONTEXT_RECEIPTS_AND_SCREENING' and audit['day'] == spec['day']
+    assert universe == read(directory / 'current_universe.json')
+    assert sha(directory / 'summary.json') == audit['summary_sha256']
+    assert sha(directory / 'current_universe.json') == audit['current_universe_sha256']
+    subprocess.run(['git', 'add', '--', *paths], cwd=ROOT, check=True)
+    subprocess.run(['git', 'commit', '--only', '-m', f'Seal the {spec["day"]} completed-session receipts',
+                    '--', *paths], cwd=ROOT, check=True)
 
 
 def observe(protocol, previous=None):
@@ -29,6 +53,8 @@ def observe(protocol, previous=None):
     contexts = []
     for name in spec['market_contexts']:
         date = read(name)['day']
+        if date == day:
+            seal_context(name)
         _, benchmark, audit = current_context({'day': date, 'context_protocol': name})
         contexts.append((name, {'day': date, 'observed_at': now.isoformat(),
                                 'current_universe': audit['current_universe']}, None))

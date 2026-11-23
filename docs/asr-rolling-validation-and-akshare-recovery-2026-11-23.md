@@ -17,6 +17,8 @@
 
 8,040 个回放情景由另一份程序重新核对持仓、现金、逐日净值和收益汇总。合计 6,438 个结清、1,590 个成熟未结、12 个未成熟。尚未观察到的盈亏均保留未知。10 bp 下消融候选减原 asr 的成熟队列正收益频率差可在 −21.23 至 +19.43 个百分点之间。历史完整期胜率及连续账户收益仍未确认，消融模型保留为前向候选。 [结算回放](../reports_v3/asr_upfrac_rolling_20261123/enriched_settlement/summary.json) · [独立审计](../reports_v3/asr_upfrac_rolling_20261123/enriched_settlement/verification.json) · [缺失结果的范围](../reports_v3/asr_upfrac_rolling_20261123/enriched_settlement/missing_outcome_bounds.json)
 
+沿用曾登记的沪深 300 收盘价与 60 日均线分组。指数高于均线时，229 个共同结清队列中，消融候选正收益频率为 55.02%，原 asr 为 53.28%。指数位于均线或以下时，195 个共同结清队列中，分别为 48.72% 和 50.26%。两个分组的缺失结果上下界均跨零，仍按原规则继续前向观察。 [市场状态分组](../reports_v3/asr_upfrac_rolling_20261123/enriched_settlement/ma60_stratification_10bps.json)
+
 对同一排序还核查了 1、3、5 个交易日的开盘报价。候选相对原 asr 的平均报价收益差依次为 +1.09、+0.26、+6.69 bp，对应四模型前 20 名报价均齐备的队列数分别为 552、490、442。报价口径未计佣金、滑点和持仓权益结算。 [各持有期报价](../reports_v3/asr_upfrac_rolling_20261123/holding_period_quotes.json)
 
 首次回放的 409 个共同结清队列中，10 bp 下候选盈利总额与亏损总额绝对值之比为 1.19，原 asr 为 1.09。候选最深的单队列日末回撤为 −22.63%，原 asr 为 −19.23%。回撤从每队列的 20 万元起点和后续日末净值计算。 [首次回放风险统计](../reports_v3/asr_upfrac_rolling_20261123/settlement/risk_comparison_10bps.json)
@@ -42,6 +44,10 @@
 再用 BaoStock 核对这 62 只股票的日期、原始价格和供应方交易状态，按 20 万元、整手、前一日成交额限额、佣金、过户费、印花税和 10 bp 单边滑点模拟。原 asr 结清 −9,968.89 元，Ridge −7,729.23 元，消融候选 −11,085.01 元。排序候选有一笔因开盘跌幅触发保守卖出条件，净结果暂缺。 [单队列纸面账本](../reports_v3/asr_market_history_recovery/2026-11-20/prior_signal_h1/paper_replay.json)
 
 11 月 19 日封存信号的 58 只目标中，腾讯与新浪核对了 57 个 11 月 23 日开盘价，上交所记录确认艾艾精工全日停牌。10 bp 开盘回放中，原 asr 结清 −7,464.49 元，Ridge −5,706.81 元，消融候选 −8,910.49 元。排序候选两笔待退出，保留净损益为空。 [当日双源开盘价审计](../reports_v3/asr_forward_opening/2026-11-23/quote_audit.json) · [纸面账本](../reports_v3/asr_forward_opening/2026-11-23/paper_replay.json)
+
+收盘后用 TickFlow 原价与新浪因子完成同一批持仓的独立取数，57 只的未复权开盘到开盘收益与午间记录逐值一致。2,842 只原评分身份仍留在评估分母。排序候选因全日停牌缺少一个到期报价，四模型共同报价指标继续留空。 [收盘观察](../reports_v3/asr_forward_afterclose/2026-11-23/evaluation.json) · [开盘价交叉核对](../reports_v3/asr_forward_afterclose/2026-11-23/opening_to_close_crosscheck.json)
+
+11 月 23 日收盘后，东方财富的基准请求断开，新浪接续。主板筛选池为 3,053 只，TickFlow 以 31 次原价批量请求取得其中 3,048 只的当日日线，其余 5 只的全日停牌经交易所或发行人公告与 BaoStock 状态核对。审计按原始响应重建日线与新浪复权因子。四模型在同一批 2,831 只股票上完成排名，并于 18:48 封存。持有 1、3、5 个交易日的结果随之后的交易日到期。 [全池审计及四模型排名](../reports_v3/asr_batch_current/2026-11-23/audit/verification.json)
 
 TickFlow 免费日线批量接口在沪深各 50 只的实测中，用一个请求返回 100 只完整原价日线，日期和开高低收全部与已审计档案一致。整批超时后，程序先回收工作进程，再进入 AKShare 和 BaoStock 逐股链路。可用 `--previous` 从前一批次复用已校验的相同日期范围，实测四只全部复用时发出零次新行情请求。该试验截至 11 月 20 日，实际盘后更新时间仍待新交易日核实。 [100 只交叉核对](../reports_v3/asr_market_history_recovery/2026-11-20/tickflow_batch100_probe.json) · [批量入口](../asr_batch_market_data.py) · [命令行实测](../reports_v3/asr_market_history_recovery/2026-11-20/tickflow_batch_cli_probe.json)
 

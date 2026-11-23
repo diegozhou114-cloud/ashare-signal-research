@@ -1,0 +1,64 @@
+{
+  "status": "RETROSPECTIVE_STRATIFICATION_ONLY",
+  "calculated_at": "2026-11-23T10:19:46.031794+00:00",
+  "benchmark_rule": "signal-day raw CSI300 close versus its trailing 60-session mean, including signal close",
+  "existing_rule_reference": "research/time_market_gate_v4.json",
+  "cost_bps_per_side": 10,
+  "source_sha256": {
+    "reports_v3/asr_upfrac_rolling_20261123/enriched_settlement/case_results.json": "8635291568f23228c812755981c14cd27a952dfee73d68778b841dba153df8d4",
+    "data_research/time_extension_v4/bars/sh000300.csv": "384a2f46495e7feaa60108621ae79b836f62f801f7286f6bc0b880120a64975e",
+    "research/time_market_gate_v4.json": "fb6f3aba0ef6c7ee0c2d0ee8882f5d5967a1a9640519559ab796322778cf47e7",
+    "reports_v3/asr_upfrac_rolling_20261123/enriched_settlement/verification.json": "3a13540f7ddfa8d84375a1e0dc49ad2ea6d3fc3f54f943ce669f518b4f07352b"
+  },
+  "regime_results": [
+    {
+      "regime": "CSI300_ABOVE_MA60",
+      "scheduled": 353,
+      "jointly_settled": 229,
+      "unknown_at_least_one": 124,
+      "mean_net": {
+        "asr": 0.0017267729257641937,
+        "ridge": 0.002334713973799128,
+        "asr_ranker_v58": 0.0010903205240174673,
+        "asr_no_upfrac_v85": 0.002573224454148476
+      },
+      "positive_frequency": {
+        "asr": 0.5327510917030568,
+        "ridge": 0.5589519650655022,
+        "asr_ranker_v58": 0.5240174672489083,
+        "asr_no_upfrac_v85": 0.5502183406113537
+      },
+      "ablation_minus_asr_bp": 8.464515283842792,
+      "ablation_minus_asr_full_mature_positive_frequency_bounds": [
+        -0.18413597733711048,
+        0.20113314447592068
+      ]
+    },
+    {
+      "regime": "CSI300_AT_OR_BELOW_MA60",
+      "scheduled": 316,
+      "jointly_settled": 195,
+      "unknown_at_least_one": 121,
+      "mean_net": {
+        "asr": 0.0015504730769230768,
+        "ridge": 0.0001351028205128212,
+        "asr_ranker_v58": -0.001417082820512821,
+        "asr_no_upfrac_v85": 0.0026691620512820503
+      },
+      "positive_frequency": {
+        "asr": 0.5025641025641026,
+        "ridge": 0.48717948717948717,
+        "asr_ranker_v58": 0.4564102564102564,
+        "asr_no_upfrac_v85": 0.48717948717948717
+      },
+      "ablation_minus_asr_bp": 11.186889743589747,
+      "ablation_minus_asr_full_mature_positive_frequency_bounds": [
+        -0.24367088607594936,
+        0.18670886075949367
+      ]
+    }
+  ],
+  "parameter_search": false,
+  "model_promoted": false,
+  "qualified_win_rate": null
+}
