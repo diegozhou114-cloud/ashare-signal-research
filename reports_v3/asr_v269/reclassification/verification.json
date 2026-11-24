@@ -1,0 +1,1696 @@
+{
+  "status": "PASS_ISSUER_HALT_WINDOWS_AND_ORIGINAL_ORDERS",
+  "checked_at": "2026-11-24T03:27:18.230506+00:00",
+  "protocol_sha256": "d0a0306a067a365f392697fdec6e08833f3c89825320fe14c97ce62de4c7c5df",
+  "facts": [
+    {
+      "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+      "symbol": "sz002065",
+      "start_date": "2013-08-23",
+      "start_precision": "OPEN",
+      "end_date": "2013-11-21",
+      "end_kind": "RESUMPTION_EXCLUSIVE"
+    },
+    {
+      "fact_id": "CNINFO-BAOSTOCK-sh600763-2016-05-17",
+      "symbol": "sh600763",
+      "start_date": "2016-05-17",
+      "start_precision": "OPEN",
+      "end_date": "2016-05-27",
+      "end_kind": "RESUMPTION_EXCLUSIVE"
+    },
+    {
+      "fact_id": "CNINFO-BAOSTOCK-sz002329-2016-05-17",
+      "symbol": "sz002329",
+      "start_date": "2016-05-17",
+      "start_precision": "OPEN",
+      "end_date": "2016-05-24",
+      "end_kind": "RESUMPTION_EXCLUSIVE"
+    }
+  ],
+  "evidence": {
+    "CNINFO-BAOSTOCK-sz002065-2013-08-23": {
+      "issuer": {
+        "start": {
+          "file": "data_research/asr_v269/issuer_halt_originals/62978772.pdf",
+          "page": 1,
+          "sha256": "4dd92adbefba3bac1453a9c5dfeeef86095fff98007e22e052782751f927fbfc",
+          "quote": "公司股票于2013年8月23日开市起停牌"
+        },
+        "resume": {
+          "file": "data_research/asr_v269/issuer_halt_originals/63287986.pdf",
+          "page": 1,
+          "sha256": "75bb1abd2a781b36bd02c6c7b72a8a6947af9eb2608c105066bae0bf8795cea6",
+          "quote": "于2013年11月21日开市起复牌"
+        }
+      },
+      "baostock": "data_research/asr_v269/baostock/sz002065.json",
+      "baostock_sha256": "35ab342fb74f07173fc2a19845c0ef42b77cde14cdef34e357263d9b267a7977",
+      "checked_no_trade_sessions": 57,
+      "resume_ohlc_checked": true
+    },
+    "CNINFO-BAOSTOCK-sh600763-2016-05-17": {
+      "issuer": {
+        "start": {
+          "file": "data_research/asr_v269/issuer_halt_originals/1202324934.pdf",
+          "page": 1,
+          "sha256": "78d9c9fd80d1c483c19b42f94a6b5c36556775a4462080969600a74e7371c25d",
+          "quote": "本公司股票自2016年5月17日起停牌"
+        },
+        "resume": {
+          "file": "data_research/asr_v269/issuer_halt_originals/1202341621.pdf",
+          "page": 1,
+          "sha256": "0ded7d4da07d885d6d2789ce8fae8e132322598df97fe1bd0f8670dadaba15c3",
+          "quote": "公司股票将于2016年5月27日开市起复牌"
+        }
+      },
+      "baostock": "data_research/asr_v269/baostock/sh600763.json",
+      "baostock_sha256": "41c370c2f60a2c5b15e8fa1be38e0215a9344eafa7250d20c851e6aaafc80961",
+      "checked_no_trade_sessions": 8,
+      "resume_ohlc_checked": true
+    },
+    "CNINFO-BAOSTOCK-sz002329-2016-05-17": {
+      "issuer": {
+        "start": {
+          "file": "data_research/asr_v269/issuer_halt_originals/1202325459.pdf",
+          "page": 1,
+          "sha256": "0ecb3801c589af96c4eb0e2bcb51760a3261e75d1d565344e39c48333e3d8dbf",
+          "quote": "2016年5月17日（星期二）开市时起临时停牌"
+        },
+        "resume": {
+          "file": "data_research/asr_v269/issuer_halt_originals/1202335438.pdf",
+          "page": 1,
+          "sha256": "efc1c6592554dd2780e1aee313925e3712db7565fc56beb56d6ba1a3ef7fcd7e",
+          "quote": "公司股票于2016年5月24日开市起复牌"
+        }
+      },
+      "baostock": "data_research/asr_v269/baostock/sz002329.json",
+      "baostock_sha256": "dc99db609acc630230193d8a3bb1ca34695e58dffadad4b0c60a9d09867f6a59",
+      "checked_no_trade_sessions": 5,
+      "resume_ohlc_checked": true
+    }
+  },
+  "totals": {
+    "resolved": 4995,
+    "unresolved_mature": 1026,
+    "immature": 9
+  },
+  "newly_resolved": 9,
+  "checks": [
+    {
+      "signal": "2013-08-21",
+      "model": "ridge",
+      "bps": 5,
+      "net_pnl_cny": "1705.80",
+      "unresolved": 0,
+      "buy_explanations": [],
+      "sell_explanations": [
+        {
+          "symbol": "sz002065",
+          "date": "2013-08-29",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-08-29",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-08-30",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-08-30",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-02",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-02",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-03",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-03",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-04",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-04",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-05",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-05",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-06",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-06",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-09",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-09",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-10",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-10",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-11",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-11",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-12",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-12",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-13",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-13",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-16",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-16",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-17",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-17",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-18",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-18",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-23",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-23",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-24",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-24",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-25",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-25",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-26",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-26",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-27",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-27",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-30",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-30",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-08",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-08",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-09",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-09",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-10",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-10",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-11",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-11",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-14",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-14",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-15",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-15",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-16",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-16",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-17",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-17",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-18",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-18",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-21",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-21",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-22",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-22",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-23",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-23",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-24",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-24",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-25",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-25",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-28",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-28",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-29",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-29",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-30",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-30",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-31",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-31",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-01",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-01",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-04",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-04",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-05",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-05",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-06",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-06",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-07",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-07",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-08",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-08",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-11",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-11",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-12",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-12",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-13",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-13",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-14",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-14",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-15",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-15",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-18",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-18",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-19",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-19",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-20",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-20",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-21",
+          "reason": "MISSING_PREVIOUS_SESSION",
+          "checked_suspended_date": "2013-11-20",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        }
+      ]
+    },
+    {
+      "signal": "2013-08-21",
+      "model": "ridge",
+      "bps": 10,
+      "net_pnl_cny": "1540.12",
+      "unresolved": 0,
+      "buy_explanations": [],
+      "sell_explanations": [
+        {
+          "symbol": "sz002065",
+          "date": "2013-08-29",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-08-29",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-08-30",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-08-30",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-02",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-02",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-03",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-03",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-04",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-04",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-05",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-05",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-06",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-06",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-09",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-09",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-10",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-10",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-11",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-11",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-12",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-12",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-13",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-13",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-16",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-16",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-17",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-17",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-18",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-18",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-23",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-23",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-24",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-24",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-25",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-25",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-26",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-26",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-27",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-27",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-30",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-30",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-08",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-08",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-09",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-09",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-10",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-10",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-11",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-11",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-14",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-14",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-15",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-15",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-16",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-16",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-17",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-17",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-18",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-18",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-21",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-21",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-22",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-22",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-23",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-23",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-24",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-24",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-25",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-25",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-28",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-28",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-29",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-29",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-30",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-30",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-31",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-31",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-01",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-01",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-04",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-04",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-05",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-05",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-06",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-06",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-07",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-07",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-08",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-08",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-11",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-11",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-12",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-12",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-13",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-13",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-14",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-14",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-15",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-15",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-18",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-18",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-19",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-19",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-20",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-20",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-21",
+          "reason": "MISSING_PREVIOUS_SESSION",
+          "checked_suspended_date": "2013-11-20",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        }
+      ]
+    },
+    {
+      "signal": "2013-08-21",
+      "model": "ridge",
+      "bps": 20,
+      "net_pnl_cny": "1208.73",
+      "unresolved": 0,
+      "buy_explanations": [],
+      "sell_explanations": [
+        {
+          "symbol": "sz002065",
+          "date": "2013-08-29",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-08-29",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-08-30",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-08-30",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-02",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-02",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-03",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-03",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-04",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-04",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-05",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-05",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-06",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-06",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-09",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-09",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-10",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-10",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-11",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-11",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-12",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-12",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-13",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-13",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-16",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-16",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-17",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-17",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-18",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-18",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-23",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-23",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-24",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-24",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-25",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-25",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-26",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-26",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-27",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-27",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-09-30",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-09-30",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-08",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-08",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-09",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-09",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-10",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-10",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-11",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-11",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-14",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-14",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-15",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-15",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-16",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-16",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-17",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-17",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-18",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-18",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-21",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-21",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-22",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-22",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-23",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-23",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-24",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-24",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-25",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-25",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-28",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-28",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-29",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-29",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-30",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-30",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-10-31",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-10-31",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-01",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-01",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-04",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-04",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-05",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-05",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-06",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-06",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-07",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-07",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-08",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-08",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-11",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-11",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-12",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-12",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-13",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-13",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-14",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-14",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-15",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-15",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-18",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-18",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-19",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-19",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-20",
+          "reason": "MISSING_CURRENT_BAR",
+          "checked_suspended_date": "2013-11-20",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        },
+        {
+          "symbol": "sz002065",
+          "date": "2013-11-21",
+          "reason": "MISSING_PREVIOUS_SESSION",
+          "checked_suspended_date": "2013-11-20",
+          "fact_id": "CNINFO-BAOSTOCK-sz002065-2013-08-23",
+          "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+        }
+      ]
+    },
+    {
+      "signal": "2016-05-16",
+      "model": "asr",
+      "bps": 5,
+      "net_pnl_cny": "-791.91",
+      "unresolved": 0,
+      "buy_explanations": [
+        {
+          "symbol": "sh600763",
+          "date": "2016-05-17",
+          "reason": "ENTRY_BAR_MISSING",
+          "fact_id": "CNINFO-BAOSTOCK-sh600763-2016-05-17",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        },
+        {
+          "symbol": "sh600763",
+          "date": "2016-05-17",
+          "reason": "MISSING_CURRENT_BAR",
+          "fact_id": "CNINFO-BAOSTOCK-sh600763-2016-05-17",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        },
+        {
+          "symbol": "sz002329",
+          "date": "2016-05-17",
+          "reason": "ENTRY_BAR_MISSING",
+          "fact_id": "CNINFO-BAOSTOCK-sz002329-2016-05-17",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        },
+        {
+          "symbol": "sz002329",
+          "date": "2016-05-17",
+          "reason": "MISSING_CURRENT_BAR",
+          "fact_id": "CNINFO-BAOSTOCK-sz002329-2016-05-17",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        }
+      ],
+      "sell_explanations": []
+    },
+    {
+      "signal": "2016-05-16",
+      "model": "asr_ranker_v58",
+      "bps": 5,
+      "net_pnl_cny": "1938.26",
+      "unresolved": 0,
+      "buy_explanations": [
+        {
+          "symbol": "sh600763",
+          "date": "2016-05-17",
+          "reason": "ENTRY_BAR_MISSING",
+          "fact_id": "CNINFO-BAOSTOCK-sh600763-2016-05-17",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        },
+        {
+          "symbol": "sh600763",
+          "date": "2016-05-17",
+          "reason": "MISSING_CURRENT_BAR",
+          "fact_id": "CNINFO-BAOSTOCK-sh600763-2016-05-17",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        }
+      ],
+      "sell_explanations": []
+    },
+    {
+      "signal": "2016-05-16",
+      "model": "asr",
+      "bps": 10,
+      "net_pnl_cny": "-945.21",
+      "unresolved": 0,
+      "buy_explanations": [
+        {
+          "symbol": "sh600763",
+          "date": "2016-05-17",
+          "reason": "ENTRY_BAR_MISSING",
+          "fact_id": "CNINFO-BAOSTOCK-sh600763-2016-05-17",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        },
+        {
+          "symbol": "sh600763",
+          "date": "2016-05-17",
+          "reason": "MISSING_CURRENT_BAR",
+          "fact_id": "CNINFO-BAOSTOCK-sh600763-2016-05-17",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        },
+        {
+          "symbol": "sz002329",
+          "date": "2016-05-17",
+          "reason": "ENTRY_BAR_MISSING",
+          "fact_id": "CNINFO-BAOSTOCK-sz002329-2016-05-17",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        },
+        {
+          "symbol": "sz002329",
+          "date": "2016-05-17",
+          "reason": "MISSING_CURRENT_BAR",
+          "fact_id": "CNINFO-BAOSTOCK-sz002329-2016-05-17",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        }
+      ],
+      "sell_explanations": []
+    },
+    {
+      "signal": "2016-05-16",
+      "model": "asr_ranker_v58",
+      "bps": 10,
+      "net_pnl_cny": "1772.99",
+      "unresolved": 0,
+      "buy_explanations": [
+        {
+          "symbol": "sh600763",
+          "date": "2016-05-17",
+          "reason": "ENTRY_BAR_MISSING",
+          "fact_id": "CNINFO-BAOSTOCK-sh600763-2016-05-17",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        },
+        {
+          "symbol": "sh600763",
+          "date": "2016-05-17",
+          "reason": "MISSING_CURRENT_BAR",
+          "fact_id": "CNINFO-BAOSTOCK-sh600763-2016-05-17",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        }
+      ],
+      "sell_explanations": []
+    },
+    {
+      "signal": "2016-05-16",
+      "model": "asr",
+      "bps": 20,
+      "net_pnl_cny": "-1252.03",
+      "unresolved": 0,
+      "buy_explanations": [
+        {
+          "symbol": "sh600763",
+          "date": "2016-05-17",
+          "reason": "ENTRY_BAR_MISSING",
+          "fact_id": "CNINFO-BAOSTOCK-sh600763-2016-05-17",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        },
+        {
+          "symbol": "sh600763",
+          "date": "2016-05-17",
+          "reason": "MISSING_CURRENT_BAR",
+          "fact_id": "CNINFO-BAOSTOCK-sh600763-2016-05-17",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        },
+        {
+          "symbol": "sz002329",
+          "date": "2016-05-17",
+          "reason": "ENTRY_BAR_MISSING",
+          "fact_id": "CNINFO-BAOSTOCK-sz002329-2016-05-17",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        },
+        {
+          "symbol": "sz002329",
+          "date": "2016-05-17",
+          "reason": "MISSING_CURRENT_BAR",
+          "fact_id": "CNINFO-BAOSTOCK-sz002329-2016-05-17",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        }
+      ],
+      "sell_explanations": []
+    },
+    {
+      "signal": "2016-05-16",
+      "model": "asr_ranker_v58",
+      "bps": 20,
+      "net_pnl_cny": "1442.25",
+      "unresolved": 0,
+      "buy_explanations": [
+        {
+          "symbol": "sh600763",
+          "date": "2016-05-17",
+          "reason": "ENTRY_BAR_MISSING",
+          "fact_id": "CNINFO-BAOSTOCK-sh600763-2016-05-17",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        },
+        {
+          "symbol": "sh600763",
+          "date": "2016-05-17",
+          "reason": "MISSING_CURRENT_BAR",
+          "fact_id": "CNINFO-BAOSTOCK-sh600763-2016-05-17",
+          "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+        }
+      ],
+      "sell_explanations": []
+    }
+  ],
+  "comparisons": [
+    {
+      "slippage_bps": 5,
+      "scheduled_cohorts": 670,
+      "common_resolved_cohorts": 470,
+      "unresolved_or_immature_cohorts": 200,
+      "complete_case_means_are_conditional_not_full_period": true,
+      "conditional_mean_net_returns": {
+        "asr": 0.0025006838297872334,
+        "ridge": 0.002084785744680851,
+        "asr_ranker_v58": 0.000564865957446809
+      },
+      "conditional_positive_sleeve_frequencies": {
+        "asr": 0.5255319148936171,
+        "ridge": 0.5297872340425532,
+        "asr_ranker_v58": 0.5042553191489362
+      },
+      "conditional_mean_paired_differences": {
+        "asr__minus__ridge": 0.0004158980851063826,
+        "asr_ranker_v58__minus__asr": -0.0019358178723404252,
+        "asr_ranker_v58__minus__ridge": -0.0015199197872340423
+      },
+      "full_period_mean_net_returns": null,
+      "continuous_account_return": null,
+      "statistical_significance": null,
+      "qualified_win_rate": null
+    },
+    {
+      "slippage_bps": 10,
+      "scheduled_cohorts": 670,
+      "common_resolved_cohorts": 470,
+      "unresolved_or_immature_cohorts": 200,
+      "complete_case_means_are_conditional_not_full_period": true,
+      "conditional_mean_net_returns": {
+        "asr": 0.0016269152127659572,
+        "ridge": 0.001222810638297872,
+        "asr_ranker_v58": -0.00026200851063829797
+      },
+      "conditional_positive_sleeve_frequencies": {
+        "asr": 0.5191489361702127,
+        "ridge": 0.5212765957446809,
+        "asr_ranker_v58": 0.4957446808510638
+      },
+      "conditional_mean_paired_differences": {
+        "asr__minus__ridge": 0.0004041045744680853,
+        "asr_ranker_v58__minus__asr": -0.0018889237234042552,
+        "asr_ranker_v58__minus__ridge": -0.00148481914893617
+      },
+      "full_period_mean_net_returns": null,
+      "continuous_account_return": null,
+      "statistical_significance": null,
+      "qualified_win_rate": null
+    },
+    {
+      "slippage_bps": 20,
+      "scheduled_cohorts": 670,
+      "common_resolved_cohorts": 470,
+      "unresolved_or_immature_cohorts": 200,
+      "complete_case_means_are_conditional_not_full_period": true,
+      "conditional_mean_net_returns": {
+        "asr": -0.00011407957446808472,
+        "ridge": -0.000495675531914894,
+        "asr_ranker_v58": -0.0019038511702127664
+      },
+      "conditional_positive_sleeve_frequencies": {
+        "asr": 0.48936170212765956,
+        "ridge": 0.5085106382978724,
+        "asr_ranker_v58": 0.4765957446808511
+      },
+      "conditional_mean_paired_differences": {
+        "asr__minus__ridge": 0.00038159595744680867,
+        "asr_ranker_v58__minus__asr": -0.0017897715957446803,
+        "asr_ranker_v58__minus__ridge": -0.0014081756382978725
+      },
+      "full_period_mean_net_returns": null,
+      "continuous_account_return": null,
+      "statistical_significance": null,
+      "qualified_win_rate": null
+    }
+  ],
+  "classifications_sha256": "1e4b84801239e6f0828cbfdb54e57e5aaf1ee836fbdedc40cc5032bfa75d50ec",
+  "new_fills": 0,
+  "qualified_win_rate": null
+}

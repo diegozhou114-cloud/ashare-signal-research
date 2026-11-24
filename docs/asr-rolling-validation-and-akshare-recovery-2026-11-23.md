@@ -18,6 +18,10 @@
 
 ## 11 月 24 日历史补证
 
+再用上述 18 份公告核验四模型各自的登记日收盘仓位。三个持有期只重放受影响的 135 个情景，其余账本沿用已核验的记录。随后以发行人停复牌公告、BaoStock 原始交易状态和封存原价校验东华软件、通策医疗、皇氏集团的 70 个无成交交易日。原三模型累计结清 4,995 / 6,030 个情景，1,026 个成熟情景待核，9 个尚未成熟。 [四模型登记日核验](../reports_v3/asr_v268/holding_period_net_comparison.json) · [停复牌来源与结算](../reports_v3/asr_v269/reclassification/verification.json)
+
+四模型共同结清样本增至 393 个信号日。相同样本下，单边 10 bp 的 5 日平均净收益为原 asr +0.187%、消融候选 +0.269%，正收益频率分别为 52.93% 和 53.44%。计入缺失结果后，候选减原 asr 的 5 日正收益频率差范围为 −19.43 至 +17.79 个百分点。 [最新四模型审计](../reports_v3/asr_v269/four_model_halts/verification.json)
+
 用友软件的实施公告、半年报财务附注和当时的税务条款核实了每原股 0.30 元现金、0.20 股转增及流通日期。扬农化工的实施公告核实了登记日，原 asr 和 Ridge 的账本在登记收盘均已清仓。两项合计使原三模型新增结清 9 个情景。另有 18 份发行人公告核清登记日，60 个登记收盘仓位为零的历史情景通过独立复核，其中新增结清 21 个。原三模型累计结清 4,986 / 6,030 个情景，1,035 个成熟情景仍待核，9 个尚未成熟。 [用友权益审计](../reports_v3/asr_v264/yonyou_audit_registered/verification.json) · [扬农登记日审计](../reports_v3/asr_v265/yangnong_audit/yangnong_record_date.json) · [登记日批次复核](../reports_v3/asr_v267/audit/record_date_checks.json)
 
 四模型已统一采用用友软件和扬农化工的证据，共同结清样本为 391 个信号日。三个持有期各核对 8,040 个账户情景。单边 10 bp 下，使用这 391 个相同信号日得到以下结果。 [三个持有期的比较](../reports_v3/asr_v266/holding_period_net_comparison.json)
