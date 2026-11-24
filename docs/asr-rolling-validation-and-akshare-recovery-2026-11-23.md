@@ -1,10 +1,28 @@
 # asr 滚动验证与免费行情源
 
+## 11 月 24 日买入和退出日期覆盖
+
+前向报价采集按已核验的交易日历确定买入日和退出日。TickFlow 批量回执、断点续跑缓存和逐股备用源均检查这两个日期。TickFlow 超时、返回错误或缺少所需日线时，使用 AKShare 东方财富、腾讯、新浪及 BaoStock 逐股接续。每只股票采用一份覆盖所需日期的原价表。新浪后复权因子仍按模型训练口径应用，缺少合格的因子时该股票报价保留未知。 [取数入口](../asr_session_market_data.py) · [封存信号观察入口](../research/observe_required_sessions.py)
+
+用浦发银行和深市平安银行实测，模拟 TickFlow 卡住达到 12 秒硬期限后，回收进程并在约 6 毫秒内开始调用 AKShare 东方财富。两只股票各取回 457 根日线，日期、未复权开高低收及复权因子都与 11 月 23 日封存档案逐值相等。 [实测报告](../reports_v3/asr_required_session_probe/2026-11-24/verification.json)
+
+平安银行实测中，东方财富断开后由腾讯接续。另一次双源超时试验中，腾讯返回两只股票的完整原价日线，但新浪的实时因子请求断开。随后用 `--factor-profile` 指定已核验的同日因子快照，成功复建两只的 457 根规范日线，且该轮没有发出新浪因子请求。 [腾讯切换记录](../reports_v3/asr_required_session_probe/2026-11-24/tencent_verification.json) · [同日因子复建](../reports_v3/asr_required_session_probe/2026-11-24/factor_cache_verification.json)
+
+单独补采时可用如下命令。股票文件每行填一个沪深主板代码，如 `sh600000`，`--end` 是最后一个所需交易日。
+
+```sh
+.venv/bin/python asr_session_market_data.py \
+  --symbols stocks.txt --start 2025-01-01 --end 2026-11-23 \
+  --require-session 2026-11-19 --output data_research/manual/quote-legs
+```
+
 ## 11 月 24 日历史补证
 
 长城汽车和新华制药的两笔 A 股现金分红经实施公告、股东大会决议和港交所股份变动月报交叉核验，各使 9 个历史情景结清。26 个发行人停复牌区间和 7 个补查证券交易日另使 84 个情景结清。原三模型累计结清 4,956 / 6,030 个情景，1,065 个成熟情景仍待核，9 个未成熟。剩余成熟情景均存在未确认的公司行为或权益结算。 [长城汽车审计](../reports_v3/asr_v259/great_wall_audit/verification.json) · [原始订单和停复牌审计](../reports_v3/asr_v260/halt_audit/verification.json) · [补查交易日核验](../reports_v3/asr_v261/halt_audit/verification.json) · [新华制药审计](../reports_v3/asr_v262/xinhua_audit/verification.json)
 
 纳入长城汽车分红及这批停牌证据后，四模型的三个持有期共同结清样本从 384 增至 389 个信号日。单边 10 bp 下，消融候选在共同样本的 5 日平均净收益为 +0.278%，原 asr 为 +0.196%，正收益频率分别为 53.47% 和 53.21%。计入缺失结果后，5 日正收益频率差可能落在 −20.03 至 +18.09 个百分点。 [共同样本核验和缺失结果上下界](../reports_v3/asr_v261/four_model_exact_status/verification.json)
+
+新华制药分红纳入四模型回放后，各持有期的 8,040 个情景再次经独立程序核对。新增结清 12 个 5 日情景，对应同一信号日、四个模型和三档成本。三个持有期的四模型共同结清日期增至 390 个。单边 10 bp 下，5 日平均净收益为原 asr +0.191%、消融候选 +0.273%，正收益频率分别为 53.08% 和 53.33%。计入尚缺的成熟情景，候选减原 asr 的 5 日正收益频率差范围约为 −19.88 至 +17.94 个百分点。 [更新后共同样本](../reports_v3/asr_v263/holding_period_net_comparison.json) · [5 日结算核验](../reports_v3/asr_v263/four_model_h5/verification.json) · [缺失情景上下界](../reports_v3/asr_v263/four_model_h5/missing_outcome_bounds.json)
 
 2026-11-23。范围为沪深主板超短线研究。资金情景为人民币 20 万元、100% 短线仓位上限，四个模型共享同日股票池、前 20 名、交易费用和结算规则。
 
