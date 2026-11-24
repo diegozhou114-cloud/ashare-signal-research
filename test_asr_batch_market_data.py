@@ -9,6 +9,7 @@ import pandas as pd
 
 import asr_batch_market_data as market
 from asr_eastmoney_pairs_v78 import sha, write_json
+from research import recover_public_capture_factors as recovery
 
 
 START, END = '2025-01-01', '2026-11-20'
@@ -90,3 +91,42 @@ class BatchMarketDataTests(unittest.TestCase):
             market.collect(['sh600000'], START, END, self.root / 'tampered',
                            minimum_rows=1, previous=previous.parent)
         self.assertFalse((self.root / 'tampered').exists())
+
+    def test_factor_timeout_recovery_reuses_verified_raw_and_preserves_original_receipt(self):
+        symbol = 'sh600000'
+        capture = self.root / 'capture'
+        output = self.root / 'repair'
+        source = capture / 'vendor' / symbol / recovery.PROVIDER
+        source.mkdir(parents=True)
+        raw = source / 'bars.parquet'
+        pd.DataFrame({
+            'date': [END], 'raw_open': [10.0], 'raw_high': [11.0], 'raw_low': [9.0],
+            'raw_close': [10.5], 'volume': [1000.0], 'amount': [1050000.0],
+        }).to_parquet(raw, index=False)
+        raw_hash = sha(raw)
+        write_json(source / 'result.json', dict(symbol=symbol, provider=recovery.PROVIDER, ok=True,
+                  bars=str(raw), bars_sha256=raw_hash, rows=1, provider_name=None))
+        write_json(source.parent / 'route.json', dict(symbol=symbol, selected_provider=recovery.PROVIDER))
+        old_row = dict(symbol=symbol, start=START, end=END, ok=False, raw_provider=recovery.PROVIDER,
+                       error='Factor source unavailable for this run: ReadTimeout')
+        old = capture / 'canonical' / symbol / 'result.json'
+        old.parent.mkdir(parents=True)
+        write_json(old, old_row)
+        old_hash = sha(old)
+        factors = self.root / 'factors.parquet'
+        pd.DataFrame({'date': [END], 'factor': [2.0]}).to_parquet(factors, index=False)
+        result = dict(ok=True, factors=str(factors), factors_sha256=sha(factors), source_response_sha256='fixture')
+        with (patch('asr_signal_audit_v87.ROOT', self.root),
+              patch.object(recovery, 'collect_one', return_value=result) as factor_call):
+            repaired, error = recovery.repair_row(old_row, capture, output)
+            self.assertIsNone(error)
+            self.assertTrue(repaired['ok'])
+            self.assertEqual(repaired['raw_source_sha256'], raw_hash)
+            self.assertEqual(pd.read_parquet(repaired['bars']).close.tolist(), [21.0])
+            factor_call.assert_called_once_with(output / 'factors' / symbol, symbol)
+            self.assertEqual(sha(old), old_hash)
+            raw.write_bytes(b'changed')
+            factor_call.reset_mock()
+            with self.assertRaisesRegex(ValueError, 'fingerprint'):
+                recovery.repair_row(old_row, capture, self.root / 'conflict')
+            factor_call.assert_not_called()
