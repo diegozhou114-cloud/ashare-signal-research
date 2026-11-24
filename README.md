@@ -2,7 +2,7 @@
 
 ## 最新进展
 
-asr 使用 TickFlow 批量日线，超时或缺所需交易日时逐股切换到 AKShare 东方财富、腾讯、新浪和 BaoStock。纳入历史股票池修正、现金权益和停牌证据后，四模型的 1、3、5 日滚动回放共同结清 401 个信号日。取这批信号的 5 日结果，单边 10 bp 下原 asr 的平均净收益为 +0.207%，正收益频率为 53.62%。移除上涨日比例的候选分别为 +0.280% 和 53.87%。全期胜率仍待完整结算和独立前向样本。 [最新对照](reports_v3/asr_v279/pit_and_halts/verification.json) · [数据入口](docs/asr-rolling-validation-and-akshare-recovery-2026-11-23.md)
+asr 使用 TickFlow 批量日线，超时或缺所需交易日时逐股切换到 AKShare 东方财富、腾讯、新浪和 BaoStock。纳入历史股票池修正、现金权益和停牌证据后，四模型的 1、3、5 日滚动回放共同结清 401 个信号日。取这批信号的 5 日结果，单边 10 bp 下原 asr 的平均净收益为 +0.207%，正收益频率为 53.62%。移除上涨日比例的候选分别为 +0.280% 和 53.87%。全期胜率仍待完整结算和独立前向样本。 [最新历史对照](reports_v3/asr_v280/pit_cash_and_archived_halts/verification.json) · [11 月 24 日前向回放](reports_v3/asr_forward_afterclose/2026-11-24/h3_paper_summary.json) · [数据入口](docs/asr-rolling-validation-and-akshare-recovery-2026-11-23.md)
 
 ## 历史 asr v59 全滚动窗口对照
 
