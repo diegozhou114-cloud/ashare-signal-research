@@ -1,0 +1,1280 @@
+{
+  "status": "PASS_EXACT_STATUS_RECONCILIATION_ACROSS_HOLDING_PERIODS",
+  "checked_at": "2026-11-24T02:25:10.378607+00:00",
+  "protocol_sha256": "a75ff3644d6155520ff1db9bca2a6c450dc5de40deba2d944569ef4aa40909c1",
+  "exact_status_sha256": "d3d3505cb4f3340e264f3b2aadc71397103c8d4ffd44525aa320622ee6025dc8",
+  "previous_accounting_sha256": {
+    "1": "5be03c9f13a3cbb0c617b61a4926ae92678c9acd4528d32a0b17fa95514e847f",
+    "3": "fcafc7618f092818e12a64d24b309d314cf8bb13268b1fe61e6eff4eaead6003",
+    "5": "608a8d5320167db66134197f5d92c035d4fbe54ae18ecc6dc6788b9c9fc3f8d6"
+  },
+  "horizons": {
+    "1": {
+      "totals": {
+        "resolved": 7398,
+        "unresolved_mature": 630,
+        "immature": 12
+      },
+      "comparisons": [
+        {
+          "slippage_bps": 5,
+          "scheduled": 670,
+          "common_resolved": 549,
+          "resolved_by_model": {
+            "asr": 614,
+            "ridge": 614,
+            "asr_ranker_v58": 623,
+            "asr_no_upfrac_v85": 615
+          },
+          "mean_net_return": {
+            "asr": 0.0005787566484517305,
+            "ridge": -0.0008036735883424407,
+            "asr_ranker_v58": 7.644089253187608e-05,
+            "asr_no_upfrac_v85": 0.0006142039162112932
+          },
+          "positive_frequency": {
+            "asr": 0.5300546448087432,
+            "ridge": 0.4899817850637523,
+            "asr_ranker_v58": 0.5136612021857924,
+            "asr_no_upfrac_v85": 0.5373406193078324
+          },
+          "ablation_minus_baseline": {
+            "asr": 3.544726775956284e-05,
+            "ridge": 0.001417877504553734,
+            "asr_ranker_v58": 0.0005377630236794172
+          }
+        },
+        {
+          "slippage_bps": 10,
+          "scheduled": 670,
+          "common_resolved": 549,
+          "resolved_by_model": {
+            "asr": 614,
+            "ridge": 614,
+            "asr_ranker_v58": 623,
+            "asr_no_upfrac_v85": 615
+          },
+          "mean_net_return": {
+            "asr": -0.0002889468123861567,
+            "ridge": -0.0016659134790528232,
+            "asr_ranker_v58": -0.0007477976320582878,
+            "asr_no_upfrac_v85": -0.0002540176684881602
+          },
+          "positive_frequency": {
+            "asr": 0.5027322404371585,
+            "ridge": 0.4644808743169399,
+            "asr_ranker_v58": 0.48451730418943534,
+            "asr_no_upfrac_v85": 0.5063752276867031
+          },
+          "ablation_minus_baseline": {
+            "asr": 3.492914389799643e-05,
+            "ridge": 0.0014118958105646632,
+            "asr_ranker_v58": 0.0004937799635701275
+          }
+        },
+        {
+          "slippage_bps": 20,
+          "scheduled": 670,
+          "common_resolved": 549,
+          "resolved_by_model": {
+            "asr": 614,
+            "ridge": 614,
+            "asr_ranker_v58": 623,
+            "asr_no_upfrac_v85": 615
+          },
+          "mean_net_return": {
+            "asr": -0.002021945901639344,
+            "ridge": -0.0033857142076502734,
+            "asr_ranker_v58": -0.0023997097449908926,
+            "asr_no_upfrac_v85": -0.001988861384335155
+          },
+          "positive_frequency": {
+            "asr": 0.44990892531876137,
+            "ridge": 0.40619307832422585,
+            "asr_ranker_v58": 0.4444444444444444,
+            "asr_no_upfrac_v85": 0.453551912568306
+          },
+          "ablation_minus_baseline": {
+            "asr": 3.3084517304189404e-05,
+            "ridge": 0.0013968528233151184,
+            "asr_ranker_v58": 0.0004108483606557377
+          }
+        }
+      ],
+      "changes": [
+        {
+          "signal": "2013-10-25",
+          "model": "asr",
+          "cost": 5,
+          "return_before": null,
+          "return_after": 0.0068045,
+          "buy_proofs": [
+            {
+              "symbol": "sz002024",
+              "date": "2013-10-28",
+              "reason": "ENTRY_BAR_MISSING",
+              "fact_id": "BAOSTOCK-SINA-sz002024-2013-10-28",
+              "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+            },
+            {
+              "symbol": "sz002024",
+              "date": "2013-10-28",
+              "reason": "MISSING_CURRENT_BAR",
+              "fact_id": "BAOSTOCK-SINA-sz002024-2013-10-28",
+              "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+            }
+          ],
+          "sell_proofs": []
+        },
+        {
+          "signal": "2013-10-25",
+          "model": "asr",
+          "cost": 10,
+          "return_before": null,
+          "return_after": 0.0060423,
+          "buy_proofs": [
+            {
+              "symbol": "sz002024",
+              "date": "2013-10-28",
+              "reason": "ENTRY_BAR_MISSING",
+              "fact_id": "BAOSTOCK-SINA-sz002024-2013-10-28",
+              "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+            },
+            {
+              "symbol": "sz002024",
+              "date": "2013-10-28",
+              "reason": "MISSING_CURRENT_BAR",
+              "fact_id": "BAOSTOCK-SINA-sz002024-2013-10-28",
+              "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+            }
+          ],
+          "sell_proofs": []
+        },
+        {
+          "signal": "2013-10-25",
+          "model": "asr",
+          "cost": 20,
+          "return_before": null,
+          "return_after": 0.0045172,
+          "buy_proofs": [
+            {
+              "symbol": "sz002024",
+              "date": "2013-10-28",
+              "reason": "ENTRY_BAR_MISSING",
+              "fact_id": "BAOSTOCK-SINA-sz002024-2013-10-28",
+              "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+            },
+            {
+              "symbol": "sz002024",
+              "date": "2013-10-28",
+              "reason": "MISSING_CURRENT_BAR",
+              "fact_id": "BAOSTOCK-SINA-sz002024-2013-10-28",
+              "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+            }
+          ],
+          "sell_proofs": []
+        }
+      ],
+      "newly_settled": 3
+    },
+    "3": {
+      "totals": {
+        "resolved": 6678,
+        "unresolved_mature": 1350,
+        "immature": 12
+      },
+      "comparisons": [
+        {
+          "slippage_bps": 5,
+          "scheduled": 670,
+          "common_resolved": 457,
+          "resolved_by_model": {
+            "asr": 556,
+            "ridge": 554,
+            "asr_ranker_v58": 567,
+            "asr_no_upfrac_v85": 549
+          },
+          "mean_net_return": {
+            "asr": 0.001150396498905908,
+            "ridge": -4.250142231947508e-05,
+            "asr_ranker_v58": -2.9130196936543046e-05,
+            "asr_no_upfrac_v85": 0.0013141248358862145
+          },
+          "positive_frequency": {
+            "asr": 0.5120350109409191,
+            "ridge": 0.5032822757111597,
+            "asr_ranker_v58": 0.5010940919037199,
+            "asr_no_upfrac_v85": 0.5273522975929978
+          },
+          "ablation_minus_baseline": {
+            "asr": 0.00016372833698030637,
+            "ridge": 0.0013566262582056894,
+            "asr_ranker_v58": 0.0013432550328227571
+          }
+        },
+        {
+          "slippage_bps": 10,
+          "scheduled": 670,
+          "common_resolved": 457,
+          "resolved_by_model": {
+            "asr": 556,
+            "ridge": 554,
+            "asr_ranker_v58": 567,
+            "asr_no_upfrac_v85": 549
+          },
+          "mean_net_return": {
+            "asr": 0.0002849368708971561,
+            "ridge": -0.0009004036105032825,
+            "asr_ranker_v58": -0.0008519924507658646,
+            "asr_no_upfrac_v85": 0.00044813041575492325
+          },
+          "positive_frequency": {
+            "asr": 0.5054704595185996,
+            "ridge": 0.47921225382932164,
+            "asr_ranker_v58": 0.4923413566739606,
+            "asr_no_upfrac_v85": 0.5054704595185996
+          },
+          "ablation_minus_baseline": {
+            "asr": 0.0001631935448577679,
+            "ridge": 0.0013485340262582057,
+            "asr_ranker_v58": 0.001300122866520788
+          }
+        },
+        {
+          "slippage_bps": 20,
+          "scheduled": 670,
+          "common_resolved": 457,
+          "resolved_by_model": {
+            "asr": 556,
+            "ridge": 554,
+            "asr_ranker_v58": 567,
+            "asr_no_upfrac_v85": 549
+          },
+          "mean_net_return": {
+            "asr": -0.0014479065645514226,
+            "ridge": -0.0026120238512035016,
+            "asr_ranker_v58": -0.002484261925601751,
+            "asr_no_upfrac_v85": -0.001286492122538293
+          },
+          "positive_frequency": {
+            "asr": 0.48577680525164113,
+            "ridge": 0.45076586433260396,
+            "asr_ranker_v58": 0.4638949671772429,
+            "asr_no_upfrac_v85": 0.48358862144420134
+          },
+          "ablation_minus_baseline": {
+            "asr": 0.00016141444201312908,
+            "ridge": 0.001325531728665208,
+            "asr_ranker_v58": 0.0011977698030634578
+          }
+        }
+      ],
+      "changes": [
+        {
+          "signal": "2013-10-25",
+          "model": "asr",
+          "cost": 5,
+          "return_before": null,
+          "return_after": null,
+          "buy_proofs": [
+            {
+              "symbol": "sz002024",
+              "date": "2013-10-28",
+              "reason": "ENTRY_BAR_MISSING",
+              "fact_id": "BAOSTOCK-SINA-sz002024-2013-10-28",
+              "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+            },
+            {
+              "symbol": "sz002024",
+              "date": "2013-10-28",
+              "reason": "MISSING_CURRENT_BAR",
+              "fact_id": "BAOSTOCK-SINA-sz002024-2013-10-28",
+              "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+            }
+          ],
+          "sell_proofs": []
+        },
+        {
+          "signal": "2013-10-25",
+          "model": "asr",
+          "cost": 10,
+          "return_before": null,
+          "return_after": null,
+          "buy_proofs": [
+            {
+              "symbol": "sz002024",
+              "date": "2013-10-28",
+              "reason": "ENTRY_BAR_MISSING",
+              "fact_id": "BAOSTOCK-SINA-sz002024-2013-10-28",
+              "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+            },
+            {
+              "symbol": "sz002024",
+              "date": "2013-10-28",
+              "reason": "MISSING_CURRENT_BAR",
+              "fact_id": "BAOSTOCK-SINA-sz002024-2013-10-28",
+              "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+            }
+          ],
+          "sell_proofs": []
+        },
+        {
+          "signal": "2013-10-25",
+          "model": "asr",
+          "cost": 20,
+          "return_before": null,
+          "return_after": null,
+          "buy_proofs": [
+            {
+              "symbol": "sz002024",
+              "date": "2013-10-28",
+              "reason": "ENTRY_BAR_MISSING",
+              "fact_id": "BAOSTOCK-SINA-sz002024-2013-10-28",
+              "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+            },
+            {
+              "symbol": "sz002024",
+              "date": "2013-10-28",
+              "reason": "MISSING_CURRENT_BAR",
+              "fact_id": "BAOSTOCK-SINA-sz002024-2013-10-28",
+              "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+            }
+          ],
+          "sell_proofs": []
+        }
+      ],
+      "newly_settled": 0
+    },
+    "5": {
+      "totals": {
+        "resolved": 6543,
+        "unresolved_mature": 1485,
+        "immature": 12
+      },
+      "comparisons": [
+        {
+          "slippage_bps": 5,
+          "scheduled": 670,
+          "common_resolved": 434,
+          "resolved_by_model": {
+            "asr": 548,
+            "ridge": 541,
+            "asr_ranker_v58": 557,
+            "asr_no_upfrac_v85": 535
+          },
+          "mean_net_return": {
+            "asr": 0.002682484101382489,
+            "ridge": 0.00241309400921659,
+            "asr_ranker_v58": 0.0008837205069124424,
+            "asr_no_upfrac_v85": 0.0036252079493087567
+          },
+          "positive_frequency": {
+            "asr": 0.5276497695852534,
+            "ridge": 0.5345622119815668,
+            "asr_ranker_v58": 0.5023041474654378,
+            "asr_no_upfrac_v85": 0.5276497695852534
+          },
+          "ablation_minus_baseline": {
+            "asr": 0.0009427238479262674,
+            "ridge": 0.0012121139400921657,
+            "asr_ranker_v58": 0.0027414874423963135
+          }
+        },
+        {
+          "slippage_bps": 10,
+          "scheduled": 670,
+          "common_resolved": 434,
+          "resolved_by_model": {
+            "asr": 548,
+            "ridge": 541,
+            "asr_ranker_v58": 557,
+            "asr_no_upfrac_v85": 535
+          },
+          "mean_net_return": {
+            "asr": 0.0018103612903225814,
+            "ridge": 0.0015493046082949307,
+            "asr_ranker_v58": 5.8195161290322374e-05,
+            "asr_no_upfrac_v85": 0.0027525665898617507
+          },
+          "positive_frequency": {
+            "asr": 0.5207373271889401,
+            "ridge": 0.5276497695852534,
+            "asr_ranker_v58": 0.4930875576036866,
+            "asr_no_upfrac_v85": 0.5207373271889401
+          },
+          "ablation_minus_baseline": {
+            "asr": 0.0009422052995391705,
+            "ridge": 0.0012032619815668204,
+            "asr_ranker_v58": 0.0026943714285714293
+          }
+        },
+        {
+          "slippage_bps": 20,
+          "scheduled": 670,
+          "common_resolved": 434,
+          "resolved_by_model": {
+            "asr": 548,
+            "ridge": 541,
+            "asr_ranker_v58": 557,
+            "asr_no_upfrac_v85": 535
+          },
+          "mean_net_return": {
+            "asr": 7.009101382488464e-05,
+            "ridge": -0.00017218801843317975,
+            "asr_ranker_v58": -0.0015767707373271897,
+            "asr_no_upfrac_v85": 0.0010065917050691242
+          },
+          "positive_frequency": {
+            "asr": 0.49078341013824883,
+            "ridge": 0.5138248847926268,
+            "asr_ranker_v58": 0.47235023041474655,
+            "asr_no_upfrac_v85": 0.4976958525345622
+          },
+          "ablation_minus_baseline": {
+            "asr": 0.0009365006912442397,
+            "ridge": 0.001178779723502304,
+            "asr_ranker_v58": 0.0025833624423963132
+          }
+        }
+      ],
+      "changes": [
+        {
+          "signal": "2013-10-25",
+          "model": "asr",
+          "cost": 5,
+          "return_before": null,
+          "return_after": -0.0160307,
+          "buy_proofs": [
+            {
+              "symbol": "sz002024",
+              "date": "2013-10-28",
+              "reason": "ENTRY_BAR_MISSING",
+              "fact_id": "BAOSTOCK-SINA-sz002024-2013-10-28",
+              "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+            },
+            {
+              "symbol": "sz002024",
+              "date": "2013-10-28",
+              "reason": "MISSING_CURRENT_BAR",
+              "fact_id": "BAOSTOCK-SINA-sz002024-2013-10-28",
+              "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+            }
+          ],
+          "sell_proofs": []
+        },
+        {
+          "signal": "2013-10-25",
+          "model": "asr",
+          "cost": 10,
+          "return_before": null,
+          "return_after": -0.0167818,
+          "buy_proofs": [
+            {
+              "symbol": "sz002024",
+              "date": "2013-10-28",
+              "reason": "ENTRY_BAR_MISSING",
+              "fact_id": "BAOSTOCK-SINA-sz002024-2013-10-28",
+              "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+            },
+            {
+              "symbol": "sz002024",
+              "date": "2013-10-28",
+              "reason": "MISSING_CURRENT_BAR",
+              "fact_id": "BAOSTOCK-SINA-sz002024-2013-10-28",
+              "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+            }
+          ],
+          "sell_proofs": []
+        },
+        {
+          "signal": "2013-10-25",
+          "model": "asr",
+          "cost": 20,
+          "return_before": null,
+          "return_after": -0.01828405,
+          "buy_proofs": [
+            {
+              "symbol": "sz002024",
+              "date": "2013-10-28",
+              "reason": "ENTRY_BAR_MISSING",
+              "fact_id": "BAOSTOCK-SINA-sz002024-2013-10-28",
+              "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+            },
+            {
+              "symbol": "sz002024",
+              "date": "2013-10-28",
+              "reason": "MISSING_CURRENT_BAR",
+              "fact_id": "BAOSTOCK-SINA-sz002024-2013-10-28",
+              "claim": "REVIEWED_ORIGINAL_REJECTED_BUY_NO_NEW_FILL_OR_CASH_REALLOCATION"
+            }
+          ],
+          "sell_proofs": []
+        },
+        {
+          "signal": "2014-03-10",
+          "model": "asr_ranker_v58",
+          "cost": 5,
+          "return_before": null,
+          "return_after": 0.0416424,
+          "buy_proofs": [],
+          "sell_proofs": [
+            {
+              "symbol": "sz000851",
+              "date": "2014-03-18",
+              "reason": "MISSING_CURRENT_BAR",
+              "checked_suspended_date": "2014-03-18",
+              "fact_id": "BAOSTOCK-SINA-sz000851-2014-03-18",
+              "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+            },
+            {
+              "symbol": "sz000851",
+              "date": "2014-03-19",
+              "reason": "MISSING_CURRENT_BAR",
+              "checked_suspended_date": "2014-03-19",
+              "fact_id": "BAOSTOCK-SINA-sz000851-2014-03-19",
+              "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+            },
+            {
+              "symbol": "sz000851",
+              "date": "2014-03-20",
+              "reason": "MISSING_PREVIOUS_SESSION",
+              "checked_suspended_date": "2014-03-19",
+              "fact_id": "BAOSTOCK-SINA-sz000851-2014-03-19",
+              "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+            }
+          ]
+        },
+        {
+          "signal": "2014-03-10",
+          "model": "asr_ranker_v58",
+          "cost": 10,
+          "return_before": null,
+          "return_after": 0.04069875,
+          "buy_proofs": [],
+          "sell_proofs": [
+            {
+              "symbol": "sz000851",
+              "date": "2014-03-18",
+              "reason": "MISSING_CURRENT_BAR",
+              "checked_suspended_date": "2014-03-18",
+              "fact_id": "BAOSTOCK-SINA-sz000851-2014-03-18",
+              "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+            },
+            {
+              "symbol": "sz000851",
+              "date": "2014-03-19",
+              "reason": "MISSING_CURRENT_BAR",
+              "checked_suspended_date": "2014-03-19",
+              "fact_id": "BAOSTOCK-SINA-sz000851-2014-03-19",
+              "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+            },
+            {
+              "symbol": "sz000851",
+              "date": "2014-03-20",
+              "reason": "MISSING_PREVIOUS_SESSION",
+              "checked_suspended_date": "2014-03-19",
+              "fact_id": "BAOSTOCK-SINA-sz000851-2014-03-19",
+              "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+            }
+          ]
+        },
+        {
+          "signal": "2014-03-10",
+          "model": "asr_ranker_v58",
+          "cost": 20,
+          "return_before": null,
+          "return_after": 0.03881175,
+          "buy_proofs": [],
+          "sell_proofs": [
+            {
+              "symbol": "sz000851",
+              "date": "2014-03-18",
+              "reason": "MISSING_CURRENT_BAR",
+              "checked_suspended_date": "2014-03-18",
+              "fact_id": "BAOSTOCK-SINA-sz000851-2014-03-18",
+              "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+            },
+            {
+              "symbol": "sz000851",
+              "date": "2014-03-19",
+              "reason": "MISSING_CURRENT_BAR",
+              "checked_suspended_date": "2014-03-19",
+              "fact_id": "BAOSTOCK-SINA-sz000851-2014-03-19",
+              "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+            },
+            {
+              "symbol": "sz000851",
+              "date": "2014-03-20",
+              "reason": "MISSING_PREVIOUS_SESSION",
+              "checked_suspended_date": "2014-03-19",
+              "fact_id": "BAOSTOCK-SINA-sz000851-2014-03-19",
+              "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+            }
+          ]
+        },
+        {
+          "signal": "2014-03-17",
+          "model": "asr_ranker_v58",
+          "cost": 5,
+          "return_before": null,
+          "return_after": -0.0098906,
+          "buy_proofs": [],
+          "sell_proofs": [
+            {
+              "symbol": "sz002416",
+              "date": "2014-03-25",
+              "reason": "MISSING_PREVIOUS_SESSION",
+              "checked_suspended_date": "2014-03-24",
+              "fact_id": "BAOSTOCK-SINA-sz002416-2014-03-24",
+              "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+            }
+          ]
+        },
+        {
+          "signal": "2014-03-17",
+          "model": "asr_ranker_v58",
+          "cost": 10,
+          "return_before": null,
+          "return_after": -0.0108187,
+          "buy_proofs": [],
+          "sell_proofs": [
+            {
+              "symbol": "sz002416",
+              "date": "2014-03-25",
+              "reason": "MISSING_PREVIOUS_SESSION",
+              "checked_suspended_date": "2014-03-24",
+              "fact_id": "BAOSTOCK-SINA-sz002416-2014-03-24",
+              "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+            }
+          ]
+        },
+        {
+          "signal": "2014-03-17",
+          "model": "asr_ranker_v58",
+          "cost": 20,
+          "return_before": null,
+          "return_after": -0.012675,
+          "buy_proofs": [],
+          "sell_proofs": [
+            {
+              "symbol": "sz002416",
+              "date": "2014-03-25",
+              "reason": "MISSING_PREVIOUS_SESSION",
+              "checked_suspended_date": "2014-03-24",
+              "fact_id": "BAOSTOCK-SINA-sz002416-2014-03-24",
+              "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+            }
+          ]
+        },
+        {
+          "signal": "2014-08-22",
+          "model": "asr_ranker_v58",
+          "cost": 5,
+          "return_before": null,
+          "return_after": -0.0019811,
+          "buy_proofs": [],
+          "sell_proofs": [
+            {
+              "symbol": "sz002422",
+              "date": "2014-09-01",
+              "reason": "MISSING_CURRENT_BAR",
+              "checked_suspended_date": "2014-09-01",
+              "fact_id": "BAOSTOCK-SINA-sz002422-2014-09-01",
+              "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+            },
+            {
+              "symbol": "sz002422",
+              "date": "2014-09-02",
+              "reason": "MISSING_CURRENT_BAR",
+              "checked_suspended_date": "2014-09-02",
+              "fact_id": "BAOSTOCK-SINA-sz002422-2014-09-02",
+              "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+            },
+            {
+              "symbol": "sz002422",
+              "date": "2014-09-03",
+              "reason": "MISSING_PREVIOUS_SESSION",
+              "checked_suspended_date": "2014-09-02",
+              "fact_id": "BAOSTOCK-SINA-sz002422-2014-09-02",
+              "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+            }
+          ]
+        },
+        {
+          "signal": "2014-08-22",
+          "model": "asr_ranker_v58",
+          "cost": 10,
+          "return_before": null,
+          "return_after": -0.0028829,
+          "buy_proofs": [],
+          "sell_proofs": [
+            {
+              "symbol": "sz002422",
+              "date": "2014-09-01",
+              "reason": "MISSING_CURRENT_BAR",
+              "checked_suspended_date": "2014-09-01",
+              "fact_id": "BAOSTOCK-SINA-sz002422-2014-09-01",
+              "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+            },
+            {
+              "symbol": "sz002422",
+              "date": "2014-09-02",
+              "reason": "MISSING_CURRENT_BAR",
+              "checked_suspended_date": "2014-09-02",
+              "fact_id": "BAOSTOCK-SINA-sz002422-2014-09-02",
+              "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+            },
+            {
+              "symbol": "sz002422",
+              "date": "2014-09-03",
+              "reason": "MISSING_PREVIOUS_SESSION",
+              "checked_suspended_date": "2014-09-02",
+              "fact_id": "BAOSTOCK-SINA-sz002422-2014-09-02",
+              "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+            }
+          ]
+        },
+        {
+          "signal": "2014-08-22",
+          "model": "asr_ranker_v58",
+          "cost": 20,
+          "return_before": null,
+          "return_after": -0.0046868,
+          "buy_proofs": [],
+          "sell_proofs": [
+            {
+              "symbol": "sz002422",
+              "date": "2014-09-01",
+              "reason": "MISSING_CURRENT_BAR",
+              "checked_suspended_date": "2014-09-01",
+              "fact_id": "BAOSTOCK-SINA-sz002422-2014-09-01",
+              "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+            },
+            {
+              "symbol": "sz002422",
+              "date": "2014-09-02",
+              "reason": "MISSING_CURRENT_BAR",
+              "checked_suspended_date": "2014-09-02",
+              "fact_id": "BAOSTOCK-SINA-sz002422-2014-09-02",
+              "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+            },
+            {
+              "symbol": "sz002422",
+              "date": "2014-09-03",
+              "reason": "MISSING_PREVIOUS_SESSION",
+              "checked_suspended_date": "2014-09-02",
+              "fact_id": "BAOSTOCK-SINA-sz002422-2014-09-02",
+              "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+            }
+          ]
+        },
+        {
+          "signal": "2014-12-22",
+          "model": "asr",
+          "cost": 5,
+          "return_before": null,
+          "return_after": 0.01985355,
+          "buy_proofs": [],
+          "sell_proofs": [
+            {
+              "symbol": "sz002306",
+              "date": "2014-12-30",
+              "reason": "MISSING_PREVIOUS_SESSION",
+              "checked_suspended_date": "2014-12-29",
+              "fact_id": "BAOSTOCK-SINA-sz002306-2014-12-29",
+              "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+            }
+          ]
+        },
+        {
+          "signal": "2014-12-22",
+          "model": "asr",
+          "cost": 10,
+          "return_before": null,
+          "return_after": 0.01895435,
+          "buy_proofs": [],
+          "sell_proofs": [
+            {
+              "symbol": "sz002306",
+              "date": "2014-12-30",
+              "reason": "MISSING_PREVIOUS_SESSION",
+              "checked_suspended_date": "2014-12-29",
+              "fact_id": "BAOSTOCK-SINA-sz002306-2014-12-29",
+              "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+            }
+          ]
+        },
+        {
+          "signal": "2014-12-22",
+          "model": "asr",
+          "cost": 20,
+          "return_before": null,
+          "return_after": 0.0171557,
+          "buy_proofs": [],
+          "sell_proofs": [
+            {
+              "symbol": "sz002306",
+              "date": "2014-12-30",
+              "reason": "MISSING_PREVIOUS_SESSION",
+              "checked_suspended_date": "2014-12-29",
+              "fact_id": "BAOSTOCK-SINA-sz002306-2014-12-29",
+              "claim": "REVIEWED_NO_SALE_ONLY_NO_FILL_OR_QUOTE_CREATED"
+            }
+          ]
+        }
+      ],
+      "newly_settled": 15
+    }
+  },
+  "same_sample": {
+    "1": {
+      "mean_net_return": {
+        "asr": -8.698110539845773e-05,
+        "asr_no_upfrac_v85": -0.0001660064267352185,
+        "asr_ranker_v58": -0.0005492075835475578,
+        "ridge": -0.00159966323907455
+      },
+      "positive_frequency": {
+        "asr": 0.48586118251928023,
+        "asr_no_upfrac_v85": 0.4910025706940874,
+        "asr_ranker_v58": 0.48586118251928023,
+        "ridge": 0.4652956298200514
+      }
+    },
+    "3": {
+      "mean_net_return": {
+        "asr": 0.00110993676092545,
+        "asr_no_upfrac_v85": 0.0014169134961439594,
+        "asr_ranker_v58": -0.0001171209511568121,
+        "ridge": -0.0004745847043701798
+      },
+      "positive_frequency": {
+        "asr": 0.5167095115681234,
+        "asr_no_upfrac_v85": 0.519280205655527,
+        "asr_ranker_v58": 0.4961439588688946,
+        "ridge": 0.48586118251928023
+      }
+    },
+    "5": {
+      "mean_net_return": {
+        "asr": 0.001962752570694088,
+        "asr_no_upfrac_v85": 0.0027780812339331623,
+        "asr_ranker_v58": -0.00014172814910025735,
+        "ridge": 0.0014761375321336754
+      },
+      "positive_frequency": {
+        "asr": 0.532133676092545,
+        "asr_no_upfrac_v85": 0.5347043701799485,
+        "asr_ranker_v58": 0.4987146529562982,
+        "ridge": 0.5295629820051414
+      }
+    }
+  },
+  "candidate_minus_asr_positive_frequency_bounds": {
+    "1": [
+      -0.07772795216741404,
+      0.08520179372197309
+    ],
+    "3": [
+      -0.17040358744394618,
+      0.17787742899850523
+    ],
+    "5": [
+      -0.20029895366218237,
+      0.18086696562032886
+    ]
+  },
+  "jointly_settled_dates": [
+    "2013-01-04",
+    "2013-01-11",
+    "2013-01-25",
+    "2013-02-01",
+    "2013-02-08",
+    "2013-02-22",
+    "2013-03-01",
+    "2013-03-08",
+    "2013-03-15",
+    "2013-04-09",
+    "2013-04-16",
+    "2013-05-03",
+    "2013-07-24",
+    "2013-08-28",
+    "2013-11-15",
+    "2013-11-22",
+    "2013-11-29",
+    "2013-12-06",
+    "2013-12-13",
+    "2013-12-27",
+    "2014-01-13",
+    "2014-01-27",
+    "2014-02-10",
+    "2014-02-24",
+    "2014-03-03",
+    "2014-05-08",
+    "2014-08-08",
+    "2014-09-05",
+    "2014-09-15",
+    "2014-10-13",
+    "2014-10-20",
+    "2014-11-24",
+    "2014-12-01",
+    "2014-12-29",
+    "2015-01-07",
+    "2015-01-14",
+    "2015-01-21",
+    "2015-02-11",
+    "2015-03-11",
+    "2015-03-18",
+    "2015-04-01",
+    "2015-04-09",
+    "2015-05-15",
+    "2015-05-22",
+    "2015-07-13",
+    "2015-07-20",
+    "2015-09-16",
+    "2015-09-23",
+    "2015-11-11",
+    "2015-11-18",
+    "2015-11-25",
+    "2015-12-02",
+    "2015-12-23",
+    "2015-12-30",
+    "2016-01-07",
+    "2016-02-18",
+    "2016-04-08",
+    "2016-04-15",
+    "2016-04-22",
+    "2016-06-29",
+    "2016-09-07",
+    "2016-09-14",
+    "2016-10-14",
+    "2016-10-21",
+    "2016-10-28",
+    "2016-11-04",
+    "2016-11-11",
+    "2016-11-25",
+    "2016-12-16",
+    "2016-12-23",
+    "2016-12-30",
+    "2017-01-16",
+    "2017-01-23",
+    "2017-02-06",
+    "2017-02-13",
+    "2017-02-20",
+    "2017-02-27",
+    "2017-03-06",
+    "2017-03-20",
+    "2017-03-27",
+    "2017-04-05",
+    "2017-07-17",
+    "2017-07-24",
+    "2017-08-07",
+    "2017-08-14",
+    "2017-08-21",
+    "2017-08-28",
+    "2017-09-04",
+    "2017-09-11",
+    "2017-09-18",
+    "2017-09-25",
+    "2017-10-09",
+    "2017-10-16",
+    "2017-10-23",
+    "2017-10-30",
+    "2017-11-06",
+    "2017-11-13",
+    "2017-12-04",
+    "2017-12-11",
+    "2017-12-18",
+    "2017-12-25",
+    "2018-01-02",
+    "2018-01-09",
+    "2018-01-16",
+    "2018-01-23",
+    "2018-02-06",
+    "2018-02-13",
+    "2018-02-27",
+    "2018-03-06",
+    "2018-03-13",
+    "2018-04-19",
+    "2018-07-24",
+    "2018-07-31",
+    "2018-08-14",
+    "2018-08-28",
+    "2018-09-11",
+    "2018-09-26",
+    "2018-10-10",
+    "2018-10-17",
+    "2018-10-31",
+    "2018-11-07",
+    "2018-11-14",
+    "2018-11-21",
+    "2018-11-28",
+    "2018-12-12",
+    "2018-12-19",
+    "2018-12-26",
+    "2019-01-04",
+    "2019-01-11",
+    "2019-01-25",
+    "2019-02-01",
+    "2019-02-22",
+    "2019-03-01",
+    "2019-03-08",
+    "2019-03-15",
+    "2019-03-22",
+    "2019-04-29",
+    "2019-05-09",
+    "2019-07-12",
+    "2019-07-19",
+    "2019-08-02",
+    "2019-08-09",
+    "2019-08-23",
+    "2019-08-30",
+    "2019-09-06",
+    "2019-09-16",
+    "2019-09-23",
+    "2019-09-30",
+    "2019-10-14",
+    "2019-10-21",
+    "2019-10-28",
+    "2019-11-04",
+    "2019-11-11",
+    "2019-11-18",
+    "2019-11-25",
+    "2019-12-02",
+    "2019-12-09",
+    "2019-12-16",
+    "2019-12-23",
+    "2019-12-30",
+    "2020-01-07",
+    "2020-01-14",
+    "2020-01-21",
+    "2020-02-05",
+    "2020-02-12",
+    "2020-02-19",
+    "2020-02-26",
+    "2020-03-04",
+    "2020-03-11",
+    "2020-03-25",
+    "2020-04-01",
+    "2020-04-16",
+    "2020-04-30",
+    "2020-07-23",
+    "2020-07-30",
+    "2020-08-06",
+    "2020-08-13",
+    "2020-08-20",
+    "2020-08-27",
+    "2020-09-03",
+    "2020-09-10",
+    "2020-09-17",
+    "2020-09-24",
+    "2020-10-09",
+    "2020-10-23",
+    "2020-10-30",
+    "2020-11-06",
+    "2020-11-13",
+    "2020-11-20",
+    "2020-11-27",
+    "2020-12-04",
+    "2020-12-11",
+    "2020-12-18",
+    "2020-12-25",
+    "2021-01-04",
+    "2021-01-11",
+    "2021-01-18",
+    "2021-01-25",
+    "2021-02-01",
+    "2021-02-08",
+    "2021-02-22",
+    "2021-03-01",
+    "2021-03-08",
+    "2021-03-15",
+    "2021-03-22",
+    "2021-03-29",
+    "2021-04-06",
+    "2021-04-13",
+    "2021-04-20",
+    "2021-06-11",
+    "2021-07-19",
+    "2021-08-02",
+    "2021-08-16",
+    "2021-08-23",
+    "2021-08-30",
+    "2021-09-06",
+    "2021-09-13",
+    "2021-09-22",
+    "2021-09-29",
+    "2021-10-20",
+    "2021-10-27",
+    "2021-11-03",
+    "2021-11-10",
+    "2021-11-17",
+    "2021-11-24",
+    "2021-12-01",
+    "2021-12-08",
+    "2021-12-15",
+    "2021-12-22",
+    "2021-12-29",
+    "2022-01-06",
+    "2022-01-13",
+    "2022-01-20",
+    "2022-01-27",
+    "2022-02-10",
+    "2022-02-17",
+    "2022-02-24",
+    "2022-03-03",
+    "2022-03-10",
+    "2022-03-17",
+    "2022-03-24",
+    "2022-03-31",
+    "2022-04-11",
+    "2022-05-12",
+    "2022-06-02",
+    "2022-06-10",
+    "2022-07-15",
+    "2022-08-05",
+    "2022-08-12",
+    "2022-08-19",
+    "2022-08-26",
+    "2022-09-02",
+    "2022-09-19",
+    "2022-09-26",
+    "2022-10-10",
+    "2022-10-17",
+    "2022-10-24",
+    "2022-10-31",
+    "2022-11-07",
+    "2022-11-14",
+    "2022-11-21",
+    "2022-11-28",
+    "2022-12-05",
+    "2022-12-12",
+    "2022-12-19",
+    "2022-12-26",
+    "2023-01-03",
+    "2023-01-10",
+    "2023-01-17",
+    "2023-01-31",
+    "2023-02-07",
+    "2023-02-14",
+    "2023-02-21",
+    "2023-02-28",
+    "2023-03-07",
+    "2023-03-14",
+    "2023-03-21",
+    "2023-03-28",
+    "2023-04-04",
+    "2023-04-12",
+    "2023-04-19",
+    "2023-05-08",
+    "2023-05-15",
+    "2023-05-22",
+    "2023-08-16",
+    "2023-08-23",
+    "2023-08-30",
+    "2023-09-06",
+    "2023-09-13",
+    "2023-09-27",
+    "2023-10-12",
+    "2023-10-19",
+    "2023-10-26",
+    "2023-11-02",
+    "2023-11-09",
+    "2023-11-16",
+    "2023-11-23",
+    "2023-11-30",
+    "2023-12-07",
+    "2023-12-14",
+    "2023-12-21",
+    "2023-12-28",
+    "2024-01-05",
+    "2024-01-12",
+    "2024-01-19",
+    "2024-01-26",
+    "2024-02-02",
+    "2024-02-19",
+    "2024-02-26",
+    "2024-03-04",
+    "2024-03-11",
+    "2024-03-18",
+    "2024-03-25",
+    "2024-04-10",
+    "2024-05-06",
+    "2024-05-20",
+    "2024-07-30",
+    "2024-08-13",
+    "2024-08-20",
+    "2024-08-27",
+    "2024-09-03",
+    "2024-09-10",
+    "2024-09-19",
+    "2024-09-26",
+    "2024-10-10",
+    "2024-10-31",
+    "2024-11-14",
+    "2024-11-21",
+    "2024-11-28",
+    "2024-12-05",
+    "2024-12-12",
+    "2024-12-19",
+    "2024-12-26",
+    "2025-01-10",
+    "2025-01-17",
+    "2025-02-10",
+    "2025-02-17",
+    "2025-03-03",
+    "2025-03-10",
+    "2025-03-17",
+    "2025-03-24",
+    "2025-03-31",
+    "2025-04-08",
+    "2025-04-29",
+    "2025-05-09",
+    "2025-05-16",
+    "2025-06-30",
+    "2025-08-04",
+    "2025-08-11",
+    "2025-08-18",
+    "2025-08-25",
+    "2025-09-08",
+    "2025-09-15",
+    "2025-10-14",
+    "2025-10-28",
+    "2025-11-04",
+    "2025-11-18",
+    "2025-11-25",
+    "2025-12-02",
+    "2025-12-09",
+    "2025-12-16",
+    "2025-12-23",
+    "2025-12-30",
+    "2026-01-08",
+    "2026-01-15",
+    "2026-01-22",
+    "2026-01-29",
+    "2026-02-12",
+    "2026-02-27",
+    "2026-03-06",
+    "2026-03-13",
+    "2026-03-20",
+    "2026-03-27",
+    "2026-04-03",
+    "2026-04-13",
+    "2026-05-07",
+    "2026-05-14",
+    "2026-05-28",
+    "2026-06-11",
+    "2026-06-18",
+    "2026-07-17",
+    "2026-07-24",
+    "2026-07-31",
+    "2026-08-07",
+    "2026-08-14",
+    "2026-08-21",
+    "2026-08-28",
+    "2026-09-04",
+    "2026-09-28"
+  ],
+  "slippage_bps": 10,
+  "qualified_win_rate": null
+}
