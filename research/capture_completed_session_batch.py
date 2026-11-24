@@ -7,6 +7,7 @@ from asr_eastmoney_pairs_v78 import write_json
 from asr_forward_v53 import current_session
 from asr_four_model_forward_v86 import REGISTRY, current_context, load_registry
 from asr_signal_audit_v87 import committed, path, read, require, sha
+from research.recover_public_capture_factors import assemble, recover, recoverable
 
 
 def prepare(context_protocol):
@@ -22,7 +23,8 @@ def prepare(context_protocol):
               context['report_directory'] + '/context_audit.json',
               context['report_directory'] + '/summary.json', REGISTRY,
               'asr_batch_market_data.py', 'asr_open_market_data.py', 'asr_sina_factors_v79.py',
-              'asr_forward_akshare_v80.py', 'research/capture_completed_session_batch.py']
+              'asr_forward_akshare_v80.py', 'research/capture_completed_session_batch.py',
+              'research/recover_public_capture_factors.py']
     target = path(f'research/asr_daily_contracts/{day}/four_model_batch_raw.json')
     target.parent.mkdir(parents=True, exist_ok=True)
     write_json(target, dict(day=day, registered_at=now.isoformat(), start='2025-01-01',
@@ -47,6 +49,12 @@ def run(protocol, previous=None, output=None):
     records = collect(spec['symbols'], spec['start'], spec['day'], output,
                       minimum_rows=spec['minimum_rows'], previous=path(previous) if previous else None)
     print(f'{sum(row["ok"] for row in records)} / {len(records)} canonical tables', flush=True)
+    if previous is None and any(map(recoverable, records)):
+        checkpoint = output.with_name(output.name + '_factors')
+        combined = output.with_name(output.name + '_combined')
+        recover(protocol, output, checkpoint, ())
+        assemble(protocol, output, combined, (checkpoint,))
+        return combined
     return output
 
 

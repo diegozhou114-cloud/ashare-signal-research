@@ -4,31 +4,57 @@ from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from datetime import datetime, timezone
 import json
 from pathlib import Path
-import shutil
 import threading
 import time
 
 import pandas as pd
 
+from asr_batch_market_data import PROVIDER as TICKFLOW
 from asr_eastmoney_pairs_v78 import write_json
 from asr_forward_v53 import current_session
 from asr_market_data_v111 import coverage
+from asr_market_data_v145 import TENCENT
+from asr_open_market_data import BAOSTOCK
 from asr_signal_audit_v87 import committed, path, read, require, sha
 from asr_sina_factors_v79 import canonical_bars, collect_one
 
 
-PROVIDER = 'akshare_tencent_raw'
+RAW_PROVIDERS = {TICKFLOW, 'akshare_eastmoney', TENCENT, BAOSTOCK}
+
+
+def recoverable(row):
+    error = str(row.get('error', ''))
+    return (not row['ok'] and row['raw_provider'] in RAW_PROVIDERS
+            and error.startswith(('Factor source unavailable', 'Factor source failed'))
+            and 'AccessRestricted' not in error)
+
+
+def archived_raw(capture, symbol, provider):
+    if provider == TICKFLOW:
+        matches = list((capture / 'tickflow').glob(f'*/{symbol}.parquet'))
+        require(len(matches) == 1, 'Missing or duplicate archived TickFlow table')
+        table, = matches
+        receipt = read(table.with_name('result.json'))
+        require(receipt['available'], 'Unavailable archived TickFlow batch')
+        raw = receipt['selected'][symbol]
+    else:
+        vendor = capture / 'vendor' / symbol
+        receipt = read(vendor / ('raw_fallback.json' if provider == BAOSTOCK else 'route.json'))
+        require(receipt['symbol'] == symbol and receipt['selected_provider'] == provider,
+                'Unexpected archived raw-source selection')
+        table = vendor / provider / 'bars.parquet'
+        raw = read(table.with_name('result.json'))
+    require(raw['ok'] and path(raw['bars']) == table.resolve(), 'Unexpected archived raw-source table')
+    return raw
 
 
 def repair_row(row, capture, output):
     symbol, start, day = row['symbol'], row['start'], row['end']
-    route = capture / 'vendor' / symbol
-    terminal = read(route / 'route.json')
-    source = route / PROVIDER
-    raw = read(source / 'result.json')
-    require(terminal['symbol'] == symbol and terminal['selected_provider'] == PROVIDER and raw['ok'],
-            'Unexpected archived raw-source record')
-    require(coverage(raw, PROVIDER, symbol, start, day, [day], 1)['accepted'],
+    require(recoverable(row) and read(capture / 'canonical' / symbol / 'result.json') == row,
+            'Wrong original factor-only failure')
+    provider = row['raw_provider']
+    raw = archived_raw(capture, symbol, provider)
+    require(coverage(raw, provider, symbol, start, day, [day], 1)['accepted'],
             'Archive lacks the required session')
     response = collect_one(output / 'factors' / symbol, symbol)
     if not response['ok']:
@@ -36,14 +62,14 @@ def repair_row(row, capture, output):
     factor_file = path(response['factors'])
     require(sha(factor_file) == response['factors_sha256'], 'Changed factor file')
     bars = canonical_bars(pd.read_parquet(path(raw['bars'])), pd.read_parquet(factor_file), day)
-    shutil.copytree(route, output / 'vendor' / symbol)
     target = output / 'canonical' / symbol / 'bars.parquet'
     target.parent.mkdir(parents=True)
     bars.to_parquet(target, index=False)
     updated = {key: value for key, value in row.items() if key not in ('error', 'reason')}
     updated.update(ok=True, bars=str(target), bars_sha256=sha(target), rows=len(bars),
         provider_name=raw.get('provider_name'), factor_origin='NEW_BOUNDED_SINA_FACTOR_CALL',
-        factor_source_sha256=response['source_response_sha256'], raw_source_sha256=raw['bars_sha256'])
+        factor_source_sha256=response['source_response_sha256'], raw_source_sha256=raw['bars_sha256'],
+        raw_capture_archive=str(capture))
     write_json(target.with_name('result.json'), updated)
     return updated, None
 
@@ -56,21 +82,28 @@ def recover(protocol, capture, output, previous):
     for file, digest in spec['frozen_sha256'].items():
         require(sha(file) == digest, 'Changed full-pool capture input')
     require(str(capture.relative_to(path('.'))) == spec['data_directory'], 'Wrong original public capture')
-    skip = {file.parent.name for directory in previous
-            for file in path(directory).glob('canonical/*/result.json')}
-    pending = []
+    skip = set()
+    for directory in previous:
+        checkpoint = read(path(directory) / 'recovery.json')
+        require(checkpoint['original'] == str(capture) and checkpoint['capture_protocol_sha256'] == sha(protocol),
+                'Wrong parent recovery identity')
+        require(all(row['error_type'] != 'AccessRestricted' for row in checkpoint['outcomes']),
+                'Sina refused access during recovery')
+        skip.update(row['symbol'] for row in checkpoint['outcomes'] if row['ok'])
+    pending, access_refused = [], False
     for symbol in spec['symbols']:
         receipt = capture / 'canonical' / symbol / 'result.json'
         try:
             row = read(receipt)
         except (FileNotFoundError, json.JSONDecodeError):
             continue
-        if (symbol not in skip and not row['ok'] and row['raw_provider'] == PROVIDER
-                and str(row.get('error', '')).startswith(('Factor source unavailable', 'Factor source failed'))):
+        if not row['ok'] and row.get('error') == 'Factor source failed: AccessRestricted':
+            access_refused = True
+        if symbol not in skip and recoverable(row):
             require((row['symbol'], row['start'], row['end']) == (symbol, start, day), 'Wrong recovery identity')
             pending.append(row)
     output.mkdir(parents=True, exist_ok=False)
-    consecutive_failures, outcomes, stopped = 0, [], False
+    consecutive_failures, outcomes, stopped = 0, [], access_refused
     dispatch_lock, last_dispatch = threading.Lock(), 0.0
 
     def attempt(row):
@@ -102,6 +135,7 @@ def recover(protocol, capture, output, previous):
                     print('Factor attempts', len(outcomes), 'recovered',
                           sum(r['ok'] for r in outcomes), 'last error', error, flush=True)
     write_json(output / 'recovery.json', dict(day=day, pending_at_start=len(pending), outcomes=outcomes,
+               stopped=stopped, original_access_refused=access_refused,
                original=str(capture), capture_protocol_sha256=sha(protocol)))
     print('Factor attempts', len(outcomes), 'recovered', sum(r['ok'] for r in outcomes), flush=True)
 

@@ -72,9 +72,20 @@ def verify_capture(protocol, expected, capture, report):
                 and row == read(add(evidence, bar_file.with_name('result.json')))
                 and row['start'] == start and row['end'] == day
                 and row['factor_provider'] == 'akshare_sina', 'Wrong canonical receipt for ' + symbol)
+        raw_root = root
+        if 'raw_capture_archive' in row:
+            raw_root = path(row['raw_capture_archive'])
+            require(raw_root == path(spec['data_directory']) and raw_root != root
+                    and row['factor_origin'] == 'NEW_BOUNDED_SINA_FACTOR_CALL',
+                    'Unexpected archived raw capture')
+            original = read(add(evidence, raw_root / 'canonical' / symbol / 'result.json'))
+            require(not original['ok'] and original['symbol'] == symbol and original['start'] == start
+                    and original['end'] == day and original['raw_provider'] == provider
+                    and str(original.get('error', '')).startswith(('Factor source unavailable', 'Factor source failed')),
+                    'Unexpected original factor-only failure')
         factor_file = None
         if provider == batch.PROVIDER:
-            matching = list((root / 'tickflow').glob(f'*/{symbol}.parquet'))
+            matching = list((raw_root / 'tickflow').glob(f'*/{symbol}.parquet'))
             require(len(matching) == 1, 'Missing or duplicate TickFlow table')
             selected = matching[0]
             data, receipts = tickflow_payload(selected.parent)
@@ -83,7 +94,7 @@ def verify_capture(protocol, expected, capture, report):
                     'Changed TickFlow table identity')
             raw = batch.normalize(data[batch.source_symbol(symbol)], start, day)
         else:
-            vendor = root / 'vendor' / symbol / provider
+            vendor = raw_root / 'vendor' / symbol / provider
             record = read(add(evidence, vendor / 'result.json'))
             route_file = 'raw_fallback.json' if provider == BAOSTOCK else 'route.json'
             route = read(add(evidence, vendor.parent / route_file))

@@ -9,6 +9,9 @@ import pandas as pd
 
 import asr_batch_market_data as market
 from asr_eastmoney_pairs_v78 import sha, write_json
+from asr_market_data_v145 import TENCENT
+from asr_open_market_data import BAOSTOCK
+from research import capture_completed_session_batch as completed_session
 from research import recover_public_capture_factors as recovery
 
 
@@ -92,22 +95,33 @@ class BatchMarketDataTests(unittest.TestCase):
                            minimum_rows=1, previous=previous.parent)
         self.assertFalse((self.root / 'tampered').exists())
 
-    def test_factor_timeout_recovery_reuses_verified_raw_and_preserves_original_receipt(self):
+    def test_factor_timeout_recovery_reuses_each_verified_raw_provider(self):
+        for provider in sorted(recovery.RAW_PROVIDERS):
+            with self.subTest(provider=provider):
+                self.check_factor_recovery(provider)
+
+    def check_factor_recovery(self, provider):
         symbol = 'sh600000'
-        capture = self.root / 'capture'
-        output = self.root / 'repair'
-        source = capture / 'vendor' / symbol / recovery.PROVIDER
+        capture = self.root / provider / 'capture'
+        output = self.root / provider / 'repair'
+        source = (capture / 'tickflow' / '0' if provider == market.PROVIDER
+                  else capture / 'vendor' / symbol / provider)
         source.mkdir(parents=True)
-        raw = source / 'bars.parquet'
+        raw = source / (symbol + '.parquet' if provider == market.PROVIDER else 'bars.parquet')
         pd.DataFrame({
             'date': [END], 'raw_open': [10.0], 'raw_high': [11.0], 'raw_low': [9.0],
             'raw_close': [10.5], 'volume': [1000.0], 'amount': [1050000.0],
         }).to_parquet(raw, index=False)
         raw_hash = sha(raw)
-        write_json(source / 'result.json', dict(symbol=symbol, provider=recovery.PROVIDER, ok=True,
-                  bars=str(raw), bars_sha256=raw_hash, rows=1, provider_name=None))
-        write_json(source.parent / 'route.json', dict(symbol=symbol, selected_provider=recovery.PROVIDER))
-        old_row = dict(symbol=symbol, start=START, end=END, ok=False, raw_provider=recovery.PROVIDER,
+        raw_receipt = dict(symbol=symbol, provider=provider, ok=True, bars=str(raw),
+                           bars_sha256=raw_hash, rows=1, provider_name=None)
+        if provider == market.PROVIDER:
+            write_json(source / 'result.json', dict(available=True, selected={symbol: raw_receipt}))
+        else:
+            write_json(source / 'result.json', raw_receipt)
+            route_name = 'raw_fallback.json' if provider == BAOSTOCK else 'route.json'
+            write_json(source.parent / route_name, dict(symbol=symbol, selected_provider=provider))
+        old_row = dict(symbol=symbol, start=START, end=END, ok=False, raw_provider=provider,
                        error='Factor source unavailable for this run: ReadTimeout')
         old = capture / 'canonical' / symbol / 'result.json'
         old.parent.mkdir(parents=True)
@@ -122,11 +136,40 @@ class BatchMarketDataTests(unittest.TestCase):
             self.assertIsNone(error)
             self.assertTrue(repaired['ok'])
             self.assertEqual(repaired['raw_source_sha256'], raw_hash)
+            self.assertEqual(repaired['raw_capture_archive'], str(capture))
+            self.assertFalse((output / 'vendor').exists())
             self.assertEqual(pd.read_parquet(repaired['bars']).close.tolist(), [21.0])
             factor_call.assert_called_once_with(output / 'factors' / symbol, symbol)
             self.assertEqual(sha(old), old_hash)
             raw.write_bytes(b'changed')
             factor_call.reset_mock()
             with self.assertRaisesRegex(ValueError, 'fingerprint'):
-                recovery.repair_row(old_row, capture, self.root / 'conflict')
+                recovery.repair_row(old_row, capture, self.root / provider / 'conflict')
             factor_call.assert_not_called()
+
+    def test_factor_recovery_respects_provider_access_refusal(self):
+        row = dict(ok=False, raw_provider=TENCENT, error='Factor source failed: AccessRestricted')
+        self.assertFalse(recovery.recoverable(row))
+
+    def test_completed_session_runner_automatically_repairs_saved_raw_data(self):
+        symbol = 'sh600000'
+        spec = dict(day=END, start=START, stocks=1, symbols=[symbol], minimum_rows=1,
+                    frozen_sha256={}, data_directory=self.root / 'capture')
+        row = dict(symbol=symbol, ok=False, raw_provider=market.PROVIDER,
+                   error='Factor source failed: ReadTimeout')
+        with (
+            patch.object(completed_session, 'committed'),
+            patch.object(completed_session, 'read', return_value=spec),
+            patch.object(completed_session, 'path', side_effect=Path),
+            patch.object(completed_session, 'current_session'),
+            patch.object(completed_session, 'current_context', return_value=([row], None, None)),
+            patch.object(completed_session, 'collect', return_value=[row]),
+            patch.object(completed_session, 'recover') as repair,
+            patch.object(completed_session, 'assemble') as combine,
+        ):
+            result = completed_session.run('plan')
+        archive = self.root / 'capture'
+        checkpoint = self.root / 'capture_factors'
+        self.assertEqual(result, self.root / 'capture_combined')
+        repair.assert_called_once_with('plan', archive, checkpoint, ())
+        combine.assert_called_once_with('plan', archive, result, (checkpoint,))

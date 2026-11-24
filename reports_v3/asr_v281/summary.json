@@ -1,0 +1,93 @@
+{
+  "as_of": "2026-11-24",
+  "status": "PAPER_ONLY_BLOCKED",
+  "exact_historical_no_trade_dates_verified": 8,
+  "new_fills": 0,
+  "original_three_model_cases": {
+    "resolved": 5073,
+    "unresolved_mature": 948,
+    "immature": 9
+  },
+  "common_signal_dates": 403,
+  "previously_common_signal_dates": 401,
+  "four_model_additional_settled_cases_by_horizon": {
+    "1": 18,
+    "3": 3,
+    "5": 0
+  },
+  "common_10bp_metrics": {
+    "1": {
+      "mean_net_return": {
+        "asr": -0.00013792009925558317,
+        "asr_no_upfrac_v85": -0.00030037183622828775,
+        "asr_ranker_v58": -0.0006165334987593052,
+        "ridge": -0.0017076182382134
+      },
+      "positive_frequency": {
+        "asr": 0.48635235732009924,
+        "asr_no_upfrac_v85": 0.48883374689826303,
+        "asr_ranker_v58": 0.48635235732009924,
+        "ridge": 0.46898263027295284
+      }
+    },
+    "3": {
+      "mean_net_return": {
+        "asr": 0.0013405065756823822,
+        "asr_no_upfrac_v85": 0.0015877744416873455,
+        "asr_ranker_v58": 0.00021098312655086862,
+        "ridge": -0.0002715687344913151
+      },
+      "positive_frequency": {
+        "asr": 0.5260545905707196,
+        "asr_no_upfrac_v85": 0.5285359801488834,
+        "asr_ranker_v58": 0.5062034739454094,
+        "ridge": 0.49379652605459057
+      }
+    },
+    "5": {
+      "mean_net_return": {
+        "asr": 0.0022821333746898265,
+        "asr_no_upfrac_v85": 0.0029408281637717123,
+        "asr_ranker_v58": 0.00025117853598014884,
+        "ridge": 0.0017221543424317614
+      },
+      "positive_frequency": {
+        "asr": 0.5384615384615384,
+        "asr_no_upfrac_v85": 0.5409429280397022,
+        "asr_ranker_v58": 0.5086848635235732,
+        "ridge": 0.5359801488833746
+      }
+    }
+  },
+  "candidate_minus_asr_positive_frequency_bounds": {
+    "1": [
+      -0.05829596412556054,
+      0.07623318385650224
+    ],
+    "3": [
+      -0.14798206278026907,
+      0.15695067264573992
+    ],
+    "5": [
+      -0.17488789237668162,
+      0.15844544095665172
+    ]
+  },
+  "market_data_live_probe": {
+    "public_example_count": 2,
+    "stock_rows_each": 458,
+    "primary": "tickflow_free_raw",
+    "primary_fault_injected": "HARD_DEADLINE",
+    "primary_child_reaped": true,
+    "first_backup": "akshare_eastmoney",
+    "first_backup_observed_error": "ConnectionError",
+    "selected": "akshare_tencent_raw",
+    "observed_backup_dispatch_gap_seconds": 0.0024052499793469906,
+    "required_sessions": [
+      "2026-11-23",
+      "2026-11-24"
+    ]
+  },
+  "selected_regression_tests_passed": 95,
+  "qualified_win_rate": null
+}
