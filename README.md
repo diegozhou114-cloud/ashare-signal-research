@@ -2,9 +2,9 @@
 
 ## 最新进展
 
-asr 的免费原价日线按 TickFlow 批量、AKShare 东方财富、腾讯、新浪、BaoStock 的顺序取数。超时后回收工作进程并切源，备用源的日线须覆盖所需交易日。沪深各一只股票的复测通过，腾讯备用行情和新浪复权因子与 11 月 24 日存档一致。 [取数入口](asr_session_market_data.py) · [切换复测](reports_v3/asr_required_session_probe/2026-11-25/verification.json)
+asr 的免费原价日线按 TickFlow 批量、AKShare 东方财富、腾讯、新浪、BaoStock 的顺序取数。超时后回收工作进程并切源，备用源的日线须覆盖所需交易日。将 11 月 23 日和 24 日各自封存的 TickFlow 与腾讯行情截到同一天后，3,048 只股票约 138 万条日线的未复权开高低收与新浪复权因子一致。四个冻结模型对 2,831 只共同入选股票的评分和前 20 名顺序一致。 [取数入口](asr_session_market_data.py) · [切换复测](reports_v3/asr_required_session_probe/2026-11-25/verification.json) · [全池来源对照](reports_v3/asr_required_session_probe/2026-11-25/full_pool_overlap.json)
 
-四模型的 1、3、5 日滚动回放共同结清 407 个信号日。取这批信号的 5 日结果，单边 10 bp 下原 asr 的平均净收益为 +0.214%，正收益频率为 53.81%。移除上涨日比例的候选分别为 +0.278% 和 54.05%。将未结清结果计入上下界后，候选相对 asr 的差异仍有正有负。目前处于纸面验证阶段。 [历史对照](reports_v3/asr_v303/summary.json) · [配对不确定性](reports_v3/asr_v304/conditional_block_bootstrap.json)
+四模型的 1、3、5 日滚动回放共同结清 407 个信号日。取这批信号的 5 日结果，单边 10 bp 下原 asr 的平均净收益为 +0.214%，正收益频率为 53.81%。移除上涨日比例的候选分别为 +0.278% 和 54.05%。将未结清结果计入上下界后，候选相对 asr 的差异仍有正有负。目前处于纸面验证阶段。 [历史对照](reports_v3/asr_v309/summary.json) · [配对不确定性](reports_v3/asr_v309/conditional_block_bootstrap.json)
 
 ## 历史 asr v59 全滚动窗口对照
 
