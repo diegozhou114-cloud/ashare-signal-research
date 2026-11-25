@@ -5,6 +5,8 @@ from pathlib import Path
 import subprocess
 from time import sleep
 
+import requests
+
 from asr_context_audit_v88 import collect as collect_context, prepare as prepare_context, verify as verify_context
 from asr_eastmoney_pairs_v78 import utcnow
 from asr_forward_v53 import LOCAL, current_session
@@ -52,19 +54,29 @@ def run(day, wait=False):
           data_directory=f'data_research/asr_batch_status/{day}/official_market',
           report=halt_report, frozen_sha256={file:sha(file) for file in halt_sources}))
     commit([registered,halt_protocol], f'Register {day} raw capture and official whole-market halt query')
-    collect_market_halts(halt_rel)
+    halt_evidence = None
+    try:
+        collect_market_halts(halt_rel)
+        halt_evidence = dict(protocol=halt_rel, report=halt_report)
+    except (OSError, ValueError, KeyError, requests.RequestException) as error:
+        print('Official halt directory unavailable:', str(error), flush=True)
     capture_path = capture(raw_protocol)
     audit_protocol = registered.with_name('four_model_public_capture_audit.json')
     audit_rel = str(audit_protocol.relative_to(ROOT))
     report = f'reports_v3/asr_batch_current/{day}/audit'
-    inputs = [raw_protocol, halt_rel, halt_report, *halt_sources,
+    inputs = [raw_protocol, halt_rel, *halt_sources,
               'research/audit_completed_session_batch.py','asr_signal_audit_v87.py','asr_signal_audit_v146.py']
     spec = dict(day=day, registered_at=utcnow(), capture_protocol=raw_protocol,
                 capture_protocol_sha256=sha(raw_protocol), capture_directory=str(capture_path.relative_to(ROOT)),
-                report_directory=report, market_halts=dict(protocol=halt_rel, report=halt_report),
-                frozen_sha256={file:sha(file) for file in inputs})
+                report_directory=report)
+    staged = [audit_protocol]
+    if halt_evidence:
+        spec['market_halts'] = halt_evidence
+        inputs.append(halt_report)
+        staged.append(ROOT / halt_report)
+    spec['frozen_sha256'] = {file:sha(file) for file in inputs}
     write(audit_protocol, spec)
-    commit([audit_protocol, ROOT/halt_report], f'Register {day} independent closing capture audit')
+    commit(staged, f'Register {day} independent closing capture audit')
     verify_capture(raw_protocol, spec, spec['capture_directory'], report)
     report_path = ROOT / report / 'verification.json'
     receipt = read(report_path)

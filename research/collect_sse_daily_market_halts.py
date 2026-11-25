@@ -28,6 +28,8 @@ def parse_page(payload, page_number):
     if body.get('actionErrors') or body.get('fieldErrors') or rows != page['data']:
         raise ValueError('Inconsistent official SSE directory')
     total = page['total']
+    if total == 0 and rows is None:
+        rows = []
     if (type(total) is not int or total < 0 or str(page['pageNo']) != str(page_number)
             or not isinstance(rows, list) or len(rows) != min(PAGE_SIZE, max(0,total-(page_number-1)*PAGE_SIZE))):
         raise ValueError('Incomplete SSE market-wide page')
