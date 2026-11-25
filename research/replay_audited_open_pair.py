@@ -16,6 +16,23 @@ from research.paper_replay_verified_h3 import public_tables, simulate
 from run_cash_conservation_v139 import write
 
 
+def verified_halts(spec, file, day):
+    assert file in spec['frozen_sha256'] and sha(file) == spec['frozen_sha256'][file]
+    committed(file)
+    proof = read(file)
+    assert proof['day'] == day and proof['status'] == 'SEALED_FOUR_MODEL_BATCH_RANKINGS' and not proof['unknown']
+    return set(proof['excluded_whole_day_halts'])
+
+
+def entry_halts(spec, entry):
+    file = spec.get('entry_halt_audits', {}).get(entry)
+    return verified_halts(spec, file, entry) if file else set()
+
+
+def prior_halts(spec, day):
+    return verified_halts(spec, spec['prior_audit'], day) if 'entry_halt_audits' in spec else set()
+
+
 def public_actions(wire, receipt_file, first_day, last_day):
     receipt, payload = read(receipt_file), read(wire)
     assert receipt['sha256'] == sha(wire)
@@ -54,14 +71,25 @@ def replay(spec, cohort, quotes, sessions, previous_tables, today_tables):
         picks[model] = table.symbol.head(20).tolist()
         assert len(set(picks[model])) == 20
     securities = set().union(*map(set, picks.values()))
+    unbought = securities.intersection(entry_halts(spec, entry))
     halted = securities.intersection(close['excluded_whole_day_halts'])
-    assert len(securities - halted) == cohort['coverage']['matched']
+    prior_halted = securities.intersection(prior_halts(spec, before_exit))
+    assert len(securities - halted - unbought - prior_halted) == cohort['coverage']['matched']
+    if prior_halted - unbought:
+        entries = public_tables(spec['entry_manifests'][entry], spec['entry_halt_audits'][entry])
     for symbol in securities:
-        older = previous_tables(symbol)
+        if symbol in unbought:
+            frames[symbol] = pd.DataFrame({'is_suspended':[True]},index=pd.DatetimeIndex([entry]))
+            actions[symbol] = False
+            continue
+        was_halted = symbol in prior_halted
+        older = entries(symbol) if was_halted else previous_tables(symbol)
         exit_halted = symbol in halted
         current = older if exit_halted else today_tables(symbol)
-        assert set(dates[:-1]).issubset(current.index) and set(dates[:-1]).issubset(older.index)
-        missing_interior = [day for day in held_days[:-1] if day not in current.index]
+        history = [day for day in dates[:-1] if not (was_halted and day == before_exit)]
+        assert set(history).issubset(current.index) and set(history).issubset(older.index)
+        only_entry_prices = exit_halted and was_halted
+        missing_interior = [] if only_entry_prices else [day for day in held_days[:-1] if day not in current.index]
         for day in missing_interior:
             halt_audit = spec['interior_halt_audits'][day]
             assert halt_audit in spec['frozen_sha256']
@@ -69,16 +97,18 @@ def replay(spec, cohort, quotes, sessions, previous_tables, today_tables):
             proof = read(halt_audit)
             assert proof['day'] == day and proof['status'] == 'SEALED_FOUR_MODEL_BATCH_RANKINGS'
             assert symbol in proof['excluded_whole_day_halts']
-        for day in dates[:-1]:
+        for day in history:
             old, new = older.loc[day], current.loc[day]
             assert (old.raw_open, old.raw_close, old.adjust_factor) == (new.raw_open, new.raw_close, new.adjust_factor)
         code = symbol[2:]
         if exit_halted:
             assert exit_day not in current.index and all(code not in source for source in quotes)
-        else:
+        elif not was_halted:
             observed = number(current.at[exit_day, 'raw_open'])
             assert observed == quotes[0][code] == quotes[1][code]
         prices = current.reindex(dates)
+        if was_halted:
+            prices.loc[before_exit, ['close','amount']] = float('nan')
         prices.index = pd.DatetimeIndex(dates)
         prices['is_suspended'] = False
         prices.loc[pd.Timestamp(exit_day), 'is_suspended'] = exit_halted
@@ -89,7 +119,7 @@ def replay(spec, cohort, quotes, sessions, previous_tables, today_tables):
             prices.loc[pd.Timestamp(day), 'is_st'] = state['reason'] is not None or state['provider_risk_member']
         frames[symbol] = prices
         # The ex-date index still covers corporate actions during verified halts.
-        observed_days = held_days[:-1] if exit_halted else held_days
+        observed_days = [entry] if only_entry_prices else held_days[:-1] if exit_halted else held_days
         factors = current.loc[[day for day in observed_days if day not in missing_interior], 'adjust_factor']
         assert factors.notna().all()
         actions[symbol] = symbol[2:] in action_codes or factors.ne(current.at[entry, 'adjust_factor']).any()

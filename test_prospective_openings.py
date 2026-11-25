@@ -6,10 +6,45 @@ import pandas as pd
 
 from research.audit_public_paper_ledger import audit_scenario
 from research.collect_prospective_ex_dates import inspect_page
+from research.paper_replay_verified_h3 import simulate
 from research.run_prospective_openings import due_windows
 
 
 class ProspectiveOpeningTests(unittest.TestCase):
+    def test_missing_reference_after_prior_halt_keeps_position_at_audited_close(self):
+        signal, entry, previous, exit_day = '2026-11-25','2026-11-26','2026-11-30','2026-12-01'
+        dates = pd.DatetimeIndex([signal,entry,previous,exit_day])
+        picks = [f'sh600{i:03d}' for i in range(20)]
+        symbol = picks[0]
+        prices = pd.DataFrame(dict(raw_open=[10,10,float('nan'),11], raw_close=[10,10,float('nan'),11],
+                                   open=[10,10,float('nan'),11], close=[10,10,float('nan'),11],
+                                   amount=[100000,100000,float('nan'),100000], is_suspended=False,
+                                   is_st=False,candidate_interval=True),index=dates)
+        frames = dict.fromkeys(picks,pd.DataFrame({'is_suspended':[True]},index=dates[1:2]))
+        frames[symbol] = prices
+        result = simulate(picks,frames,dict.fromkeys(picks,False),dates,10)
+        self.assertEqual(result['unresolved'],[dict(symbol=symbol,shares=100,reason='MISSING_ADJUSTED_GAP')])
+        result['unresolved_close_mark_cny'] = '1100.00'
+        audited = audit_scenario(result,entry,exit_day,signal,previous,lambda s:frames[s].set_axis(
+            frames[s].index.strftime('%Y-%m-%d')),Decimal(200000),prior_suspensions={symbol})
+        self.assertEqual(audited['pending'],1)
+
+    def test_entry_halt_keeps_the_rejected_order_in_the_full_basket(self):
+        dates = pd.DatetimeIndex(['2026-11-25','2026-11-26','2026-11-26','2026-11-27'])
+        picks = [f'sh600{i:03d}' for i in range(20)]
+        halted = pd.DataFrame({'is_suspended':[True]},index=dates[1:2])
+        frames = dict.fromkeys(picks, halted)
+        result = simulate(picks,frames,dict.fromkeys(picks,False),dates,10)
+        self.assertEqual(len(result['orders']),20)
+        self.assertEqual(result['net_pnl_cny'],'0')
+        audited = audit_scenario(result, '2026-11-26', '2026-11-27', '2026-11-25','2026-11-26',
+                                 frames.__getitem__, Decimal(200000), entry_suspensions=set(picks))
+        self.assertEqual(audited['purchases'],0)
+        result['orders'][0]['reason'] = 'ENTRY_INELIGIBLE'
+        with self.assertRaises(AssertionError):
+            audit_scenario(result, '2026-11-26','2026-11-27','2026-11-25','2026-11-26',
+                           frames.__getitem__, Decimal(200000), entry_suspensions=set(picks))
+
     def test_verified_exit_halt_retains_shares_without_a_close_mark(self):
         signal, entry, exit_day = '2026-11-25', '2026-11-26', '2026-11-27'
         symbol = 'sh600000'

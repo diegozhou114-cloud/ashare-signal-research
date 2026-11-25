@@ -6,7 +6,7 @@ asr 的免费原价日线按 TickFlow 批量、AKShare 东方财富、腾讯、�
 
 四模型的 1、3、5 日滚动回放共同结清 409 个信号日。取这批信号的 5 日结果，单边 10 bp 下原 asr 的平均净收益为 +0.227%，正收益频率为 54.03%。移除上涨日比例的候选分别为 +0.289% 和 54.28%。将未结清结果计入上下界后，候选相对 asr 的差异仍有正有负。目前处于纸面验证阶段。 [历史对照](reports_v3/asr_v324/summary.json) · [配对不确定性](reports_v3/asr_v324/conditional_block_bootstrap.json)
 
-前向入口按已封存基准和预注册持有期确定到期组合。用 `plan` 预览预计到期日，用 `collect` 在交易时段保存腾讯和新浪报价，盘后行情封存后用 `finish` 核算成交、费用和权益风险并更新前向进度。到期未能卖出的持仓在下一有连续核验记录的交易日重新尝试退出。 [运行入口](research/run_prospective_openings.py) · [前向协议](research/asr_forward_net_comparison_20261125_exit_halts.json)
+前向入口按已封存基准和预注册持有期确定到期组合。用 `plan` 预览预计到期日，用 `collect` 在交易时段保存腾讯和新浪报价，盘后行情封存后用 `finish` 核算成交、费用和权益风险并更新前向进度。到期未能卖出的持仓在下一有连续核验记录的交易日重新尝试退出。 [运行入口](research/run_prospective_openings.py) · [前向协议](research/asr_forward_net_comparison_20261125_execution_halts.json)
 
 ## 历史 asr v59 全滚动窗口对照
 

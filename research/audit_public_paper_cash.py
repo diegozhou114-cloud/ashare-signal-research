@@ -6,6 +6,7 @@ import pandas as pd
 from asr_signal_audit_v87 import committed, read, sha
 from physical_replay_v139 import opening_guard
 from research.audit_public_paper_ledger import audit_scenario, cents, paper_valuation
+from research.replay_audited_open_pair import entry_halts, prior_halts
 from research.sealed_audit_inputs import check_sealed_inputs
 from research.settle_verified_h3_cash import cash_terms
 
@@ -34,7 +35,6 @@ def audit_cash_overlay(protocol, accounting):
     close = read(paper['exit_audit'])
     assert close['status'] == 'SEALED_FOUR_MODEL_BATCH_RANKINGS' and not close['unknown']
     days = close['benchmark_sessions']
-    valuation, exit_halts = paper_valuation(paper)
     principal = Decimal(original['principal_cny'])
     symbol = terms['symbol']
     state, = [row for row in read(close['current_universe']) if row['symbol'] == symbol]
@@ -45,6 +45,9 @@ def audit_cash_overlay(protocol, accounting):
         window = base['window']
         entry, due = window['entry_date'], window['exit_date']
         assert due == close['day'] == days[-1]
+        previous = days[-2]
+        valuation, exit_halts = paper_valuation(paper, entry, previous)
+        entry_suspensions, prior_suspensions = entry_halts(paper, entry), prior_halts(paper, previous)
         assert after['scenario_results'].keys() == base['scenario_results'].keys()
         for model, rows in base['scenario_results'].items():
             for before, settled in zip(rows, after['scenario_results'][model], strict=True):
@@ -68,7 +71,6 @@ def audit_cash_overlay(protocol, accounting):
                 balance = Decimal(before['cash_at_scheduled_exit_cny']) + Decimal(sale['cash_delta'])
                 total = balance + dividend - withholding
                 marked = valuation(symbol)
-                previous = days[-2]
                 frame = marked.loc[[previous,due]].copy()
                 frame.index = pd.DatetimeIndex(frame.index)
                 frame['is_suspended'] = False
@@ -81,7 +83,8 @@ def audit_cash_overlay(protocol, accounting):
                 if before.get('unresolved_close_mark_cny') is not None:
                     removed = cents(Decimal(str(marked.at[due,'raw_close'])) * quantity)
                     trade_only['unresolved_close_mark_cny'] = str(Decimal(before['unresolved_close_mark_cny']) - removed)
-                audit_scenario(trade_only, entry, due, days[days.index(entry)-1], previous, valuation, principal, exit_halts)
+                audit_scenario(trade_only, entry, due, days[days.index(entry)-1], previous, valuation, principal,
+                               exit_halts, entry_suspensions, prior_suspensions)
                 expected_row = dict(trade_only, orders=[*before['orders'], credit, sale, tax],
                                     cash_at_scheduled_exit_cny=str(total),
                                     net_pnl_cny=None if remaining else str(total-principal))

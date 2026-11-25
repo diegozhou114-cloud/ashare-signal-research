@@ -227,13 +227,15 @@ def settle(protocol, day, audit, manifest, close_contract, sessions, planned):
                         for r in intraday['cohorts']}
     assert observed_windows == expected and len(observed_windows) == len(intraday['cohorts'])
 
-    entry_rosters, halt_audits, signals = {}, {}, {}
+    entry_rosters, entry_audits, entry_manifests, halt_audits, signals = {}, {}, {}, {}, {}
     for item in planned['cohorts']:
         signal = read(item['signal'])
         window = expected[signal['day'],item['hold_sessions']]
         entry = window['entry_date']
         signals[signal['day']] = item['signal']
-        entry_audit, *_ = close_inputs(entry)
+        entry_audit, _, entry_manifest, _ = close_inputs(entry)
+        entry_audits[entry] = entry_audit
+        entry_manifests[entry] = entry_manifest
         entry_rosters[entry] = read(entry_audit)['current_universe']
         for interior in sessions[sessions.index(entry)+1:-1]:
             halt_audit, *_ = close_inputs(interior)
@@ -256,10 +258,12 @@ def settle(protocol, day, audit, manifest, close_contract, sessions, planned):
     values = dict(intraday_audit=observed,intraday_protocol=opening,exit_manifest=manifest,exit_audit=audit,
                   prior_manifest=planned['prior_manifest'],prior_audit=planned['previous_audit'],
                   actions_wire=wire,actions_receipt=receipt,entry_universes=entry_rosters,
+                  entry_halt_audits=entry_audits,entry_manifests=entry_manifests,
                   interior_halt_audits=halt_audits,signals=signals,report=out)
     register_once(paper, values,
               [protocol, opening, observed, audit, manifest, close_contract, planned['previous_audit'],
-               planned['prior_manifest'], wire, receipt, *source_files, *entry_rosters.values(), *halt_audits.values(),
+               planned['prior_manifest'], wire, receipt, *source_files, *entry_rosters.values(),
+               *entry_audits.values(), *entry_manifests.values(), *halt_audits.values(),
                *signals.values(), 'research/replay_audited_open_pair.py'],
               f'Register {day} prospective paper execution')
     if not path(out).exists():

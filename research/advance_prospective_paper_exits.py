@@ -126,11 +126,14 @@ def rebuild(protocol):
     roster = {r['symbol']:r['reason'] is not None or r['provider_risk_member'] for r in read(exit_audit['current_universe'])}
     valuation = public_tables(spec['exit_manifest'], spec['exit_audit'])
     prior = public_tables(spec['previous_manifest'], spec['previous_audit'])
-    entry_valuation = public_tables(paper['prior_manifest'], paper['prior_audit'])
     principal = Decimal(base['principal_cny'])
     cohorts = []
     for original in base['cohorts']:
         entry = original['window']['entry_date']
+        if entry in paper.get('entry_manifests', {}):
+            entry_valuation = public_tables(paper['entry_manifests'][entry], paper['entry_halt_audits'][entry])
+        else:
+            entry_valuation = public_tables(paper['prior_manifest'], paper['prior_audit'])
         actions = public_actions(spec['actions_wire'],spec['actions_receipt'],entry,day)
         scenarios = {model:[advance_scenario(row,entry,day,previous_day,valuation,prior,entry_valuation,
                                             roster,actions,principal) for row in group]
