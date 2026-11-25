@@ -8,6 +8,7 @@ from asr_forward_akshare_v80 import target_window
 from asr_four_model_statistics_v90 import scheduled_dates
 from asr_quote_eval_v81 import stamp
 from asr_signal_audit_v87 import committed, path, read, sha
+from research.advance_prospective_paper_exits import verified_continuation
 from research.audit_public_paper_cash import audit_cash_overlay
 from research.sealed_audit_inputs import check_sealed_inputs
 from run_cash_conservation_v139 import ROOT, write
@@ -18,7 +19,7 @@ def seal_clock(file):
                                          cwd=ROOT,text=True).strip())
 
 
-def load_net_observation(audit_protocol, settings, cash_protocol=None):
+def load_net_observation(audit_protocol, settings, cash_protocol=None, continuation=None):
     committed(audit_protocol)
     spec = read(audit_protocol)
     check_sealed_inputs(spec['report'], spec['frozen_sha256'])
@@ -29,7 +30,12 @@ def load_net_observation(audit_protocol, settings, cash_protocol=None):
     paper = read(spec['paper_protocol'])
     assert ledger['protocol_sha256'] == sha(spec['paper_protocol'])
     assert ledger['principal_cny'] == settings['initial_cash_cny']
-    if cash_protocol is not None:
+    if continuation is not None:
+        if cash_protocol is not None:
+            carried_cash = read(continuation).get('cash_overlay')
+            assert carried_cash is not None and path(carried_cash) == path(cash_protocol)
+        ledger = verified_continuation(continuation, audit_protocol)
+    elif cash_protocol is not None:
         ledger, _ = audit_cash_overlay(cash_protocol, spec)
     close = read(paper['exit_audit'])
     assert close['status'] == 'SEALED_FOUR_MODEL_BATCH_RANKINGS'
@@ -119,7 +125,7 @@ def summarize(settings, calendar, observations):
         horizons=by_horizon,qualified_win_rate=None)
 
 
-def run(protocol, closing_audit, accounting, output, cash_overlays=()):
+def run(protocol, closing_audit, accounting, output, cash_overlays=(), exit_continuations=()):
     committed(protocol)
     committed(closing_audit)
     settings, close = read(protocol), read(closing_audit)
@@ -135,20 +141,32 @@ def run(protocol, closing_audit, accounting, output, cash_overlays=()):
         assert ledger_file not in overlays, 'Duplicate cash overlay for an opening ledger'
         overlays[ledger_file] = file
         cash_reports[overlay['report']] = sha(overlay['report'])
+    continuations, exit_reports = {}, {}
+    for file in exit_continuations:
+        contract = read(file)
+        key = path(contract['opening_accounting'])
+        assert key not in continuations, 'Duplicate continuation for an opening ledger'
+        carried = read(contract['report'])
+        assert carried['last_exit_attempt'] in sessions
+        continuations[key] = file
+        exit_reports[contract['report']] = sha(contract['report'])
     seen = {}
     for file in accounting:
         ledger_file = read(file)['paper_ledger']
-        new = load_net_observation(file, settings, overlays.pop(ledger_file, None))
+        new = load_net_observation(file, settings, overlays.pop(ledger_file, None), continuations.pop(path(file), None))
         assert not set(seen).intersection(new)
         seen.update(new)
     assert not overlays, 'Cash overlay requires its independent opening accounting'
+    assert not continuations, 'Exit continuation requires its independent opening accounting'
     result = summarize(settings,sessions,seen)
     target = path(output)
     target.parent.mkdir(parents=True,exist_ok=True)
     write(target,dict(result,checked_at=utcnow(),net_protocol_sha256=sha(protocol),
                       closing_audit_sha256=sha(closing_audit),accounting_sha256={f:sha(f) for f in accounting},
                       cash_overlay_sha256={f:sha(f) for f in cash_overlays},
-                      cash_settlement_sha256=cash_reports))
+                      cash_settlement_sha256=cash_reports,
+                      exit_continuation_sha256={f:sha(f) for f in exit_continuations},
+                      exit_ledger_sha256=exit_reports))
     print(target, result['observed_benchmark_sessions'], '/', result['minimum_sessions'], flush=True)
 
 
@@ -158,6 +176,7 @@ if __name__ == '__main__':
     cli.add_argument('--closing-audit',required=True)
     cli.add_argument('--accounting',action='append',default=[])
     cli.add_argument('--cash-overlay',action='append',default=[],help='Cash settlement protocol for a supplied opening ledger')
+    cli.add_argument('--exit-continuation',action='append',default=[],help='Latest verified continuation for a supplied opening ledger')
     cli.add_argument('--output',required=True)
     args = cli.parse_args()
-    run(args.protocol,args.closing_audit,args.accounting,args.output,args.cash_overlay)
+    run(args.protocol,args.closing_audit,args.accounting,args.output,args.cash_overlay,args.exit_continuation)

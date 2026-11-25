@@ -1,14 +1,17 @@
 """Collect and settle the scheduled prospective opening cohorts for one date."""
 import argparse
 from datetime import datetime, time
+from hashlib import sha256
 from subprocess import CalledProcessError
 
+from asr_eastmoney_pairs_v78 import utcnow, write_json
 from asr_forward_akshare_v80 import target_window
 from asr_forward_v53 import LOCAL, current_session
 from asr_four_model_statistics_v90 import scheduled_dates
 from asr_quote_eval_v81 import stamp
 from asr_signal_audit_v87 import committed, path, read, sha
 from calendar_v3 import previous_session, sessions_2026
+from research.advance_prospective_paper_exits import rebuild as rebuild_continuation
 from research.audit_public_opening_pair import run as audit_opening
 from research.audit_public_paper_ledger import run as audit_ledger
 from research.collect_public_market_snapshot import collect as collect_market
@@ -159,9 +162,36 @@ def finish(protocol, day):
     accounting = [str(file) for file in sorted(path('research/asr_daily_contracts').glob(
         '*/prospective_open_pair_accounting.json')) if file.parent.name <= day
         and path(read(file)['report']).is_file()]
-    output = afterclose_report_root(day)+'/prospective_net_progress.json'
+    latest = {}
+    for file in sorted(path('research/asr_daily_contracts').glob('*/prospective_exit_continuation_*.json')):
+        if file.parent.name <= day:
+            carry_spec = read(file)
+            if path(carry_spec['report']).is_file():
+                latest[path(carry_spec['opening_accounting'])] = str(file)
+    for file in accounting:
+        previous = latest.get(path(file))
+        if previous:
+            previous_spec = read(previous)
+            ledger = read(previous_spec['report'])
+            last_attempt = ledger['last_exit_attempt']
+            cash_overlay = previous_spec.get('cash_overlay')
+        else:
+            original = read(file)
+            ledger = read(original['paper_ledger'])
+            last_attempt = read(read(original['paper_protocol'])['exit_audit'])['day']
+            cash_overlay = None
+        pending = any(row['unresolved'] for cohort in ledger['cohorts']
+                      for cases in cohort['scenario_results'].values() for row in cases)
+        if pending and last_attempt == sessions[-2]:
+            latest[path(file)] = carry(day, file, previous, cash_overlay)
+    continuations = [latest[path(file)] for file in accounting if path(file) in latest]
+    reports = afterclose_report_root(day)
+    output = reports+'/prospective_net_progress.json'
+    if continuations:
+        revision = sha256(''.join(sha(file) for file in continuations).encode()).hexdigest()[:12]
+        output = f'{reports}/prospective_net_progress_{revision}.json'
     if not path(output).exists():
-        record_progress(protocol, audit, accounting, output)
+        record_progress(protocol, audit, accounting, output, exit_continuations=continuations)
     commit_files(output)
 
 
@@ -245,16 +275,66 @@ def settle(protocol, day, audit, manifest, close_contract, sessions, planned):
     commit_files(out,report)
 
 
+def carry(day, accounting, previous=None, cash_overlay=None):
+    committed(accounting)
+    paper = read(read(accounting)['paper_protocol'])
+    ledger = read(read(accounting)['paper_ledger'])
+    previous_day = previous_session(day).date().isoformat()
+    dated_close = read(paper['exit_audit'])['day']
+    if previous:
+        committed(previous)
+        last = read(read(previous)['report'])
+        assert path(last['opening_accounting']) == path(accounting)
+        dated_close = last['last_exit_attempt']
+    assert dated_close == previous_day
+    today, _, manifest, contract = close_inputs(day)
+    prior, _, prior_manifest, prior_contract = close_inputs(previous_day)
+    start = min(row['window']['entry_date'] for row in ledger['cohorts'])
+    index = f'data_research/asr_forward_afterclose/{day}/public_ex_date_index_paged_{start}'
+    fetch = not path(index+'/receipt.json').exists()
+    if fetch:
+        current_session(day, datetime.now(LOCAL))
+    wire, receipt, raw_files = capture_ex_dates(start, day, index, fetch=fetch)
+    origin = read(paper['exit_audit'])['day']
+    reports = afterclose_report_root(day)
+    report = f'{reports}/prospective_exit_continuation_{origin}.json'
+    destination = f'{contract_root(day)}/prospective_exit_continuation_{origin}.json'
+    spec = dict(opening_accounting=accounting, exit_audit=today, exit_manifest=manifest,
+                previous_audit=prior, previous_manifest=prior_manifest, actions_wire=wire,
+                actions_receipt=receipt, report=report)
+    sources = [accounting, today, manifest, contract, prior, prior_manifest, prior_contract, wire, receipt,
+               *raw_files, 'research/advance_prospective_paper_exits.py']
+    if previous:
+        spec['prior_continuation'] = previous
+        sources.append(previous)
+    if cash_overlay:
+        spec['cash_overlay'] = cash_overlay
+        sources.append(cash_overlay)
+    register_once(destination, spec, sources, f'Register {day} audited continuation of pending paper exits')
+    if not path(report).exists():
+        payload = rebuild_continuation(destination)
+        path(report).parent.mkdir(parents=True, exist_ok=True)
+        write_json(path(report),dict(payload,checked_at=utcnow()))
+    assert read(report)['protocol_sha256'] == sha(destination)
+    commit_files(report)
+    print(destination, flush=True)
+    return destination
+
+
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('action', choices=('plan','collect','finish'))
-    cli.add_argument('protocol')
+    cli.add_argument('action', choices=('plan','collect','finish','carry'))
+    cli.add_argument('protocol', help='Comparison protocol, or opening accounting protocol in carry mode')
     cli.add_argument('day')
     cli.add_argument('--prior-day', help='Sealed date to forecast from in plan mode')
+    cli.add_argument('--previous-continuation', help='The previous audited continuation in carry mode')
+    cli.add_argument('--cash-overlay', help='An independently verified cash settlement in carry mode')
     args = cli.parse_args()
     if args.action == 'plan':
         prior = args.prior_day or previous_session(args.day).date().isoformat()
         for cohort in plan(args.protocol, prior, args.day)['cohorts']:
             print(args.day, cohort)
+    elif args.action == 'carry':
+        carry(args.day,args.protocol,args.previous_continuation,args.cash_overlay)
     else:
         {'collect':collect,'finish':finish}[args.action](args.protocol,args.day)
