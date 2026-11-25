@@ -57,7 +57,15 @@ def replay(spec, cohort, quotes, sessions, previous_tables, today_tables):
     assert len(securities) == cohort['coverage']['matched']
     for symbol in securities:
         older, current = previous_tables(symbol), today_tables(symbol)
-        assert set(held_days).issubset(current.index) and set(dates[:-1]).issubset(older.index)
+        assert set(dates).issubset(current.index) and set(dates[:-1]).issubset(older.index)
+        missing_interior = [day for day in held_days if day not in current.index]
+        for day in missing_interior:
+            halt_audit = spec['interior_halt_audits'][day]
+            assert halt_audit in spec['frozen_sha256']
+            committed(halt_audit)
+            proof = read(halt_audit)
+            assert proof['day'] == day and proof['status'] == 'SEALED_FOUR_MODEL_BATCH_RANKINGS'
+            assert symbol in proof['excluded_whole_day_halts']
         for day in dates[:-1]:
             old, new = older.loc[day], current.loc[day]
             assert (old.raw_open, old.raw_close, old.adjust_factor) == (new.raw_open, new.raw_close, new.adjust_factor)
@@ -72,8 +80,10 @@ def replay(spec, cohort, quotes, sessions, previous_tables, today_tables):
             state = roster[symbol]
             prices.loc[pd.Timestamp(day), 'is_st'] = state['reason'] is not None or state['provider_risk_member']
         frames[symbol] = prices
-        actions[symbol] = (symbol[2:] in action_codes or
-                           current.loc[held_days].adjust_factor.ne(current.at[entry, 'adjust_factor']).any())
+        # The ex-date index still covers corporate actions during verified halts.
+        factors = current.loc[[day for day in held_days if day not in missing_interior], 'adjust_factor']
+        assert factors.notna().all()
+        actions[symbol] = symbol[2:] in action_codes or factors.ne(current.at[entry, 'adjust_factor']).any()
     trade_days = pd.DatetimeIndex([before_entry, entry, before_exit, exit_day])
     results = {model:[simulate(group, frames, actions, trade_days, bps) for bps in (5,10,20)]
                for model, group in picks.items()}

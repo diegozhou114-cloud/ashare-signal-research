@@ -1,0 +1,66 @@
+{
+  "status": "REGISTERED_WAIT_FOR_FORWARD_NET_ACCOUNT_RESULTS",
+  "registered_at": "2026-11-25T02:19:49.707961+00:00",
+  "fixed_first_signal_date": "2026-11-25",
+  "primary_hold_sessions": 5,
+  "secondary_hold_sessions": [
+    1,
+    3
+  ],
+  "independent_cohort_spacing_benchmark_sessions": 5,
+  "minimum_observed_benchmark_sessions": 120,
+  "initial_cash_cny": 200000,
+  "short_term_cap_fraction": 1,
+  "top_k": 20,
+  "one_way_slippage_bps": [
+    5,
+    10,
+    20
+  ],
+  "primary_slippage_bps": 10,
+  "models": [
+    "asr",
+    "ridge",
+    "asr_ranker_v58",
+    "asr_no_upfrac_v85"
+  ],
+  "primary_metrics": [
+    "paired_difference_in_net_positive_cohort_frequency",
+    "paired_mean_net_return_difference"
+  ],
+  "risk_diagnostics": [
+    "worst_cohort",
+    "unsettled_exposure",
+    "drawdown_with_complete_marked_equity_paths"
+  ],
+  "mechanisms": {
+    "minimum_lot": 100,
+    "short_selling": false,
+    "next_session_open": true,
+    "blocked_orders_are_carried": true
+  },
+  "comparison": {
+    "primary_contrast": [
+      "asr_no_upfrac_v85",
+      "asr"
+    ],
+    "other_models_reported": [
+      "ridge",
+      "asr_ranker_v58"
+    ],
+    "withhold_inference_before_minimum": true,
+    "missing_outcomes": "Keep scheduled date and record missing evidence. Use paired bounds without imputing P&L.",
+    "earlier_cohorts": "Use already observed paper results as diagnostic history.",
+    "source_clock": "Seal each ranked list on the actual signal date and before entry. Match evidence to actual benchmark sessions.",
+    "decisions": "Evaluate the primary contrast after the registered observation interval. Keep human risk tolerance outside the research assumptions."
+  },
+  "frozen_sha256": {
+    "research/asr_v90_four_model_statistics.json": "3d56bc10d598db65001619180074a957455a4167f583cb3c2abc741b47b5eed0",
+    "research/replay_audited_open_pair.py": "c04d3dac12a9d73642c5678f2897c5d050b5ab2468bd928691218053c7193263",
+    "research/paper_replay_verified_h3.py": "cfdfb0e91020ff4898a76b6f84aa6a18340904a6fc4c17f8f8e9ef265fdbeab9",
+    "physical_replay_v139.py": "d99877dde6e65762b3ce5b0488cf163dab1047b460cf9f5191b61960321352d8",
+    "research/asr_v86_four_model.json": "03e97ca71a75956c0c1a4227f2c4d95bc9e4234929f93d33ca796e3c0c58d943",
+    "research/asr_forward_net_comparison_20261125.json": "be672cda28cef3060e35aa8675a5da96ed656550e562039f41a79965989f15c5"
+  },
+  "source_replay_correction": "Require an official halt for missing interior sessions. Comparison settings and schedule are inherited."
+}

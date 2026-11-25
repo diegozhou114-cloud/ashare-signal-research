@@ -144,7 +144,7 @@ def verify_capture(protocol, expected, capture, report):
         require(plan['day'] == observed['day'] == day and observed['protocol_sha256'] == sha(item['protocol'])
                 and observed['status'] == 'COMPLETE_OFFICIAL_SSE_DAILY_DIRECTORY'
                 and 0 < len(observed['pages']) <= plan['maximum_pages'], 'Invalid official market halt directory')
-        rows, expected_total = [], None
+        halt_rows, expected_total = [], None
         for n, packet in enumerate(observed['pages'], 1):
             require(packet['page'] == n and packet['params'] == market_halt_parameters(day, n)
                     and packet['url'] == SSE_URL and packet['http_status'] == 200, 'Changed market halt request')
@@ -155,9 +155,9 @@ def verify_capture(protocol, expected, capture, report):
             if expected_total is None:
                 expected_total = total
             require(total == expected_total, 'Market halt total changed')
-            rows.extend(part)
-        require(len(rows) == expected_total and rows == observed['rows'], 'Changed or incomplete halt directory')
-        active = whole_day_halts(rows, day)
+            halt_rows.extend(part)
+        require(len(halt_rows) == expected_total and halt_rows == observed['rows'], 'Changed or incomplete halt directory')
+        active = whole_day_halts(halt_rows, day)
         require(len(active) == observed['whole_day_main_board_count'], 'Changed whole-day halt count')
         excluded.update({symbol: row for symbol, row in active.items() if symbol in missing})
     for lookup in expected.get('halt_collections', []):
