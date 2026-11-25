@@ -18,6 +18,7 @@ from asr_forward_v53 import current_session
 from asr_open_market_data import BAOSTOCK, normalize as normalize_baostock
 from asr_signal_audit_v87 import add, canonical, clock, committed, factors, path, read, require, sha
 from research.collect_sse_stock_suspensions import URL as SSE_URL, parameters as sse_parameters, rows_from_response
+from research.collect_sse_daily_market_halts import parameters as market_halt_parameters, parse_page, whole_day_halts
 
 
 def verify_capture(protocol, expected, capture, report):
@@ -134,6 +135,30 @@ def verify_capture(protocol, expected, capture, report):
                                       rebuilt, check_dtype=False, check_exact=True)
 
     excluded = {}
+    if 'market_halts' in expected:
+        item = expected['market_halts']
+        committed(item['protocol'])
+        plan = read(add(evidence, item['protocol']))
+        observed = read(add(evidence, item['report']))
+        require(plan['day'] == observed['day'] == day and observed['protocol_sha256'] == sha(item['protocol'])
+                and observed['status'] == 'COMPLETE_OFFICIAL_SSE_DAILY_DIRECTORY'
+                and 0 < len(observed['pages']) <= plan['maximum_pages'], 'Invalid official market halt directory')
+        rows, expected_total = [], None
+        for n, packet in enumerate(observed['pages'], 1):
+            require(packet['page'] == n and packet['params'] == market_halt_parameters(day, n)
+                    and packet['url'] == SSE_URL and packet['http_status'] == 200, 'Changed market halt request')
+            request_clock = clock(packet['started_at'], day, registration, now)
+            clock(packet['finished_at'], day, request_clock, now)
+            wire = add(evidence, packet['source_file'], packet['source_sha256'])
+            total, part = parse_page(wire.read_bytes(), n)
+            if expected_total is None:
+                expected_total = total
+            require(total == expected_total, 'Market halt total changed')
+            rows.extend(part)
+        require(len(rows) == expected_total and rows == observed['rows'], 'Changed or incomplete halt directory')
+        active = whole_day_halts(rows, day)
+        require(len(active) == observed['whole_day_main_board_count'], 'Changed whole-day halt count')
+        excluded.update({symbol: row for symbol, row in active.items() if symbol in missing})
     for lookup in expected.get('halt_collections', []):
         protocol, collection = lookup['protocol'], lookup['collection']
         committed(protocol)
@@ -160,7 +185,7 @@ def verify_capture(protocol, expected, capture, report):
                  and row['startStopDate'] == row['endStopDate'] == trade_date)
                 or (row['type'] == 'LXTP' and row['startStopDate'] < trade_date and not row['endStopDate']))]
             if len(active) == 1:
-                require(symbol not in excluded, 'Duplicate SSE status proof')
+                require(symbol not in excluded or excluded[symbol] == active[0], 'Conflicting SSE status proof')
                 excluded[symbol] = active[0]
     for proof in expected.get('issuer_halts', []):
         symbol = proof['symbol']
