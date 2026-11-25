@@ -53,7 +53,7 @@ def settle(scenario, terms, entry, due_day, previous_day, bars, risk, principal)
     unresolved = [row for row in scenario['unresolved'] if row['symbol'] != symbol]
     update = dict(scenario, orders=orders, unresolved=unresolved, cash_at_scheduled_exit_cny=str(cash),
                   net_pnl_cny=None if unresolved else str(cash-principal))
-    if 'unresolved_close_mark_cny' in scenario:
+    if scenario.get('unresolved_close_mark_cny') is not None:
         mark = Decimal(scenario['unresolved_close_mark_cny']) - money(number(bars.at[due_day,'raw_close'])*quantity)
         assert mark >= 0
         update['unresolved_close_mark_cny'] = str(mark)

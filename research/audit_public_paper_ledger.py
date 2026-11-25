@@ -13,7 +13,7 @@ def cents(value):
     return value.quantize(Decimal('.01'), rounding=ROUND_HALF_UP)
 
 
-def audit_scenario(scenario, entry, exit_day, before_entry, before_exit, valuation, principal):
+def audit_scenario(scenario, entry, exit_day, before_entry, before_exit, valuation, principal, exit_halts=()):
     cash, positions, purchase_count, sale_count = principal, {}, 0, 0
     rate = Decimal(scenario['slippage_bps']) / 10000
     buys = set()
@@ -24,6 +24,8 @@ def audit_scenario(scenario, entry, exit_day, before_entry, before_exit, valuati
             assert not sale_count and symbol not in buys and quantity % 100 == 0
             buys.add(symbol)
             assert len(buys) <= 20
+        else:
+            assert symbol not in exit_halts
         if not quantity:
             assert side == 'buy' and order['reason']
             continue
@@ -50,13 +52,32 @@ def audit_scenario(scenario, entry, exit_day, before_entry, before_exit, valuati
     assert len(buys) == 20 and cash >= 0 and cash == Decimal(scenario['cash_at_scheduled_exit_cny'])
     unresolved = {item['symbol']:item['shares'] for item in scenario['unresolved']}
     assert len(unresolved) == len(scenario['unresolved']) and unresolved == positions
-    mark = sum((cents(Decimal(str(valuation(symbol).at[exit_day,'raw_close']))*shares)
-                for symbol,shares in positions.items()), Decimal(0))
+    halted = set(positions).intersection(exit_halts)
+    assert all(item['reason'] == 'SUSPENDED_OR_UNKNOWN' for item in scenario['unresolved']
+               if item['symbol'] in halted)
     if 'unresolved_close_mark_cny' in scenario:
-        assert mark == Decimal(scenario['unresolved_close_mark_cny'])
+        if halted:
+            assert scenario['unresolved_close_mark_cny'] is None
+        else:
+            mark = sum((cents(Decimal(str(valuation(symbol).at[exit_day,'raw_close']))*shares)
+                        for symbol,shares in positions.items()), Decimal(0))
+            assert mark == Decimal(scenario['unresolved_close_mark_cny'])
     assert scenario['net_pnl_cny'] == (None if positions else str(cash-principal))
     return dict(buy_orders=len(buys), purchases=purchase_count, sales=sale_count,
                 pending=len(positions), settled=not positions)
+
+
+def paper_valuation(paper):
+    close = read(paper['exit_audit'])
+    assert close['status'] == 'SEALED_FOUR_MODEL_BATCH_RANKINGS' and not close['unknown']
+    exit_halts = set(close['excluded_whole_day_halts'])
+    current = public_tables(paper['exit_manifest'], paper['exit_audit'])
+    prior = public_tables(paper['prior_manifest'], paper['prior_audit'])
+
+    def valuation(symbol):
+        return prior(symbol) if symbol in exit_halts else current(symbol)
+
+    return valuation, exit_halts
 
 
 def run(protocol):
@@ -68,7 +89,7 @@ def run(protocol):
     assert base['protocol_sha256'] == sha(spec['paper_protocol'])
     assert base['status'] == 'AUDITED_OPEN_PAIR_PAPER_SCENARIOS'
     paper = read(spec['paper_protocol'])
-    valuation = public_tables(paper['exit_manifest'], paper['exit_audit'])
+    valuation, exit_halts = paper_valuation(paper)
     clock = read(paper['exit_audit'])['benchmark_sessions']
     outcomes = []
     for cohort in base['cohorts']:
@@ -81,7 +102,7 @@ def run(protocol):
             assert [r['slippage_bps'] for r in scenarios] == [5,10,20]
             for scenario in scenarios:
                 counts.update(audit_scenario(scenario, entry, exit_day, before_entry, before_exit,
-                                             valuation, Decimal(base['principal_cny'])))
+                                             valuation, Decimal(base['principal_cny']), exit_halts))
         outcomes.append(dict(signal_day=cohort['signal_day'], window=window, audited=dict(counts)))
     target = path(spec['report'])
     write(target, dict(status='PASS_INDEPENDENT_OPENING_PAPER_ACCOUNTING', checked_at=utcnow(),

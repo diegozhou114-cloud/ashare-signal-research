@@ -1,13 +1,32 @@
 """Verify the cash and sale additions to a sealed opening paper ledger."""
 from decimal import Decimal
+from hashlib import sha256
+import subprocess
 
 import pandas as pd
 
-from asr_signal_audit_v87 import committed, read, sha
+from asr_signal_audit_v87 import ROOT, committed, path, read, sha
 from physical_replay_v139 import opening_guard
-from research.audit_public_paper_ledger import audit_scenario, cents
-from research.paper_replay_verified_h3 import public_tables
+from research.audit_public_paper_ledger import audit_scenario, cents, paper_valuation
 from research.settle_verified_h3_cash import cash_terms
+
+
+def check_sealed_inputs(report, frozen):
+    committed(report)
+    revision = None
+    for file, digest in frozen.items():
+        if sha(file) == digest:
+            continue
+        # A sealed report retains the code revision that produced its audit.
+        source = path(file).relative_to(ROOT)
+        assert source.suffix == '.py', file
+        if revision is None:
+            report_path = path(report).relative_to(ROOT)
+            revision = subprocess.check_output(
+                ['git','log','-1','--format=%H','--',str(report_path)], cwd=ROOT,text=True).strip()
+            assert revision
+        original = subprocess.check_output(['git','show',f'{revision}:{source}'], cwd=ROOT)
+        assert sha256(original).hexdigest() == digest, file
 
 
 def audit_cash_overlay(protocol, accounting):
@@ -16,12 +35,10 @@ def audit_cash_overlay(protocol, accounting):
     source = spec['cash_reference']
     expected = [source, spec['opening_ledger'], spec['opening_protocol'], accounting['report']]
     assert all(file in spec['frozen_sha256'] for file in expected)
-    for file, digest in spec['frozen_sha256'].items():
-        assert sha(file) == digest, file
+    check_sealed_inputs(spec['report'], spec['frozen_sha256'])
     assert (spec['opening_ledger'], spec['opening_protocol']) == (
         accounting['paper_ledger'], accounting['paper_protocol'])
     committed(source)
-    committed(spec['report'])
     reference = read(source)
     for file, digest in reference['frozen_sha256'].items():
         assert sha(file) == digest, file
@@ -36,7 +53,7 @@ def audit_cash_overlay(protocol, accounting):
     close = read(paper['exit_audit'])
     assert close['status'] == 'SEALED_FOUR_MODEL_BATCH_RANKINGS' and not close['unknown']
     days = close['benchmark_sessions']
-    valuation = public_tables(paper['exit_manifest'], paper['exit_audit'])
+    valuation, exit_halts = paper_valuation(paper)
     principal = Decimal(original['principal_cny'])
     symbol = terms['symbol']
     state, = [row for row in read(close['current_universe']) if row['symbol'] == symbol]
@@ -80,10 +97,10 @@ def audit_cash_overlay(protocol, accounting):
                 trade_only = dict(before, orders=[*before['orders'], sale], unresolved=remaining,
                                   cash_at_scheduled_exit_cny=str(balance),
                                   net_pnl_cny=None if remaining else str(balance-principal))
-                if 'unresolved_close_mark_cny' in before:
+                if before.get('unresolved_close_mark_cny') is not None:
                     removed = cents(Decimal(str(marked.at[due,'raw_close'])) * quantity)
                     trade_only['unresolved_close_mark_cny'] = str(Decimal(before['unresolved_close_mark_cny']) - removed)
-                audit_scenario(trade_only, entry, due, days[days.index(entry)-1], previous, valuation, principal)
+                audit_scenario(trade_only, entry, due, days[days.index(entry)-1], previous, valuation, principal, exit_halts)
                 expected_row = dict(trade_only, orders=[*before['orders'], credit, sale, tax],
                                     cash_at_scheduled_exit_cny=str(total),
                                     net_pnl_cny=None if remaining else str(total-principal))

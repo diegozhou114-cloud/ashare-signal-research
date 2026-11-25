@@ -40,9 +40,9 @@ def replay(spec, cohort, quotes, sessions, previous_tables, today_tables):
     held_days = sessions[sessions.index(entry):sessions.index(exit_day)+1]
     dates = list(dict.fromkeys([before_entry, entry, before_exit, exit_day]))
     action_codes = public_actions(spec['actions_wire'], spec['actions_receipt'], entry, exit_day)
-    current = read(spec['exit_audit'])
+    close = read(spec['exit_audit'])
     entry_roster = {row['symbol']: row for row in read(spec['entry_universes'][entry])}
-    exit_roster = {row['symbol']: row for row in read(current['current_universe'])}
+    exit_roster = {row['symbol']: row for row in read(close['current_universe'])}
     signal = read(spec['signals'][cohort['signal_day']])
     picks, frames, actions = {}, {}, {}
     for model in MODELS:
@@ -54,11 +54,14 @@ def replay(spec, cohort, quotes, sessions, previous_tables, today_tables):
         picks[model] = table.symbol.head(20).tolist()
         assert len(set(picks[model])) == 20
     securities = set().union(*map(set, picks.values()))
-    assert len(securities) == cohort['coverage']['matched']
+    halted = securities.intersection(close['excluded_whole_day_halts'])
+    assert len(securities - halted) == cohort['coverage']['matched']
     for symbol in securities:
-        older, current = previous_tables(symbol), today_tables(symbol)
-        assert set(dates).issubset(current.index) and set(dates[:-1]).issubset(older.index)
-        missing_interior = [day for day in held_days if day not in current.index]
+        older = previous_tables(symbol)
+        exit_halted = symbol in halted
+        current = older if exit_halted else today_tables(symbol)
+        assert set(dates[:-1]).issubset(current.index) and set(dates[:-1]).issubset(older.index)
+        missing_interior = [day for day in held_days[:-1] if day not in current.index]
         for day in missing_interior:
             halt_audit = spec['interior_halt_audits'][day]
             assert halt_audit in spec['frozen_sha256']
@@ -69,11 +72,16 @@ def replay(spec, cohort, quotes, sessions, previous_tables, today_tables):
         for day in dates[:-1]:
             old, new = older.loc[day], current.loc[day]
             assert (old.raw_open, old.raw_close, old.adjust_factor) == (new.raw_open, new.raw_close, new.adjust_factor)
-        observed = number(current.at[exit_day, 'raw_open'])
-        assert observed == quotes[0][symbol[2:]] == quotes[1][symbol[2:]]
-        prices = current.loc[dates].copy()
+        code = symbol[2:]
+        if exit_halted:
+            assert exit_day not in current.index and all(code not in source for source in quotes)
+        else:
+            observed = number(current.at[exit_day, 'raw_open'])
+            assert observed == quotes[0][code] == quotes[1][code]
+        prices = current.reindex(dates)
         prices.index = pd.DatetimeIndex(dates)
         prices['is_suspended'] = False
+        prices.loc[pd.Timestamp(exit_day), 'is_suspended'] = exit_halted
         prices['is_st'] = False
         prices['candidate_interval'] = True
         for day, roster in ((entry, entry_roster), (exit_day, exit_roster)):
@@ -81,7 +89,8 @@ def replay(spec, cohort, quotes, sessions, previous_tables, today_tables):
             prices.loc[pd.Timestamp(day), 'is_st'] = state['reason'] is not None or state['provider_risk_member']
         frames[symbol] = prices
         # The ex-date index still covers corporate actions during verified halts.
-        factors = current.loc[[day for day in held_days if day not in missing_interior], 'adjust_factor']
+        observed_days = held_days[:-1] if exit_halted else held_days
+        factors = current.loc[[day for day in observed_days if day not in missing_interior], 'adjust_factor']
         assert factors.notna().all()
         actions[symbol] = symbol[2:] in action_codes or factors.ne(current.at[entry, 'adjust_factor']).any()
     trade_days = pd.DatetimeIndex([before_entry, entry, before_exit, exit_day])
@@ -89,6 +98,9 @@ def replay(spec, cohort, quotes, sessions, previous_tables, today_tables):
                for model, group in picks.items()}
     for group in results.values():
         for r in group:
+            if any(item['symbol'] in halted for item in r['unresolved']):
+                r['unresolved_close_mark_cny'] = None
+                continue
             marked = sum((money(number(frames[item['symbol']].at[pd.Timestamp(exit_day), 'raw_close']) * item['shares'])
                           for item in r['unresolved']), Decimal(0))
             r['unresolved_close_mark_cny'] = str(marked)

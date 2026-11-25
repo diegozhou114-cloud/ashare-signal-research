@@ -8,7 +8,7 @@ from asr_forward_akshare_v80 import target_window
 from asr_four_model_statistics_v90 import scheduled_dates
 from asr_quote_eval_v81 import stamp
 from asr_signal_audit_v87 import committed, path, read, sha
-from research.audit_public_paper_cash import audit_cash_overlay
+from research.audit_public_paper_cash import audit_cash_overlay, check_sealed_inputs
 from run_cash_conservation_v139 import ROOT, write
 
 
@@ -20,9 +20,7 @@ def seal_clock(file):
 def load_net_observation(audit_protocol, settings, cash_protocol=None):
     committed(audit_protocol)
     spec = read(audit_protocol)
-    for file, digest in spec['frozen_sha256'].items():
-        assert sha(file) == digest, file
-    committed(spec['report'])
+    check_sealed_inputs(spec['report'], spec['frozen_sha256'])
     audit = read(spec['report'])
     assert audit['status'] == 'PASS_INDEPENDENT_OPENING_PAPER_ACCOUNTING'
     assert audit['protocol_sha256'] == sha(audit_protocol)
