@@ -59,6 +59,9 @@ def load_net_observation(audit_protocol, settings, cash_protocol=None):
         result[identity] = {
             'net_pnl_cny': {name: row['net_pnl_cny'] for name, row in per_model.items()},
             'unresolved': {name: len(row['unresolved']) for name, row in per_model.items()},
+            'unresolved_close_mark_cny': {
+                name: row.get('unresolved_close_mark_cny') for name, row in per_model.items()
+            },
         }
     return result
 
@@ -88,7 +91,24 @@ def summarize(settings, calendar, observations):
         paired = [row['outcome']['net_pnl_cny'] for row in mature if row['status']=='FULLY_SETTLED']
         differences = [(Decimal(item[left])-Decimal(item[right]))/principal for item in paired]
         signs = [int(Decimal(item[left])>0)-int(Decimal(item[right])>0) for item in paired]
+        observed_cases = [row for row in mature if row['outcome'] is not None]
+        risk = {}
+        for model in settings['models']:
+            settled = [(Decimal(row['outcome']['net_pnl_cny'][model]), row['signal_day']) for row in observed_cases
+                       if row['outcome']['net_pnl_cny'][model] is not None]
+            pending = [row for row in observed_cases if row['outcome']['unresolved'][model] > 0]
+            marks = [Decimal(value) for row in pending
+                     if (value := row['outcome'].get('unresolved_close_mark_cny', {}).get(model)) is not None]
+            worst = min(settled, default=None)
+            risk[model] = dict(
+                settled_cohorts=len(settled),
+                worst_cohort=None if worst is None else dict(signal_day=worst[1],net_pnl_cny=str(worst[0])),
+                pending_cohorts=len(pending),
+                pending_cohorts_with_close_mark=len(marks),
+                largest_pending_cohort_close_mark_cny=str(max(marks)) if marks else None,
+            )
         by_horizon[str(horizon)] = dict(rows=rows,mature=len(mature),fully_settled=len(paired),
+            risk_diagnostics=risk,
             paired_mean_net_difference=float(sum(differences)/len(paired)) if paired else None,
             paired_positive_frequency_difference=sum(signs)/len(paired) if paired else None,
             missing_outcome_bounds=[
