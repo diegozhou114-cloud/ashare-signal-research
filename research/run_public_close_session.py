@@ -73,7 +73,25 @@ def run(day, wait=False, issuer_halt=None):
     commit([context], f'Register {day} public market context')
     context_rel = str(context.relative_to(ROOT))
     collect_context(context_rel)
-    result = verify_context(context_rel)
+    try:
+        result = verify_context(context_rel)
+    except ValueError:
+        spec = read(context_rel)
+        summary = read(ROOT/spec['report_directory']/'summary.json')
+        jobs = {row['job']:row for row in summary['results']}
+        roster_ready = all(jobs.get(name, {}).get('ok') for name in ('sse','szse','risk','clocks'))
+        benchmark_ready = any(jobs.get(name, {}).get('ok') for name in ('benchmark_eastmoney','benchmark_sina'))
+        if summary['spec_sha256'] != sha(context_rel) or (roster_ready and benchmark_ready):
+            raise
+        from research.recover_public_close_context import recover_from_failed_context, use_recovered_context
+
+        context_rel, result = recover_from_failed_context(context_rel)
+        with use_recovered_context(context_rel):
+            return seal_and_capture(day, context_rel, result, issuer_halt)
+    return seal_and_capture(day, context_rel, result, issuer_halt)
+
+
+def seal_and_capture(day, context_rel, result, issuer_halt):
     context_data = read(result)
     commit([result, result.with_name('summary.json'), ROOT / context_data['current_universe']],
            f'Seal {day} public roster, benchmark and risk inputs')

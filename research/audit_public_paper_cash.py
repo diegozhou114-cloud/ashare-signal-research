@@ -1,32 +1,13 @@
 """Verify the cash and sale additions to a sealed opening paper ledger."""
 from decimal import Decimal
-from hashlib import sha256
-import subprocess
 
 import pandas as pd
 
-from asr_signal_audit_v87 import ROOT, committed, path, read, sha
+from asr_signal_audit_v87 import committed, read, sha
 from physical_replay_v139 import opening_guard
 from research.audit_public_paper_ledger import audit_scenario, cents, paper_valuation
+from research.sealed_audit_inputs import check_sealed_inputs
 from research.settle_verified_h3_cash import cash_terms
-
-
-def check_sealed_inputs(report, frozen):
-    committed(report)
-    revision = None
-    for file, digest in frozen.items():
-        if sha(file) == digest:
-            continue
-        # A sealed report retains the code revision that produced its audit.
-        source = path(file).relative_to(ROOT)
-        assert source.suffix == '.py', file
-        if revision is None:
-            report_path = path(report).relative_to(ROOT)
-            revision = subprocess.check_output(
-                ['git','log','-1','--format=%H','--',str(report_path)], cwd=ROOT,text=True).strip()
-            assert revision
-        original = subprocess.check_output(['git','show',f'{revision}:{source}'], cwd=ROOT)
-        assert sha256(original).hexdigest() == digest, file
 
 
 def audit_cash_overlay(protocol, accounting):

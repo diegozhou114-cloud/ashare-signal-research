@@ -8,7 +8,8 @@ from asr_forward_akshare_v80 import target_window
 from asr_four_model_statistics_v90 import scheduled_dates
 from asr_quote_eval_v81 import stamp
 from asr_signal_audit_v87 import committed, path, read, sha
-from research.audit_public_paper_cash import audit_cash_overlay, check_sealed_inputs
+from research.audit_public_paper_cash import audit_cash_overlay
+from research.sealed_audit_inputs import check_sealed_inputs
 from run_cash_conservation_v139 import ROOT, write
 
 
