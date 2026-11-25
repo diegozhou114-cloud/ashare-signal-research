@@ -1,0 +1,106 @@
+{
+  "checked_at": "2026-11-25T04:36:41.124095+00:00",
+  "protocol_sha256": "47c257fbaaf8e9dc970240df5fd85fdc40422dd9352a63a16f2a19cb2ddaa4f6",
+  "required_sessions": [
+    "2026-11-20",
+    "2026-11-24"
+  ],
+  "injected_workers_reaped": [
+    "akshare_eastmoney",
+    "tickflow"
+  ],
+  "runs": {
+    "natural": {
+      "sh600000": {
+        "provider": "tickflow_free_raw",
+        "canonical_ok": true,
+        "failure": null,
+        "attempts": [],
+        "rows": 458,
+        "required_sessions_present": true,
+        "exact_date_and_raw_ohlc": true,
+        "factor_origin": "NEW_BOUNDED_SINA_FACTOR_CALL",
+        "factor_payload_matches_archive": true,
+        "exact_canonical_close": true,
+        "exact_canonical_factor_and_ohlc": true
+      },
+      "sz000001": {
+        "provider": "tickflow_free_raw",
+        "canonical_ok": true,
+        "failure": null,
+        "attempts": [],
+        "rows": 458,
+        "required_sessions_present": true,
+        "exact_date_and_raw_ohlc": true,
+        "factor_origin": "NEW_BOUNDED_SINA_FACTOR_CALL",
+        "factor_payload_matches_archive": true,
+        "exact_canonical_close": true,
+        "exact_canonical_factor_and_ohlc": true
+      }
+    },
+    "injected_tickflow_and_eastmoney_hangs": {
+      "sh600000": {
+        "provider": "akshare_tencent_raw",
+        "canonical_ok": true,
+        "failure": null,
+        "attempts": [
+          {
+            "provider": "akshare_eastmoney",
+            "skipped": false,
+            "error": "HARD_DEADLINE",
+            "seconds": 12.01433629100211,
+            "fallback_dispatch_seconds": null
+          },
+          {
+            "provider": "akshare_tencent_raw",
+            "skipped": false,
+            "error": null,
+            "seconds": 0.5636724999640137,
+            "fallback_dispatch_seconds": 3.917142748832703e-06
+          }
+        ],
+        "rows": 458,
+        "required_sessions_present": true,
+        "exact_date_and_raw_ohlc": true,
+        "factor_origin": "NEW_BOUNDED_SINA_FACTOR_CALL",
+        "factor_payload_matches_archive": true,
+        "exact_canonical_close": true,
+        "exact_canonical_factor_and_ohlc": true
+      },
+      "sz000001": {
+        "provider": "akshare_tencent_raw",
+        "canonical_ok": true,
+        "failure": null,
+        "attempts": [
+          {
+            "provider": "akshare_eastmoney",
+            "skipped": true,
+            "error": null,
+            "seconds": null,
+            "fallback_dispatch_seconds": null
+          },
+          {
+            "provider": "akshare_tencent_raw",
+            "skipped": false,
+            "error": null,
+            "seconds": 0.565370624884963,
+            "fallback_dispatch_seconds": null
+          }
+        ],
+        "rows": 458,
+        "required_sessions_present": true,
+        "exact_date_and_raw_ohlc": true,
+        "factor_origin": "NEW_BOUNDED_SINA_FACTOR_CALL",
+        "factor_payload_matches_archive": true,
+        "exact_canonical_close": true,
+        "exact_canonical_factor_and_ohlc": true
+      }
+    }
+  },
+  "fault_methods": {
+    "tickflow": "injected_local_worker_hang",
+    "akshare_eastmoney": "injected_local_worker_hang",
+    "akshare_tencent_raw": "live_network",
+    "factor_provider": "live_sina"
+  }
+}
