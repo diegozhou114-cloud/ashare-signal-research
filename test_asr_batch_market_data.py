@@ -13,6 +13,7 @@ from asr_market_data_v145 import TENCENT
 from asr_open_market_data import BAOSTOCK
 from research import capture_completed_session_batch as completed_session
 from research import recover_public_capture_factors as recovery
+from research import run_public_close_session as closing
 
 
 START, END = '2025-01-01', '2026-11-20'
@@ -150,6 +151,27 @@ class BatchMarketDataTests(unittest.TestCase):
     def test_factor_recovery_respects_provider_access_refusal(self):
         row = dict(ok=False, raw_provider=TENCENT, error='Factor source failed: AccessRestricted')
         self.assertFalse(recovery.recoverable(row))
+
+    def test_closing_retries_transport_failure_but_preserves_access_refusal(self):
+        archive = self.root / 'capture'
+        symbol = 'sh600000'
+        route = archive / 'vendor' / symbol / 'route.json'
+        route.parent.mkdir(parents=True)
+        spec = self.root / 'capture.json'
+        write_json(spec, {'data_directory': str(archive)})
+        write_json(archive / 'manifest.json', dict(source_complete=False, completed=967, records=[
+            dict(ok=False, symbol=symbol, reason='ALL_RAW_PROVIDERS_FAILED')]))
+        write_json(route, {'attempts': [{'worker': {'error_type': 'ReadTimeout'}}]})
+        checkpoint = self.root / 'capture_resume'
+        with patch.object(closing, 'path', side_effect=Path), patch.object(closing, 'capture', return_value=checkpoint) as capture:
+            self.assertEqual(closing.retry_transient_capture(spec, archive), checkpoint)
+            capture.assert_called_once_with(spec, previous=str(archive), output=str(checkpoint))
+            capture.reset_mock()
+            group = archive / 'tickflow' / '0'
+            group.mkdir(parents=True)
+            write_json(group / 'result.json', {'http_status': 429})
+            self.assertEqual(closing.retry_transient_capture(spec, archive), archive)
+            capture.assert_not_called()
 
     def test_completed_session_runner_automatically_repairs_saved_raw_data(self):
         symbol = 'sh600000'

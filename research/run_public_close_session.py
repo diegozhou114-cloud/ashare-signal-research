@@ -10,6 +10,7 @@ import requests
 from asr_context_audit_v88 import collect as collect_context, prepare as prepare_context, verify as verify_context
 from asr_eastmoney_pairs_v78 import utcnow
 from asr_forward_v53 import LOCAL, current_session
+from asr_signal_audit_v87 import path
 from research.audit_completed_session_batch import verify_capture
 from research.capture_completed_session_batch import prepare as prepare_capture, run as capture
 from research.collect_sse_daily_market_halts import collect as collect_market_halts
@@ -31,6 +32,37 @@ def wait_for_close(day):
     print('Waiting for the published closing-data window', deadline.isoformat(), flush=True)
     while (remaining := (deadline - datetime.now(LOCAL)).total_seconds()) > 0:
         sleep(min(remaining, 30))
+
+
+def retry_transient_capture(raw_protocol, capture_path):
+    manifest = read(capture_path / 'manifest.json')
+    raw_root = path(read(raw_protocol)['data_directory'])
+    if capture_path != raw_root or manifest['source_complete']:
+        return capture_path
+    missing = [row for row in manifest['records'] if not row['ok']]
+    if not any(row.get('reason') == 'ALL_RAW_PROVIDERS_FAILED' for row in missing):
+        return capture_path
+
+    transient = {'ConnectionError', 'ConnectTimeout', 'ReadTimeout', 'Timeout', 'HARD_DEADLINE'}
+    failures = set()
+    for row in missing:
+        vendor = raw_root / 'vendor' / row['symbol']
+        route = vendor / 'route.json'
+        if route.exists():
+            failures.update(item.get('worker', {}).get('error_type') for item in read(route)['attempts'])
+        fallback = vendor / 'raw_fallback.json'
+        if fallback.exists():
+            failures.add(read(fallback).get('worker', {}).get('error_type'))
+    if failures.isdisjoint(transient) or 'AccessRestricted' in failures or 'PermissionError' in failures:
+        return capture_path
+    for receipt in raw_root.glob('tickflow/*/result.json'):
+        if read(receipt).get('http_status') in (401, 403, 407, 429, 451):
+            return capture_path
+    if any('AccessRestricted' in str(row.get('error', '')) for row in missing):
+        return capture_path
+    output = raw_root.with_name(raw_root.name + '_resume')
+    print(f"Retrying the same session with {manifest['completed']} verified tables to reuse", flush=True)
+    return capture(raw_protocol, previous=str(raw_root), output=str(output))
 
 
 def run(day, wait=False, issuer_halt=None):
@@ -61,7 +93,8 @@ def run(day, wait=False, issuer_halt=None):
         halt_evidence = dict(protocol=halt_rel, report=halt_report)
     except (OSError, ValueError, KeyError, requests.RequestException) as error:
         print('Official halt directory unavailable:', str(error), flush=True)
-    capture_path = capture(raw_protocol)
+    initial_capture = capture(raw_protocol)
+    capture_path = retry_transient_capture(raw_protocol, initial_capture)
     audit_protocol = registered.with_name('four_model_public_capture_audit.json')
     audit_rel = str(audit_protocol.relative_to(ROOT))
     report = f'reports_v3/asr_batch_current/{day}/audit'
@@ -70,6 +103,9 @@ def run(day, wait=False, issuer_halt=None):
     spec = dict(day=day, registered_at=utcnow(), capture_protocol=raw_protocol,
                 capture_protocol_sha256=sha(raw_protocol), capture_directory=str(capture_path.relative_to(ROOT)),
                 report_directory=report)
+    if capture_path != initial_capture:
+        spec['initial_capture_manifest'] = str((initial_capture / 'manifest.json').relative_to(ROOT))
+        inputs.append(spec['initial_capture_manifest'])
     staged = [audit_protocol]
     if halt_evidence:
         spec['market_halts'] = halt_evidence
