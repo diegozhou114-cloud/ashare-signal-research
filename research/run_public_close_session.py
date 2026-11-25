@@ -13,6 +13,7 @@ from asr_forward_v53 import LOCAL, current_session
 from research.audit_completed_session_batch import verify_capture
 from research.capture_completed_session_batch import prepare as prepare_capture, run as capture
 from research.collect_sse_daily_market_halts import collect as collect_market_halts
+from research.verify_daily_issuer_halt import collect as collect_vendor_halts
 from run_cash_conservation_v139 import ROOT, read, sha, write
 
 
@@ -32,7 +33,7 @@ def wait_for_close(day):
         sleep(min(remaining, 30))
 
 
-def run(day, wait=False):
+def run(day, wait=False, issuer_halt=None):
     if wait:
         wait_for_close(day)
     current_session(day, datetime.now(LOCAL))
@@ -74,6 +75,14 @@ def run(day, wait=False):
         spec['market_halts'] = halt_evidence
         inputs.append(halt_report)
         staged.append(ROOT / halt_report)
+    if issuer_halt:
+        try:
+            issuer_receipt = collect_vendor_halts(day,f'data_research/asr_batch_status/{day}/vendor_market')
+            rel = str(issuer_receipt.relative_to(ROOT))
+            spec['issuer_day_halt'] = dict(protocol=issuer_halt,market_receipt=rel)
+            inputs.extend([issuer_halt,rel,'research/verify_daily_issuer_halt.py'])
+        except (OSError, ValueError, KeyError, requests.RequestException) as error:
+            print('Issuer halt corroboration unavailable:', str(error), flush=True)
     spec['frozen_sha256'] = {file:sha(file) for file in inputs}
     write(audit_protocol, spec)
     commit(staged, f'Register {day} independent closing capture audit')
@@ -92,5 +101,6 @@ if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('day')
     cli.add_argument('--wait', action='store_true')
+    cli.add_argument('--issuer-halt')
     arguments = cli.parse_args()
-    run(arguments.day, arguments.wait)
+    run(arguments.day, arguments.wait, arguments.issuer_halt)

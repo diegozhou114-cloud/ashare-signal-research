@@ -1,0 +1,129 @@
+"""Track the actual benchmark schedule and matching audited net paper outcomes."""
+import argparse
+from decimal import Decimal
+import subprocess
+
+from asr_eastmoney_pairs_v78 import utcnow
+from asr_forward_akshare_v80 import target_window
+from asr_four_model_statistics_v90 import scheduled_dates
+from asr_quote_eval_v81 import stamp
+from asr_signal_audit_v87 import committed, path, read, sha
+from run_cash_conservation_v139 import ROOT, write
+
+
+def seal_clock(file):
+    return stamp(subprocess.check_output(['git','log','--diff-filter=A','-1','--format=%cI','--',file],
+                                         cwd=ROOT,text=True).strip())
+
+
+def load_net_observation(audit_protocol, settings):
+    committed(audit_protocol)
+    spec = read(audit_protocol)
+    for file, digest in spec['frozen_sha256'].items():
+        assert sha(file) == digest, file
+    committed(spec['report'])
+    audit = read(spec['report'])
+    assert audit['status'] == 'PASS_INDEPENDENT_OPENING_PAPER_ACCOUNTING'
+    assert audit['protocol_sha256'] == sha(audit_protocol)
+    ledger = read(spec['paper_ledger'])
+    paper = read(spec['paper_protocol'])
+    assert ledger['protocol_sha256'] == sha(spec['paper_protocol'])
+    assert ledger['principal_cny'] == settings['initial_cash_cny']
+    close = read(paper['exit_audit'])
+    assert close['status'] == 'SEALED_FOUR_MODEL_BATCH_RANKINGS'
+    result = {}
+    for cohort, proof in zip(ledger['cohorts'],audit['outcomes'],strict=True):
+        signal_day, window = cohort['signal_day'], cohort['window']
+        if signal_day < settings['fixed_first_signal_date']:
+            continue
+        assert proof['signal_day'] == signal_day and proof['window'] == window
+        horizon = window['horizon_sessions']
+        assert target_window(signal_day, close['benchmark_sessions'], horizon) == window
+        signal_file = paper['signals'][signal_day]
+        committed(signal_file)
+        signal = read(signal_file)
+        assert signal['day'] == signal_day and signal['status'] == 'SEALED_FOUR_MODEL_BATCH_RANKINGS'
+        assert (stamp(settings['registered_at']) <= stamp(signal['generated_at']) <= seal_clock(signal_file)
+                < stamp(window['entry_date']+'T09:30:00+08:00'))
+        assert set(cohort['scenario_results']) == set(settings['models'])
+        costs = settings['one_way_slippage_bps']
+        for scenarios in cohort['scenario_results'].values():
+            assert [row['slippage_bps'] for row in scenarios] == costs
+        cost = costs.index(settings['primary_slippage_bps'])
+        per_model = {name: rows[cost] for name, rows in cohort['scenario_results'].items()}
+        identity = signal_day, horizon
+        assert identity not in result
+        result[identity] = {
+            'net_pnl_cny': {name: row['net_pnl_cny'] for name, row in per_model.items()},
+            'unresolved': {name: len(row['unresolved']) for name, row in per_model.items()},
+        }
+    return result
+
+
+def summarize(settings, calendar, observations):
+    anchor = settings['fixed_first_signal_date']
+    schedule = scheduled_dates(calendar, dict(anchor=anchor,
+        cohort_spacing_benchmark_sessions=settings['independent_cohort_spacing_benchmark_sessions']))
+    observed = len(calendar) - calendar.index(anchor) if schedule else 0
+    principal = Decimal(settings['initial_cash_cny'])
+    left, right = settings['comparison']['primary_contrast']
+    by_horizon = {}
+    for horizon in [settings['primary_hold_sessions'],*settings['secondary_hold_sessions']]:
+        rows = []
+        for day in schedule:
+            window = target_window(day,calendar,horizon)
+            receipt = observations.get((day,horizon))
+            state = window['status']
+            if state == 'QUOTE_WINDOW_OBSERVED':
+                if receipt is None:
+                    state = 'AWAITING_INDEPENDENT_NET_AUDIT'
+                else:
+                    complete = all(value is not None for value in receipt['net_pnl_cny'].values())
+                    state = 'FULLY_SETTLED' if complete else 'OPEN_OR_UNRECONCILED_POSITIONS'
+            rows.append(dict(signal_day=day,window=window,status=state,outcome=receipt))
+        mature = [row for row in rows if row['window']['exit_date']]
+        paired = [row['outcome']['net_pnl_cny'] for row in mature if row['status']=='FULLY_SETTLED']
+        differences = [(Decimal(item[left])-Decimal(item[right]))/principal for item in paired]
+        signs = [int(Decimal(item[left])>0)-int(Decimal(item[right])>0) for item in paired]
+        by_horizon[str(horizon)] = dict(rows=rows,mature=len(mature),fully_settled=len(paired),
+            paired_mean_net_difference=float(sum(differences)/len(paired)) if paired else None,
+            paired_positive_frequency_difference=sum(signs)/len(paired) if paired else None,
+            missing_outcome_bounds=[
+                (sum(signs)-len(mature)+len(paired))/len(mature),
+                (sum(signs)+len(mature)-len(paired))/len(mature)] if mature else None)
+    return dict(anchor=anchor,as_of=calendar[-1],scheduled_signal_days=schedule,
+        observed_benchmark_sessions=observed,minimum_sessions=settings['minimum_observed_benchmark_sessions'],
+        minimum_session_gate_passed=observed>=settings['minimum_observed_benchmark_sessions'],
+        horizons=by_horizon,qualified_win_rate=None)
+
+
+def run(protocol, closing_audit, accounting, output):
+    committed(protocol)
+    committed(closing_audit)
+    settings, close = read(protocol), read(closing_audit)
+    for file, digest in settings['frozen_sha256'].items():
+        assert sha(file) == digest, file
+    assert close['status'] == 'SEALED_FOUR_MODEL_BATCH_RANKINGS'
+    sessions = close['benchmark_sessions']
+    assert close['day'] == sessions[-1]
+    seen = {}
+    for file in accounting:
+        new = load_net_observation(file,settings)
+        assert not set(seen).intersection(new)
+        seen.update(new)
+    result = summarize(settings,sessions,seen)
+    target = path(output)
+    target.parent.mkdir(parents=True,exist_ok=True)
+    write(target,dict(result,checked_at=utcnow(),net_protocol_sha256=sha(protocol),
+                      closing_audit_sha256=sha(closing_audit),accounting_sha256={f:sha(f) for f in accounting}))
+    print(target, result['observed_benchmark_sessions'], '/', result['minimum_sessions'], flush=True)
+
+
+if __name__ == '__main__':
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('protocol')
+    cli.add_argument('--closing-audit',required=True)
+    cli.add_argument('--accounting',action='append',default=[])
+    cli.add_argument('--output',required=True)
+    args = cli.parse_args()
+    run(args.protocol,args.closing_audit,args.accounting,args.output)

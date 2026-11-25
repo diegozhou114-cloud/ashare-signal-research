@@ -19,6 +19,7 @@ from asr_open_market_data import BAOSTOCK, normalize as normalize_baostock
 from asr_signal_audit_v87 import add, canonical, clock, committed, factors, path, read, require, sha
 from research.collect_sse_stock_suspensions import URL as SSE_URL, parameters as sse_parameters, rows_from_response
 from research.collect_sse_daily_market_halts import parameters as market_halt_parameters, parse_page, whole_day_halts
+from research.verify_daily_issuer_halt import verify as verify_issuer_day_halt
 
 
 def verify_capture(protocol, expected, capture, report):
@@ -187,6 +188,12 @@ def verify_capture(protocol, expected, capture, report):
             if len(active) == 1:
                 require(symbol not in excluded or excluded[symbol] == active[0], 'Conflicting SSE status proof')
                 excluded[symbol] = active[0]
+    if 'issuer_day_halt' in expected:
+        item = expected['issuer_day_halt']
+        if read(item['protocol'])['symbol'] in missing:
+            symbol, identifier = verify_issuer_day_halt(item['protocol'],item['market_receipt'],day,
+                                                       registration,now,evidence)
+            excluded[symbol] = identifier
     for proof in expected.get('issuer_halts', []):
         symbol = proof['symbol']
         if symbol not in missing:
