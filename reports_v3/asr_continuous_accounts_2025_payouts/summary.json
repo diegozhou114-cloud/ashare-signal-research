@@ -1,0 +1,2224 @@
+{
+  "status": "CONTINUOUS_ACCOUNT_HISTORICAL_DIAGNOSTIC",
+  "protocol_sha256": "b86a68d96aa533ccc6e824ccac65b6d001d44ea97345eccdac9f9c62cb850739",
+  "principal_cny": 200000,
+  "exposure_cap": 1,
+  "scheduled_sessions": 435,
+  "signal_days": 87,
+  "requested_start": "2025-01-01",
+  "historical_start": "2025-01-03",
+  "historical_end": "2026-10-23",
+  "latest_common_complete_session": "2025-04-29",
+  "accounts": {
+    "h1__5bps__asr": {
+      "model": "asr",
+      "horizon": 1,
+      "slippage_bps": 5,
+      "last_complete_session": "2025-07-08",
+      "complete_sessions": 122,
+      "first_account_interruption": {
+        "date": "2025-07-09",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002406",
+        "ex_date": "2025-07-09",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2025-01-03"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1928,
+        "verified_fills": 964,
+        "verified_closes": 122,
+        "min_cash_cny": "6068.49"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 211552.3,
+        "marked_return": 0.05776150000000002,
+        "max_drawdown": -0.03951175435887422
+      },
+      "blocked_reasons": {
+        "DIRECTIONAL_OPENING_GAP": 11,
+        "MISSING_CURRENT_BAR": 3,
+        "MISSING_PREVIOUS_SESSION": 1,
+        "CASH_LOT_OR_CAPACITY": 3
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h1__5bps__asr/batches.parquet": "3aaca66331c004d309b1fd6c8f66ac6cb8fc94e6ee3522436270a0fa7a251084",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__5bps__asr/candidates.parquet": "7a4757897aed5b435e09b95304fc04b2167e9a872b319f8b1a2f1ab2cdcd5aa1",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__5bps__asr/equity.parquet": "301b2713fa10f89b0687175465f15e5fce5c96c395497a67b29ae4da8148d44a",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__5bps__asr/journal.json": "1e91b7ac72ced1ad1b8ec0f54e376e4d208ddf4190bab3b6c9af1f5d3bcb48de",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__5bps__asr/orders.parquet": "6366bee4e1502e7f005a2f8e0607a939e39894be38cd01db4f2aa578abf75eb8"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 203521.85,
+        "marked_return": 0.01760925000000002,
+        "max_drawdown": -0.03951175435887422
+      }
+    },
+    "h1__5bps__ridge": {
+      "model": "ridge",
+      "horizon": 1,
+      "slippage_bps": 5,
+      "last_complete_session": "2025-07-04",
+      "complete_sessions": 120,
+      "first_account_interruption": {
+        "date": "2025-07-07",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002686",
+        "ex_date": "2025-07-07",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2025-01-03"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1914,
+        "verified_fills": 954,
+        "verified_closes": 120,
+        "min_cash_cny": "5685.97"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 229653.63,
+        "marked_return": 0.14826815000000004,
+        "max_drawdown": -0.02914274165587616
+      },
+      "blocked_reasons": {
+        "MISSING_CURRENT_BAR": 3
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h1__5bps__ridge/batches.parquet": "e0e6182ba4e51fa7975f4bd193e927c50e93c708f894fc343471476e8e13703e",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__5bps__ridge/candidates.parquet": "a1ddfa0d7c0a0f7181997d4e2899c528773a8fa7e3c4eace5b3392f6751d175b",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__5bps__ridge/equity.parquet": "c57ed065758e01964a61792283e68e1264e223d66acae8525ab5f757471350cc",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__5bps__ridge/journal.json": "a6d13ee871cd768ddf16c7cbae2786e0705ba44ce24f0e2bb3f4b58e02757732",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__5bps__ridge/orders.parquet": "c27c5ba6123ad867ab3d29b559d1bd62f219db62aead044f168c78a630e4e2a6"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 221853.97,
+        "marked_return": 0.10926985,
+        "max_drawdown": -0.02914274165587616
+      }
+    },
+    "h1__5bps__asr_ranker_v58": {
+      "model": "asr_ranker_v58",
+      "horizon": 1,
+      "slippage_bps": 5,
+      "last_complete_session": "2025-05-28",
+      "complete_sessions": 94,
+      "first_account_interruption": {
+        "date": "2025-05-29",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz000715",
+        "ex_date": "2025-05-29",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2025-01-03"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1507,
+        "verified_fills": 752,
+        "verified_closes": 94,
+        "min_cash_cny": "6398.02"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 224770.58,
+        "marked_return": 0.12385289999999993,
+        "max_drawdown": -0.033732679988963676
+      },
+      "blocked_reasons": {
+        "DIRECTIONAL_OPENING_GAP": 12,
+        "MISSING_CURRENT_BAR": 5,
+        "MISSING_PREVIOUS_SESSION": 2
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h1__5bps__asr_ranker_v58/batches.parquet": "6ab1470cfcc70b0d2fa7052f70ffabbc10508ae2a09c0258ae156c9a06926172",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__5bps__asr_ranker_v58/candidates.parquet": "ce6fc6ee95830d112def14ffecd5128edd07e92a9e15aa446cb87f4f825924f8",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__5bps__asr_ranker_v58/equity.parquet": "6a9841bb3c1f5c3434452d67e5ca700c1b6b7ab116e0ead554f331ea407a3056",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__5bps__asr_ranker_v58/journal.json": "29f49fc39241102ab35b90412babfafec07428b0b0bde9f8509cf8090254253a",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__5bps__asr_ranker_v58/orders.parquet": "4be46d947b6c02c64433cc04152ca2b90bf9339c25390b26c3948c4ee4b2dee9"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 215018.8,
+        "marked_return": 0.075094,
+        "max_drawdown": -0.033732679988963676
+      }
+    },
+    "h1__5bps__asr_no_upfrac_v85": {
+      "model": "asr_no_upfrac_v85",
+      "horizon": 1,
+      "slippage_bps": 5,
+      "last_complete_session": "2025-07-08",
+      "complete_sessions": 122,
+      "first_account_interruption": {
+        "date": "2025-07-09",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sh603711",
+        "ex_date": "2025-07-09",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2025-01-03"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1928,
+        "verified_fills": 964,
+        "verified_closes": 122,
+        "min_cash_cny": "5100.89"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 213093.53,
+        "marked_return": 0.06546764999999999,
+        "max_drawdown": -0.04824790299497539
+      },
+      "blocked_reasons": {
+        "DIRECTIONAL_OPENING_GAP": 12,
+        "MISSING_CURRENT_BAR": 1,
+        "MISSING_PREVIOUS_SESSION": 1,
+        "MAX20_HOLDINGS": 1,
+        "CASH_LOT_OR_CAPACITY": 3
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h1__5bps__asr_no_upfrac_v85/batches.parquet": "ec445a4ab3b6e248ec2d81799085837e6a64d613658c12efa9accef56d750e8f",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__5bps__asr_no_upfrac_v85/candidates.parquet": "967ffa6d7480ee3181e21097331b7dc8818b5f7d8c2e24de6d3a6ea770e05522",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__5bps__asr_no_upfrac_v85/equity.parquet": "a0eab7eac880fd24837e5924699265927d7da3bef274813f42ab5cc2742bc70e",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__5bps__asr_no_upfrac_v85/journal.json": "203adc3ea4c502dab474e5781bd1ef2902295ab0eb06dfa4ece1236a158cf2fd",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__5bps__asr_no_upfrac_v85/orders.parquet": "39c6c32a51c2493fbbad0c7e5f21ef33130bb1556cde2b5caf3d12cbc3f10720"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 203310.17,
+        "marked_return": 0.016550850000000006,
+        "max_drawdown": -0.04824790299497539
+      }
+    },
+    "h1__10bps__asr": {
+      "model": "asr",
+      "horizon": 1,
+      "slippage_bps": 10,
+      "last_complete_session": "2025-07-08",
+      "complete_sessions": 122,
+      "first_account_interruption": {
+        "date": "2025-07-09",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002406",
+        "ex_date": "2025-07-09",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2025-01-03"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1928,
+        "verified_fills": 964,
+        "verified_closes": 122,
+        "min_cash_cny": "5162.31"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 206609.59,
+        "marked_return": 0.03304795000000005,
+        "max_drawdown": -0.040989555795388544
+      },
+      "blocked_reasons": {
+        "DIRECTIONAL_OPENING_GAP": 11,
+        "MISSING_CURRENT_BAR": 3,
+        "MISSING_PREVIOUS_SESSION": 1,
+        "CASH_LOT_OR_CAPACITY": 3
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h1__10bps__asr/batches.parquet": "1ff003fa3a96a44e2593ec631a1548b7e7462ff80a1def9ce2209338dda82e6e",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__10bps__asr/candidates.parquet": "e26fcbcbe042884bdd03269a7a8f1a1289b498374e2e3f4fb61d91fb00e94bbd",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__10bps__asr/equity.parquet": "21b1bced555ac10589a12c6c849c01f9ccd882bff338afe31733634238968692",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__10bps__asr/journal.json": "36b2df403242776a720ee2bfdac7c4c4420b2401c4a255ea03e93182df1db82d",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__10bps__asr/orders.parquet": "2bc7ba74ba86cbad0ac9017069b1032ae4669f114d46350e5def5031d95be053"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 200679.38,
+        "marked_return": 0.003396900000000036,
+        "max_drawdown": -0.040989555795388544
+      }
+    },
+    "h1__10bps__ridge": {
+      "model": "ridge",
+      "horizon": 1,
+      "slippage_bps": 10,
+      "last_complete_session": "2025-07-04",
+      "complete_sessions": 120,
+      "first_account_interruption": {
+        "date": "2025-07-07",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002686",
+        "ex_date": "2025-07-07",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2025-01-03"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1914,
+        "verified_fills": 954,
+        "verified_closes": 120,
+        "min_cash_cny": "5588.91"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 224752.71,
+        "marked_return": 0.12376355000000006,
+        "max_drawdown": -0.030169842900395705
+      },
+      "blocked_reasons": {
+        "MISSING_CURRENT_BAR": 3
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h1__10bps__ridge/batches.parquet": "56227a05063781f77f7ac0f98f458779f2d2c9109ae437f134f5784412b8ba5b",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__10bps__ridge/candidates.parquet": "52f9800e537a477d5ed9b27d0ef58fcbaed7fc5b937d2b0d6b9fdfd73bb38c25",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__10bps__ridge/equity.parquet": "bf01e573ef96c93bfb38ac96e32d502d75c776f974494b437218d31ad3684c2d",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__10bps__ridge/journal.json": "2c83e87c5d54c27e7f90b47765a7309e3da146c7a29ab1d1bce3e23877d316d7",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__10bps__ridge/orders.parquet": "3f90904e11275107fb76afccdb5c9c66f5dc9ee98dacdcd943f06ff37fa406c5"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 218859.21,
+        "marked_return": 0.09429604999999985,
+        "max_drawdown": -0.030169842900395705
+      }
+    },
+    "h1__10bps__asr_ranker_v58": {
+      "model": "asr_ranker_v58",
+      "horizon": 1,
+      "slippage_bps": 10,
+      "last_complete_session": "2025-05-28",
+      "complete_sessions": 94,
+      "first_account_interruption": {
+        "date": "2025-05-29",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz000715",
+        "ex_date": "2025-05-29",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2025-01-03"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1507,
+        "verified_fills": 752,
+        "verified_closes": 94,
+        "min_cash_cny": "5651.30"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 220754.54,
+        "marked_return": 0.10377269999999994,
+        "max_drawdown": -0.03547374314745955
+      },
+      "blocked_reasons": {
+        "DIRECTIONAL_OPENING_GAP": 12,
+        "MISSING_CURRENT_BAR": 5,
+        "MISSING_PREVIOUS_SESSION": 2
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h1__10bps__asr_ranker_v58/batches.parquet": "57e3e3a55966e7b738e9e871e3f7d88e2033c1f65a7b8ffc791f22cee0b1337a",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__10bps__asr_ranker_v58/candidates.parquet": "39e578d4b7f31e2555b0aa959e94a3664743880c7d32aaf31cc7658c578337ba",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__10bps__asr_ranker_v58/equity.parquet": "e59cf2df07c38aca645b083b40af698976b336c7e49b509da2d91c10413ac9cc",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__10bps__asr_ranker_v58/journal.json": "ef1dcbbdeda3fb84e65fc8cc4052e160c7b29e72e7303d42c097ddaeb6abe44f",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__10bps__asr_ranker_v58/orders.parquet": "e83525a77c1ba0ef67497b7c2026bb584e44398317069048f3ab6f381bd841fa"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 211995.21,
+        "marked_return": 0.05997604999999995,
+        "max_drawdown": -0.03547374314745955
+      }
+    },
+    "h1__10bps__asr_no_upfrac_v85": {
+      "model": "asr_no_upfrac_v85",
+      "horizon": 1,
+      "slippage_bps": 10,
+      "last_complete_session": "2025-07-08",
+      "complete_sessions": 122,
+      "first_account_interruption": {
+        "date": "2025-07-09",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sh603711",
+        "ex_date": "2025-07-09",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2025-01-03"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1928,
+        "verified_fills": 964,
+        "verified_closes": 122,
+        "min_cash_cny": "5033.49"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 208048.36,
+        "marked_return": 0.040241799999999994,
+        "max_drawdown": -0.04980694767643523
+      },
+      "blocked_reasons": {
+        "DIRECTIONAL_OPENING_GAP": 12,
+        "MISSING_CURRENT_BAR": 1,
+        "MISSING_PREVIOUS_SESSION": 1,
+        "MAX20_HOLDINGS": 1,
+        "CASH_LOT_OR_CAPACITY": 3
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h1__10bps__asr_no_upfrac_v85/batches.parquet": "8928622f476b12e175e028e04b36c435937d8f08288140bdaa637b42d1ed1dfe",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__10bps__asr_no_upfrac_v85/candidates.parquet": "ee7a77419e22a4d98b608b70d2c9f2d5a2296c4e93477970d407fc39aa05517e",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__10bps__asr_no_upfrac_v85/equity.parquet": "13f1526f67c6577c02a543da5821cc6cd98f1b914f05303380eada191214ab6e",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__10bps__asr_no_upfrac_v85/journal.json": "e0e3b42cdec3c365504a0ef5d7578dbd9fefa54e2ab12ae86d56c7784a3aa3b0",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__10bps__asr_no_upfrac_v85/orders.parquet": "3b66ea27abd02d04a682dad4c124a3660dabccb8977a8306eb59c61a71469970"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 200621.97,
+        "marked_return": 0.0031098499999999696,
+        "max_drawdown": -0.04980694767643523
+      }
+    },
+    "h1__20bps__asr": {
+      "model": "asr",
+      "horizon": 1,
+      "slippage_bps": 20,
+      "last_complete_session": "2025-07-08",
+      "complete_sessions": 122,
+      "first_account_interruption": {
+        "date": "2025-07-09",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002406",
+        "ex_date": "2025-07-09",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2025-01-03"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1928,
+        "verified_fills": 964,
+        "verified_closes": 122,
+        "min_cash_cny": "5381.63"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 197390.38,
+        "marked_return": -0.013048100000000007,
+        "max_drawdown": -0.05081729595736462
+      },
+      "blocked_reasons": {
+        "DIRECTIONAL_OPENING_GAP": 11,
+        "MISSING_CURRENT_BAR": 3,
+        "MISSING_PREVIOUS_SESSION": 1,
+        "CASH_LOT_OR_CAPACITY": 3
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h1__20bps__asr/batches.parquet": "237a7042cc4a7530da7e7304514ab4052dab1d39992d74b64ce38d6009be6796",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__20bps__asr/candidates.parquet": "b8d89ee3c41507def4a42ace56a1b3c3e105cde42254d641e80eb38629d92332",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__20bps__asr/equity.parquet": "1730be44b709b4c259dc1ed259374b4b5e5615410a22c6c7fd0ccab7609e630d",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__20bps__asr/journal.json": "2a38de3626c1895797e3aa009a261ffb8ce6e98126e7d774da55eacc9be6e005",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__20bps__asr/orders.parquet": "d14dc1bde66c5fd8558a34f0255f0a1d783c250ddd08d61b9fbc3144db391673"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 195180.5,
+        "marked_return": -0.024097499999999994,
+        "max_drawdown": -0.05081729595736462
+      }
+    },
+    "h1__20bps__ridge": {
+      "model": "ridge",
+      "horizon": 1,
+      "slippage_bps": 20,
+      "last_complete_session": "2025-07-04",
+      "complete_sessions": 120,
+      "first_account_interruption": {
+        "date": "2025-07-07",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002686",
+        "ex_date": "2025-07-07",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2025-01-03"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1914,
+        "verified_fills": 954,
+        "verified_closes": 120,
+        "min_cash_cny": "5394.81"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 214159.41,
+        "marked_return": 0.07079704999999992,
+        "max_drawdown": -0.03198338326833827
+      },
+      "blocked_reasons": {
+        "MISSING_CURRENT_BAR": 3
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h1__20bps__ridge/batches.parquet": "b65af3a1f6359a3c243337a6d3617e89bdce05a2b4df2e1d550206a574cfbaf8",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__20bps__ridge/candidates.parquet": "0387384d9b05b183cc371e28b1224184857e6737ba297144fc889c607edfab95",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__20bps__ridge/equity.parquet": "7fabbcb3b6427dae0394a54ca3870eb8a2715725712a075d72e65f8a425baeff",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__20bps__ridge/journal.json": "9b061dc12751505036c88fb219b358f3fc222286464b4de79f92d0449650ef70",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__20bps__ridge/orders.parquet": "d6d238f8a5da03e9fc369d5050238e9702fa0eb710f43ffbebc444aeb131c154"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 212216.61,
+        "marked_return": 0.06108304999999992,
+        "max_drawdown": -0.03198338326833827
+      }
+    },
+    "h1__20bps__asr_ranker_v58": {
+      "model": "asr_ranker_v58",
+      "horizon": 1,
+      "slippage_bps": 20,
+      "last_complete_session": "2025-05-28",
+      "complete_sessions": 94,
+      "first_account_interruption": {
+        "date": "2025-05-29",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz000715",
+        "ex_date": "2025-05-29",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2025-01-03"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1507,
+        "verified_fills": 752,
+        "verified_closes": 94,
+        "min_cash_cny": "6762.56"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 213047.35,
+        "marked_return": 0.06523674999999995,
+        "max_drawdown": -0.042313698078370154
+      },
+      "blocked_reasons": {
+        "DIRECTIONAL_OPENING_GAP": 12,
+        "MISSING_CURRENT_BAR": 5,
+        "MISSING_PREVIOUS_SESSION": 2
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h1__20bps__asr_ranker_v58/batches.parquet": "2c363d1db320d2f02bc3cae2d3455bb4295cddb6d3db0d3c009a07d762daf7bf",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__20bps__asr_ranker_v58/candidates.parquet": "d01dcb705623e55b0d8d35f7f6f6c2ce8b3f96695d2e75cd222fe6183e1dab5e",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__20bps__asr_ranker_v58/equity.parquet": "112344c8bc91fe76c8b0017907181de4f721a8aa8f33f13a8717841c9689a36b",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__20bps__asr_ranker_v58/journal.json": "41932527c212ba15ea18987c4c5c2df6300c16b820b6c0f40cb9810fd3abffcb",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__20bps__asr_ranker_v58/orders.parquet": "095669a57d85e6f849415d2167958cecec7f647626acfda31694abc8414ab02b"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 206001.55,
+        "marked_return": 0.03000775,
+        "max_drawdown": -0.042313698078370154
+      }
+    },
+    "h1__20bps__asr_no_upfrac_v85": {
+      "model": "asr_no_upfrac_v85",
+      "horizon": 1,
+      "slippage_bps": 20,
+      "last_complete_session": "2025-07-08",
+      "complete_sessions": 122,
+      "first_account_interruption": {
+        "date": "2025-07-09",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sh603711",
+        "ex_date": "2025-07-09",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2025-01-03"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1928,
+        "verified_fills": 964,
+        "verified_closes": 122,
+        "min_cash_cny": "5386.24"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 198694.69,
+        "marked_return": -0.00652655000000002,
+        "max_drawdown": -0.05356205594824803
+      },
+      "blocked_reasons": {
+        "DIRECTIONAL_OPENING_GAP": 12,
+        "MISSING_CURRENT_BAR": 1,
+        "MISSING_PREVIOUS_SESSION": 1,
+        "MAX20_HOLDINGS": 1,
+        "CASH_LOT_OR_CAPACITY": 3
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h1__20bps__asr_no_upfrac_v85/batches.parquet": "1e2bcf76eebe78496d38dd412dad9b25a2f008f5d480c8411b42d53e503b11e9",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__20bps__asr_no_upfrac_v85/candidates.parquet": "d2f84d59b00f1665165e22b520e4351afc06c5485d22052ab27b8a992f1818f5",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__20bps__asr_no_upfrac_v85/equity.parquet": "ac737282c37a1b6ad69f887f5f47cd1edbe1d5600e1b4b28c23e91264a528244",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__20bps__asr_no_upfrac_v85/journal.json": "6ebcb69e822dab96371d544f00f0882a91fec6c9f5a8550ca266f94f95e34139",
+        "data_research/asr_continuous_accounts_2025_payouts/h1__20bps__asr_no_upfrac_v85/orders.parquet": "f258917b4947dc1178cc7adef444c23402b5cbfd326ba39f45d49de88784a225"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 194867.98,
+        "marked_return": -0.025660099999999963,
+        "max_drawdown": -0.05356205594824803
+      }
+    },
+    "h3__5bps__asr": {
+      "model": "asr",
+      "horizon": 3,
+      "slippage_bps": 5,
+      "last_complete_session": "2025-07-08",
+      "complete_sessions": 122,
+      "first_account_interruption": {
+        "date": "2025-07-09",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002406",
+        "ex_date": "2025-07-09",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2025-01-03"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1922,
+        "verified_fills": 956,
+        "verified_closes": 122,
+        "min_cash_cny": "4902.29"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 233059.29,
+        "marked_return": 0.16529645000000004,
+        "max_drawdown": -0.0719852881559625
+      },
+      "blocked_reasons": {
+        "DIRECTIONAL_OPENING_GAP": 20,
+        "SUSPENDED_OR_UNKNOWN": 1,
+        "MAX20_HOLDINGS": 4,
+        "MISSING_CURRENT_BAR": 8,
+        "MISSING_PREVIOUS_SESSION": 7,
+        "CASH_LOT_OR_CAPACITY": 3
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h3__5bps__asr/batches.parquet": "c704027f833dde14f38e8f8d4a457aa55fe9ae721077b8d53655f9da5f2e7b42",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__5bps__asr/candidates.parquet": "7b5815786fe5815694e49254e2b9cc34a5fb1b76638b504cd25fec81812393fd",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__5bps__asr/equity.parquet": "fee92520debb27b6eb28875ff6bf95f2d53be72fe62daddc7b83efd76a946775",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__5bps__asr/journal.json": "c0a9e70e0e5dc76e3c1c2c261ead2291e0c576fdb2214cc37f5a7025ad68a735",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__5bps__asr/orders.parquet": "7564162601d84cb2e270f4f759a8919ce460b3f81dc6a5477dcaea10a2e6adf6"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 215317.8,
+        "marked_return": 0.07658900000000002,
+        "max_drawdown": -0.0719852881559625
+      }
+    },
+    "h3__5bps__ridge": {
+      "model": "ridge",
+      "horizon": 3,
+      "slippage_bps": 5,
+      "last_complete_session": "2025-06-11",
+      "complete_sessions": 103,
+      "first_account_interruption": {
+        "date": "2025-06-12",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sh601577",
+        "record_date": "2025-06-12",
+        "ex_date": "2025-06-13"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1635,
+        "verified_fills": 812,
+        "verified_closes": 103,
+        "min_cash_cny": "5685.97"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 289832.09,
+        "marked_return": 0.44916045000000016,
+        "max_drawdown": -0.054307715413449364
+      },
+      "blocked_reasons": {
+        "MISSING_CURRENT_BAR": 4,
+        "MISSING_PREVIOUS_SESSION": 1,
+        "DIRECTIONAL_OPENING_GAP": 3,
+        "SUSPENDED_OR_UNKNOWN": 1,
+        "MAX20_HOLDINGS": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h3__5bps__ridge/batches.parquet": "bae7c90544857facd27f9c64393df2bc94ae90ac71cf43ebc8c039ee97eec504",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__5bps__ridge/candidates.parquet": "cafc3a814fe57553c5976e658f0c80a2f7558b3a0dc63dc5f2e31f6c3b1c14ac",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__5bps__ridge/equity.parquet": "18b37004d66fe33fff2170b85f6e120074e1fa816b1b0caa48418f65aebbbdb7",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__5bps__ridge/journal.json": "af8c8e36cab3caa203a41c84e50f8e833565507baf719f5061eecd7204c04d40",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__5bps__ridge/orders.parquet": "e01a6d78c1a8f891fde06a466c82b4a92a244b0e89d33fc3d6c13134846a7a8b"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 266595.3,
+        "marked_return": 0.3329765,
+        "max_drawdown": -0.054307715413449364
+      }
+    },
+    "h3__5bps__asr_ranker_v58": {
+      "model": "asr_ranker_v58",
+      "horizon": 3,
+      "slippage_bps": 5,
+      "last_complete_session": "2025-05-28",
+      "complete_sessions": 94,
+      "first_account_interruption": {
+        "date": "2025-05-29",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz000715",
+        "ex_date": "2025-05-29",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2025-01-03"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1441,
+        "verified_fills": 718,
+        "verified_closes": 94,
+        "min_cash_cny": "4223.73"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 250013.79,
+        "marked_return": 0.25006894999999996,
+        "max_drawdown": -0.10360037951360257
+      },
+      "blocked_reasons": {
+        "DIRECTIONAL_OPENING_GAP": 29,
+        "SUSPENDED_OR_UNKNOWN": 1,
+        "MAX20_HOLDINGS": 6,
+        "MISSING_CURRENT_BAR": 9,
+        "MISSING_PREVIOUS_SESSION": 9,
+        "EXISTING_BATCH": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h3__5bps__asr_ranker_v58/batches.parquet": "c16c73de18667dce26c1a00dd6689f02aac7077f7b4ccf3f05d7a3d68a12d9f1",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__5bps__asr_ranker_v58/candidates.parquet": "90154de4e299e885bad0a6429388ff39e8a2a35b649d9b14bd2fb7e74bebffc6",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__5bps__asr_ranker_v58/equity.parquet": "f91e71890d1519805e3bd2cd294efc54266646244c88548f8620749638d548c6",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__5bps__asr_ranker_v58/journal.json": "f0d02e891ae18ac4f822c55748a735e5ffb82074814da46dc28ab2850c04f342",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__5bps__asr_ranker_v58/orders.parquet": "e1e8a1dfdfe6aec1f9e2d05b2cfd3d48e0b8cb988ebb9f262490e60f81c8db1a"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 231643.09,
+        "marked_return": 0.15821544999999992,
+        "max_drawdown": -0.10360037951360257
+      }
+    },
+    "h3__5bps__asr_no_upfrac_v85": {
+      "model": "asr_no_upfrac_v85",
+      "horizon": 3,
+      "slippage_bps": 5,
+      "last_complete_session": "2025-07-08",
+      "complete_sessions": 122,
+      "first_account_interruption": {
+        "date": "2025-07-09",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sh603711",
+        "ex_date": "2025-07-09",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2025-01-03"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1925,
+        "verified_fills": 956,
+        "verified_closes": 122,
+        "min_cash_cny": "5236.20"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 239190.43,
+        "marked_return": 0.19595214999999988,
+        "max_drawdown": -0.07076367606976652
+      },
+      "blocked_reasons": {
+        "DIRECTIONAL_OPENING_GAP": 21,
+        "SUSPENDED_OR_UNKNOWN": 1,
+        "MAX20_HOLDINGS": 5,
+        "MISSING_CURRENT_BAR": 5,
+        "MISSING_PREVIOUS_SESSION": 7,
+        "CASH_LOT_OR_CAPACITY": 3
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h3__5bps__asr_no_upfrac_v85/batches.parquet": "a6aa03c5a8def9b6f786682d404b9acd4d2a0d14661fbc9cb4de32372694a3c5",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__5bps__asr_no_upfrac_v85/candidates.parquet": "fbd018a3ac43d5a2dcf187cd1eb1e98863a8c1be64f63b58e17ad4690a3d84bd",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__5bps__asr_no_upfrac_v85/equity.parquet": "cdeb83812b5349f54fa16ef9b6eab68a91e82788f6aa1d2b80885f616d6a56af",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__5bps__asr_no_upfrac_v85/journal.json": "da4bd48d58c2efdc20e738a8ff0dccbc69b70aaccf9fef5944b81035e7a8b775",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__5bps__asr_no_upfrac_v85/orders.parquet": "b8d2cb5866b27c63bbccc0fbecdaf7f37eebad82d1f5692fc27354051b920c7e"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 216378.43,
+        "marked_return": 0.08189215000000005,
+        "max_drawdown": -0.07076367606976652
+      }
+    },
+    "h3__10bps__asr": {
+      "model": "asr",
+      "horizon": 3,
+      "slippage_bps": 10,
+      "last_complete_session": "2025-07-08",
+      "complete_sessions": 122,
+      "first_account_interruption": {
+        "date": "2025-07-09",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002406",
+        "ex_date": "2025-07-09",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2025-01-03"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1922,
+        "verified_fills": 956,
+        "verified_closes": 122,
+        "min_cash_cny": "6305.28"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 227652.42,
+        "marked_return": 0.13826210000000017,
+        "max_drawdown": -0.07993731811901306
+      },
+      "blocked_reasons": {
+        "DIRECTIONAL_OPENING_GAP": 20,
+        "SUSPENDED_OR_UNKNOWN": 1,
+        "MAX20_HOLDINGS": 4,
+        "MISSING_CURRENT_BAR": 8,
+        "MISSING_PREVIOUS_SESSION": 7,
+        "CASH_LOT_OR_CAPACITY": 3
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h3__10bps__asr/batches.parquet": "4d467299fc846b9a3d1870763d397c4d3bc7fc3362ed3693733d925370c3b89f",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__10bps__asr/candidates.parquet": "eee362b477f2660554e3f5283dfacb75d47cd3e77f3c8c466e842fdab1806098",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__10bps__asr/equity.parquet": "8a76b426515bcbb84a735e5124dd06d64fdaf974233f5a14c9129cdbdefd7901",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__10bps__asr/journal.json": "921437aa48174803111af9cbdb444340d272e8f341e5279832c9c5ce11a12999",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__10bps__asr/orders.parquet": "a07e071c38b4fad1a9a058c77481991a61814a8f5928d8ec32317ead646a4b45"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 212346.34,
+        "marked_return": 0.061731699999999945,
+        "max_drawdown": -0.07993731811901306
+      }
+    },
+    "h3__10bps__ridge": {
+      "model": "ridge",
+      "horizon": 3,
+      "slippage_bps": 10,
+      "last_complete_session": "2025-06-11",
+      "complete_sessions": 103,
+      "first_account_interruption": {
+        "date": "2025-06-12",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sh601577",
+        "record_date": "2025-06-12",
+        "ex_date": "2025-06-13"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1635,
+        "verified_fills": 812,
+        "verified_closes": 103,
+        "min_cash_cny": "5588.91"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 284552.84,
+        "marked_return": 0.42276420000000003,
+        "max_drawdown": -0.056571611582596604
+      },
+      "blocked_reasons": {
+        "MISSING_CURRENT_BAR": 4,
+        "MISSING_PREVIOUS_SESSION": 1,
+        "DIRECTIONAL_OPENING_GAP": 3,
+        "SUSPENDED_OR_UNKNOWN": 1,
+        "MAX20_HOLDINGS": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h3__10bps__ridge/batches.parquet": "3bc551508750895e978e4c86765dd5216a9f23747995d1428d223068a13d65d5",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__10bps__ridge/candidates.parquet": "ae40ec147d99ed4cc14742342c5c9a31c52f2ab22f3b81617f1d00af048c4358",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__10bps__ridge/equity.parquet": "bdbdebbedb1136b66a40a83fdc6c43f123ea3d5aed97bd92b388548750e71700",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__10bps__ridge/journal.json": "3e37c6c096e628f508914f7da0d88dc961566ae8a12d75c6a8265212ea8aa6a3",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__10bps__ridge/orders.parquet": "0e9a8b3fc3d51b9d2af554320f9d456b66698ac6cc2db317e75c4d9c6cfbb028"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 262837.85,
+        "marked_return": 0.31418924999999986,
+        "max_drawdown": -0.056571611582596604
+      }
+    },
+    "h3__10bps__asr_ranker_v58": {
+      "model": "asr_ranker_v58",
+      "horizon": 3,
+      "slippage_bps": 10,
+      "last_complete_session": "2025-05-28",
+      "complete_sessions": 94,
+      "first_account_interruption": {
+        "date": "2025-05-29",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz000715",
+        "ex_date": "2025-05-29",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2025-01-03"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1441,
+        "verified_fills": 718,
+        "verified_closes": 94,
+        "min_cash_cny": "3927.35"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 246337.06,
+        "marked_return": 0.2316853000000001,
+        "max_drawdown": -0.10458880199241816
+      },
+      "blocked_reasons": {
+        "DIRECTIONAL_OPENING_GAP": 29,
+        "SUSPENDED_OR_UNKNOWN": 1,
+        "MAX20_HOLDINGS": 6,
+        "MISSING_CURRENT_BAR": 9,
+        "MISSING_PREVIOUS_SESSION": 9,
+        "EXISTING_BATCH": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h3__10bps__asr_ranker_v58/batches.parquet": "874cd5167de114f6752df9df0fad02e4896fe9fc71663a8cf0ae6641e9999b5d",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__10bps__asr_ranker_v58/candidates.parquet": "db2047656ed07e9898e5061f3446ac2910cc9162421d3aaa14ac693ca68ef4e1",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__10bps__asr_ranker_v58/equity.parquet": "95c97da7db100b5f3e926f6e6e947feec72d080e95f129afe572e2d67361975a",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__10bps__asr_ranker_v58/journal.json": "4380067e82173e9a5fced47ef00348e2022d12f68826733671b8427562bbc20a",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__10bps__asr_ranker_v58/orders.parquet": "b4f5205a0df1ea1fbe12f79972ba76a3a6d652089835e3292bcca4d8f33da5ed"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 228832.02,
+        "marked_return": 0.1441600999999999,
+        "max_drawdown": -0.10458880199241816
+      }
+    },
+    "h3__10bps__asr_no_upfrac_v85": {
+      "model": "asr_no_upfrac_v85",
+      "horizon": 3,
+      "slippage_bps": 10,
+      "last_complete_session": "2025-07-08",
+      "complete_sessions": 122,
+      "first_account_interruption": {
+        "date": "2025-07-09",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sh603711",
+        "ex_date": "2025-07-09",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2025-01-03"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1925,
+        "verified_fills": 956,
+        "verified_closes": 122,
+        "min_cash_cny": "3941.95"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 233986.95,
+        "marked_return": 0.16993475000000013,
+        "max_drawdown": -0.07444806966232342
+      },
+      "blocked_reasons": {
+        "DIRECTIONAL_OPENING_GAP": 21,
+        "SUSPENDED_OR_UNKNOWN": 1,
+        "MAX20_HOLDINGS": 5,
+        "MISSING_CURRENT_BAR": 5,
+        "MISSING_PREVIOUS_SESSION": 7,
+        "CASH_LOT_OR_CAPACITY": 3
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h3__10bps__asr_no_upfrac_v85/batches.parquet": "477499a321555e0aa62811fd3dbad1da6a040a9cfb803a377231e42bdad144ae",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__10bps__asr_no_upfrac_v85/candidates.parquet": "6923aff9a926d67116019d5af42a906bad9d9a7d2ab336d1c34867c2cede71b4",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__10bps__asr_no_upfrac_v85/equity.parquet": "b400a6b7ac0e54365ec34ae95ac67bfc154008d5af5e27d2a636e7c5eb4fa278",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__10bps__asr_no_upfrac_v85/journal.json": "3565d75cf8d707fdc9a20b66055c6c37aaea98888076d49e0c0e5217dc0f267a",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__10bps__asr_no_upfrac_v85/orders.parquet": "148e1a3b57e50d0b800e113dedb86c0d68ebb5b34cb414af298af3b333457916"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 213389.6,
+        "marked_return": 0.06694800000000001,
+        "max_drawdown": -0.07444806966232342
+      }
+    },
+    "h3__20bps__asr": {
+      "model": "asr",
+      "horizon": 3,
+      "slippage_bps": 20,
+      "last_complete_session": "2025-07-08",
+      "complete_sessions": 122,
+      "first_account_interruption": {
+        "date": "2025-07-09",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002406",
+        "ex_date": "2025-07-09",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2025-01-03"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1922,
+        "verified_fills": 956,
+        "verified_closes": 122,
+        "min_cash_cny": "4402.83"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 217136.91,
+        "marked_return": 0.08568455000000008,
+        "max_drawdown": -0.09621255017070296
+      },
+      "blocked_reasons": {
+        "DIRECTIONAL_OPENING_GAP": 20,
+        "SUSPENDED_OR_UNKNOWN": 1,
+        "MAX20_HOLDINGS": 4,
+        "MISSING_CURRENT_BAR": 8,
+        "MISSING_PREVIOUS_SESSION": 7,
+        "CASH_LOT_OR_CAPACITY": 3
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h3__20bps__asr/batches.parquet": "76fee22007fa018da6ee97a76623eddb5d7c689fcebdda0b0857855594f805f8",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__20bps__asr/candidates.parquet": "0cae8b2e58acd520cc60ae4dd1158b83075567a07943b340383b6ff456e2f059",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__20bps__asr/equity.parquet": "3561cf6dcccc74017fcbfd7306f271e63f56e12b00bb5dfd3ecfbf89a5c81edf",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__20bps__asr/journal.json": "73c61e0ba8657cc3dc86351a86fef9bda99fafd6dbb4673cf8abc6c682a18ab3",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__20bps__asr/orders.parquet": "4340df86376dda9f16cd84130e5a0a8d87130e6d5cd21c965b8356b756c05b89"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 206175.83,
+        "marked_return": 0.030879149999999855,
+        "max_drawdown": -0.09621255017070296
+      }
+    },
+    "h3__20bps__ridge": {
+      "model": "ridge",
+      "horizon": 3,
+      "slippage_bps": 20,
+      "last_complete_session": "2025-06-11",
+      "complete_sessions": 103,
+      "first_account_interruption": {
+        "date": "2025-06-12",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sh601577",
+        "record_date": "2025-06-12",
+        "ex_date": "2025-06-13"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1635,
+        "verified_fills": 812,
+        "verified_closes": 103,
+        "min_cash_cny": "5394.81"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 272425.89,
+        "marked_return": 0.3621294500000001,
+        "max_drawdown": -0.06343488656616536
+      },
+      "blocked_reasons": {
+        "MISSING_CURRENT_BAR": 4,
+        "MISSING_PREVIOUS_SESSION": 1,
+        "DIRECTIONAL_OPENING_GAP": 3,
+        "SUSPENDED_OR_UNKNOWN": 1,
+        "MAX20_HOLDINGS": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h3__20bps__ridge/batches.parquet": "582af44b4ca86225130bb8339c36ae7da213f75f3ac8d7ff1a0af2699b3d53e3",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__20bps__ridge/candidates.parquet": "cb756be5a2620e971239624803c69390be27966df5e236a14be249107cc2e186",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__20bps__ridge/equity.parquet": "2e6b093196353c3e0297d4d885eeb989dec3b548764eabb0ad9186cc71fa8457",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__20bps__ridge/journal.json": "0e514edfcc548fc75a95beae48700afef8a80744ff4520482b994630321737ac",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__20bps__ridge/orders.parquet": "beed67d022f86af1a510fdf965c2bfe017686ffe21bda560397dc33cf15d6fc6"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 254576.91,
+        "marked_return": 0.2728845500000001,
+        "max_drawdown": -0.06343488656616536
+      }
+    },
+    "h3__20bps__asr_ranker_v58": {
+      "model": "asr_ranker_v58",
+      "horizon": 3,
+      "slippage_bps": 20,
+      "last_complete_session": "2025-05-28",
+      "complete_sessions": 94,
+      "first_account_interruption": {
+        "date": "2025-05-29",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz000715",
+        "ex_date": "2025-05-29",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2025-01-03"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1441,
+        "verified_fills": 718,
+        "verified_closes": 94,
+        "min_cash_cny": "3854.60"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 236930.49,
+        "marked_return": 0.18465244999999997,
+        "max_drawdown": -0.10820902117288811
+      },
+      "blocked_reasons": {
+        "DIRECTIONAL_OPENING_GAP": 29,
+        "SUSPENDED_OR_UNKNOWN": 1,
+        "MAX20_HOLDINGS": 6,
+        "MISSING_CURRENT_BAR": 9,
+        "MISSING_PREVIOUS_SESSION": 9,
+        "EXISTING_BATCH": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h3__20bps__asr_ranker_v58/batches.parquet": "86269ade3cfac3ced9f0d6b3d4ccbfa49515633b049ede64d562ab52159b3434",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__20bps__asr_ranker_v58/candidates.parquet": "8af90eae258c2a3c9fd46d1789b4417fb50da0c498b7f96c10b587b801cec95c",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__20bps__asr_ranker_v58/equity.parquet": "22f0791e564a4821a56ec05a7e5c1efb449dc73a63807438ca4f0ec34bf4260b",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__20bps__asr_ranker_v58/journal.json": "a2d83fd6349f6d348f3cf7ff2e02ff9c524a7055540c58794c99e2963af72c45",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__20bps__asr_ranker_v58/orders.parquet": "94623c1c6cd9d165517ff60d9336507c5abe1ce0a9d0590a1a734bd9bb457c1e"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 222010.08,
+        "marked_return": 0.11005039999999999,
+        "max_drawdown": -0.10820902117288811
+      }
+    },
+    "h3__20bps__asr_no_upfrac_v85": {
+      "model": "asr_no_upfrac_v85",
+      "horizon": 3,
+      "slippage_bps": 20,
+      "last_complete_session": "2025-07-08",
+      "complete_sessions": 122,
+      "first_account_interruption": {
+        "date": "2025-07-09",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sh603711",
+        "ex_date": "2025-07-09",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2025-01-03"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1925,
+        "verified_fills": 956,
+        "verified_closes": 122,
+        "min_cash_cny": "5048.50"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 223701.74,
+        "marked_return": 0.11850870000000002,
+        "max_drawdown": -0.08874520346503523
+      },
+      "blocked_reasons": {
+        "DIRECTIONAL_OPENING_GAP": 21,
+        "SUSPENDED_OR_UNKNOWN": 1,
+        "MAX20_HOLDINGS": 5,
+        "MISSING_CURRENT_BAR": 5,
+        "MISSING_PREVIOUS_SESSION": 7,
+        "CASH_LOT_OR_CAPACITY": 3
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h3__20bps__asr_no_upfrac_v85/batches.parquet": "8413c0cae468f748f7f7479d271d9fd6730e91fe5aa9149b22cdbc69f90a7e28",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__20bps__asr_no_upfrac_v85/candidates.parquet": "3b6cecc842c665077a0a213ac35e5ce134873b1329b54c23421e17c21da755ab",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__20bps__asr_no_upfrac_v85/equity.parquet": "bda0bee4ce9c536c0739a7fda69c7b49ad979fd5893df6b68faf6d6a61a35174",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__20bps__asr_no_upfrac_v85/journal.json": "d5871c75381fea6fbe6556b32fab07f8b402761b9106152c15593f7fcc3a4414",
+        "data_research/asr_continuous_accounts_2025_payouts/h3__20bps__asr_no_upfrac_v85/orders.parquet": "85623bb3be9d6fb0b401dff484e1708bf8d334bef6f1cee4b28ebb05be75e9f7"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 207696.5,
+        "marked_return": 0.038482499999999975,
+        "max_drawdown": -0.08874520346503523
+      }
+    },
+    "h5__5bps__asr": {
+      "model": "asr",
+      "horizon": 5,
+      "slippage_bps": 5,
+      "last_complete_session": "2025-06-27",
+      "complete_sessions": 115,
+      "first_account_interruption": {
+        "date": "2025-06-30",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sh600925",
+        "record_date": "2025-06-30",
+        "ex_date": "2025-07-01"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1483,
+        "verified_fills": 870,
+        "verified_closes": 115,
+        "min_cash_cny": "6638.63"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 238889.21,
+        "marked_return": 0.19444605000000004,
+        "max_drawdown": -0.08233591372435956
+      },
+      "blocked_reasons": {
+        "DIRECTIONAL_OPENING_GAP": 18,
+        "EXISTING_BATCH": 2,
+        "MAX20_HOLDINGS": 8,
+        "MISSING_PREVIOUS_SESSION": 6,
+        "MISSING_CURRENT_BAR": 2
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h5__5bps__asr/batches.parquet": "71325519c160a3dda8cdcea1617dda8fb37f7c6ff12d7fdc081a9ee546069d11",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__5bps__asr/candidates.parquet": "aac2ab0eecc39a4241df098f392165e85c5d3e66f8fd71a14b72512a907169ad",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__5bps__asr/equity.parquet": "5d844caecc1dcf48cd55d7ae2ac14efc908d6be3051ab60a1320ee1463f64c52",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__5bps__asr/journal.json": "7648ba9dd38f3ea3a4ec366ae2243400462d90c40af182b9a230d80f36d8e2af",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__5bps__asr/orders.parquet": "0ab57e92a8a20e1962487e8e2ab08422569b425dac6ceb6a7cbcb7653942eafe"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 222874.97,
+        "marked_return": 0.11437484999999992,
+        "max_drawdown": -0.08233591372435956
+      }
+    },
+    "h5__5bps__ridge": {
+      "model": "ridge",
+      "horizon": 5,
+      "slippage_bps": 5,
+      "last_complete_session": "2025-06-11",
+      "complete_sessions": 103,
+      "first_account_interruption": {
+        "date": "2025-06-12",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sh601577",
+        "record_date": "2025-06-12",
+        "ex_date": "2025-06-13"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1425,
+        "verified_fills": 810,
+        "verified_closes": 103,
+        "min_cash_cny": "5685.97"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 282743.38,
+        "marked_return": 0.41371690000000005,
+        "max_drawdown": -0.09897892079678727
+      },
+      "blocked_reasons": {
+        "DIRECTIONAL_OPENING_GAP": 3,
+        "MAX20_HOLDINGS": 2,
+        "MISSING_CURRENT_BAR": 3
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h5__5bps__ridge/batches.parquet": "5d4dc2245e9f8e760cc3794d2057cc47b768d5c1e490d1f1e0ae05486bb9bc90",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__5bps__ridge/candidates.parquet": "5aec51ab46e2e0b5ea3d4f8d1ce4a71865674f2a12f364ddd6b008159837ff23",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__5bps__ridge/equity.parquet": "abfd0bd2101c4ae71ee880c3c7b6896ff7b1f27244cee2bfd1c7a833beb415f0",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__5bps__ridge/journal.json": "77a12b9c6b9127b2397f4bd408c554a88a85483c3897cb8ed6eb55e6053f82ba",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__5bps__ridge/orders.parquet": "27f03b53d2a7d8c39f07a8d2fc7d6b005b521946d0bbf640ad49fba9cbee4e76"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 251884.19,
+        "marked_return": 0.25942095,
+        "max_drawdown": -0.09897892079678727
+      }
+    },
+    "h5__5bps__asr_ranker_v58": {
+      "model": "asr_ranker_v58",
+      "horizon": 5,
+      "slippage_bps": 5,
+      "last_complete_session": "2025-04-29",
+      "complete_sessions": 76,
+      "first_account_interruption": {
+        "date": "2025-05-29",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz000715",
+        "ex_date": "2025-05-29",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2025-01-03"
+      },
+      "first_unverified_opening": {
+        "date": "2025-04-30",
+        "check_date": "2025-04-29",
+        "symbol": "sz002305",
+        "side": "sell",
+        "reason": "MISSING_PREVIOUS_SESSION"
+      },
+      "unverified_opening_count": 3,
+      "cash_audit": {
+        "journal_rows": 1228,
+        "verified_fills": 690,
+        "verified_closes": 94,
+        "min_cash_cny": "6320.65"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 223428.39,
+        "marked_return": 0.11714195000000016,
+        "max_drawdown": -0.1316864628584885
+      },
+      "blocked_reasons": {
+        "DIRECTIONAL_OPENING_GAP": 39,
+        "EXISTING_BATCH": 2,
+        "MAX20_HOLDINGS": 20,
+        "MISSING_CURRENT_BAR": 4,
+        "MISSING_PREVIOUS_SESSION": 11
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h5__5bps__asr_ranker_v58/batches.parquet": "bbe770609bc73f9b46ffd0483154f6f181546f8d57db89f94c7d8424ca0ce4e6",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__5bps__asr_ranker_v58/candidates.parquet": "bc306b7d45f545148602cedeae94bf9ae8fed8dfb879ef3ae2a1afadbd345b90",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__5bps__asr_ranker_v58/equity.parquet": "1e420b4e952e1dbdba0dcb13c1d76bf5564bb94891de8bf6919f2d14846f99b3",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__5bps__asr_ranker_v58/journal.json": "f04e16b761a88ff3be06028c0a9547f234f0cdc9980fcb88466ff5cdaeb01d37",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__5bps__asr_ranker_v58/orders.parquet": "e8fe795f041577b27a35b53f450b9017286a7c802b74382ee9a379eb17abc3bf"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 223428.39,
+        "marked_return": 0.11714195000000016,
+        "max_drawdown": -0.1316864628584885
+      }
+    },
+    "h5__5bps__asr_no_upfrac_v85": {
+      "model": "asr_no_upfrac_v85",
+      "horizon": 5,
+      "slippage_bps": 5,
+      "last_complete_session": "2025-06-26",
+      "complete_sessions": 114,
+      "first_account_interruption": {
+        "date": "2025-06-27",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sh601318",
+        "record_date": "2025-06-27",
+        "ex_date": "2025-06-30"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1475,
+        "verified_fills": 868,
+        "verified_closes": 114,
+        "min_cash_cny": "5505.81"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 244648.11,
+        "marked_return": 0.22324054999999987,
+        "max_drawdown": -0.08757988982630105
+      },
+      "blocked_reasons": {
+        "DIRECTIONAL_OPENING_GAP": 21,
+        "EXISTING_BATCH": 2,
+        "MAX20_HOLDINGS": 10,
+        "MISSING_PREVIOUS_SESSION": 6
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h5__5bps__asr_no_upfrac_v85/batches.parquet": "3f60ff83ce0363183b0e71d293d555889f21ad2f7d4846b37fc00b198f931530",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__5bps__asr_no_upfrac_v85/candidates.parquet": "da46ce39d7444f86c745e564de3009567fea7876c1aa09193d9b9ffdd3ee6e39",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__5bps__asr_no_upfrac_v85/equity.parquet": "4a225a0efc0e35c004a049e467fc5fe0322b6d5d625d2e4d985e4c29726aa98a",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__5bps__asr_no_upfrac_v85/journal.json": "844770f6e4772e436993d052e5f88c1fc4a22dbf8ce4c7b10e70611e2462e673",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__5bps__asr_no_upfrac_v85/orders.parquet": "e3bb19f5ba480dd4d00ba07602278644997ab742c9ef72d0ae0232fb633dd8f4"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 221958.35,
+        "marked_return": 0.10979175000000008,
+        "max_drawdown": -0.08757988982630105
+      }
+    },
+    "h5__10bps__asr": {
+      "model": "asr",
+      "horizon": 5,
+      "slippage_bps": 10,
+      "last_complete_session": "2025-06-27",
+      "complete_sessions": 115,
+      "first_account_interruption": {
+        "date": "2025-06-30",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sh600925",
+        "record_date": "2025-06-30",
+        "ex_date": "2025-07-01"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1475,
+        "verified_fills": 866,
+        "verified_closes": 115,
+        "min_cash_cny": "5682.63"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 233355.73,
+        "marked_return": 0.16677865000000014,
+        "max_drawdown": -0.08727905605643738
+      },
+      "blocked_reasons": {
+        "DIRECTIONAL_OPENING_GAP": 18,
+        "EXISTING_BATCH": 2,
+        "MAX20_HOLDINGS": 8,
+        "MISSING_PREVIOUS_SESSION": 6,
+        "MISSING_CURRENT_BAR": 2,
+        "CASH_LOT_OR_CAPACITY": 2
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h5__10bps__asr/batches.parquet": "70d40b8698eae78e17ec9f43b9da4cda69e2686e5ab438e5df84b8c4414d4419",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__10bps__asr/candidates.parquet": "0c16cbc2ea71dfafabb6d46716ea07a0cd4d465fb3a6afd1966aade6bf7f6b07",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__10bps__asr/equity.parquet": "d5370c1f639b4a9b97bc8dbc8aa4404d5824f0070f54f39c0e03ef09c123a0e3",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__10bps__asr/journal.json": "948d00401f2dc194a55f24459418467f2ff88529cfbfc882ee38b07bc6c1f35c",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__10bps__asr/orders.parquet": "56ee8d369db01ec23dfe6f3ff58c42288c7e4a9f1a2ff4252183d74eb10ec3a0"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 219494.91,
+        "marked_return": 0.09747455000000005,
+        "max_drawdown": -0.08727905605643738
+      }
+    },
+    "h5__10bps__ridge": {
+      "model": "ridge",
+      "horizon": 5,
+      "slippage_bps": 10,
+      "last_complete_session": "2025-06-11",
+      "complete_sessions": 103,
+      "first_account_interruption": {
+        "date": "2025-06-12",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sh601577",
+        "record_date": "2025-06-12",
+        "ex_date": "2025-06-13"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1421,
+        "verified_fills": 810,
+        "verified_closes": 103,
+        "min_cash_cny": "5588.91"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 277616.25,
+        "marked_return": 0.38808124999999993,
+        "max_drawdown": -0.10132950007318209
+      },
+      "blocked_reasons": {
+        "DIRECTIONAL_OPENING_GAP": 3,
+        "MAX20_HOLDINGS": 2,
+        "MISSING_CURRENT_BAR": 3
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h5__10bps__ridge/batches.parquet": "00cceb993cecc09f6942978507372e0f6504cd89ea1b60cfaaf562eeace02256",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__10bps__ridge/candidates.parquet": "6cd51367b7183c34e0aa1a11005f14623fc8d38aaa877490ce16717c7a8a3da6",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__10bps__ridge/equity.parquet": "5fe40fcea70d4b05e58c11a2a55f8a0b1b931af7679ac4bfdcb77c78013e783e",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__10bps__ridge/journal.json": "65c596d866b522435efa8f2240daca16d352a9036970ba9be12a5a9e8e0ba42e",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__10bps__ridge/orders.parquet": "c8870544c3e36bc9d7a5bdb7bd387b5b13cb56ef43a9fa5df75d7effcdf7ca4e"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 249153.66,
+        "marked_return": 0.24576829999999994,
+        "max_drawdown": -0.10132950007318209
+      }
+    },
+    "h5__10bps__asr_ranker_v58": {
+      "model": "asr_ranker_v58",
+      "horizon": 5,
+      "slippage_bps": 10,
+      "last_complete_session": "2025-04-29",
+      "complete_sessions": 76,
+      "first_account_interruption": {
+        "date": "2025-05-29",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz000715",
+        "ex_date": "2025-05-29",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2025-01-03"
+      },
+      "first_unverified_opening": {
+        "date": "2025-04-30",
+        "check_date": "2025-04-29",
+        "symbol": "sz002305",
+        "side": "sell",
+        "reason": "MISSING_PREVIOUS_SESSION"
+      },
+      "unverified_opening_count": 3,
+      "cash_audit": {
+        "journal_rows": 1224,
+        "verified_fills": 690,
+        "verified_closes": 94,
+        "min_cash_cny": "6294.24"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 221116.1,
+        "marked_return": 0.10558050000000008,
+        "max_drawdown": -0.13317853732274765
+      },
+      "blocked_reasons": {
+        "DIRECTIONAL_OPENING_GAP": 39,
+        "EXISTING_BATCH": 2,
+        "MAX20_HOLDINGS": 20,
+        "MISSING_CURRENT_BAR": 4,
+        "MISSING_PREVIOUS_SESSION": 11
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h5__10bps__asr_ranker_v58/batches.parquet": "ed79bca094e2374c1373cd3b96619dba25191706634ea8f6f96842cfe6305314",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__10bps__asr_ranker_v58/candidates.parquet": "a6fd589cd2fafc66afbe1ca7822927938dbbab06bd436e4373ed418be5365b21",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__10bps__asr_ranker_v58/equity.parquet": "5633741771b972a4cf592de5b50b69d6f6a64e3ca999cfe7f0481f543c16f549",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__10bps__asr_ranker_v58/journal.json": "df2b0539425726a95064034ad183dc6bfff882f3942025a89768b58cb196b520",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__10bps__asr_ranker_v58/orders.parquet": "726dd68362d2e02c35e623e04a421a9a08c6f71a3f44b5110ccfab568fe8e10d"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 221116.1,
+        "marked_return": 0.10558050000000008,
+        "max_drawdown": -0.13317853732274765
+      }
+    },
+    "h5__10bps__asr_no_upfrac_v85": {
+      "model": "asr_no_upfrac_v85",
+      "horizon": 5,
+      "slippage_bps": 10,
+      "last_complete_session": "2025-06-26",
+      "complete_sessions": 114,
+      "first_account_interruption": {
+        "date": "2025-06-27",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sh601318",
+        "record_date": "2025-06-27",
+        "ex_date": "2025-06-30"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1475,
+        "verified_fills": 866,
+        "verified_closes": 114,
+        "min_cash_cny": "4925.81"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 240072.77,
+        "marked_return": 0.20036385,
+        "max_drawdown": -0.09449629457655073
+      },
+      "blocked_reasons": {
+        "DIRECTIONAL_OPENING_GAP": 21,
+        "EXISTING_BATCH": 2,
+        "MAX20_HOLDINGS": 10,
+        "MISSING_PREVIOUS_SESSION": 6,
+        "CASH_LOT_OR_CAPACITY": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h5__10bps__asr_no_upfrac_v85/batches.parquet": "752b975854407cf01f91b48f748921a977a623ea3c664a090c227c8666702a31",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__10bps__asr_no_upfrac_v85/candidates.parquet": "765d7797209e3e0f2e82c809983822e229ab835e771bda0719be286685999fd7",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__10bps__asr_no_upfrac_v85/equity.parquet": "e9ff7e430eab3ea600788f11a64c253370da34a86023bcbb7abd95422aca2ac7",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__10bps__asr_no_upfrac_v85/journal.json": "a7097c3c193a666a7f2190ee12c1022b13d69978ccfd2c8ecbd21afe1f10caf4",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__10bps__asr_no_upfrac_v85/orders.parquet": "2ce076e8b00ca8173d01d8dbd0d02ae25b62b22ca66a13082c26a6d94f87906f"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 219368.47,
+        "marked_return": 0.09684234999999997,
+        "max_drawdown": -0.09449629457655073
+      }
+    },
+    "h5__20bps__asr": {
+      "model": "asr",
+      "horizon": 5,
+      "slippage_bps": 20,
+      "last_complete_session": "2025-06-27",
+      "complete_sessions": 115,
+      "first_account_interruption": {
+        "date": "2025-06-30",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sh600925",
+        "record_date": "2025-06-30",
+        "ex_date": "2025-07-01"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1474,
+        "verified_fills": 864,
+        "verified_closes": 115,
+        "min_cash_cny": "5291.81"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 223595.24,
+        "marked_return": 0.11797619999999998,
+        "max_drawdown": -0.10120054624616193
+      },
+      "blocked_reasons": {
+        "DIRECTIONAL_OPENING_GAP": 18,
+        "EXISTING_BATCH": 2,
+        "MAX20_HOLDINGS": 8,
+        "MISSING_PREVIOUS_SESSION": 6,
+        "MISSING_CURRENT_BAR": 2,
+        "CASH_LOT_OR_CAPACITY": 3
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h5__20bps__asr/batches.parquet": "32b63264ca1368d86d2b2bee61ec338e1295404644b40f800f30e5f2cded7dd5",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__20bps__asr/candidates.parquet": "db48ae4a321ae70aa3cddc48a39ad803f3fd972a0e0866cb8fb70b750df22895",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__20bps__asr/equity.parquet": "faab1da9ab3dd297e1f40f6e9428fc53233b02d0687307f689afe1ce3a8ce36a",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__20bps__asr/journal.json": "640119a8dacb38ea694014444b7cb073ab019515b90dbbac2deee59d9332bcac",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__20bps__asr/orders.parquet": "7a91082870362696c60cbaf01df53ad28fd74855bc7a0557f3d37a0dc9fe2781"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 213371.33,
+        "marked_return": 0.06685664999999985,
+        "max_drawdown": -0.10120054624616193
+      }
+    },
+    "h5__20bps__ridge": {
+      "model": "ridge",
+      "horizon": 5,
+      "slippage_bps": 20,
+      "last_complete_session": "2025-06-11",
+      "complete_sessions": 103,
+      "first_account_interruption": {
+        "date": "2025-06-12",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sh601577",
+        "record_date": "2025-06-12",
+        "ex_date": "2025-06-13"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1424,
+        "verified_fills": 810,
+        "verified_closes": 103,
+        "min_cash_cny": "5394.81"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 267923.39,
+        "marked_return": 0.33961695000000014,
+        "max_drawdown": -0.10592790346906755
+      },
+      "blocked_reasons": {
+        "DIRECTIONAL_OPENING_GAP": 3,
+        "MAX20_HOLDINGS": 2,
+        "MISSING_CURRENT_BAR": 3
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h5__20bps__ridge/batches.parquet": "11f2877031ea5d054620919624a13e6256be2b308a271b11cba317bb7fe333ee",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__20bps__ridge/candidates.parquet": "4e7485baf92bbb6ccfc61965b1a4565d2a2cd334e3ec93b30dfe55a428c4f1f8",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__20bps__ridge/equity.parquet": "bf7ee69b465400508cf15184b9a4c1e08fd45a59c742ed576acda44e559ecc71",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__20bps__ridge/journal.json": "ba1917f3cd0568bcc96b19c8a89e82b92e76cc02518bf5836541f2523e429104",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__20bps__ridge/orders.parquet": "766c0afe98dec3a837d3f1f69af43b9b7c806b968b44e4c4e80244dce0942cf1"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 243148.83,
+        "marked_return": 0.2157441499999999,
+        "max_drawdown": -0.10592790346906755
+      }
+    },
+    "h5__20bps__asr_ranker_v58": {
+      "model": "asr_ranker_v58",
+      "horizon": 5,
+      "slippage_bps": 20,
+      "last_complete_session": "2025-04-29",
+      "complete_sessions": 76,
+      "first_account_interruption": {
+        "date": "2025-05-29",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz000715",
+        "ex_date": "2025-05-29",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2025-01-03"
+      },
+      "first_unverified_opening": {
+        "date": "2025-04-30",
+        "check_date": "2025-04-29",
+        "symbol": "sz002305",
+        "side": "sell",
+        "reason": "MISSING_PREVIOUS_SESSION"
+      },
+      "unverified_opening_count": 3,
+      "cash_audit": {
+        "journal_rows": 1226,
+        "verified_fills": 690,
+        "verified_closes": 94,
+        "min_cash_cny": "5589.14"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 216565.49,
+        "marked_return": 0.08282744999999991,
+        "max_drawdown": -0.13669995339589502
+      },
+      "blocked_reasons": {
+        "DIRECTIONAL_OPENING_GAP": 39,
+        "EXISTING_BATCH": 2,
+        "MAX20_HOLDINGS": 20,
+        "MISSING_CURRENT_BAR": 4,
+        "MISSING_PREVIOUS_SESSION": 11
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h5__20bps__asr_ranker_v58/batches.parquet": "9567db7fe309c565bbf7018f31719417e37dc2a7eec1fbdfcd2224fe665fbfc9",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__20bps__asr_ranker_v58/candidates.parquet": "d48cd0128dfdbf078d6cb60fb4f3be335365e4c3b5759541af999a97ca842061",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__20bps__asr_ranker_v58/equity.parquet": "81f1f12c92af4bf4ffbfa1c8aa5ff009ff943c8e228e63848fd725b2f55bbca7",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__20bps__asr_ranker_v58/journal.json": "151d1da8c26ff9443cbf6fbc520299da24349591f027a1bf6267de81c2c02fbf",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__20bps__asr_ranker_v58/orders.parquet": "5b5ed7537d6c6c73ed245dc290537bcff0d45a66b82760e75e43233b24b648b4"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 216565.49,
+        "marked_return": 0.08282744999999991,
+        "max_drawdown": -0.13669995339589502
+      }
+    },
+    "h5__20bps__asr_no_upfrac_v85": {
+      "model": "asr_no_upfrac_v85",
+      "horizon": 5,
+      "slippage_bps": 20,
+      "last_complete_session": "2025-06-26",
+      "complete_sessions": 114,
+      "first_account_interruption": {
+        "date": "2025-06-27",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sh601318",
+        "record_date": "2025-06-27",
+        "ex_date": "2025-06-30"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1457,
+        "verified_fills": 862,
+        "verified_closes": 114,
+        "min_cash_cny": "6830.50"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 230134.11,
+        "marked_return": 0.15067054999999985,
+        "max_drawdown": -0.10807398823516434
+      },
+      "blocked_reasons": {
+        "DIRECTIONAL_OPENING_GAP": 21,
+        "EXISTING_BATCH": 2,
+        "MAX20_HOLDINGS": 10,
+        "MISSING_PREVIOUS_SESSION": 6,
+        "CASH_LOT_OR_CAPACITY": 3
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2025_payouts/h5__20bps__asr_no_upfrac_v85/batches.parquet": "8a216ef1b0c3f14bba62afce8170eac99500f90b2d51112aaaeb068c4ddad378",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__20bps__asr_no_upfrac_v85/candidates.parquet": "d54072367160c5f0c1cce919828c737829391af581696a4a1f4abecb3920b283",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__20bps__asr_no_upfrac_v85/equity.parquet": "b5fd31a0aea9172daa46e93075df9d1c02a0879c7c25fc6e18f4230b26fb34dc",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__20bps__asr_no_upfrac_v85/journal.json": "a8c5dd70955f9dbb41c2e0e9427b253eaa2fd3f5e11faa80b0d4e828f454d41a",
+        "data_research/asr_continuous_accounts_2025_payouts/h5__20bps__asr_no_upfrac_v85/orders.parquet": "025894f4b9fe3a5185aa829941b661000fd4d8649979ba8d4bbe523cf86c40bb"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 213472.94,
+        "marked_return": 0.06736469999999994,
+        "max_drawdown": -0.10807398823516434
+      }
+    }
+  },
+  "source_evidence": {
+    "announcements": [
+      {
+        "symbol": "sh600919",
+        "record_date": "2025-01-09",
+        "ex_date": "2025-01-10",
+        "quotes": [
+          "Ａ股2025/1/9－2025/1/102025/1/10"
+        ],
+        "file": "data_research/asr_continuous_evidence_2025/http001.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-01-02/1222201406.PDF"
+      },
+      {
+        "symbol": "sh600177",
+        "record_date": "2025-02-28",
+        "ex_date": "2025-03-03",
+        "quotes": [
+          "Ａ股2025/2/28－2025/3/32025/3/3"
+        ],
+        "file": "data_research/asr_continuous_evidence_2025/http005.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-02-21/1222593771.PDF"
+      },
+      {
+        "symbol": "sh601328",
+        "record_date": "2025-04-17",
+        "ex_date": "2025-04-18",
+        "quotes": [
+          "Ａ股2025/4/17－2025/4/182025/4/18"
+        ],
+        "file": "data_research/asr_continuous_evidence_2025/http003.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-14/1223086001.PDF"
+      },
+      {
+        "symbol": "sz002014",
+        "record_date": "2025-04-22",
+        "ex_date": "2025-04-23",
+        "quotes": [
+          "股权登记日为：2025年4月22日，除权除息日为：2025年4月23日"
+        ],
+        "file": "data_research/asr_continuous_evidence_2025/http007.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-15/1223093558.PDF"
+      },
+      {
+        "symbol": "sh601211",
+        "day": "2025-02-07",
+        "quotes": [
+          "601211国泰君安A股复牌2025/2/72025/2/10",
+          "2025年2月6日开市起停牌"
+        ],
+        "file": "data_research/asr_continuous_evidence_2025/http009.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-02-08/1222484589.PDF"
+      },
+      {
+        "symbol": "sz002306",
+        "day": "2025-04-15",
+        "quotes": [
+          "2025年4月15日停牌一天",
+          "2025年4月16日开市起复牌"
+        ],
+        "file": "data_research/asr_continuous_evidence_2025/http011.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-15/1223097496.PDF"
+      },
+      {
+        "symbol": "sz002199",
+        "quotes": [
+          "2025年3月25日开市起停牌一天",
+          "2025年3月26日开市起复牌"
+        ],
+        "file": "data_research/asr_continuous_evidence_2025_spring/http001.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-03-25/1222883060.PDF",
+        "day": "2025-03-25"
+      },
+      {
+        "symbol": "sz000608",
+        "quotes": [
+          "2025年4月21日（周一）开市起停牌1天",
+          "2025年4月22日（周二）开市起复牌"
+        ],
+        "file": "data_research/asr_continuous_evidence_2025_spring/http005.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-19/1223158023.PDF",
+        "day": "2025-04-21"
+      },
+      {
+        "symbol": "sh600243",
+        "quotes": [
+          "600243青海华鼎A股停牌2025/4/22全天2025/4/222025/4/23"
+        ],
+        "file": "data_research/asr_continuous_evidence_2025_spring/http007.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-22/1223192282.PDF",
+        "day": "2025-04-22"
+      },
+      {
+        "symbol": "sz002693",
+        "quotes": [
+          "2025年4月29日停牌一天",
+          "2025年4月30日开市起复牌"
+        ],
+        "file": "data_research/asr_continuous_evidence_2025_spring_more/http002.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-29/1223384524.PDF",
+        "day": "2025-04-29"
+      },
+      {
+        "symbol": "sh600605",
+        "quotes": [
+          "Ａ股2025/4/15－2025/4/162025/4/16"
+        ],
+        "file": "data_research/asr_continuous_evidence_2025_spring/http003.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-10/1223042572.PDF",
+        "record_date": "2025-04-15",
+        "ex_date": "2025-04-16"
+      },
+      {
+        "symbol": "sh600965",
+        "quotes": [
+          "Ａ股2025/4/24－2025/4/252025/4/25"
+        ],
+        "file": "data_research/asr_continuous_evidence_2025_spring/http009.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-19/1223142881.PDF",
+        "record_date": "2025-04-24",
+        "ex_date": "2025-04-25"
+      },
+      {
+        "symbol": "sh601988",
+        "quotes": [
+          "Ａ股2025/4/24－2025/4/252025/4/25"
+        ],
+        "file": "data_research/asr_continuous_evidence_2025_spring_more/http001.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-21/1223174804.PDF",
+        "record_date": "2025-04-24",
+        "ex_date": "2025-04-25"
+      },
+      {
+        "symbol": "sz000538",
+        "quotes": [
+          "股权登记日为：2025年4月29日",
+          "除权除息日为：2025年4月30日"
+        ],
+        "file": "data_research/asr_continuous_evidence_2025_spring/http013.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-23/1223214595.PDF",
+        "record_date": "2025-04-29",
+        "ex_date": "2025-04-30"
+      },
+      {
+        "symbol": "sz000736",
+        "quotes": [
+          "2025年4月15日停牌一天",
+          "2025年4月16日开市起复牌"
+        ],
+        "file": "data_research/asr_continuous_evidence_followup/http011.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-15/1223096930.PDF",
+        "day": "2025-04-15"
+      },
+      {
+        "symbol": "sz002789",
+        "quotes": [
+          "2025年4月25日开市起停牌一天",
+          "2025年4月28日开市起复牌"
+        ],
+        "file": "data_research/asr_continuous_evidence_followup/http013.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-25/1223285308.PDF",
+        "day": "2025-04-25"
+      },
+      {
+        "symbol": "sh600421",
+        "quotes": [
+          "600421华嵘控股A股停牌2025/4/28全天2025/4/282025/4/29"
+        ],
+        "file": "data_research/asr_continuous_evidence_followup/http015.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-26/1223307111.PDF",
+        "day": "2025-04-28"
+      },
+      {
+        "symbol": "sh605218",
+        "quotes": [
+          "Ａ股2025/4/23－2025/4/242025/4/24"
+        ],
+        "file": "data_research/asr_continuous_evidence_followup/http005.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-17/1223111261.PDF",
+        "record_date": "2025-04-23",
+        "ex_date": "2025-04-24"
+      },
+      {
+        "symbol": "sz002233",
+        "quotes": [
+          "股权登记日为：2025年4月28日",
+          "除权除息日为：2025年4月29日"
+        ],
+        "file": "data_research/asr_continuous_evidence_followup/http007.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-23/1223214530.PDF",
+        "record_date": "2025-04-28",
+        "ex_date": "2025-04-29"
+      },
+      {
+        "symbol": "sz002807",
+        "quotes": [
+          "股权登记日为：2025年4月29日",
+          "除权除息日为：2025年4月30日"
+        ],
+        "file": "data_research/asr_continuous_evidence_followup/http009.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-23/1223211157.PDF",
+        "record_date": "2025-04-29",
+        "ex_date": "2025-04-30"
+      },
+      {
+        "symbol": "sh600696",
+        "quotes": [
+          "600696岩石股份A股停牌2025/4/22全天2025/4/222025/4/23"
+        ],
+        "file": "data_research/asr_continuous_evidence_calendar_gaps/http001.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-22/1223189982.PDF",
+        "day": "2025-04-22"
+      },
+      {
+        "symbol": "sz002848",
+        "quotes": [
+          "2025年4月25日开市起停牌一天",
+          "2025年4月28日开市起复牌"
+        ],
+        "file": "data_research/asr_continuous_evidence_calendar_gaps/http004.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-25/1223287397.PDF",
+        "day": "2025-04-25"
+      },
+      {
+        "symbol": "sz000668",
+        "quotes": [
+          "2025年4月29日停牌一天",
+          "2025年4月30日（周三）开市起复牌"
+        ],
+        "file": "data_research/asr_continuous_evidence_calendar_gaps/http007.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-29/1223381549.PDF",
+        "day": "2025-04-29"
+      },
+      {
+        "symbol": "sh603843",
+        "quotes": [
+          "2025年4月30日停牌1天",
+          "2025年5月6日开市起复牌"
+        ],
+        "file": "data_research/asr_continuous_evidence_calendar_gaps/http009.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-30/1223426982.PDF",
+        "day": "2025-04-30"
+      },
+      {
+        "symbol": "sz002211",
+        "quotes": [
+          "2025年4月24日停牌一天",
+          "2025年4月25日开市起复牌"
+        ],
+        "file": "data_research/asr_continuous_evidence_specific_cases/http001.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-24/1223240264.PDF",
+        "day": "2025-04-24"
+      },
+      {
+        "symbol": "sz002529",
+        "quotes": [
+          "2025年4月28日（星期一）停牌一天",
+          "2025年4月29日（星期二）开市起复牌"
+        ],
+        "file": "data_research/asr_continuous_evidence_specific_cases/http004.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-28/1223330239.PDF",
+        "day": "2025-04-28"
+      },
+      {
+        "symbol": "sz002972",
+        "quotes": [
+          "股权登记日为：2025年4月28日",
+          "除权除息日为：2025年4月29日"
+        ],
+        "file": "data_research/asr_continuous_evidence_calendar_gaps/http011.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-23/1223210210.PDF",
+        "record_date": "2025-04-28",
+        "ex_date": "2025-04-29"
+      },
+      {
+        "symbol": "sz002054",
+        "quotes": [
+          "股权登记日为：2025年4月29日",
+          "除权除息日为：2025年4月30日"
+        ],
+        "file": "data_research/asr_continuous_evidence_calendar_gaps/http013.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-23/1223215268.PDF",
+        "record_date": "2025-04-29",
+        "ex_date": "2025-04-30"
+      },
+      {
+        "symbol": "sh601528",
+        "quotes": [
+          "Ａ股2025/5/8－2025/5/92025/5/9"
+        ],
+        "file": "data_research/asr_continuous_evidence_calendar_gaps/http015.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-29/1223364539.PDF",
+        "record_date": "2025-05-08",
+        "ex_date": "2025-05-09"
+      },
+      {
+        "symbol": "sh600753",
+        "quotes": [
+          "600753庚星股份A股停牌2025/4/28全天2025/4/282025/4/29"
+        ],
+        "file": "data_research/asr_continuous_evidence_turn_aprmay/http001.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-26/1223327083.PDF",
+        "day": "2025-04-28"
+      },
+      {
+        "symbol": "sh603261",
+        "quotes": [
+          "603261立航科技A股停牌2025/4/28全天2025/4/282025/4/29"
+        ],
+        "file": "data_research/asr_continuous_evidence_turn_aprmay/http003.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-26/1223317101.PDF",
+        "day": "2025-04-28"
+      },
+      {
+        "symbol": "sz000820",
+        "quotes": [
+          "2025年4月29日停牌一天",
+          "2025年4月30日开市时起复牌"
+        ],
+        "file": "data_research/asr_continuous_evidence_turn_aprmay/http005.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-29/1223385038.PDF",
+        "day": "2025-04-29"
+      },
+      {
+        "symbol": "sh600200",
+        "quotes": [
+          "600200江苏吴中A股停牌2025/4/30全天2025/4/302025/5/6"
+        ],
+        "file": "data_research/asr_continuous_evidence_turn_aprmay/http007.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-30/1223419400.PDF",
+        "day": "2025-04-30"
+      },
+      {
+        "symbol": "sz002404",
+        "quotes": [
+          "股权登记日为：2025年4月29日",
+          "除权除息日为：2025年4月30日"
+        ],
+        "file": "data_research/asr_continuous_evidence_turn_aprmay/http009.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-22/1223184397.PDF",
+        "record_date": "2025-04-29",
+        "ex_date": "2025-04-30"
+      },
+      {
+        "symbol": "sz002469",
+        "quotes": [
+          "股权登记日为：2025年4月29日",
+          "除权除息日为：2025年4月30日"
+        ],
+        "file": "data_research/asr_continuous_evidence_turn_aprmay/http011.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-23/1223211633.PDF",
+        "record_date": "2025-04-29",
+        "ex_date": "2025-04-30"
+      },
+      {
+        "symbol": "sh601939",
+        "quotes": [
+          "Ａ股2025/5/8－2025/5/92025/5/9"
+        ],
+        "file": "data_research/asr_continuous_evidence_turn_aprmay/http013.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-30/1223409543.PDF",
+        "record_date": "2025-05-08",
+        "ex_date": "2025-05-09"
+      },
+      {
+        "symbol": "sh601018",
+        "quotes": [
+          "Ａ股2025/5/15－2025/5/162025/5/16"
+        ],
+        "file": "data_research/asr_continuous_evidence_turn_aprmay/http015.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-05-09/1223496462.PDF",
+        "record_date": "2025-05-15",
+        "ex_date": "2025-05-16"
+      },
+      {
+        "symbol": "sh600228",
+        "day": "2025-04-25",
+        "quotes": [
+          "2025年4月25日（周五）停牌一天"
+        ],
+        "file": "data_research/asr_continuous_evidence_previous_session/http003.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-25/1223283641.PDF"
+      },
+      {
+        "symbol": "sz000004",
+        "day": "2025-04-29",
+        "quotes": [
+          "2025年4月29日停牌一天"
+        ],
+        "file": "data_research/asr_continuous_evidence_previous_session/http005.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-29/1223381918.PDF"
+      },
+      {
+        "symbol": "sz002713",
+        "day": "2025-04-29",
+        "quotes": [
+          "2025年4月29日开市起停牌一天"
+        ],
+        "file": "data_research/asr_continuous_evidence_previous_session/http007.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-29/1223389088.PDF"
+      },
+      {
+        "symbol": "sz002816",
+        "day": "2025-04-29",
+        "quotes": [
+          "2025年4月29日（星期二）开市起停牌一天"
+        ],
+        "file": "data_research/asr_continuous_evidence_previous_session/http009.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-29/1223379418.PDF"
+      },
+      {
+        "symbol": "sh603398",
+        "day": "2025-04-30",
+        "quotes": [
+          "2025年4月30日停牌1天"
+        ],
+        "file": "data_research/asr_continuous_evidence_previous_session/http011.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-30/1223426832.PDF"
+      },
+      {
+        "symbol": "sh603721",
+        "day": "2025-04-30",
+        "quotes": [
+          "2025年4月30日停牌1天"
+        ],
+        "file": "data_research/asr_continuous_evidence_previous_session/http013.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-30/1223423035.PDF"
+      },
+      {
+        "symbol": "sz002253",
+        "day": "2025-04-28",
+        "quotes": [
+          "2025年4月28日开始起停牌一天"
+        ],
+        "file": "data_research/asr_continuous_evidence_2025_junefollow/http001.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-28/1223327490.PDF"
+      },
+      {
+        "symbol": "sh600130",
+        "day": "2025-04-29",
+        "quotes": [
+          "600130波导股份A股停牌2025/4/29全天2025/4/292025/4/30"
+        ],
+        "file": "data_research/asr_continuous_evidence_2025_junefollow/http003.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2025-04-29/1223373967.PDF"
+      }
+    ]
+  },
+  "record_date_archives": {
+    "applied": 733,
+    "withheld": {},
+    "archive_sha256": {
+      "reports_v3/asr_public_distribution_2014_05/record_dates.json": "d5bb81db1b6b2408a9e67c6eb270ca26a8f51f3cd38e817ebac5a270074d54f8",
+      "reports_v3/asr_public_distribution_2014_06_mixed_recovery/record_dates.json": "689df17085107b210a2ef74c520a65f06a40c51229ff87ae690732c8f8956ca7",
+      "reports_v3/asr_public_distribution_2014_07_mixed/record_dates.json": "6db31c6a436627d6bcabb4d24d783c06ec599fc7860724effec0c151bf2a4e91",
+      "reports_v3/asr_public_distribution_2016_06/record_dates.json": "4ef70ea963f3fb3425a88fae5c4fbcc621af7ffd53c7efc33dd004ebf0bc620f",
+      "reports_v3/asr_public_distribution_2016_08/record_dates.json": "94a6e2dce6a981ab44cdf929253ad188353d4e02dfd036b857e4c14e3d47394e",
+      "reports_v3/asr_public_distribution_2017_05/record_dates.json": "404f887d4ab6be8d5fbd79851a42256fcabf7c5da2f8af367221e3e6547741c9",
+      "reports_v3/asr_public_distribution_2017_06/record_dates.json": "64a4aa0b0dfc0f19ee9188cd622efcc060fa0be7d7c078d2c3f3130e0a8cdfd5",
+      "reports_v3/asr_public_distribution_2017_07/record_dates.json": "44a4c718f88dfc3fd7c11b312ca16531042805bfee4d34ad6454f88192f2d269",
+      "reports_v3/asr_public_distribution_2024_07/record_dates.json": "77aad1a229cb9bf24bfa5c8fb61ce4b3be211a61c9d25411fa33321962867c2d",
+      "reports_v3/asr_public_distribution_2024_08/record_dates.json": "317a1718453e1db6e2f9b8ae705e893072e82e17718d6c9843644a50648940b6",
+      "reports_v3/asr_public_distribution_2025_06_resumed/record_dates.json": "03e2ba897e624de64428b463b5cd20c92fe7de63d105b9cd1ac45fa3d7e2af1f",
+      "reports_v3/asr_public_distribution_2025_12/record_dates.json": "66965adb8ce9a276b333ec1d94a70090cba361e4e3a10f5d9cccffc9c25a346d",
+      "reports_v3/asr_public_distribution_2025_05/record_dates.json": "53398e578168c2fd16de0b1ec32a1df93efce52ec6be79bea78f8666b007c341"
+    }
+  },
+  "historical_pit_complete": false,
+  "broker_reconciled": false,
+  "qualified_win_rate": null
+}
