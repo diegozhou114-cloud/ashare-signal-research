@@ -4,7 +4,7 @@
 
 asr 的免费原价日线按 TickFlow 批量、AKShare 东方财富、腾讯、新浪、BaoStock 的顺序取数。超时后回收工作进程并切源，备用源的日线须覆盖所需交易日。将 11 月 23 日和 24 日各自封存的 TickFlow 与腾讯行情截到同一天后，3,048 只股票约 138 万条日线的未复权开高低收与新浪复权因子一致。四个冻结模型对 2,831 只共同入选股票的评分和前 20 名顺序一致。 [取数入口](asr_session_market_data.py) · [切换复测](reports_v3/asr_required_session_probe/2026-11-25/verification.json) · [全池来源对照](reports_v3/asr_required_session_probe/2026-11-25/full_pool_overlap.json)
 
-四个模型在 1、3、5 日持有期共同结清了 415 个历史信号日。按单边 10 个基点滑点，5 日持有期原版 asr 的平均净收益为 +0.215%，盈利比例为 53.73%。移除上涨日比例的候选分别为 +0.277% 和 53.98%。盈利比例的配对置信区间跨过零，当前用于盘后筛股和模拟盘。 [历史对照](reports_v3/asr_v345/summary.json) · [配对不确定性](reports_v3/asr_v345/conditional_block_bootstrap.json)
+四个模型在 1、3、5 日持有期共同结清了 416 个历史信号日。按单边 10 个基点滑点，5 日持有期原版 asr 的平均净收益为 +0.223%，盈利比例为 53.85%。移除上涨日比例的候选分别为 +0.286% 和 54.09%。盈利比例的配对置信区间跨过零，当前用于盘后筛股和模拟盘。 [历史对照](reports_v3/asr_v346/summary.json) · [配对不确定性](reports_v3/asr_v346/conditional_block_bootstrap.json)
 
 前向入口按已封存基准和预注册持有期确定到期组合。用 `plan` 预览预计到期日，用 `collect` 在交易时段保存腾讯和新浪报价，盘后行情封存后用 `finish` 核算成交、费用和权益风险并更新前向进度。到期未能卖出的持仓在下一有连续核验记录的交易日重新尝试退出。 [运行入口](research/run_prospective_openings.py) · [前向协议](research/asr_forward_net_comparison_20261125_execution_halts.json)
 
