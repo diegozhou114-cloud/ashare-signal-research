@@ -6,6 +6,8 @@ asr 的免费原价日线按 TickFlow 批量、AKShare 东方财富、腾讯、�
 
 四个模型在 1、3、5 日持有期共同结清了 417 个历史信号日。按单边 10 个基点滑点，5 日持有期原版 asr 的平均净收益为 +0.220%，盈利比例为 53.72%。移除上涨日比例的候选分别为 +0.283% 和 53.96%。盈利比例的配对置信区间跨过零，当前用于盘后筛股和模拟盘。 [历史对照](reports_v3/asr_v349/summary.json) · [配对不确定性](reports_v3/asr_v349/conditional_block_bootstrap.json)
 
+在同一批 417 个信号日上，单边滑点从 5 个基点提高到 20 个基点时，原版 asr 的 5 日平均净收益从 +0.307% 降至 +0.046%，移除上涨日比例的候选从 +0.370% 降至 +0.109%。单边 20 个基点下，两者的 1 日和 3 日平均净收益均为负。 [跨成本对照](reports_v3/asr_v349/paired_costs.json)
+
 前向入口按已封存基准和预注册持有期确定到期组合。用 `plan` 预览预计到期日，用 `collect` 在交易时段保存腾讯和新浪报价，盘后行情封存后用 `finish` 核算成交、费用和权益风险并更新前向进度。到期未能卖出的持仓在下一有连续核验记录的交易日重新尝试退出。 [运行入口](research/run_prospective_openings.py) · [前向协议](research/asr_forward_net_comparison_20261125_execution_halts.json)
 
 ## 历史 asr v59 全滚动窗口对照
