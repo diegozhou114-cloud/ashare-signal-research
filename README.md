@@ -8,6 +8,8 @@ asr 的免费原价日线按 TickFlow 批量、AKShare 东方财富、腾讯、�
 
 在同一批 420 个信号日上，单边滑点从 5 个基点提高到 20 个基点时，原版 asr 的 5 日平均净收益从 +0.317% 降至 +0.056%，移除上涨日比例的候选从 +0.375% 降至 +0.113%。单边 20 个基点下，两者的 1 日和 3 日平均净收益均为负。 [跨成本对照](reports_v3/asr_v351/paired_costs.json)
 
+每个历史窗口独立使用 20 万元。本次核查的 668 个相邻 5 日窗口中，原版 asr 在单边 10 个基点下有 109 次下一窗口模拟买入时，上一窗口到同日收盘仍有持仓。另有 69 次缺少可核验的上一窗口持仓。连续账户的资金占用、净值和回撤仍待专门核算。 [持仓重叠核查](reports_v3/asr_v351/window_overlap_audit.json)
+
 前向入口按已封存基准和预注册持有期确定到期组合。用 `plan` 预览预计到期日，用 `collect_parallel_openings` 在交易时段并行采集腾讯和新浪并核验两份报价。重试时沿用已完成的同日采集。盘后行情封存后用 `finish` 核算成交、费用和权益风险并更新进度。在连续核验的下一交易日重新尝试退出到期未能卖出的持仓。 [开盘采集](research/collect_parallel_openings.py) · [计划和盘后核算](research/run_prospective_openings.py) · [前向协议](research/asr_forward_net_comparison_20261125_execution_halts.json)
 
 跨年运行读取上交所年度休市公告。公告发布后，用 `python -m research.archive_exchange_calendar 2027 data_research/asr_exchange_calendar/2027` 保存原文及日期摘要。日历会复核原文的哈希和日期，公告缺失时等待交易所发布。 [2026 年交易日核查](reports_v3/asr_exchange_calendar/2026_official_audit.json)

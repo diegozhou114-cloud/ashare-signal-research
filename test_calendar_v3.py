@@ -9,6 +9,7 @@ from calendar_v3 import is_session,next_session,previous_session,sessions_2026
 from research.archive_exchange_calendar import URL, parse
 class T(unittest.TestCase):
  def test_holiday_weekend(self):
+  self.assertFalse(is_session('2026-01-02'))
   self.assertFalse(is_session('2026-02-16'));self.assertFalse(is_session('2026-10-01'));self.assertFalse(is_session('2026-10-10'))
   self.assertTrue(is_session('2026-10-22'));self.assertTrue(is_session('2026-10-23'))
   self.assertEqual(str(next_session('2026-10-01').date()),'2026-10-08')
