@@ -1,10 +1,11 @@
-"""2026沪深交易日历的保守实现。未知年份拒绝猜测；历史日期用基准缓存观测。"""
+"""沪深交易日历。2026 年以冻结表为准，未来年份读取已核验的休市公告。"""
 from pathlib import Path
 import json
 import pandas as pd
 from datetime import datetime
 from zoneinfo import ZoneInfo
 ROOT=Path(__file__).resolve().parent;CN=ZoneInfo('Asia/Shanghai')
+EXCHANGE_CALENDARS = ROOT / 'data_research' / 'asr_exchange_calendar'
 # 官方上交所/深交所通知检索记录与已核验的2026休市区间。
 OFFICIAL_SOURCES=[
  {'url':'https://www.sse.com.cn/disclosure/dealinstruc/closed/','title':'上海证券交易所交易日历/休市安排入口'},
@@ -15,9 +16,15 @@ OFFICIAL_SOURCES=[
 HOLIDAYS_2026=pd.to_datetime(['2026-01-01','2026-02-16','2026-02-17','2026-02-18','2026-02-19','2026-02-20','2026-02-23','2026-04-06','2026-05-01','2026-05-04','2026-05-05','2026-06-19','2026-09-25','2026-10-01','2026-10-02','2026-10-05','2026-10-06','2026-10-07'])
 # 明确使用官方休市日列表作为黑名单，周一至周五其他日期才可能是交易日。
 def is_session(date):
- d=pd.Timestamp(date).normalize()
- if d.year==2026:return d.weekday()<5 and d not in set(HOLIDAYS_2026)
- raise ValueError(f'未知年份{d.year}：没有可靠交易日历，不猜测')
+    day = pd.Timestamp(date).normalize()
+    if day.year == 2026:
+        return day.weekday() < 5 and day not in set(HOLIDAYS_2026)
+    if day.year < 2026:
+        raise ValueError(f'未知年份{day.year}：没有可靠交易日历')
+    from research.archive_exchange_calendar import closed_days
+
+    closures = closed_days(day.year, EXCHANGE_CALENDARS / str(day.year))
+    return day.weekday() < 5 and day.date().isoformat() not in closures
 def sessions_2026(start='2026-01-01',end='2026-12-31'):
  d=pd.date_range(start,end,freq='D');return pd.DatetimeIndex([x for x in d if is_session(x)])
 def next_session(date):

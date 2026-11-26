@@ -1,17 +1,14 @@
 """Archive the Shanghai exchange's published annual closure schedule."""
 import argparse
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 import hashlib
+import json
 from pathlib import Path
 import re
 import unicodedata
 
 from bs4 import BeautifulSoup
 import requests
-
-from asr_eastmoney_pairs_v78 import utcnow
-from run_cash_conservation_v139 import write
-
 
 URL = 'https://www.sse.com.cn/disclosure/dealinstruc/closed/'
 HOLIDAYS = {'元旦', '春节', '清明节', '劳动节', '端午节', '中秋节', '国庆节'}
@@ -73,10 +70,28 @@ def collect(year, output):
     schedule = parse(body, year)
     output.mkdir(parents=True)
     (output/'notice.html').write_bytes(body)
-    receipt = dict(schedule, source_url=URL, retrieved_at=utcnow(),
+    receipt = dict(schedule, source_url=URL, retrieved_at=datetime.now(timezone.utc).isoformat(),
                    notice_sha256=hashlib.sha256(body).hexdigest(), http_date=response.headers.get('Date'))
-    write(output/'schedule.json', receipt)
+    with (output/'schedule.json').open('x', encoding='utf-8') as file:
+        json.dump(receipt, file, ensure_ascii=False, indent=2)
+        file.write('\n')
     return receipt
+
+
+def closed_days(year, archive):
+    """Rebuild the closure dates from the archived notice before operational use."""
+    try:
+        body = (archive/'notice.html').read_bytes()
+        receipt = json.loads((archive/'schedule.json').read_text(encoding='utf-8'))
+    except (OSError, ValueError) as error:
+        raise ValueError(f'No readable verified exchange calendar for {year}') from error
+    if (not isinstance(receipt, dict) or receipt.get('source_url') != URL
+            or receipt.get('notice_sha256') != hashlib.sha256(body).hexdigest()):
+        raise ValueError(f'Exchange calendar receipt does not match the archived notice for {year}')
+    schedule = parse(body, year)
+    if any(receipt.get(key) != value for key, value in schedule.items()):
+        raise ValueError(f'Exchange calendar dates differ from the archived notice for {year}')
+    return set(schedule['closed_weekdays'])
 
 
 if __name__ == '__main__':

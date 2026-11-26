@@ -10,6 +10,8 @@ asr 的免费原价日线按 TickFlow 批量、AKShare 东方财富、腾讯、�
 
 前向入口按已封存基准和预注册持有期确定到期组合。用 `plan` 预览预计到期日，用 `collect_parallel_openings` 在交易时段并行采集腾讯和新浪并核验两份报价。重试时沿用已完成的同日采集。盘后行情封存后用 `finish` 核算成交、费用和权益风险并更新进度。在连续核验的下一交易日重新尝试退出到期未能卖出的持仓。 [开盘采集](research/collect_parallel_openings.py) · [计划和盘后核算](research/run_prospective_openings.py) · [前向协议](research/asr_forward_net_comparison_20261125_execution_halts.json)
 
+跨年运行读取上交所年度休市公告。公告发布后，用 `python -m research.archive_exchange_calendar 2027 data_research/asr_exchange_calendar/2027` 保存原文及日期摘要。日历会复核原文的哈希和日期，公告缺失时等待交易所发布。 [2026 年交易日核查](reports_v3/asr_exchange_calendar/2026_official_audit.json)
+
 ## 历史 asr v59 全滚动窗口对照
 
 本轮将已冻结的v58排序配方放入2013—2026年28个原滚动窗口，覆盖3374只曾可评分股票、1412441行共同输入。全部28窗原asr树结构复现，原asr／Ridge评分对齐；最后排序模型与v58一致。先封存评分再读取报价，305项测试及全部目标独立重算通过。
