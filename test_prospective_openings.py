@@ -1,16 +1,77 @@
 import json
+import subprocess
 import unittest
+from datetime import datetime
 from decimal import Decimal
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from threading import Barrier
+from unittest.mock import patch
 
 import pandas as pd
 
 from research.audit_public_paper_ledger import audit_scenario
+from research import collect_parallel_openings as parallel
 from research.collect_prospective_ex_dates import inspect_page
 from research.paper_replay_verified_h3 import simulate
 from research.run_prospective_openings import due_windows
 
 
 class ProspectiveOpeningTests(unittest.TestCase):
+    def test_parallel_capture_keeps_sina_through_a_tencent_timeout(self):
+        day = '2026-11-27'
+        plan = dict(cohorts=[dict(signal='signal.json', hold_sessions=1)], previous_audit='close.json',
+                    prior_inventory='inventory.json', prior_manifest='manifest.json', prior_capture_contract='capture.json')
+        started = Barrier(2, timeout=2)
+        calls = []
+        contracts = {}
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+
+            def resolve(value):
+                return root / value
+
+            def read(value):
+                return json.loads(resolve(value).read_text())
+
+            def register(file, settings, *_):
+                contracts[file] = settings
+
+            def download(command, **kwargs):
+                module, destination = command[2:4]
+                calls.append(module)
+                if len(calls) <= 2:
+                    started.wait()
+                if module.endswith('tencent_openings'):
+                    folder = resolve(contracts[destination]['data_directory'])
+                    folder.mkdir(parents=True)
+                    if len(contracts) == 1:
+                        raise subprocess.TimeoutExpired(command, kwargs['timeout'])
+                    result = dict(day=day, active_benchmark=True, bad_batches=[])
+                else:
+                    folder = resolve(destination) / 'sina'
+                    folder.mkdir(parents=True)
+                    result = dict(day=day, ok=True)
+                (folder/'result.json').write_text(json.dumps(result))
+
+            with (patch.object(parallel, 'path', resolve), patch.object(parallel, 'read', read),
+                  patch.object(parallel.openings, 'path', resolve), patch.object(parallel.openings, 'read', read),
+                  patch.object(parallel, 'datetime') as clock, patch.object(parallel, 'previous_session'),
+                  patch.object(parallel.openings, 'plan', return_value=plan),
+                  patch.object(parallel.openings, 'register_once', side_effect=register),
+                  patch.object(parallel.openings, 'collect') as audit,
+                  patch.object(parallel.subprocess, 'run', side_effect=download)):
+                clock.now.return_value = datetime(2026, 11, 27, 9, 40, tzinfo=parallel.LOCAL)
+                with self.assertRaisesRegex(RuntimeError, 'Tencent.*TimeoutExpired'):
+                    parallel.collect('protocol.json', day)
+                audit.assert_not_called()
+                self.assertEqual(len(calls), 2)
+                parallel.collect('protocol.json', day)
+                self.assertEqual(len(calls), 3)
+                self.assertEqual(calls[-1], 'research.collect_public_tencent_openings')
+                self.assertTrue(any(file.endswith('opening_2.json') for file in contracts))
+                audit.assert_called_once_with('protocol.json', day)
+
     def test_missing_reference_after_prior_halt_keeps_position_at_audited_close(self):
         signal, entry, previous, exit_day = '2026-11-25','2026-11-26','2026-11-30','2026-12-01'
         dates = pd.DatetimeIndex([signal,entry,previous,exit_day])

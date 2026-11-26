@@ -8,7 +8,7 @@ asr 的免费原价日线按 TickFlow 批量、AKShare 东方财富、腾讯、�
 
 在同一批 418 个信号日上，单边滑点从 5 个基点提高到 20 个基点时，原版 asr 的 5 日平均净收益从 +0.311% 降至 +0.050%，移除上涨日比例的候选从 +0.371% 降至 +0.110%。单边 20 个基点下，两者的 1 日和 3 日平均净收益均为负。 [跨成本对照](reports_v3/asr_v350/paired_costs.json)
 
-前向入口按已封存基准和预注册持有期确定到期组合。用 `plan` 预览预计到期日，用 `collect` 在交易时段保存腾讯和新浪报价，盘后行情封存后用 `finish` 核算成交、费用和权益风险并更新前向进度。到期未能卖出的持仓在下一有连续核验记录的交易日重新尝试退出。 [运行入口](research/run_prospective_openings.py) · [前向协议](research/asr_forward_net_comparison_20261125_execution_halts.json)
+前向入口按已封存基准和预注册持有期确定到期组合。用 `plan` 预览预计到期日，用 `collect_parallel_openings` 在交易时段并行采集腾讯和新浪并核验两份报价。重试时沿用已完成的同日采集。盘后行情封存后用 `finish` 核算成交、费用和权益风险并更新进度。在连续核验的下一交易日重新尝试退出到期未能卖出的持仓。 [开盘采集](research/collect_parallel_openings.py) · [计划和盘后核算](research/run_prospective_openings.py) · [前向协议](research/asr_forward_net_comparison_20261125_execution_halts.json)
 
 ## 历史 asr v59 全滚动窗口对照
 
