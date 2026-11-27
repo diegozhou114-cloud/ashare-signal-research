@@ -14,7 +14,9 @@ asr 的免费原价日线按 TickFlow 批量、AKShare 东方财富、腾讯、�
 
 连续账户按 20 万元本金、100% 仓位上限、每 5 个交易日更新排名，比较四个冻结模型在 1、3、5 日持有和单边 5、10、20 个基点滑点下的 36 组情景。卖出释放的现金才可用于下一批买入，受阻仓位继续占用额度。2013 年回放的精确结算共同截止于 5 月 24 日，受大北农转增碎股分配影响。随后按两种可能的整数股数量分别模拟，补齐东华科技分红条款后，两组共同覆盖到 6 月 7 日。 [精确结算断点](reports_v3/asr_continuous_accounts_2013_payouts/summary.json) · [向下取整情景](reports_v3/asr_continuous_accounts_2013_june_cash_floor/summary.json) · [向上取整情景](reports_v3/asr_continuous_accounts_2013_june_cash_ceiling/summary.json)
 
-从 2025 年 1 月 3 日单独重放，36 组账户共同可核算到 2026 年 4 月 27 日。在 5 日持有、单边 10 个基点滑点下，原版 asr、Ridge、v58 排序模型、去上涨日比例候选的累计估值收益分别为 +15.19%、+79.52%、+8.51%、+25.54%，最大回撤分别为 −14.77%、−12.31%、−21.96%、−14.56%。这段收益来自同一段已观察历史，候选升级仍需前瞻验证。 [近期连续账户审计](reports_v3/asr_continuous_accounts_2026_may_archives/summary.json)
+从 2025 年 1 月 3 日单独重放，36 组账户共同可核算到 2026 年 4 月 30 日。在 5 日持有、单边 10 个基点滑点下，原版 asr、Ridge、v58 排序模型、去上涨日比例候选的累计估值收益分别为 +14.83%、+77.48%、+6.36%、+26.49%，最大回撤分别为 −14.77%、−12.31%、−21.96%、−14.56%。这段收益来自同一段已观察历史，候选升级仍需前瞻验证。 [近期连续账户审计](reports_v3/asr_continuous_accounts_2026_june_boundary/summary.json)
+
+历史名单用 BaoStock 核对信号日的证券代码和交易状态。已发现接口在第二页失败时仍可能返回成功状态。审计识别无法确认最后一页的快照，保留原始响应并补采。退市、ST 及其生效日期仍需发行人或交易所证据。 [校验入口](research/audit_signal_date_membership.py) · [已核验的试点](reports_v3/asr_lifecycle_signal_date_membership/pilot_verified.json)
 
 前向入口按已封存基准和预注册持有期确定到期组合。用 `plan` 预览预计到期日，用 `collect_parallel_openings` 在交易时段并行采集腾讯和新浪并核验两份报价。重试时沿用已完成的同日采集。盘后行情封存后用 `finish` 核算成交、费用和权益风险并更新进度。在连续核验的下一交易日重新尝试退出到期未能卖出的持仓。 [开盘采集](research/collect_parallel_openings.py) · [计划和盘后核算](research/run_prospective_openings.py) · [前向协议](research/asr_forward_net_comparison_20261125_execution_halts.json)
 
