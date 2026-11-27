@@ -2,7 +2,7 @@
 
 ## 最新进展（2026-11-27）
 
-asr 可用于盘后筛股和模拟盘。11 月 26 日的日线审计覆盖沪深主板候选 3,053 只。按 11 月 25 日预注册协议运行的首批 1 日持仓，其 11 月 27 日开盘报价已由腾讯和新浪交叉核对。首批扣费结果待盘后归档。完整历史资格、全期账户结算和至少 120 个前瞻交易日的验证仍待完成。 [日线审计](reports_v3/asr_batch_current/2026-11-26/audit/verification.json) · [开盘核查](reports_v3/asr_forward_opening/2026-11-27/prospective_open_pair.json) · [前瞻进度](reports_v3/asr_forward_afterclose/2026-11-26/prospective_net_progress.json)
+asr 可用于盘后筛股和模拟盘。11 月 27 日的日线审计覆盖沪深主板候选 3,053 只。首批 1 日前瞻模拟在 11 月 26 日买入，11 月 27 日开盘退出。四个模型和三档滑点共 12 组账户全部结清。按单边 10 个基点滑点，原版 asr、Ridge、v58 排序模型和去上涨日比例候选的扣费后收益分别为 −0.584%、−0.562%、−0.719% 和 −0.341%。前瞻观察已完成 3 个交易日，预注册门槛为 120 个交易日。 [日线审计](reports_v3/asr_batch_current/2026-11-27/audit/verification.json) · [开盘核查](reports_v3/asr_forward_opening/2026-11-27/prospective_open_pair.json) · [结算账本](reports_v3/asr_forward_afterclose/2026-11-27/prospective_open_pair_paper.json) · [前瞻进度](reports_v3/asr_forward_afterclose/2026-11-27/prospective_net_progress.json)
 
 asr 的免费原价日线按 TickFlow 批量、AKShare 东方财富、腾讯、新浪、BaoStock 的顺序取数。超时后回收工作进程并切源，备用源的日线须覆盖所需交易日。将 11 月 23 日和 24 日各自封存的 TickFlow 与腾讯行情截到同一天后，3,048 只股票约 138 万条日线的未复权开高低收与新浪复权因子一致。四个冻结模型对 2,831 只共同入选股票的评分和前 20 名顺序一致。 [取数入口](asr_session_market_data.py) · [切换复测](reports_v3/asr_required_session_probe/2026-11-25/verification.json) · [全池来源对照](reports_v3/asr_required_session_probe/2026-11-25/full_pool_overlap.json)
 
@@ -12,9 +12,9 @@ asr 的免费原价日线按 TickFlow 批量、AKShare 东方财富、腾讯、�
 
 每个历史窗口独立使用 20 万元。本次核查的 668 个相邻 5 日窗口中，原版 asr 在单边 10 个基点下有 109 次下一窗口模拟买入时，上一窗口到同日收盘仍有持仓。另有 69 次缺少可核验的上一窗口持仓。[持仓重叠核查](reports_v3/asr_v351/window_overlap_audit.json)
 
-连续账户按 20 万元本金、100% 仓位上限、每 5 个交易日更新排名，比较四个冻结模型在 1、3、5 日持有和单边 5、10、20 个基点滑点下的 36 组情景。卖出释放的现金可用于下一批买入，受阻仓位继续占用额度。2013 年精确回放在 5 月 24 日后遇到大北农转增碎股分配缺口。按两种可能的整数股数量模拟，并以 BaoStock 零成交及新浪原价缺档作为 000690 当日未成交的依据，两组共同可核算到 6 月 24 日。000690 的停牌原文待核实。 [精确结算断点](reports_v3/asr_continuous_accounts_2013_payouts/summary.json) · [向下取整情景](reports_v3/asr_continuous_accounts_2013_june_extended_floor/summary.json) · [向上取整情景](reports_v3/asr_continuous_accounts_2013_june_extended_ceiling/summary.json)
+连续账户按 20 万元本金、100% 仓位上限、每 5 个交易日更新排名，比较四个冻结模型在 1、3、5 日持有和单边 5、10、20 个基点滑点下的 36 组情景。卖出释放的现金可用于下一批买入，受阻仓位继续占用额度。2013 年精确回放在 5 月 24 日后遇到大北农转增碎股分配缺口。按两种可能的整数股数量模拟，并以 BaoStock 零成交及新浪原价缺档作为 000690 当日未成交的依据，两组共同可核算到 7 月 2 日。000690 的停牌原文待核实。 [精确结算断点](reports_v3/asr_continuous_accounts_2013_payouts/summary.json) · [向下取整情景](reports_v3/asr_continuous_accounts_2013_july_first_floor/summary.json) · [向上取整情景](reports_v3/asr_continuous_accounts_2013_july_first_ceiling/summary.json)
 
-从 2025 年 1 月 3 日单独重放，36 组账户共同可核算到 2026 年 7 月 8 日，核对了 105,833 笔模拟成交。在 5 日持有、单边 10 个基点滑点下，原版 asr、Ridge、v58 排序模型、去上涨日比例候选的累计估值收益分别为 −15.74%、+47.50%、−17.36%、−7.15%，最大回撤分别为 −36.49%、−21.82%、−35.20%、−34.73%。原版 asr 截至 4 月 30 日的同口径收益为 +14.83%。候选升级仍需前瞻验证。 [近期连续账户审计](reports_v3/asr_continuous_accounts_2026_july_verified/summary.json)
+从 2025 年 1 月 3 日单独重放，36 组账户共同可核算到 2026 年 7 月 15 日，核对了 111,065 笔模拟成交。在 5 日持有、单边 10 个基点滑点下，原版 asr、Ridge、v58 排序模型、去上涨日比例候选的累计估值收益分别为 −19.69%、+43.24%、−20.62%、−12.76%，最大回撤分别为 −39.47%、−25.16%、−37.92%、−38.67%。原版 asr 截至 4 月 30 日的同口径收益为 +14.83%。候选升级仍需前瞻验证。 [近期连续账户审计](reports_v3/asr_continuous_accounts_2026_autumn_verified/summary.json) · [五交易日净值对照](reports_v3/asr_continuous_accounts_2026_autumn_verified/nav_block_comparison.json)
 
 历史名单用 BaoStock 核对信号日的证券代码和交易状态。补采后 672 个核验日期都取得完整响应，已评分证券均在当日名单内且交易状态正常。深交所简称变更表覆盖 705,300 条深市评分中的 701,617 条，已匹配记录未发现 ST 或退市整理简称冲突。上海试点独立核读 47 份发行人公告中的风险警示生效日期。完整历史资格仍待核验。 [历史名单对照](reports_v3/asr_lifecycle_signal_date_membership/full_rechecked.json) · [深市评分状态核对](reports_v3/asr_pit_20261124/scored_risk_status_crosscheck.json) · [沪市公告试点](reports_v3/asr_pit_20261124/shanghai_april_risk_pilot.json)
 
