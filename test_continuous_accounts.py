@@ -1,0 +1,97 @@
+"""Exercise the cash and maturity rules with a position halted across rebalances."""
+from decimal import Decimal
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+import pandas as pd
+
+from research.replay_continuous_accounts import ContinuousReplay, align_factor_date, physical, reconcile_cash
+from research.replay_continuous_accounts import load_account, save_account
+
+
+class ContinuousAccountTests(unittest.TestCase):
+    def test_account_checkpoint_recovers_only_the_verified_prefix(self):
+        dates = ['2026-09-01', '2026-09-02', '2026-09-03']
+        equity = pd.DataFrame(dict(date=dates, nav_cny=[200000., 201000., None]))
+        tables = dict(equity=equity, orders=pd.DataFrame(), batches=pd.DataFrame(),
+                      candidates=pd.DataFrame())
+        summary = dict(model='asr', horizon=1, slippage_bps=10,
+                       last_complete_session=dates[1], complete_sessions=2)
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            folder = root / 'h1__10bps__asr'
+            with patch('research.replay_continuous_accounts.ROOT', root):
+                save_account(folder, 'protocol-v1', summary, tables, [])
+                restored, known = load_account(folder, 'protocol-v1', dates, 'asr', 1, 10)
+                self.assertEqual(restored, summary)
+                pd.testing.assert_frame_equal(known, equity.iloc[:2])
+                with self.assertRaisesRegex(ValueError, 'does not match this replay'):
+                    load_account(folder, 'protocol-v2', dates, 'asr', 1, 10)
+                (folder / 'journal.json').write_text('{"tampered": true}\n')
+                with self.assertRaisesRegex(ValueError, 'Changed account artifact'):
+                    load_account(folder, 'protocol-v1', dates, 'asr', 1, 10)
+
+    def test_account_is_unpublished_when_writing_an_artifact_fails(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            folder = root / 'h1__10bps__asr'
+            frame = pd.DataFrame()
+            with patch.object(frame, 'to_parquet', side_effect=OSError('disk write failed')):
+                with self.assertRaisesRegex(OSError, 'disk write failed'):
+                    save_account(folder, 'protocol-v1', {}, dict(equity=frame), [])
+            self.assertFalse(folder.exists())
+
+    def test_first_post_halt_factor_matches_transfer_and_cash_on_earlier_ex_date(self):
+        sessions = pd.bdate_range('2026-06-22', '2026-06-29')
+        quotes = {'pause.pdf': '001331 June 23 halt', 'resume.pdf': '001331 June 29 resume'}
+        before, after = Decimal('69.78'), Decimal('51.25')
+        factor_jump = before * Decimal('1.45') / (before - Decimal('.06'))
+        prices = pd.DataFrame({'raw_close': [before, after], 'close': [before, after * factor_jump]},
+                              index=sessions[[0, -1]])
+        action = dict(
+            symbol='sz001331', record_date='2026-06-25', ex_date='2026-06-26',
+            factor_observed_date='2026-06-29', cash_per_share='.06', transfer_per_share='.45',
+            alignment_halt=dict(start_date='2026-06-23', file='pause.pdf', quotes=['June23halt'],
+                                additional_sources=[dict(file='resume.pdf', quotes=['June29resume'])]),
+        )
+        with patch('research.replay_continuous_accounts.PdfReader',
+                   side_effect=lambda path: SimpleNamespace(pages=[
+                       SimpleNamespace(extract_text=lambda: quotes[path.name])
+                   ])):
+            align_factor_date(action, sessions, prices)
+            with self.assertRaisesRegex(ValueError, 'does not match the announced dividend'):
+                align_factor_date(dict(action, transfer_per_share='0'), sessions, prices)
+
+    def test_one_account_carries_halted_shares_to_next_rebalance(self):
+        sessions = pd.bdate_range('2024-01-02', periods=14)
+        first = [f'sh600{i:03}' for i in range(1, 21)]
+        second = [f'sh600{i:03}' for i in range(21, 41)]
+        halted = first[0]
+        scores = pd.DataFrame([
+            {'date': sessions[i], 'symbol': symbol, 'asr': 1.0}
+            for i, symbols in [(0, first), (5, second)] for symbol in symbols
+        ])
+        normal = pd.DataFrame(dict(raw_open=10., raw_close=10., open=10., close=10.,
+            amount=1e8, is_suspended=False, is_st=False, candidate_interval=True,
+            pit_eligible=True), index=sessions)
+        frames = dict.fromkeys(first + second, normal)
+        frames[halted] = normal.copy()
+        frames[halted].loc[sessions[6:8], 'is_suspended'] = True
+        for horizon in (1, 3, 5):
+            with self.subTest(horizon=horizon):
+                replay = ContinuousReplay(sessions, scores, 'asr', 10, frames, pd.DataFrame(),
+                    [], [], horizon=horizon, ledger_type=physical.SimulationLedger)
+                _, equity, orders, batches, candidates = replay.run()
+                self.assertEqual(reconcile_cash(replay, equity, orders, batches)['verified_closes'], 14)
+                self.assertEqual(len(candidates), 40)
+                early = batches[batches.symbol.eq(halted)].iloc[0]
+                expected = sessions[8 if horizon == 5 else 1 + horizon].date().isoformat()
+                self.assertEqual(early.exit_date, expected)
+                if horizon == 5:
+                    self.assertGreater(equity.iloc[6].physical_shares[halted], 0)
+                    late = orders[orders.date.eq(sessions[6].date().isoformat()) & orders.side.eq('buy')]
+                    self.assertEqual(int(late.filled_qty.gt(0).sum()), 19)
+                    self.assertIn('MAX20_HOLDINGS', late.reason.tolist())
