@@ -50,6 +50,22 @@ class MixedSimulationLedger(CashSimulationLedger):
                     raise ValueError('Missing mixed calendar')
         self.new_credits, self.mixed_sold_today = [], set()
 
+    def premium_lot_interruption(self, event, lots, closing_quantity):
+        symbol = event['symbol']
+        quantities = [lot['quantity'] for lot in lots]
+        # Record-close claims are generated per daily-net tax lot.
+        if (sum(quantities) != closing_quantity
+                or self.open_quantities.get(symbol, 0) != closing_quantity):
+            return dict(reason='MIXED_SINGLE_LOT_SCOPE_EXCEEDED', symbol=symbol)
+        ratio = number(event['transfer_per_share'])
+        if any(ratio * qty != int(ratio * qty) for qty in quantities):
+            return dict(reason='MIXED_FRACTIONAL_ALLOCATION_UNKNOWN', symbol=symbol)
+        cash = [dividend_cash_amounts(event, qty) for qty in quantities]
+        total = dividend_cash_amounts(event, closing_quantity)
+        if tuple(map(sum, zip(*cash, strict=True))) != total:
+            return dict(reason='MIXED_CASH_ROUNDING_SCOPE_EXCEEDED', symbol=symbol)
+        return None
+
     def scope_guard(self, day, clock):
         day = pd.Timestamp(day)
         if clock == 'PRE_OPEN':
@@ -72,6 +88,11 @@ class MixedSimulationLedger(CashSimulationLedger):
                 verified_transfer = e.get('verified_legacy_whole_transfer')
                 if not e.get('literal_mixed_coefficients') or (verified_transfer and number(e['transfer_per_share']) == 1):
                     continue
+                if verified_transfer:
+                    issue = self.premium_lot_interruption(e, lots, closing[symbol])
+                    if issue:
+                        return issue
+                    continue
                 physical = [l for l in self.physical_lots if l['symbol'] == symbol and l['quantity']]
                 if len(physical) != 1 or len(lots) > 1:
                     return dict(reason='MIXED_SINGLE_LOT_SCOPE_EXCEEDED', symbol=symbol)
@@ -79,7 +100,7 @@ class MixedSimulationLedger(CashSimulationLedger):
                     q = number(e[key])*closing[symbol]
                     if q != int(q):
                         return dict(reason='MIXED_FRACTIONAL_ALLOCATION_UNKNOWN', symbol=symbol)
-                if not verified_transfer and holding_tier(lots[0]['acquired'] if lots else day, day) != 'SHORT':
+                if holding_tier(lots[0]['acquired'] if lots else day, day) != 'SHORT':
                     return dict(reason='MIXED_ORIGINAL_LOT_LEFT_SHORT_DOMAIN', symbol=symbol)
         return None
 

@@ -70,6 +70,11 @@ class FractionalScenarioLedger(TransferSimulationLedger):
             verified_transfer = e.get('verified_legacy_whole_transfer')
             if not e.get('literal_mixed_coefficients') or (verified_transfer and number(e['transfer_per_share']) == 1):
                 continue
+            if verified_transfer:
+                issue = self.premium_lot_interruption(e, lots, closing[symbol])
+                if issue:
+                    return issue
+                continue
             physical = [l for l in self.physical_lots if l['symbol'] == symbol and l['quantity']]
             if len(physical) != 1 or len(lots) > 1:
                 return dict(reason='MIXED_SINGLE_LOT_SCOPE_EXCEEDED',symbol=symbol)
@@ -77,7 +82,7 @@ class FractionalScenarioLedger(TransferSimulationLedger):
                 self.share_quantities(e,closing[symbol])
             except ValueError as exc:
                 return dict(reason=str(exc),symbol=symbol)
-            if not verified_transfer and holding_tier(lots[0]['acquired'] if lots else day,day) != 'SHORT':
+            if holding_tier(lots[0]['acquired'] if lots else day,day) != 'SHORT':
                 return dict(reason='MIXED_ORIGINAL_LOT_LEFT_SHORT_DOMAIN',symbol=symbol)
         return None
 

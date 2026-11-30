@@ -48,6 +48,44 @@ def prepare(allocated=499,q=500,extra=(),selected=True):
 
 
 class FractionalCases(unittest.TestCase):
+    def test_verified_premium_checks_each_original_tax_lot_before_credit(self):
+        dates = pd.bdate_range('2013-05-20', '2014-06-23')
+        for allocation_case in (None, case()):
+            for ratio in ('0.8', '0.805'):
+                with self.subTest(fractional_scenario=allocation_case is not None, ratio=ratio):
+                    e = transfer(event_id='verified_premium', symbol=SYMBOL,
+                        announcement_date='2014-06-13', record_date='2014-06-19',
+                        ex_date='2014-06-20', pay_date='2014-06-20',
+                        credit_date='2014-06-20', first_trading_date='2014-06-20',
+                        cash_per_share='0.20', transfer_per_share=ratio,
+                        announced_net_cash_per_share='0.19', announced_short_supplement_per_old_share='0.03',
+                        announced_medium_supplement_per_old_share='0.01', verified_legacy_whole_transfer=True)
+                    ledger = FractionalScenarioLedger(20000, dates, [], [event(), e], allocation_case)
+                    for day in dates[dates < '2014-06-20']:
+                        ledger.on_open(day)
+                        if day == pd.Timestamp('2014-04-01'):
+                            ledger.buy(SYMBOL, 500, 10)
+                        elif day == pd.Timestamp('2014-06-03'):
+                            ledger.buy(SYMBOL, 100, 10)
+                        refusal = ledger.scope_guard(day, 'RECORD_CLOSE')
+                        if refusal:
+                            break
+                        ledger.on_close()
+                    if ratio == '0.805':
+                        self.assertEqual(D(ratio) * 600, 483)
+                        self.assertEqual(refusal['reason'], 'MIXED_FRACTIONAL_ALLOCATION_UNKNOWN')
+                        self.assertFalse(ledger.claims)
+                        continue
+                    self.assertIsNone(refusal)
+                    ledger.on_open('2014-06-20')
+                    self.assertEqual([c['transfer_qty'] for c in ledger.new_credits], [400, 80])
+                    self.assertEqual(ledger.quantities(ledger.physical_lots)[SYMBOL], 1080)
+                    ledger.sell(SYMBOL, 1080, 9)
+                    ledger.on_close()
+                    self.assertEqual([row['tier'] for row in ledger.tax_disposals], ['MEDIUM', 'SHORT'])
+                    self.assertEqual([claim['locked_tax'] for claim in ledger.claims], [D('5'), D('3')])
+                    self.assertEqual(sum(claim['net_cash'] for claim in ledger.claims), D('114'))
+
     def test_verified_premium_can_settle_a_medium_term_original_lot_with_integral_credit(self):
         dates = pd.bdate_range('2014-04-01', '2014-06-24')
         for ratio in ('0.8', '0.801'):
