@@ -1,0 +1,151 @@
+{
+  "status": "HISTORICAL_ELIGIBILITY_SENSITIVITY_ONLY",
+  "checked_at": "2026-11-30T09:35:26.612239+00:00",
+  "holding_sessions": 5,
+  "one_way_slippage_bps": 10,
+  "method": "Exclude every jointly settled date with any of the eleven dated-name gaps in any frozen model top twenty. Use only the original net outcomes on the remaining dates.",
+  "certified_historical_eligibility": false,
+  "qualified_win_rate": null,
+  "common_dates": 422,
+  "remaining_dates": 352,
+  "excluded_dates": [
+    "2016-11-11",
+    "2017-02-27",
+    "2017-03-20",
+    "2017-04-05",
+    "2017-05-18",
+    "2017-08-07",
+    "2017-08-14",
+    "2017-08-21",
+    "2017-09-04",
+    "2017-09-11",
+    "2017-09-25",
+    "2017-10-16",
+    "2017-10-23",
+    "2017-12-04",
+    "2018-01-02",
+    "2018-01-16",
+    "2018-01-23",
+    "2018-02-06",
+    "2018-02-13",
+    "2018-02-27",
+    "2018-03-13",
+    "2018-04-19",
+    "2018-05-28",
+    "2018-06-04",
+    "2018-06-19",
+    "2018-10-31",
+    "2019-02-22",
+    "2019-03-01",
+    "2019-03-22",
+    "2019-10-28",
+    "2019-11-04",
+    "2019-12-30",
+    "2020-01-14",
+    "2020-06-02",
+    "2020-07-30",
+    "2020-09-10",
+    "2020-09-17",
+    "2020-10-09",
+    "2021-03-29",
+    "2021-04-20",
+    "2021-08-16",
+    "2023-01-31",
+    "2023-03-14",
+    "2023-11-09",
+    "2023-12-21",
+    "2023-12-28",
+    "2024-01-05",
+    "2024-07-30",
+    "2024-08-27",
+    "2024-09-03",
+    "2024-09-19",
+    "2025-01-17",
+    "2025-02-17",
+    "2025-03-31",
+    "2025-04-08",
+    "2025-05-23",
+    "2025-08-11",
+    "2025-08-18",
+    "2025-08-25",
+    "2025-09-01",
+    "2025-09-08",
+    "2025-10-28",
+    "2025-11-18",
+    "2025-11-25",
+    "2025-12-02",
+    "2026-07-17",
+    "2026-08-07",
+    "2026-08-21",
+    "2026-08-28",
+    "2026-09-04"
+  ],
+  "affected_dates_by_model": {
+    "asr": 27,
+    "ridge": 24,
+    "asr_ranker_v58": 30,
+    "asr_no_upfrac_v85": 31
+  },
+  "dated_name_gap_symbols": [
+    "sz000166",
+    "sz000333",
+    "sz001267",
+    "sz001289",
+    "sz001872",
+    "sz001914",
+    "sz001965",
+    "sz001979",
+    "sz002945",
+    "sz002946",
+    "sz002952"
+  ],
+  "models": {
+    "asr": {
+      "profitable_dates": 186,
+      "profitable_date_fraction": 0.5284090909090909,
+      "mean_net_return": 0.0014217133522727273,
+      "affected_date_profitability_bounds": [
+        0.44075829383886256,
+        0.6066350710900474
+      ]
+    },
+    "ridge": {
+      "profitable_dates": 186,
+      "profitable_date_fraction": 0.5284090909090909,
+      "mean_net_return": 0.0005396860795454538,
+      "affected_date_profitability_bounds": [
+        0.44075829383886256,
+        0.6066350710900474
+      ]
+    },
+    "asr_ranker_v58": {
+      "profitable_dates": 174,
+      "profitable_date_fraction": 0.4943181818181818,
+      "mean_net_return": -0.00010268508522727261,
+      "affected_date_profitability_bounds": [
+        0.41232227488151657,
+        0.5781990521327014
+      ]
+    },
+    "asr_no_upfrac_v85": {
+      "profitable_dates": 188,
+      "profitable_date_fraction": 0.5340909090909091,
+      "mean_net_return": 0.001971248863636363,
+      "affected_date_profitability_bounds": [
+        0.44549763033175355,
+        0.6113744075829384
+      ]
+    }
+  },
+  "input_sha256": {
+    "research/asr_v355_four_model_h5_cash.json": "a2a0102c9c9e22f8070b9e12d6c52687e3b9517ad8d56e5c2c7a96ab42ca442d",
+    "research/asr_v355_block_bootstrap.json": "fbfbcf4ed107e4deaed37f0dc1e94ae14f884a91e014290669ed872b3fbdbed8",
+    "reports_v3/asr_pit_20261124/scored_risk_status_crosscheck.json": "06ace0db8d4bcd6b2ef6b3276bede9dcfde2d495c9bf6172ae29a95841f137d6",
+    "research/asr_v94_net_reset_sleeves.json": "ae9f8c7009b7eeab30655fd819babd868364a45ed144c184a2f9fee6838682f5",
+    "reports_v3/asr_pit_20261124/shanghai_recovered_filter.json": "bf902ba5ca56dc1910143c2e42a548d9a130e1afd96ba9fff7494dfe1a41f32c",
+    "data_research/asr_pit_20261124/eligible_scores_sh_sz_recovered.parquet": "6b61c1f9381519f9a41451efa09d599f99589fb4608772afb4352f2e24dc04cf",
+    "data_research/time_extension_v4/bars/sh000300.csv": "384a2f46495e7feaa60108621ae79b836f62f801f7286f6bc0b880120a64975e",
+    "reports_v3/asr_v355/pit_cash_and_archived_halts/verification.json": "199076ef4f1de5d8d34f93ce378303d0cf3badb53000a99e200ddd6eb6ac8edd",
+    "reports_v3/asr_v355/four_model_h5/case_results.json": "b43ff0f8bd210ed3ea4f7e8e17097ba492dc7511a3ccbfd3846c150f11956164"
+  }
+}
