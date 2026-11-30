@@ -352,8 +352,8 @@ def align_factor_date(item, sessions, frame):
         text = ''.join((PdfReader(ROOT / source['file']).pages[0].extract_text() or '').split())
         if item['symbol'][2:] not in text[:80] or any(quote not in text for quote in source['quotes']):
             raise ValueError('Missing issuer suspension and resumption evidence')
-    if not start <= record < ex < resume or sessions[sessions.get_loc(record) + 1] != ex:
-        raise ValueError('Corporate action did not occur entirely within the confirmed pause')
+    if not (record < ex and start <= ex < resume) or sessions[sessions.get_loc(record) + 1] != ex:
+        raise ValueError('Ex-date must be a halted session immediately after the record date')
     halted = sessions[(sessions >= start) & (sessions < resume)]
     before_day = sessions[sessions.get_loc(start) - 1]
     if not frame.index.intersection(halted).empty or before_day not in frame.index or resume not in frame.index:
