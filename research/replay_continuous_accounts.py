@@ -20,6 +20,7 @@ from asr_net_cohorts_v94 import BoundedFrames, COSTS, cash_event
 from asr_signal_audit_v87 import committed
 from cash_settlement import ZERO, money, number
 from fractional_settlement_v48 import ASSUMPTION, TARGET, FractionalScenarioLedger
+from holding_tax_v20 import validate_event as validate_holding_cash
 from legacy_cash_v15 import validate_legacy_event
 from research.classify_exchange_full_day_pauses import verify_source as verify_exchange_halts
 import research.replay_china_medicine_bonus_v246 as stock
@@ -241,7 +242,13 @@ def verified_legacy_cash(path):
             text = PdfReader(ROOT / ref['source_file']).pages[ref['page'] - 1].extract_text()
             if text[ref['start']:ref['end']] != ref['quote']:
                 raise ValueError('Changed legacy cash quote')
-        accepted.append(validate_legacy_event(event))
+        if event.get('literal_cash_coefficients'):
+            fields = {'cash', 'net', 'short_tax', 'medium_tax'}
+            if event.get('tax_regime') != 'legacy' or not fields.issubset(event['field_evidence']):
+                raise ValueError('Published legacy cash coefficients lack evidence')
+            accepted.append(validate_holding_cash(event))
+        else:
+            accepted.append(validate_legacy_event(event))
     return accepted
 
 

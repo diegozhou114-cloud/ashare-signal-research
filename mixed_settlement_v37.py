@@ -9,7 +9,7 @@ import re
 import pandas as pd
 
 from cash_settlement import ZERO, money, number
-from holding_tax_v20 import holding_tier, regime_for, supplement_rate
+from holding_tax_v20 import dividend_cash_amounts, dividend_supplement, holding_tier, regime_for, supplement_rate
 from physical_replay_v36 import SimulationLedger as CashSimulationLedger
 
 
@@ -149,7 +149,7 @@ class MixedSimulationLedger(CashSimulationLedger):
             if holding_tier(acquired, day) != 'SHORT':
                 raise ValueError('MIXED_ORIGINAL_LOT_LEFT_SHORT_DOMAIN')
             return money(number(e['announced_short_supplement_per_old_share'])*quantity)
-        return money(number(e['cash_per_share'])*quantity*supplement_rate(e, acquired, day))
+        return dividend_supplement(e, quantity, supplement_rate(e, acquired, day))
 
     def on_close(self):
         if not any(e.get('literal_mixed_coefficients') for e in self.events):
@@ -203,13 +203,7 @@ class MixedSimulationLedger(CashSimulationLedger):
                     continue
                 if lot.get('tax_age_unknown'):
                     raise ValueError('NEW_SHARE_TAX_AGE_REQUIRED_FOR_ANOTHER_RECORD')
-                gross = money(number(e['cash_per_share'])*lot['quantity'])
-                if e.get('literal_mixed_coefficients'):
-                    net_cash = money(number(e['announced_net_cash_per_share'])*lot['quantity'])
-                    upfront = gross-net_cash
-                else:
-                    upfront = money(number(e['cash_per_share'])*lot['quantity']*number('.05')) if regime_for(e['record_date']) == 'legacy' else ZERO
-                    net_cash = gross-upfront
+                gross, upfront, net_cash = dividend_cash_amounts(e, lot['quantity'])
                 claims.append(dict(event=e, lot_id=lot['id'], original_qty=lot['quantity'], remaining_qty=lot['quantity'],
                     gross=gross, upfront_tax=upfront, net_cash=net_cash, locked_tax=ZERO, tax_paid=ZERO, active=False, paid=False))
         self.tax_lots, self.claims = lots, claims
@@ -234,6 +228,6 @@ class MixedSimulationLedger(CashSimulationLedger):
                 continue
             pending = (self.supplement(c, self.tax_lots[c['lot_id']]['acquired'], self.day, c['remaining_qty'])
                 if c['event'].get('literal_mixed_coefficients') else
-                money(number(c['event']['cash_per_share'])*c['remaining_qty']*self.pending_rate(c)))
+                dividend_supplement(c['event'], c['remaining_qty'], self.pending_rate(c)))
             total += pending+c['locked_tax']-c['tax_paid']
         return total

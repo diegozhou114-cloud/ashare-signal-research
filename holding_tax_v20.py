@@ -48,12 +48,25 @@ def validate_event(event):
         raise ValueError('Only positive pure cash supported')
     regime = regime_for(r)
     if e.get('tax_conflict',False) is not False: raise ValueError('Conflicting cash tax terms')
+    if e.get('literal_cash_coefficients') and regime != 'legacy':
+        raise ValueError('Published cash coefficients require the legacy tax regime')
     if regime == 'legacy':
         if any(e.get(k) in [None,''] for k in ['announced_net_cash_per_share','announced_short_supplement_per_old_share']):
             raise ValueError('LEGACY_ANNOUNCED_WITHHOLDING_TERMS_UNVERIFIED')
         gross = number(e['cash_per_share'])
-        if (number(e['announced_net_cash_per_share']) != gross*Decimal('.95') or
-                number(e['announced_short_supplement_per_old_share']) != gross*Decimal('.15')):
+        expected = (gross*Decimal('.95'), gross*Decimal('.15'))
+        announced = (number(e['announced_net_cash_per_share']),
+                     number(e['announced_short_supplement_per_old_share']))
+        if e.get('literal_cash_coefficients'):
+            # The notice prints six decimal places per ten shares. An amount
+            # derived from two displayed values can differ by two last-place units.
+            unit = Decimal('.0000001')
+            expected += (gross*Decimal('.05'),)
+            announced += (number(e['announced_medium_supplement_per_old_share']),)
+            if any(value <= ZERO or value != value.quantize(unit) or abs(value-target) > 2*unit
+                   for value, target in zip(announced, expected, strict=True)):
+                raise ValueError('Published legacy cash coefficients do not reconcile')
+        elif announced != expected:
             raise ValueError('Announced legacy net/supplement conflicts with 5%/15%')
     for k,d in zip(['announcement_date','record_date','ex_date','pay_date'],dates): e[k] = str(d.date())
     return e
@@ -63,6 +76,24 @@ def supplement_rate(event,acquired,day):
     tier = holding_tier(acquired,day);legacy = regime_for(event['record_date']) == 'legacy'
     total = {'SHORT':Decimal('.20'),'MEDIUM':Decimal('.10'),'LONG':Decimal('.05') if legacy else ZERO}[tier]
     return total-(Decimal('.05') if legacy else ZERO)
+
+
+def dividend_supplement(event, quantity, rate):
+    if event.get('literal_cash_coefficients') and rate:
+        term = ('announced_short_supplement_per_old_share' if rate == Decimal('.15')
+                else 'announced_medium_supplement_per_old_share')
+        return money(number(event[term])*quantity)
+    return money(number(event['cash_per_share'])*quantity*rate)
+
+
+def dividend_cash_amounts(event, quantity):
+    gross = money(number(event['cash_per_share'])*quantity)
+    if event.get('literal_cash_coefficients') or event.get('literal_mixed_coefficients'):
+        net = money(number(event['announced_net_cash_per_share'])*quantity)
+        return gross, gross-net, net
+    upfront = (money(number(event['cash_per_share'])*quantity*Decimal('.05'))
+               if regime_for(event['record_date']) == 'legacy' else ZERO)
+    return gross, upfront, gross-upfront
 
 
 class HoldingCashLedger(DailyNetCashLedger):
@@ -92,7 +123,7 @@ class HoldingCashLedger(DailyNetCashLedger):
                         affected = min(q,c['remaining_qty'])
                         if not affected: continue
                         rate = supplement_rate(c['event'],lot['acquired'],self.day)
-                        amount = money(number(c['event']['cash_per_share'])*affected*rate)
+                        amount = dividend_supplement(c['event'], affected, rate)
                         c['remaining_qty'] -= affected;c['locked_tax'] += amount
                         decisions.append(dict(event_id=c['event']['event_id'],acquired=str(lot['acquired'].date()),
                             disposal=str(self.day.date()),quantity=affected,tier=holding_tier(lot['acquired'],self.day),
@@ -107,10 +138,9 @@ class HoldingCashLedger(DailyNetCashLedger):
             if pd.Timestamp(e['record_date']) != self.day: continue
             for lot in lots:
                 if lot['symbol'] != e['symbol'] or not lot['quantity']: continue
-                gross = money(number(e['cash_per_share'])*lot['quantity'])
-                upfront = money(number(e['cash_per_share'])*lot['quantity']*Decimal('.05')) if regime_for(e['record_date']) == 'legacy' else ZERO
+                gross, upfront, net = dividend_cash_amounts(e, lot['quantity'])
                 claims.append(dict(event=e,lot_id=lot['id'],original_qty=lot['quantity'],remaining_qty=lot['quantity'],gross=gross,
-                    upfront_tax=upfront,net_cash=gross-upfront,locked_tax=ZERO,tax_paid=ZERO,active=False,paid=False))
+                    upfront_tax=upfront,net_cash=net,locked_tax=ZERO,tax_paid=ZERO,active=False,paid=False))
         self.tax_lots,self.claims = lots,claims;self.tax_disposals.extend(decisions)
         for r in net_receipts: self._record('daily_net_tax_position',**r)
         for c in self.claims:
@@ -130,7 +160,7 @@ class HoldingCashLedger(DailyNetCashLedger):
             return Decimal('.05') if regime_for(claim['event']['record_date']) == 'legacy' else Decimal('.10')
 
     def tax_reserve(self):
-        return sum((money(number(c['event']['cash_per_share'])*c['remaining_qty']*self.pending_rate(c))+
+        return sum((dividend_supplement(c['event'], c['remaining_qty'], self.pending_rate(c))+
             c['locked_tax']-c['tax_paid'] for c in self.claims if c['active']),ZERO)
 
     def snapshot(self,raw_prices):

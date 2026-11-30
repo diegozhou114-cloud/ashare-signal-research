@@ -68,6 +68,25 @@ class HoldingTaxTests(unittest.TestCase):
         days = pd.bdate_range(start,end)
         return HoldingCashLedger(10000,days,[event or self.event]),days
 
+    def test_published_cash_coefficients_control_cent_rounding(self):
+        event = dict(self.event, literal_cash_coefficients=True,
+                     cash_per_share='.1610289', announced_net_cash_per_share='.1529775',
+                     announced_short_supplement_per_old_share='.0241542',
+                     announced_medium_supplement_per_old_share='.0080514')
+        ledger, days = self.ledger(end='2013-01-17', event=event)
+        for day in days:
+            ledger.on_open(day)
+            if day == days[0]:
+                ledger.buy(event['symbol'], 1600, 2)
+            if day == days[-1]:
+                ledger.sell(event['symbol'], 1600, 2)
+            ledger.on_close()
+        self.assertEqual(ledger.snapshot({})['cash'], '10244.76')
+        self.assertEqual(ledger.snapshot({})['locked_tax'], '38.65')
+        self.assertEqual(ledger.claims[0]['upfront_tax'], Decimal('12.89'))
+        with self.assertRaisesRegex(ValueError, 'coefficients do not reconcile'):
+            validate_event(dict(event, announced_short_supplement_per_old_share='.0241539'))
+
     def test_old_longer_holding_locks5pct_plus5pct_initial(self):
         ledger,days = self.ledger()
         for day in days:
