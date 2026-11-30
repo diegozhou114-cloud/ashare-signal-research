@@ -6,7 +6,7 @@ import unittest
 
 import pandas as pd
 
-from holding_tax_v20 import HoldingCashLedger,holding_tier,supplement_rate,validate_event,regime_for
+from holding_tax_v20 import HoldingCashLedger,dividend_cash_amounts,holding_tier,supplement_rate,validate_event,regime_for
 from asr_holding_tax_v20 import evaluate,overlay
 from audit_asr_holding_tax_v20 import independent_trace
 
@@ -86,6 +86,18 @@ class HoldingTaxTests(unittest.TestCase):
         self.assertEqual(ledger.claims[0]['upfront_tax'], Decimal('12.89'))
         with self.assertRaisesRegex(ValueError, 'coefficients do not reconcile'):
             validate_event(dict(event, announced_short_supplement_per_old_share='.0241539'))
+
+    def test_issuer_rounded_net_cash_is_reconciled_at_published_precision(self):
+        event = dict(self.event, literal_cash_coefficients=True, issuer_rounded_net_cash=True,
+                     cash_per_share='.28042', announced_net_cash_per_share='.26640',
+                     announced_short_supplement_per_old_share='.042063',
+                     announced_medium_supplement_per_old_share='.014021')
+        self.assertEqual(dividend_cash_amounts(validate_event(event), 10000),
+                         (Decimal('2804.20'), Decimal('140.20'), Decimal('2664.00')))
+        with self.assertRaisesRegex(ValueError, 'coefficients do not reconcile'):
+            validate_event(dict(event, announced_net_cash_per_share='.26641'))
+        with self.assertRaisesRegex(ValueError, 'coefficients do not reconcile'):
+            validate_event(dict(event, issuer_rounded_net_cash=False))
 
     def test_old_longer_holding_locks5pct_plus5pct_initial(self):
         ledger,days = self.ledger()

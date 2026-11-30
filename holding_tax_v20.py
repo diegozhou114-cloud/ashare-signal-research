@@ -4,7 +4,7 @@ Physical T+1 operations reuse v7. Tax transfers use settled daily-net FIFO.
 Actual custody, rounding and broker debit timing are not inferred.
 """
 from copy import deepcopy
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_UP
 import re
 
 import pandas as pd
@@ -58,8 +58,13 @@ def validate_event(event):
         announced = (number(e['announced_net_cash_per_share']),
                      number(e['announced_short_supplement_per_old_share']))
         if e.get('literal_cash_coefficients'):
-            # The notice prints six decimal places per ten shares. An amount
-            # derived from two displayed values can differ by two last-place units.
+            if e.get('issuer_rounded_net_cash'):
+                net = expected[0].quantize(announced[0], rounding=ROUND_HALF_UP)
+                if net != announced[0]:
+                    raise ValueError('Published legacy cash coefficients do not reconcile')
+                expected = (net, expected[1])
+            # Earlier notices print six decimal places per ten shares. The
+            # difference of two displayed amounts can vary by two units.
             unit = Decimal('.0000001')
             expected += (gross*Decimal('.05'),)
             announced += (number(e['announced_medium_supplement_per_old_share']),)
