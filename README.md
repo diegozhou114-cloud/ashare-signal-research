@@ -1,8 +1,8 @@
 # asr：A股主板短线量化研究
 
-## 最新进展（2026-11-27）
+## 最新进展（2026-11-30）
 
-asr 可用于盘后筛股和模拟盘。11 月 27 日的日线审计覆盖沪深主板候选 3,053 只。首批 1 日前瞻模拟在 11 月 26 日买入，11 月 27 日开盘退出。四个模型和三档滑点共 12 组账户全部结清。按单边 10 个基点滑点，原版 asr、Ridge、v58 排序模型和去上涨日比例候选的扣费后收益分别为 −0.584%、−0.562%、−0.719% 和 −0.341%。前瞻观察已完成 3 个交易日，预注册门槛为 120 个交易日。 [日线审计](reports_v3/asr_batch_current/2026-11-27/audit/verification.json) · [开盘核查](reports_v3/asr_forward_opening/2026-11-27/prospective_open_pair.json) · [结算账本](reports_v3/asr_forward_afterclose/2026-11-27/prospective_open_pair_paper.json) · [前瞻进度](reports_v3/asr_forward_afterclose/2026-11-27/prospective_net_progress.json)
+asr 可用于盘后筛股和模拟盘。11 月 30 日盘后核验 3,054 只沪深主板股票，其中 2,822 只进入四模型评分。首批 1 日前瞻模拟在 11 月 26 日买入，11 月 27 日开盘退出。四个模型和三档滑点共 12 组账户全部结清。按单边 10 个基点滑点，原版 asr、Ridge、v58 排序模型和去上涨日比例候选的扣费后收益分别为 −0.584%、−0.562%、−0.719% 和 −0.341%。前瞻观察已完成 4 个交易日，预注册门槛为 120 个交易日。 [日线审计](reports_v3/asr_batch_current/2026-11-30/audit/verification.json) · [开盘核查](reports_v3/asr_forward_opening/2026-11-27/prospective_open_pair.json) · [结算账本](reports_v3/asr_forward_afterclose/2026-11-27/prospective_open_pair_paper.json) · [前瞻进度](reports_v3/asr_forward_afterclose/2026-11-30/prospective_net_progress.json)
 
 asr 的免费原价日线按 TickFlow 批量、AKShare 东方财富、腾讯、新浪、BaoStock 的顺序取数。超时后回收工作进程并切源，备用源的日线须覆盖所需交易日。将 11 月 23 日和 24 日各自封存的 TickFlow 与腾讯行情截到同一天后，3,048 只股票约 138 万条日线的未复权开高低收与新浪复权因子一致。四个冻结模型对 2,831 只共同入选股票的评分和前 20 名顺序一致。 [取数入口](asr_session_market_data.py) · [切换复测](reports_v3/asr_required_session_probe/2026-11-25/verification.json) · [全池来源对照](reports_v3/asr_required_session_probe/2026-11-25/full_pool_overlap.json)
 
