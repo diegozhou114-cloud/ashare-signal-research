@@ -322,16 +322,20 @@ def verified_whole_legacy_transfer(path):
     if report['status'] != 'PASS_ADOPTED_LEGACY_CASH_AND_PREMIUM_TRANSFER':
         raise ValueError('Unverified legacy whole-share transfer proof')
     for event in report['accepted_events']:
+        transfer = number(event['transfer_per_share'])
         if (event['tax_regime'] != 'legacy' or not event['literal_mixed_coefficients']
                 or number(event['bonus_per_share']) != ZERO
-                or number(event['transfer_per_share']) != 1):
-            raise ValueError('Only verified one-for-one legacy premium transfers are supported')
+                or transfer <= ZERO):
+            raise ValueError('Only verified legacy premium transfers are supported')
         validate_legacy_event(dict(event, transfer_per_share='0'))
         if number(event['announced_medium_supplement_per_old_share']) != number(event['cash_per_share']) * Decimal('.05'):
             raise ValueError('Legacy medium withholding does not reconcile')
         if sha(event['source_file']) != event['primary_sha256']:
             raise ValueError('Changed legacy transfer original')
-        for ref in event['field_evidence'].values():
+        refs = list(event['field_evidence'].values())
+        if transfer != 1:
+            refs.append(report['capital_origin'][event['symbol']])
+        for ref in refs:
             if sha(ref['source_file']) != ref['source_sha256']:
                 raise ValueError('Changed legacy transfer original')
             page = PdfReader(ROOT / ref['source_file']).pages[ref['page'] - 1].extract_text()
@@ -361,11 +365,12 @@ def align_factor_date(item, sessions, frame):
     before, after = frame.loc[before_day], frame.loc[resume]
     factor_jump = (number(after.close) / number(after.raw_close)) / (number(before.close) / number(before.raw_close))
     transfer_per_share = number(item.get('transfer_per_share', '0'))
-    if transfer_per_share < ZERO:
-        raise ValueError('Negative share-transfer ratio')
+    bonus_per_share = number(item.get('bonus_per_share', '0'))
+    if transfer_per_share < ZERO or bonus_per_share < ZERO:
+        raise ValueError('Negative share-distribution ratio')
     previous_close = number(before.raw_close)
     observed_reference = previous_close / factor_jump
-    issuer_reference = (previous_close - number(item['cash_per_share'])) / (1 + transfer_per_share)
+    issuer_reference = (previous_close - number(item['cash_per_share'])) / (1 + transfer_per_share + bonus_per_share)
     # Compare the ex-rights reference prices at the quote tick. The issuer's
     # cash amount can have greater precision than the quoted reference price.
     if money(observed_reference) != money(issuer_reference):

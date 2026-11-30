@@ -69,7 +69,8 @@ class MixedSimulationLedger(CashSimulationLedger):
                 lots = [l for l in self.tax_lots if l['symbol'] == symbol and l['quantity']]
                 if any(l.get('tax_age_unknown', False) for l in lots):
                     return dict(reason='NEW_SHARE_TAX_AGE_REQUIRED_FOR_ANOTHER_RECORD', symbol=symbol)
-                if not e.get('literal_mixed_coefficients') or e.get('verified_legacy_whole_transfer'):
+                verified_transfer = e.get('verified_legacy_whole_transfer')
+                if not e.get('literal_mixed_coefficients') or (verified_transfer and number(e['transfer_per_share']) == 1):
                     continue
                 physical = [l for l in self.physical_lots if l['symbol'] == symbol and l['quantity']]
                 if len(physical) != 1 or len(lots) > 1:
@@ -78,7 +79,7 @@ class MixedSimulationLedger(CashSimulationLedger):
                     q = number(e[key])*closing[symbol]
                     if q != int(q):
                         return dict(reason='MIXED_FRACTIONAL_ALLOCATION_UNKNOWN', symbol=symbol)
-                if holding_tier(lots[0]['acquired'] if lots else day, day) != 'SHORT':
+                if not verified_transfer and holding_tier(lots[0]['acquired'] if lots else day, day) != 'SHORT':
                     return dict(reason='MIXED_ORIGINAL_LOT_LEFT_SHORT_DOMAIN', symbol=symbol)
         return None
 

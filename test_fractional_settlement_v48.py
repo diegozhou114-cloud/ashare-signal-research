@@ -48,6 +48,38 @@ def prepare(allocated=499,q=500,extra=(),selected=True):
 
 
 class FractionalCases(unittest.TestCase):
+    def test_verified_premium_can_settle_a_medium_term_original_lot_with_integral_credit(self):
+        dates = pd.bdate_range('2014-04-01', '2014-06-24')
+        for ratio in ('0.8', '0.801'):
+            with self.subTest(ratio=ratio):
+                e = transfer(event_id='verified_premium', symbol=SYMBOL,
+                    announcement_date='2014-06-13', record_date='2014-06-19',
+                    ex_date='2014-06-20', pay_date='2014-06-20',
+                    credit_date='2014-06-20', first_trading_date='2014-06-20',
+                    cash_per_share='0.20', transfer_per_share=ratio,
+                    announced_net_cash_per_share='0.19', announced_short_supplement_per_old_share='0.03',
+                    announced_medium_supplement_per_old_share='0.01', verified_legacy_whole_transfer=True)
+                ledger = FractionalScenarioLedger(20000, dates, [], [e])
+                for day in dates[dates < '2014-06-20']:
+                    ledger.on_open(day)
+                    if day == dates[0]:
+                        ledger.buy(SYMBOL, 100, 10)
+                    refusal = ledger.scope_guard(day, 'RECORD_CLOSE')
+                    if refusal:
+                        break
+                    ledger.on_close()
+                if ratio == '0.801':
+                    self.assertEqual(refusal['reason'], 'MIXED_FRACTIONAL_ALLOCATION_UNKNOWN')
+                    continue
+                self.assertIsNone(refusal)
+                ledger.on_open('2014-06-20')
+                self.assertEqual(ledger.quantities(ledger.physical_lots)[SYMBOL], 180)
+                ledger.sell(SYMBOL, 180, 9)
+                ledger.on_close()
+                self.assertEqual(ledger.tax_disposals[-1]['tier'], 'MEDIUM')
+                self.assertEqual(ledger.claims[0]['locked_tax'], D('1.00'))
+                self.assertEqual(ledger.claims[0]['net_cash'], D('19.00'))
+
     def test_both_alternatives_preserve_source_cash_and_original_tax_basis(self):
         for allocated in [499,500]:
             with self.subTest(allocated=allocated):

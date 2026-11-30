@@ -91,6 +91,9 @@ class ContinuousAccountTests(unittest.TestCase):
                        SimpleNamespace(extract_text=lambda: quotes[path.name])
                    ])):
             align_factor_date(action, sessions, prices)
+            align_factor_date(dict(action, bonus_per_share='.20', transfer_per_share='.25'), sessions, prices)
+            with self.assertRaisesRegex(ValueError, 'Negative'):
+                align_factor_date(dict(action, bonus_per_share='-.05', transfer_per_share='.50'), sessions, prices)
             with self.assertRaisesRegex(ValueError, 'does not match the announced dividend'):
                 align_factor_date(dict(action, transfer_per_share='0'), sessions, prices)
 
