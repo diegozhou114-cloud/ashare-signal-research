@@ -1,0 +1,1315 @@
+{
+  "registered_at": "2026-11-30T07:06:08.442264+00:00",
+  "parent": "research/asr_v355_four_model_h5_cash.json",
+  "halt_audit": "reports_v3/asr_continuous_2013_vendor_no_trade/kemian_june_2014_halt.json",
+  "report": "reports_v3/asr_continuous_accounts_2013_june_2014_june18_cash_ceiling/summary.json",
+  "ledgers": "data_research/asr_continuous_accounts_2013_june_2014_june18_cash_ceiling",
+  "design": {
+    "initial_cash_cny": 200000,
+    "exposure_cap": 1,
+    "top_k": 20,
+    "signal_spacing_sessions": 5,
+    "holding_sessions": [
+      1,
+      3,
+      5
+    ],
+    "slippage_bps": [
+      5,
+      10,
+      20
+    ],
+    "primary_horizon": 5,
+    "primary_slippage_bps": 10,
+    "comparability": "Shared prefix ending before the first missing execution input or interrupted account state."
+  },
+  "frozen_sha256": {
+    "asr_net_cohorts_v94.py": "77655260b8234b4364cd5d7abbb9d527805063b13b41e53c277659b7ffaeba5e",
+    "data_research/asr_2013_000422_annual_pdfs/http000.bin": "dd2c5f378b05036394c26e3e50102fbdb0e8107cc10ae8e89a9c45c010368932",
+    "data_research/asr_2013_002368_halt_window/http001.bin": "8f0ea3a402d531f223ded48120d9ccd9b5a10b718a2800cc109c293a9aa024e5",
+    "data_research/asr_2013_002368_halt_window/http002.bin": "a5254c3f9dfa32a7b0a0e847b8b138aa40f76b0aed56e4e04fad6dc7c0818484",
+    "data_research/asr_2013_002573_dec23_halt/http001.bin": "94db51587f5fb627a274b4137ef8f6ee76451aef97c27cf87efbbe8c59a4895f",
+    "data_research/asr_2013_2014_final_open_intervals/000938/http001.bin": "06c499ba7fac4b561245c300ffd396f48022f284c90c21eedc915f3a195124bc",
+    "data_research/asr_2013_2014_final_open_intervals/601918/http001.bin": "075e94e0dd351a9f6a597bbb1b47b511c22cbc0c4811fb6ac0895107cd68122d",
+    "data_research/asr_2013_600340_20130827_halt/http001.bin": "dc25981459a518b4a6a916a2a97cb255d3ceb6e66a4b933150f26bb0f71d69c1",
+    "data_research/asr_2013_600340_20130827_halt/http002.bin": "2b51d3d22fa62392df14e244d23e116995c3a8fa7469e2da85ee0680009053d0",
+    "data_research/asr_2013_600392_baostock_opening/response.json": "e9bb89a984a0d4d068b190ceb2793ee9ff8838fc2a4b98bdda4cd804005d0758",
+    "data_research/asr_2013_600392_oct24_primary/http001.bin": "9b2649bb488cc48d5c91fbdee73a8280f9f45d532bf679cd63516701830830b4",
+    "data_research/asr_2013_600433_jul25_halt/http001.bin": "71ec34521b034a93618656f654b284c7b8747573895aeb63e1b1ef08996b398a",
+    "data_research/asr_2013_600433_jul25_halt/http003.bin": "874c18d23702a01f779238544783da1f3023193efaf1f790cdf62909df504ac2",
+    "data_research/asr_2013_600433_july_halts/documents/http001.bin": "bc3ca261b73a9e045b905ea7ef19ab2d607457947cd7ddcfa04e97b95a68e662",
+    "data_research/asr_2013_600741_cash_pdfs/http000.bin": "235ba80112c078937624a4c33367680fface20431f8cac88ce45d7152000afc9",
+    "data_research/asr_2013_600741_cash_pdfs/http001.bin": "1a39a7ae9753c2c21b83f6e7afaa129ca6d5074c173e6c33a969119d72bdf559",
+    "data_research/asr_2013_600983_may_halt/http001.bin": "ae3a7c358b03464f7847d499e83469a8dce3c03f3c2a3de44e205a9e802d91c7",
+    "data_research/asr_2013_601699_interim_pdf/http000.bin": "209bd4252f59f24e301d0a243b9f1c422515b56dfef4aff07c574e5dd56ec743",
+    "data_research/asr_2013_august_late_opening_evidence/000066/http001.bin": "13dfdf1daa4d06abd4027fc99f4d645b86a2b3bb189a01df92f1d3cf4a2e33ad",
+    "data_research/asr_2013_august_late_opening_evidence/000937/http002.bin": "3689ee5916233f3525d532afe1fac06bd696ab686dcba3939070ad6de99fc17c",
+    "data_research/asr_2013_august_late_opening_evidence/600433/http001.bin": "74409969da23d151183848aa5a01fa56cac1c228da030709e766c7eafa3fc976",
+    "data_research/asr_2013_august_late_opening_evidence/600433/http004.bin": "7f9fe4c6f670dc1e36a667c0ab391faa2ca6d51847b479d5d04d87c96b9e8d35",
+    "data_research/asr_2013_august_open_gaps/000629/baostock.json": "7ea5fd3ba99bae20ff4771d27b2928fd577609ec6cad5edd799ed54dbbba51f1",
+    "data_research/asr_2013_august_open_gaps/600983/http001.bin": "b3f6f541cf39ca901aa71e914f071d6d7ca46d02af7ae39f62a61e14d5025cd2",
+    "data_research/asr_2013_autumn_halt_201311_batch/002024/baostock.json": "99d3cf91de093195782db14edcf8b54adf784bf9166eddace124cf41884b2988",
+    "data_research/asr_2013_autumn_halt_201311_batch/600074/http002.bin": "eb9c0947eb46e62913dc1af78ca31d7a35834aeedb42155cfb743bf53d814bc4",
+    "data_research/asr_2013_autumn_halt_201311_batch/600392/http001.bin": "19cfb71affd836333b0c2caf14f7de670932e71b375a037c4df75938c107d012",
+    "data_research/asr_2013_autumn_halt_201311_batch/600392/http002.bin": "325805e696b334d808f827b39452e2bf86447fa3f8da3f6a875dfb035336170a",
+    "data_research/asr_2013_autumn_halt_201311_batch/600433/http001.bin": "77e4df3d30f896ca2f0957bc366ba798baa8ce7843766166745248960eca4421",
+    "data_research/asr_2013_autumn_halt_201311_batch/600433/http005.bin": "1624ad7587ab01bdb604fdd3fa22e058eb35a9c21c8b90c5803dff705227aada",
+    "data_research/asr_2013_early_july_capital_pdfs/http000.bin": "a647ee6c5d5df5ebc715565e3d38f883cf08bc04a784ed382f0043c5e0462e4a",
+    "data_research/asr_2013_early_july_capital_pdfs/http001.bin": "03752dcff3abdbecea13f63f749505bafebe76da617c25b3328151a23d64121c",
+    "data_research/asr_2013_early_july_issuer_pdfs/http000.bin": "bad9ca347cbb9fe8a53ac368bafec646d67c567ab5db98214245018cfce45819",
+    "data_research/asr_2013_early_july_issuer_pdfs/http001.bin": "a361837a37173493b3195ae7645fb03460ff0d21cf71c664c98d3bf73eb0057f",
+    "data_research/asr_2013_gap_followthrough/000651/baostock.json": "9ccc9c22946e4485dc52adea9014b724393b03e90b7144f33f8120faf204bd63",
+    "data_research/asr_2013_gap_followthrough/000651/http001.bin": "136737cccac06d1e5f17c6d36832b8ceabe1dd328eda847db51e77558d76f11f",
+    "data_research/asr_2013_gap_followthrough/000937/http001.bin": "e3c63833a6b8dcaaca0a69b1a226d3a4a0153087085a0b1387b761084c6650a6",
+    "data_research/asr_2013_gap_followthrough/002085/http002.bin": "8f937ef63f3e29826dedebc56b72cf304b612fd198dc3c891ffcbbb70efb9272",
+    "data_research/asr_2013_july12_issuer_reports/600433/http001.bin": "705ef8e150f326c530152baa30de53bbd9eae9c3fe82f1f6998c6a8894f645c0",
+    "data_research/asr_2013_july5_8_issuer_pdfs/http000.bin": "623880fcec422dbce939f325aac47e7823ab6538406250b8ffd628319a72a310",
+    "data_research/asr_2013_july5_8_issuer_pdfs/http001.bin": "74123740807ff4ef00aa55d88897039b775c7f59e14bcd36bf97c0efe98319b3",
+    "data_research/asr_2013_july5_8_issuer_pdfs/http002.bin": "6c6b93ed1edc1b530281f9ee4835a81c88c5f2ceaf3a5a0b80abe92b500744ac",
+    "data_research/asr_2013_july5_8_issuer_pdfs/http003.bin": "30ebc063cce0021c75fb9b6c5edc32ece6fb75af84de25f39f0775a131882533",
+    "data_research/asr_2013_july_600863_capital_pdfs/http001.bin": "bb0d4179c1d846ba7165112404a0f44e8c7908b42431d8dd81dcdcee7013c7bc",
+    "data_research/asr_2013_july_600863_public_pdfs/http000.bin": "abe096f95fca992be3dbaf4714a7ccfef3528cb3e5c36d2d7c3403c412f06118",
+    "data_research/asr_2013_july_cash_basis_pdfs/http000.bin": "6d92eee48c2227e329590fc9d811341bd571ebe34712abd15551dd0be55fa299",
+    "data_research/asr_2013_july_cash_basis_pdfs/http001.bin": "c52654004cdf41b6037270cf8f75d393cc55055fb8be5435a91cf0734cf6eef4",
+    "data_research/asr_2013_july_second_interim_pdfs/http000.bin": "f4b332bfe2c86abc4d410ced8eb335bad615e1662ccecb6dd6ba204359314a57",
+    "data_research/asr_2013_july_second_interim_pdfs/http001.bin": "42f1bc37018952ebdf63da0da5454049a0c0c80e8e157073be0c55c58abcaaa1",
+    "data_research/asr_2013_june27_primary_status_pdfs/http002.bin": "37c166b01a88cec3ba96b3c6158951af2a6d84bbf06defa2561e142cb5d444de",
+    "data_research/asr_2013_june27_primary_status_pdfs/http003.bin": "e4288e19bf4ed40327e57be438bbc7b9fde097e6deff29f81fdceec5ca7c3f2d",
+    "data_research/asr_2013_late_historical_gap_followup/000662/http001.bin": "5fd6baec8c201160925a890d2f857ead055602269b559b6a35fff1b60a1cb95e",
+    "data_research/asr_2013_late_historical_gap_followup/600228/http001.bin": "5dafb27a4fae02b6b4c29c818e2ea92af7ad8bf3668460f3d21527072503c023",
+    "data_research/asr_2013_late_historical_gap_followup/600587/http001.bin": "8a1c3c86bc448647ba08b82f62794969b9edf6b837ede4d630cc3bde7d2e506b",
+    "data_research/asr_2013_late_historical_gap_followup/600587/resume/http000.bin": "015fe051e90828466e6d0d234226c60400a57ad85e3a7c24a3af51aa5644ac60",
+    "data_research/asr_2013_late_historical_gaps/600228/http001.bin": "8ce7ffbc3a5870f375001a49206967667a4bf08278f4b45090cdcbfc7527c488",
+    "data_research/asr_2013_late_historical_gaps/600392/http001.bin": "79936ba0ef2fd9e59dbc669006b066ad83abcf6640278db17dd95c0c4d081e69",
+    "data_research/asr_2013_late_historical_gaps/600745/http001.bin": "029db52146ffa64c39920895a982cbd5cda8d4ce6127258f8705de78be9725f9",
+    "data_research/asr_2013_late_open_baostock/sh600392.json": "31cf9408ddede0131add83d405975044d72d888d6c6172afe1561a25d48add66",
+    "data_research/asr_2013_late_open_baostock/sz000662.json": "516960cb5b8362d8990650010a039d9e0949be9a879bfd5510b8010372dc059c",
+    "data_research/asr_2013_late_open_baostock/sz002368.json": "2e6c1edcf4068aa17d714d21fa32a98c6a6a9fcb8932741b124f5d2d311881c0",
+    "data_research/asr_2014_002019_may_pause/63998722.bin": "b5e9870910260a9e79400aeab11c6c40f526fa60946832baf6efbd26456ecff0",
+    "data_research/asr_2014_002019_may_pause/63998722.json": "855edaa87b51e0b000f0d899e4cf12a8f0b8e20ed7e530835959bdc5bb68e629",
+    "data_research/asr_2014_002019_may_pause/64008162.bin": "6b042006e7ab94ed208edc87c3caf14db7bf0c3ee66bb01040aab7a11c5892ca",
+    "data_research/asr_2014_002019_may_pause/64008162.json": "7f8e605bc1ee557b6bb67823ff24a8d8fe358598ce65f68bc88f6b2256f0576b",
+    "data_research/asr_2014_002019_may_pause/baostock.json": "fdec6b3642b81de6768cb74a914a0d32c32370b8dc02bec78e78be34b323c64c",
+    "data_research/asr_2014_002148_resume_factor/AN201403100005230890.bin": "6055aeee05de566aef97b7eade7e5d880b60e832e42898cba4b737f08e8c18a1",
+    "data_research/asr_2014_002148_resume_factor/AN201403100005230890.json": "cfeb27300a4278af04d503b0c63348c706a4e19a8a64625a3df1cd48f264bcb3",
+    "data_research/asr_2014_002148_resume_factor/AN201403290005343220.bin": "fdf5f02b39f9aea332f55efa00980ba66b15a028f3a21f411aef498c2f0bce01",
+    "data_research/asr_2014_002148_resume_factor/AN201406080006018452.bin": "5b69776e87e9afc74ede73a12a117c48756493ecf66429141a29bb16bf95fd64",
+    "data_research/asr_2014_002148_resume_factor/AN201406080006018452.json": "efc406b76b3b4dc283e9132962958687981c890b608e5b6851c449b20466c4b1",
+    "data_research/asr_2014_002148_resume_factor/AN201504080009131211.bin": "c3226186a20538ad04bca5645f470eabc118a5ae74c9dffb6e3e3adb1316b81b",
+    "data_research/asr_2014_002148_resume_factor/AN201504080009131211.json": "483164eb494533852a7f158fb3f97cc548dfa79d0fb996d4a9347fe5efe6b10f",
+    "data_research/asr_2014_002148_resume_factor/baostock.json": "ebbaf8a465804d113e9bc23256624a73414104053d28ee050bf6905434f657d5",
+    "data_research/asr_2014_002311_corrected_dividend/sina_history.bin": "69ef40eddbf803f351eeda6a03d0804f9108fba8e59789e93718667c0357cb34",
+    "data_research/asr_2014_002311_corrected_dividend/sina_history.json": "c937b8511928331dc363fe989582d448909ed5ae68632f317e8b426be9250daf",
+    "data_research/asr_2014_002354_june_halt/AN201406100006036277.bin": "abb867354f1d18b9e37a7d9caf8dba5f91737c2d50f12922467e9fc8b932b9df",
+    "data_research/asr_2014_002354_june_halt/AN201406100006036277.json": "a0c231c1d98253470bf2b253dd66fb73bf7f1f3547df894288031f9554473255",
+    "data_research/asr_2014_002354_june_halt/AN201406170006085598.bin": "a535169d80eddcc10ca831d98f060adfd5a30387fbec890979469eacded2bb2b",
+    "data_research/asr_2014_002354_june_halt/AN201406170006085598.json": "8bfc7a5073ed5d2278ffde1e0d598c1355e348a5a66a987a1fd6f01fc9b90f60",
+    "data_research/asr_2014_002354_june_halt/baostock.json": "46f5863748891ecb6fe96bc147e1c591081539df6ab2fef1e82c8f35a9a95787",
+    "data_research/asr_2014_002405_may_factor_alignment/H2_AN201402270005176548.bin": "9bd5859be7c8194c2bdcd7ffc74def8e414b2d3d7fa0b8d3941c2084b39b6bd2",
+    "data_research/asr_2014_002405_may_factor_alignment/H2_AN201402270005176548.json": "caab79df245f4e5290c8e8237c8588e120ef3d34f940234cf04a6c9bd48211ab",
+    "data_research/asr_2014_002405_may_factor_alignment/H2_AN201405210005869721.bin": "3dfa49f4ca108b03c5af88045a11ce46c3ab2a455e293bf8f0b0bd47364d5bc5",
+    "data_research/asr_2014_002405_may_factor_alignment/H2_AN201405210005869721.json": "d79f7cf93e6aa60c2e1a6f6bf9abf4bbcdd2ad826340a1f342479ccd3120ae3e",
+    "data_research/asr_2014_002405_may_factor_alignment/baostock.json": "757fa1e0a0980e605c70ace216469d4561d501265b00c6481aee48513dcef793",
+    "data_research/asr_2014_002416_may26_halt/AN201405250005898335.bin": "09b66e64a320515fdf58295e525780414223b87870c82c4919de2ad12dbd17b1",
+    "data_research/asr_2014_002416_may26_halt/AN201405250005898335.json": "9ef5ac674d3ca4dd43de17ff8276bf3bec2cecce0d977990143f66c098a45248",
+    "data_research/asr_2014_002416_may26_halt/AN201405260005904914.bin": "7f2936eb0a126be92eaadde61ea757e57d0a517c958293f70dbc9170e054ac43",
+    "data_research/asr_2014_002416_may26_halt/AN201405260005904914.json": "1a2e6ab4505ab67136ace1c6c5f5c353cb00636cbd937c19c1a152bf7b661d0d",
+    "data_research/asr_2014_002416_may26_halt/baostock.json": "58b46ec64aa5f762e9fef56d614757bfab0c554dd49dc55abb925afc439d90f8",
+    "data_research/asr_2014_002503_share_premium/AN201504130009173818.bin": "9b54edcec0a531e77a829f5d2281ce2850c2649d016add10c66f93324975ee44",
+    "data_research/asr_2014_002503_share_premium/AN201504130009173818.json": "01efe2a08a0cb07aa41c0b305344d41a5127166716dbbfde14d55135442e3cbd",
+    "data_research/asr_2014_002517_july_resumption/baostock_interval.json": "c3ee61b0052fb492e7e2ecda9c203c3867d9bdb0b26d4ed2efa4d1e342c5c547",
+    "data_research/asr_2014_002517_july_resumption/http001.bin": "f54e0e71f0472033771bfb0fd312029c722800926be2b6493c7cf0474a2526d7",
+    "data_research/asr_2014_002517_july_resumption/http001.json": "063bd3169ef609a604ef08156bdf7dc552348f336d5e4641e37a3bef56bd25bc",
+    "data_research/asr_2014_002626_share_premium/AN201503180008800927.bin": "05219a79f4899ac7ff3044dc54f338bcd6b124a222304e252f0456af6d9bfe71",
+    "data_research/asr_2014_002626_share_premium/AN201503180008800927.json": "f16cc013c229813f4a90d11cb8980502903abebaa295fbac09085b4545e344c7",
+    "data_research/asr_2014_002642_factor_alignment/63581682.bin": "3e14af98180f531ae5c3b2007fb1a5c121defbb83969d190e9aeddf741f3dee1",
+    "data_research/asr_2014_002642_factor_alignment/63581682.json": "a8f90736100052951c0de7544dd9820fc9f728e3ba4423703bf1574c31956266",
+    "data_research/asr_2014_002642_factor_alignment/64017666.bin": "6eae0d5d47b4eb9c26b60d6368c5ecae861c369bde96884718a586fd2b8b3848",
+    "data_research/asr_2014_002642_factor_alignment/64017666.json": "1a2fa420f113dcdbb32b675712bff934b68ac16eac6f969c8c2a5837bf8ae075",
+    "data_research/asr_2014_002642_factor_alignment/baostock_interval.json": "cac7acc61db446e956ac0ad13151e09e6e4748fe83f07f117259a5222fca9627",
+    "data_research/asr_2014_600177_february_resumption/http001.bin": "74b332facfa08a2637a29feea62374d7e669ec9da7fd890ea281364fbd596b8f",
+    "data_research/asr_2014_600177_february_resumption/http001.json": "ee4457c09e3c52354a9444e58866031ed738d62889c5cfc381b21fa70ed91647",
+    "data_research/asr_2014_600177_january_resume/baostock_interval.json": "3ce4bd1441f1ad378c50eea0ab5e5057826cf751e085ff4e9af5c11dcfd11d39",
+    "data_research/asr_2014_600177_january_resume/http002.bin": "a1cdcf36bfb060774e9968546ce488861c32b614dc1056699431c1dd009bc851",
+    "data_research/asr_2014_600177_january_resume/http002.json": "bf87766078dcd3101533ec8e6dba350ed30b336fd501a9a4854cb90f2299649a",
+    "data_research/asr_2014_600177_january_resume/http003.bin": "0cb268fbf093cb916e80f9c0eaa1b8d0ebbb36d2406513caef0b6b01c59092ab",
+    "data_research/asr_2014_600177_january_resume/http003.json": "8693a86d427851aca32f24b05bf218f3aa592a019b4968b2622e9374104a41f0",
+    "data_research/asr_2014_600400_may_dividend/1200131514.bin": "aae1ddc7e6b92decfbc9a68fa3865eab276243b2dadff73d2c56d4a5bf246080",
+    "data_research/asr_2014_600400_may_dividend/1200131514.json": "3b19db896a71fbb95990a48db063154881dcba57505dda5d17174bfe498d00e3",
+    "data_research/asr_2014_600536_audited_share_premium/1200731054.bin": "e06ec9634b486a84ff5214eaebc94933a09e09542aaddc0f0391fde71a34c1ea",
+    "data_research/asr_2014_600536_audited_share_premium/1200731054.json": "ac5317ba212b2042c65a9f85d9565be0307db63d56092f192a587781045c91ea",
+    "data_research/asr_2014_600691_june_halt/AN201406090006025472.bin": "c56d7ec6da013a71a90b0b87bd5c0040731e8c865bd1996b7f25227b5e1166fa",
+    "data_research/asr_2014_600691_june_halt/AN201406090006025472.json": "9c93dec4af88cbba84ab59b844ec920d5146502bc296b06042a7fadc0bb0d697",
+    "data_research/asr_2014_600691_june_halt/AN201408290006839054.bin": "2c16d04ada89c2f05bb72b6ea34ba0c90a1ed15ed795c11354685757a7b53c49",
+    "data_research/asr_2014_600691_june_halt/AN201408290006839054.json": "a4e8e354632fec152a80ec07711125943fc907f9756d29db89475f76a20229b2",
+    "data_research/asr_2014_600691_june_halt/baostock.json": "af645a85a80ce0ba6f647abed91bf869bbfb98b90350649a400072c3087f26f4",
+    "data_research/asr_2014_600745_feb11_primary/http001.bin": "ecaec7376156f97e3f4294d1fceaf37af4647369566a1555c1526d3914b50572",
+    "data_research/asr_2014_600801_share_origin/AN201406110006043407.bin": "487d25df48ab08e892e90699af09b42f89fe38d5c3aac0f38b3c7af4e1e603b4",
+    "data_research/asr_2014_600801_share_origin/AN201406110006043407.json": "e70da2bb482f8e0a2abaad62b43ea26895b746d12c57594817b4e24a1c13dc20",
+    "data_research/asr_2014_600801_share_origin/AN201503260008930300.bin": "6c17b4f0cfe7256e89af12abe8e2f677f7ed3559cd1e04e4deb2663dca91edba",
+    "data_research/asr_2014_600801_share_origin/AN201503260008930300.json": "a071f598bbac79365685de7366e0c5129fd291e5329f54fc9ed3b65ba5c18405",
+    "data_research/asr_2014_600967_audited_share_premium/1200770880.bin": "72271828840bc5f9e4d362f9b3da3d6f461333250e7ef8316210ec6de1f3019b",
+    "data_research/asr_2014_april_buybacks_and_splits/002474/http001.bin": "b12a09c649c90b5a2d4add1db8683c680d781b70cf996a739e659cd934e27b8d",
+    "data_research/asr_2014_april_distribution_and_opening_followup/002312_2014-03-31/http001.bin": "54c869080cd1d69fb504ca5045ee4df679a7ac9ee9c838801a454448062c0c2d",
+    "data_research/asr_2014_capital_2015_annual_lookup/600114/http003.bin": "eb0e3531c96bf846ef223db84434a5736d15bf898a47218cff6f2a5dc88bad82",
+    "data_research/asr_2014_capital_2015_annual_lookup/600880/http002.bin": "4fccbb8525ca1c1593af412a7a17ce87a93e3a5af128f5255df537c98852037e",
+    "data_research/asr_2014_january_replay_gaps/002517/http001.bin": "e63fbaae52566b5e1762fbc8b20dcea48fa74d6b8dd10ced5cef75fd552ef968",
+    "data_research/asr_2014_january_replay_gaps/002517/http001.json": "eb93b724ab93be76e96d5fb4487b75abda91ac0e827155caddfc0d7227c0addf",
+    "data_research/asr_2014_july_share_actions/600587/AN201504170009247986.bin": "993d0e522c552df1dcddc3f31e7eff46dedc31d991303b6ae728b66dcd6fdde1",
+    "data_research/asr_2014_july_share_actions/600587/AN201504170009247986.json": "13f653203a85d20c3cdeb0ff5a76600cbe8b9e94956c6415924ac8d371c3169f",
+    "data_research/asr_2014_july_share_actions/601169/AN201202270004096207.bin": "1eb7eda92da709040866eb393b46345e0b8a6153abf0ba14d6d4563198d78698",
+    "data_research/asr_2014_july_share_actions/601169/AN201202270004096207.json": "c85edc1bb81cd4849a399320d090645eb21d527741a6a242a847ad6d36448082",
+    "data_research/asr_2014_july_share_actions/601169/AN201504270009385901.bin": "af573ecaec6bed2d4bc24136137e067e8fdf3d3387c524b01f6fb0d2ba52cfa1",
+    "data_research/asr_2014_july_share_actions/601169/AN201504270009385901.json": "ce66684a98f07a3040cca0d0a70bdc5c694967265803863b9f518727bc585ffa",
+    "data_research/asr_2014_late_may_halt_batch/sh600637/AN201405280005928011.bin": "e52a24f2136922c86822afd792283c9c9e94733641a9f213c18ee4a4b7f02b53",
+    "data_research/asr_2014_late_may_halt_batch/sh600637/AN201405280005928011.json": "4cea5d39ec9ea919bae83d8038adc61858d8b3f092b8bfc3b9c6a0bef7cfeded",
+    "data_research/asr_2014_late_may_halt_batch/sh600637/AN201411210007711732.bin": "7e1a68b36078b90bbbcc15559dcfd6575d69a6ba844c71dc11cf9edfab245d9e",
+    "data_research/asr_2014_late_may_halt_batch/sh600637/AN201411210007711732.json": "5e01cb56426401e2ad329449a1907e86011d5924fd38ff09f401a78b0cf316ce",
+    "data_research/asr_2014_late_may_halt_batch/sh600637/baostock.json": "083291bf5213e261c240bc64f90b9c63c82d7dde4e66e8d82c04fe363f62921a",
+    "data_research/asr_2014_late_may_halt_batch/sz000851/AN201405270005912011.bin": "be8ebf0fbb7609b66fe8f66036bbffb4d13df3c9d929b9ae0b4b050063f4ea75",
+    "data_research/asr_2014_late_may_halt_batch/sz000851/AN201405270005912011.json": "9c4732914c2ba35ee48dc0f966e4bd0cd2ae5ba0b39b6229aba38e74f5cc631c",
+    "data_research/asr_2014_late_may_halt_batch/sz000851/AN201406020005960367.bin": "d323a83e200546f79b07934fb1e1e44d18a5a243f1601451aae25fe0589d0649",
+    "data_research/asr_2014_late_may_halt_batch/sz000851/AN201406020005960367.json": "bcfbda1052a6a66e7445c30946a5af0c02241b0315449a460135fbc4a2f485f9",
+    "data_research/asr_2014_late_may_halt_batch/sz000851/baostock.json": "89a1ebda18c3224fd8a503c11508ef5f836481fc0d0def9aeff8fb64ec710d4a",
+    "data_research/asr_2014_late_may_halt_batch/sz002195/AN201406040005985800.bin": "684b5eae56a64526909701e30df2138d85dcde53eee8fd1753a917ec59108c12",
+    "data_research/asr_2014_late_may_halt_batch/sz002195/AN201406040005985800.json": "7ad85163a8e181131fd74ee6af933c5b4d0d2632a06d72be74a16c70f45c836d",
+    "data_research/asr_2014_late_may_halt_batch/sz002195/AN201406160006074225.bin": "23eaf1edd2e1078220af1a93cef52e924dfcf077a749db7136ebc7392b9344ac",
+    "data_research/asr_2014_late_may_halt_batch/sz002195/AN201406160006074225.json": "501601e13f31eab673e5e390bfce373e8709a825d415370ac2bc8a0ddaa44bd2",
+    "data_research/asr_2014_late_may_halt_batch/sz002195/baostock.json": "46e9a1f8c5ca10874c2869cd97eecbb7f079d38cb4961bd34501bb0971ac3daf",
+    "data_research/asr_2014_late_spring_targeted_openings/000982/http001.bin": "f70fd6751b35b0dc7cfcaa68b2d4b6a89c3044e5b9197025a67ccc14f9c5d0d2",
+    "data_research/asr_2014_late_spring_targeted_openings/000982/http003.bin": "ea4d052661abee8e9a2d0e02368ba3ebae9dde0c280a9ffbcb02aa7affa1263a",
+    "data_research/asr_2014_late_spring_targeted_openings/600228/http001.bin": "e43795c606097e646264bbbd424070588abc80585443e254374c2c42f7b4447b",
+    "data_research/asr_2014_late_spring_targeted_openings/600228/http001.json": "c1ba883057dc2f6fa45645b4ff9a7583fbd8e62a7d202870c4ddfdda67031e06",
+    "data_research/asr_2014_late_spring_targeted_openings/600228/http003.bin": "bf2d6e3ae3f4544d483f2c9c2738a95e05c213fb68d5c929196df257a45a32b9",
+    "data_research/asr_2014_march_dividend_statement_check/002553/http003.bin": "2d2a2c73492f268caedcd6eacb72e631dd337fceb937d1e3dd38e5a9c11f594d",
+    "data_research/asr_2014_march_prior_opening_gaps/000938/http001.bin": "74ccc19e4aaa5c1d81b8776fd1daf9baf54581e4930a937540e08c412df2f1b2",
+    "data_research/asr_2014_march_prior_opening_gaps/002195/http001.bin": "03d3242b28a8afb3300f980e6b981f338bba60c27389203fe842debf2a5ece9e",
+    "data_research/asr_2014_may26_factor_alignment/sh601965/AN201405120005788533.bin": "b6714abf03a8383451c969d0b2f9aa09cf8210286935721cd32d900d97af41f9",
+    "data_research/asr_2014_may26_factor_alignment/sh601965/AN201405120005788533.json": "1e6c505ee5ea535d9a93187a9a5040677e95f33fa69ca01f499cb424c59ed8e3",
+    "data_research/asr_2014_may26_factor_alignment/sh601965/AN201405230005890309.bin": "72cf8377ac4c8c2f0cac33b9a98cd30e1a2db14f966adba0447751a05fb8e9e8",
+    "data_research/asr_2014_may26_factor_alignment/sh601965/AN201405230005890309.json": "a2e8063782111ba9d2917ffffa40d9eaf57f7c6cb27739392b3098c28d39545b",
+    "data_research/asr_2014_may26_factor_alignment/sh601965/baostock.json": "281c52ddf3d544ff2da838ae5a7d653a9d46e2a061e3879b094bfc49ac267ae4",
+    "data_research/asr_2014_may26_factor_alignment/sz000062/AN201404080005393557.bin": "dbe0ad07282fc4202d94a93dbfc667981f455158bfe1e0939980f94b55d01d7a",
+    "data_research/asr_2014_may26_factor_alignment/sz000062/AN201404080005393557.json": "e84fb4a8ad3e43491ec1c30ba0ac45f8e7d57bed0bfaa78ef6eff62b91b715fc",
+    "data_research/asr_2014_may26_factor_alignment/sz000062/AN201405250005898404.bin": "59e33b312bbd7499aa1435bdebdf339ee94a9ff5c1b199e103b21d342e76ff11",
+    "data_research/asr_2014_may26_factor_alignment/sz000062/AN201405250005898404.json": "449fe585d1b35986011a5d853c756aec8024d9c2beadace721919a8509851328",
+    "data_research/asr_2014_may26_factor_alignment/sz000062/baostock.json": "af9e4943076858fdca8ba66c9b7d2b9b3e448657f4bdf2feb2b9a800b1ca714c",
+    "data_research/asr_2014_may9_opening_followup/sz000700/AN201405080005758645.bin": "9457f06aff7e4ad9a989508f3579444d0b9bb83647627e7194260278dddc8c52",
+    "data_research/asr_2014_may9_opening_followup/sz000700/AN201405080005758645.json": "e38c8a0c2643309ea6cf25809b789cf544c9e7a0505cc0b56a9a2a86155133c4",
+    "data_research/asr_2014_may9_opening_followup/sz000700/AN201405260005904430.bin": "9b01b1a7f907e6f9a625d26bffe40c080007e31fb053ae3686ad28e9f9907239",
+    "data_research/asr_2014_may9_opening_followup/sz000700/AN201405260005904430.json": "ce40331b00d411f47e491ed20e8bb968e18fef9c870e52973c17e649c4994ead",
+    "data_research/asr_2014_may9_opening_followup/sz000700/baostock.json": "c11f728089232729f0a2fea1bef538b0120b0c36a05a2f7f628536cca45a5a8b",
+    "data_research/asr_2014_may9_opening_followup/sz002195/AN201405070005746560.bin": "5aeb4c5574859013c648eb121fccce6931ecdfbc38cc4920affe7bf763712de8",
+    "data_research/asr_2014_may9_opening_followup/sz002195/AN201405070005746560.json": "6f6f666c78580ade31c68a8295f7d5fb253f68be325ecb59b6b0977562b86dd6",
+    "data_research/asr_2014_may9_opening_followup/sz002195/AN201405130005797225.bin": "d37e890a2c579bb040efd4c31099b6a19ff46c318680447072f1f00e7a0dbcf9",
+    "data_research/asr_2014_may9_opening_followup/sz002195/AN201405130005797225.json": "236f031c693d72a7908cee805ab3f974561a943ed68cd7929672d8aa39809177",
+    "data_research/asr_2014_may9_opening_followup/sz002195/baostock.json": "7fe4a0d300e39df3dd9e4e784bd222a04849bc6620e9df5f4cdd06fbad16bf93",
+    "data_research/asr_2014_opening_dates_release_batch/000671/http001.bin": "4001be93bb5875ad61fd00f0b82dfa2742524bff75f9ac6969be2b3ee8fded87",
+    "data_research/asr_2014_opening_dates_release_batch/000671/http002.bin": "7d38a4c732c12a7c2fa7c9ead570e9d05835a102c032edddcc8f45ed5d776af8",
+    "data_research/asr_2014_opening_dates_release_batch/000851/http000.bin": "2ce0a66018052876b537f2a9ac8dd4647399a3b042f7fdec6321dc1a79c12ff7",
+    "data_research/asr_2014_opening_dates_release_batch/002174/http001.bin": "5fa5642a9fc013d8085075bf91696c6fe1eb403323f46dad4f9f3e29e570f6a1",
+    "data_research/asr_2014_opening_dates_release_batch/002174/http002.bin": "dbc490354e684bd4f8cbf687ef959f073942b5d66956f6fed58e9c1470fa66fa",
+    "data_research/asr_2014_opening_dates_release_batch/002573/http001.bin": "256155b6ea58d6c0b7f0262e01bc63f64e5b829c31b46af177a12daaf661aba9",
+    "data_research/asr_2014_opening_dates_release_batch/600332/http001.bin": "d3e58d4eaed42e203cadfe0fc3e9250bb59100f346e43a4ad1aaea18c853a46d",
+    "data_research/asr_2014_opening_dates_release_batch/600332/http002.bin": "521bbcd666a2c837d1c0796c5bb7bff987e254e61a4973804d58e9741ae3a057",
+    "data_research/asr_2014_opening_missing_intervals/sh600228/1200022515.bin": "ec89945f6c5207d4298c16cfd9349eb1adfd4eb561347ea1dbd1ce4f56077109",
+    "data_research/asr_2014_opening_missing_intervals/sh600228/1200022515.json": "8f3f56a1b718cc48472237c4ceecc1b2388978e3143f9bed3d66c7be28ba26bb",
+    "data_research/asr_2014_opening_missing_intervals/sh600228/63954353.bin": "b0c0bb05a02c6046833558820667ea3d4bd7855024c058f5e52725d11400687a",
+    "data_research/asr_2014_opening_missing_intervals/sh600228/63954353.json": "1f4d635147abba41cebe649a2e2cd4769aa353330ad8e9c615c00585a3f7e148",
+    "data_research/asr_2014_opening_missing_intervals/sh600228/baostock.json": "2cbf2ecd3664f38165e44f888dc024ffed6414fc8fd54232a42fc86001d0bc0b",
+    "data_research/asr_2014_opening_missing_intervals/sh600373/1200002758.bin": "3729868ad74f527efc019633a3a720e3620a613f4dada0e785291500d7ca11c7",
+    "data_research/asr_2014_opening_missing_intervals/sh600373/1200002758.json": "678447a4ee632df0854c956b5e840e4c18cf1ffcb297e4e73be5020e5f85c99d",
+    "data_research/asr_2014_opening_missing_intervals/sh600373/63687153.bin": "9849d7aa81099fa39d3dc201473982def8686392dc719407bcaa5e947b55c7de",
+    "data_research/asr_2014_opening_missing_intervals/sh600373/63687153.json": "15d5e198f8979523f602e17c3c30767240c9db3c3cbece4d939410eeb9bbd709",
+    "data_research/asr_2014_opening_missing_intervals/sh600373/baostock.json": "388e7cc8b48fb6446bdd41115e889880d36afd072ba7c60d63a6cbbbbd2f5171",
+    "data_research/asr_2014_opening_missing_intervals/sz000851/baostock.json": "9df20405bc145a0b6cda1f3384a1e725be5d54147e242197a9d090acfefdcd9f",
+    "data_research/asr_2014_opening_missing_intervals/sz002070/64136604.bin": "1803d4d5958f4ddb22562e195a8a06545917fd4f63cc8801045c02a08027e7de",
+    "data_research/asr_2014_opening_missing_intervals/sz002070/64136604.json": "c0431ff959f1bb397d04e188cb1b1bc50db0c9c50ed1c2a3d39b60ac4facbcda",
+    "data_research/asr_2014_opening_missing_intervals/sz002070/baostock.json": "8bb7954a90264ecc3bacbba4b5e4cbd686ee2d794f5b72e88741e0444e475031",
+    "data_research/asr_2014_opening_missing_intervals/sz002416/63718728.bin": "dd85a368a6d3f9d30f56f70a888407ba902524b8068681ba0b9ee8e5cc3a7887",
+    "data_research/asr_2014_opening_missing_intervals/sz002416/63718728.json": "696c7cea9118893c58de0db7b6dd93160a64cdeb9e3bf2d0f3ff72af19120a82",
+    "data_research/asr_2014_opening_missing_intervals/sz002416/baostock.json": "f484aef09c525ddc4b35ed591c468e23e1f36691de1379a5cd9ee88ef20a76ba",
+    "data_research/asr_2014_opening_missing_intervals/sz002466/1200155534.bin": "b9669c5ee8d5e1749171a7acc0e056b2d65f4f9a2f88bc6b355cdeb354f44cb7",
+    "data_research/asr_2014_opening_missing_intervals/sz002466/1200155534.json": "9d06487799c9fa00ad0cc293e526b0f349b30768051598716c154130b0a20c4c",
+    "data_research/asr_2014_opening_missing_intervals/sz002466/baostock.json": "4ab2670301f9a013c230e5e11e505a62df17d1b3699893e7bc9c59d7f148b5c2",
+    "data_research/asr_2014_spring_opening_sources/002070/http001.bin": "2aab34378f3cc59f3b29cb1e2f6c8e84ba12cd3007427909c37c9d8c3510dd70",
+    "data_research/asr_2014_spring_opening_sources/600704/baostock.json": "a2ddf6aef9c025c9f05bb1948ec169d957a5891319f028a1bed7f9386865bbfb",
+    "data_research/asr_2014_sz002065_february_halt/http001.bin": "3cd0657dd303d3bae6c207347dc81637d1ac857e30bb775cd807da24e17989bf",
+    "data_research/asr_2014_sz002065_february_halt/http002.bin": "53c38cfcb6f25250960c53731e20d66236c537227ec93d900e53d55675e2a483",
+    "data_research/asr_continuous_evidence_002344_gap/baostock_original.json": "00d59653ae49b2e36309da3c7b5f4c1d9d7f315ec276bb6f6fbd80a4853dbdc4",
+    "data_research/asr_continuous_evidence_002344_gap/http001.bin": "2e6f1b593d2429e83b3616aae31d65a6357e18ea0b27f2a4b53c2af43b394aa7",
+    "data_research/asr_continuous_evidence_002637/http001.bin": "3a37fa0e3141c17195e8f20e136d35f40fceacd2815eb105dca3003948d60392",
+    "data_research/asr_continuous_evidence_2013/http002.bin": "8a3e8449953ad9555bfbe8392190ad4e2d2476e8479640328d1f8dd503a775a4",
+    "data_research/asr_continuous_evidence_2013/http005.bin": "a8335352771da9343940f382bba66ad20c569283344886d8fbc8b4be3b547c35",
+    "data_research/asr_continuous_evidence_2013/http009.bin": "cf242dceaa6301410de66a64a7ac8d702bcdf7f2c9aa62f417db2ff7136fbd15",
+    "data_research/asr_continuous_evidence_2013_actions/http001.bin": "e57b676fdefcff15389e551f37e1ec7e2dfe9992b905eaa906521bd6d7f292eb",
+    "data_research/asr_continuous_evidence_2013_actions/http003.bin": "09fb566fc5548a3d7b4bdc551fd6192916be38802c189cb8e9290bee151157f0",
+    "data_research/asr_continuous_evidence_2013_actions/http005.bin": "c3b190c757ad228edf97ffaf8856d093a07340654398f27d9f53dc9a00379f57",
+    "data_research/asr_continuous_evidence_2013_authority/http001.bin": "6f05694199adea576ed92327a251245fcc4b41449b270407701342c7f73e7c9a",
+    "data_research/asr_continuous_evidence_2013_authority/http003.bin": "f260bee5625a1a3a0f0de5afa78d6d81675abedcfe339d6b86e5bd9bd028574e",
+    "data_research/asr_continuous_evidence_2013_authority/http005.bin": "e145b6fa0155013335378c91067859e358f6fc7bb055c8155cfc15e85b63b165",
+    "data_research/asr_continuous_evidence_2013_authority/http007.bin": "8067a4ef1c24035c79e624e367e5a50186a75b4cfa451d2fd9a21f618518026d",
+    "data_research/asr_continuous_evidence_2013_closemay/http001.bin": "b2c35c21ee7d6c3d268a0f5f996fe7681bdf2588c37edef40f3d8fe4fe3c2c78",
+    "data_research/asr_continuous_evidence_2013_closemay/http004.bin": "4164d565c428a962b26cd583fa64f6a2743a92620e33782bf70d0d137d540cd6",
+    "data_research/asr_continuous_evidence_2013_closemay/sina_002028.html": "b5ab2f6135e70ad40f15f456b84d39b4315405a5c468679c983f62191d054686",
+    "data_research/asr_continuous_evidence_2013_end_june_interim_pdfs/http002.bin": "3c394ba4c9e5c77a3eb8faf5cb811439029878a759ad07f04c144f8a09dfd195",
+    "data_research/asr_continuous_evidence_2013_exact_annual/http001.bin": "39f70773639417cf9bbcce94cfdc5be111973e7eb2073e15262ff76a413620d9",
+    "data_research/asr_continuous_evidence_2013_exact_annual/http002.bin": "e90cae5563584d97955ae3dfab20a71f95f399b410f74ac015f31859e310ed81",
+    "data_research/asr_continuous_evidence_2013_exact_annual/http003.bin": "85000eeecadba531ac96b74be9d5f6f40f887d2815fd2cff36d7ce9ce16b6d3f",
+    "data_research/asr_continuous_evidence_2013_june/http002.bin": "40521be54044facf3ac656a400208a01efe5e3c50cc19597d83e5f5017a7197a",
+    "data_research/asr_continuous_evidence_2013_june/http004.bin": "6dbd0dc58444577d38fc1680d233864796396488b1f86b7b89d99e8f5690fd8a",
+    "data_research/asr_continuous_evidence_2013_june13_status/baostock_000690.json": "ca4a7cd4efc55af1bb304cb4c8e20eb756621687e2def909b47592f13a5c54bc",
+    "data_research/asr_continuous_evidence_2013_june13_status/baostock_600157.json": "72367d84f99c5c5cbb13b3bc9f5335096d7bd624e90d3da241a981b7e0a1748e",
+    "data_research/asr_continuous_evidence_2013_latemay/http001.bin": "8073f9f5dd934c4054ac6392ad30c0f4dfd62ca5c5e2fd6cfc977cf3d15eda49",
+    "data_research/asr_continuous_evidence_2013_latemay/http003.bin": "0b7d24c8e7af4818860e8c5c987d8ad3164c7b6c924b6d96083779c872e2274b",
+    "data_research/asr_continuous_evidence_2013_may/http001.bin": "af2b36eb5d358d7d4f646a4c365fe81efa9f72122126ac81b2b71deb43575cd2",
+    "data_research/asr_continuous_evidence_2013_may/http003.bin": "2a8f6db2cdf107e66d00ebbd97f58ec83579b1f5913e3542b759578d5827cede",
+    "data_research/asr_continuous_evidence_2013_midmay/http001.bin": "dbc3f33a27ca295d9ba29f69538cd0a3b07db4d8bb7d33640c54e526cc4119d3",
+    "data_research/asr_continuous_evidence_2013_midmay/http003.bin": "93e411ff2ea495940f967ba6d34825dc0449beb7d0da0a19e8c88024e0ab7bd8",
+    "data_research/asr_continuous_evidence_2013_more/http005.bin": "5d46958a3f81a85185143e3057702a6662c7d633f44967f984bc453670b16e9a",
+    "data_research/asr_continuous_evidence_2013_more/http006.bin": "9e6c9eb52ad91a94b6c81fc731bd176ed53a1e1ee2408e5feea29240188a3cf7",
+    "data_research/asr_continuous_evidence_2013_payment_terms/http001.bin": "1a413eb0f474dbe6eca8a600ab609da06bd91f99273d3afd0f9765541be74aea",
+    "data_research/asr_continuous_evidence_2013_payment_terms/http003.bin": "ca72862ae4a44551c01b26f321904016755b9b0e600528d170fceab61afe0c69",
+    "data_research/asr_continuous_evidence_2013_posthalt/http002.bin": "f90ff1af7b2bf49200110070b7aaf1ac29ffc5eef50209626ea223165b632ca3",
+    "data_research/asr_continuous_evidence_2013_posthalt/http005.bin": "2896ac761ee0f14d713e53ba177952be21747af0ea8298ca33c7bbcdb55d5f4f",
+    "data_research/asr_continuous_evidence_600433_june_pdfs/http000.bin": "cca19d0994774fa01906383be21db47b2f75d34f6e34cef7bb21489d35a601a1",
+    "data_research/asr_continuous_evidence_600496_2013_interim/http001.bin": "3be06a9c213703c937d522c2473c6915fbcaad6584d68105acb11d16ae38e765",
+    "data_research/asr_continuous_evidence_calendar_gaps/http017.bin": "2c79bad153fa37f958cb2e95df43ec34c45585b0d1728a2040dc81ed40a5dca1",
+    "data_research/asr_continuous_evidence_calendar_gaps/http020.bin": "9222d8d44cc506889ecb8dfca52cc7716ebd30d964547b981212f3bb9b8887d4",
+    "data_research/asr_continuous_evidence_followup/http001.bin": "5a916ba8d49a79f6a0b183d128404f6bf89c416ad6b685833ab2bb2ba6922d8e",
+    "data_research/asr_continuous_evidence_followup/http003.bin": "f22dd702bad873b1670cba12df70ecc1776e9807f5b1bc9ee57b53068efcaa20",
+    "data_research/asr_continuous_sse_2013_june13_14/collection/collection.json": "adf63f8de83b4413bada08c4a7aafbb631cf75e1908b72f1e4fafb8ce6b823c0",
+    "data_research/asr_continuous_sse_2013_june13_14/raw/sh600157.json": "054214665514075785b4e7a8bcc7386ab430cef0731e2547302a89095f893069",
+    "data_research/asr_continuous_sse_may/collection.json": "6b8671e2a6316f89845f3cf5a5d4908e8fa33c435fc1c0f9c361746c2f356888",
+    "data_research/asr_continuous_sse_may/sh600315.json": "3e54b691698d430b477403c721202eccc93d7dfe6c33ff2a793aa0a1f395157b",
+    "data_research/asr_continuous_sse_may/sh600462.json": "6fb59c66685abc7c53a957bba2c0d0f8785a470fabb25ae62f79d3e88760aaa1",
+    "data_research/asr_continuous_sse_may21/collection.json": "2451689b82df410661fd2da84e2b8053542731eb8f2c22cb68bf3236c41edf71",
+    "data_research/asr_continuous_sse_may21/sh600315.json": "f8213fcb1b868383bea76910a34ba038e78f264ac0f9b9d8dfe32d058730a067",
+    "data_research/asr_pit_20261124/eligible_scores_sh_sz_recovered.parquet": "6b61c1f9381519f9a41451efa09d599f99589fb4608772afb4352f2e24dc04cf",
+    "data_research/asr_public_distribution_2013_05_06_mixed/http/http091.bin": "b6900c724c0ab0cecd324b6b1e9b47273628008e3c72c418e38486c003cc45d5",
+    "data_research/asr_public_distribution_2013_05_06_mixed/http/http109.bin": "07e817e6506aaa726d9af570e1949e9dd555471687065714a6e6875d5f84a4c5",
+    "data_research/asr_public_distribution_2013_05_06_mixed/http/http110.bin": "31a982c3bf62002803a0ff33596081df7c248e8ded23b2f29ad00edb77d35d1f",
+    "data_research/asr_public_distribution_2013_05_06_mixed/http/http134.bin": "5921b7d80c7bbc1bc4312e22b7608780bb4c6e6fc07b4f43ac299da5b5b00779",
+    "data_research/asr_public_distribution_2013_05_06_mixed/http/http180.bin": "627237eac1687db03d233d8c78f8e148443340826f37caffa9127158eb3401c0",
+    "data_research/asr_public_distribution_2013_05_06_mixed/http/http203.bin": "c2ea7b4fada55636ceea96f2aaecbd6d22f13bb4fa91de6f2ed0e9db1e19b10c",
+    "data_research/asr_public_distribution_2013_05_06_mixed/http/http211.bin": "7e76d01573238180c44a3c7bd970566cd61c35071da343c5bee2ea254a29c28f",
+    "data_research/asr_public_distribution_2013_05_06_mixed/http/http613.bin": "f2f54aa2a98d3b4c8e7141f3a26c3fea5068a7e1b30c2e4e6d55dcce451c1e43",
+    "data_research/asr_public_distribution_2013_05_06_mixed/http/http698.bin": "b2c0461ea5281b18e70b12dddaa008d523a6c8c0932dc16af71649ad2b2c978a",
+    "data_research/asr_public_distribution_2013_05_06_mixed/http/http713.bin": "8baabd8a4a4761f4e629791c68823333d5f8b959426864ef65440b1fe7b4ca1d",
+    "data_research/asr_public_distribution_2013_05_06_mixed/http/http758.bin": "cd879aeb59b90bf3d02bc74c719897d257f616c4219da6884ef80da2b1e597c6",
+    "data_research/asr_public_distribution_2013_05_06_mixed/http/http785.bin": "dac365166ffae3711a31c92a698cd626ddfb507a9e3304edc3c5f4551b415c4a",
+    "data_research/asr_public_distribution_2013_05_06_mixed/http/http841.bin": "97bf2da3888c8ad460913d8989eae242f742fcba2e887f97be24bcb64bb67cfc",
+    "data_research/asr_public_distribution_2013_july_01_15/http/http065.bin": "edc8f1a584415fe99c8a8c2d9bf71108af26cf3fe99da9b5961e22399508378d",
+    "data_research/asr_public_distribution_2013_july_01_15/http/http080.bin": "2ecc61dee523246ee7c5d0ef66f16ad4a7da5fd4df24059dc4d8774db4a8a0db",
+    "data_research/asr_public_distribution_2013_july_01_15/http/http160.bin": "267c04772f1f7c51891a9aa7aa220b19b1874edeac2ea62af310f4913b2d292f",
+    "data_research/asr_public_distribution_2013_july_01_15/http/http163.bin": "268368139c0fbca8ddc2ac418fdd8cb854f413319430f21fee2d167196784fb0",
+    "data_research/asr_public_distribution_2013_july_16_31/http/http023.bin": "3d2c7c6dafa5f28fe661c2b57c0e8e055a382002d7648cde9ea6a824d129bfe0",
+    "data_research/asr_public_distribution_2013_november/http/http004.bin": "ab89524fb0e0b398538ded43eb9419bc61578d27ae02d32aaea567266641ac3d",
+    "data_research/asr_public_distribution_2013_october/http/http006.bin": "4bb04a56fa54a39ae8dd524f71838bf69f8e875719d07aa4be1b2f49996b78ca",
+    "data_research/asr_public_distribution_2014_05/http/http071.bin": "adb07dbf55979c94fbd56f5e6292151148a46026765ff92ef3de0a0f84b64761",
+    "data_research/asr_public_distribution_2014_05/http/http093.bin": "9eff081a0385b29ce9754e8567530eda3a3b726ee7d915c095dc93bf6866b7f7",
+    "data_research/asr_public_distribution_2014_05/http/http102.bin": "577ffd8c85898cc356b0e88c08eb8754aa482c33bd8cd8e4c34b9798df86038e",
+    "data_research/asr_public_distribution_2014_05/http/http118.bin": "de70d446bc7eb189d23a7f98064482010336a6ed4fd89391baa4115394bff56e",
+    "data_research/asr_public_distribution_2014_05/http/http133.bin": "ed98182329f2a93b18f7e83c7cd905e662bca947653af40872bef67390dc9b9d",
+    "data_research/asr_public_distribution_2014_05/http/http137.bin": "4fd6950f579007b763590cf25a5a1c700457c2897016b6dbae99fdd657334117",
+    "data_research/asr_public_distribution_2014_05/http/http173.bin": "32beb020aa5ac75773ffb8da2f8051da900064d320c7eb741dde9379b433afd5",
+    "data_research/asr_public_distribution_2014_05/http/http178.bin": "81a2a575d6056e9416f732016eabc833436d32451924dbec37aae87a08fa3b8a",
+    "data_research/asr_public_distribution_2014_05/http/http211.bin": "5983373cfaf76df745c9895f04de649631f3bbe3d0645be10a7b08cdf08b08a3",
+    "data_research/asr_public_distribution_2014_05/http/http213.bin": "5060928857760039b1d6fd243b8a2043ca1b57718a50270e9f5950281729666f",
+    "data_research/asr_public_distribution_2014_05/http/http214.bin": "11d9fc92597877ce85c9cfe8eb486ad4a7358f9ce5f3517bef08d8c546b253a4",
+    "data_research/asr_public_distribution_2014_05/http/http259.bin": "373c4f14e1892015a4f4d68f5d0d73c6014908ec87cc9b0ad17b135bed277548",
+    "data_research/asr_public_distribution_2014_05/http/http314.bin": "17de7aafdb944f3c5ea3c0c919e328185a8a1067090a98bcf3a77cc57f2d7997",
+    "data_research/asr_public_distribution_2014_05/http/http316.bin": "90b6b70dba2bd1632b9e85defbcc356aec8c810ea2286ebed20f54b19f591bdc",
+    "data_research/asr_public_distribution_2014_05/http/http369.bin": "638c0c68173eb517a6e5d38c1e81db548b36253f54202db92e27f3b7e1a2a779",
+    "data_research/asr_public_distribution_2014_05/http/http388.bin": "9f06b2e6f233c13cca7586449a033e94c7aff2a35d5d0de44022c2700afbe0b5",
+    "data_research/asr_public_distribution_2014_05/http/http389.bin": "b165329601f929f7dd1578802966485caa6c46912abcda9aea493a171621ed61",
+    "data_research/asr_public_distribution_2014_05/http/http454.bin": "1b1d94bc50410ceef84dfdaa3df7395f60ce86b4315020f7263f6e568af51c2c",
+    "data_research/asr_public_distribution_2014_05/http/http517.bin": "2947c094a50789dd3c7c3d83b764f12f92a0954d62f7b26b2783680a7586784c",
+    "data_research/asr_public_distribution_2014_05/http/http527.bin": "fc1e7fd6d70222362dcb2e28b415be70dd1d70245dd2afaa54d766fbc2c6c0e0",
+    "data_research/asr_public_distribution_2014_06_mixed_recovery/http/http100.bin": "356ce714e4796e4a7cd6c05f598d586277b5d9ada2658e10bba95bc3982c792a",
+    "data_research/asr_public_distribution_2014_06_mixed_recovery/http/http208.bin": "d33dd9e56da11e7f2d16f839921591f313d7b5642e27a8272e85b6e720457f7c",
+    "data_research/asr_public_distribution_2014_06_mixed_recovery/http/http295.bin": "2c82b0f1b55bd7f2438a641f9f2182d01eb0a05975eee8c96ac03040db731013",
+    "data_research/asr_public_distribution_2014_06_mixed_recovery/http/http356.bin": "deb56dd70d5163eb30072bf301c87ebce4b723427929d840214a9d00d79cb65b",
+    "data_research/asr_public_distribution_2014_06_mixed_recovery/http/http358.bin": "c84a28c81689abc5439f9a17bbc42372542dd6124460f170ef7b3115585c63c5",
+    "data_research/asr_public_distribution_2014_06_mixed_recovery/http/http390.bin": "1ec4204c7998d835d3bbc1ec4c2c95fb4df1b4e87ddc816206eaef595e671d28",
+    "data_research/asr_public_distribution_2014_06_mixed_recovery/http/http401.bin": "112969a54ad2fab0deb82f42e0cbdce59b7dd1570f867b9bc1d2e2e6a63a8497",
+    "data_research/asr_public_distribution_2014_06_mixed_recovery/http/http444.bin": "bd0d7e1100fa27fc04b9083608cc8d9552bb4d78121246f43051428f30d0d2f6",
+    "data_research/asr_public_distribution_2014_06_mixed_recovery/http/http445.bin": "75e37026ca4592aca62b1d56116caabde7a48bc3cf0f067b77933344a1b0c5b9",
+    "data_research/asr_public_distribution_2014_06_mixed_recovery/http/http453.bin": "99e676cfe6e7024cec137995fa9a90b9c07996bf2d252724b459a8d4247e2a4f",
+    "data_research/asr_public_distribution_2014_06_mixed_recovery/http/http484.bin": "7c4ea17304c3481ab85aaf86a1fed74d1f5b576f59341f3519f1121a5d91d468",
+    "data_research/asr_public_distribution_2014_06_mixed_recovery/http/http486.bin": "4e036c76d07383be2fdb077c11ba6ef15fde00c58e1f95a90537d30f1a968990",
+    "data_research/asr_public_distribution_2014_06_mixed_recovery/http/http497.bin": "caa4929bae8d2607f625710070be7138056a926aaa72428928a4f9cd7d6ec577",
+    "data_research/asr_public_distribution_2014_06_mixed_recovery/http/http502.bin": "0116e639a70877fa0cc806b8dd3a0f0e7ad8e0bf6ac5289582aec194b147b707",
+    "data_research/asr_public_distribution_2014_06_mixed_recovery/http/http540.bin": "54ba98dc2e0ecfbd95ae5b1cbfaa780e299644721910b666f82e3b9e7466633b",
+    "data_research/asr_public_distribution_2014_06_mixed_recovery/http/http550.bin": "f9518a2141eb32e16d26779f8a90fe3bae8102251302134db58a20e741eb5710",
+    "data_research/asr_public_distribution_2014_06_mixed_recovery/http/http573.bin": "06b1546f7df1c6849e8dcce1346903f4f83d75dd77c127130fbe1d6db05fc56d",
+    "data_research/asr_public_distribution_2014_07_mixed/http/http068.bin": "19245faf83f18eea6618e9affbd0b5b34c2ce22ac7b513964ddbe93062d97efb",
+    "data_research/asr_public_distribution_2014_07_mixed/http/http105.bin": "17079f4adb7d56b0ee163223af724f77bcddf34023c6363aaeb298642c6fcb40",
+    "data_research/asr_public_distribution_2014_07_mixed/http/http148.bin": "1beda940dca920675f3103d675b421dad7fd63f9de77ae5e551a7b385235d139",
+    "data_research/asr_public_distribution_2014_07_mixed/http/http154.bin": "9774cda5145758976b58332e62dafe582857a417da31a02363e34ae8d0ed1616",
+    "data_research/asr_public_distribution_2014_07_mixed/http/http247.bin": "4f4ab47fa1c91797fd40fcc818827cf02562b659d6d02804cbadbe516df05e20",
+    "data_research/asr_public_distribution_2014_07_mixed/http/http344.bin": "baf10f93a27738875f8d72abbf55a5486af0438ca4fb7ad77eed3739c00fc724",
+    "data_research/asr_public_distribution_2014_april_recovered/http/http096.bin": "54429c3465b54c77aa3192a06d9143122f34dc32e77570f48ffc6410e9e9ff00",
+    "data_research/asr_public_distribution_2014_april_recovered/http/http143.bin": "0884a93a14dda64e4457e3ce5d0be3d2fa3c64f4023bd77a46c638fad0cafa7d",
+    "data_research/asr_public_distribution_2014_april_recovered/http/http145.bin": "945c7dc12b478559bed74be3d32dc1dd3c2425185684dfd123410d1307dfcddd",
+    "data_research/asr_public_distribution_2014_april_recovered/http/http173.bin": "a891b92bdaadd7390d738f6349bec007b58156285fca35a9a1d570511fea7174",
+    "data_research/asr_public_distribution_2014_april_recovered/http/http189.bin": "284dacb86fa4d964738567c6f4eabe0930669db061ad2fca5cdcd13b9934d1dc",
+    "data_research/asr_v20/http/mof85__e8397ee27dfb.html": "e8397ee27dfbe5f76f1e20af1ebfc2b0e18541976c489976b060ff5626a6114e",
+    "data_research/asr_v22/http/pdf_605304__73cfe14e6592.pdf": "1ac73deb4c5267cab422dee6769edc007f0e6dfaaef795e808a98da577f6c6bc",
+    "data_research/asr_v22/text/1ac73deb4c5267cab422dee6769edc007f0e6dfaaef795e808a98da577f6c6bc.txt": "0b8a27d9790a6782057f2fda9149fe1fee33676d38f61cf374278a0aff53872e",
+    "data_research/asr_v223/record_date_overlay_20261120/catalog.csv": "650344116c6dcbdea816a41dc09986d3fc62bffd30bac50a95974e9254983e73",
+    "data_research/asr_v236/exchange_status_precheck_20261120/sh600418.json": "b94f393fe5ad10272dd6a0b05dfebeb4badfb0becc16f9074c856e6a310a8f8c",
+    "data_research/asr_v241/historical_sse_status_batch1/sh600228.json": "88f8cbf889fb50f76bc7be0dd4a83e930b7702577d002f1688b7f22f4ac5aa2e",
+    "data_research/asr_v35/cash_events.json": "66d829fdc0872da3fe4bc391cd4612b953708b2205634aff28baf0f10aa420e5",
+    "data_research/asr_v47/added_events.json": "cd4ca8f42a6c5a0582a62ae7a6e48c3d5952e6fbd8c436c16672b48a69a9719a",
+    "data_research/asr_v8/price_cache/sz000690/834155813e7c/raw.json.gz": "182d34dbe5e5bb326e60fe9972245639d1c80cf21bdada9ebed62f80009234ec",
+    "data_research/asr_v8/price_cache/sz000690/834155813e7c/sina_encoded.http.gz": "e9aa74ec07af34c85868652cd36d387591f70d03d2ac12a6835dea588db9dc2d",
+    "data_research/asr_v8/raw/sh600177/c0e303263847/bars.parquet": "dcfd0fc531b3167b624e92be56b44ad4c18ecee9be181c1f1e2dfe5af0a05dbe",
+    "data_research/asr_v8/raw/sh600228/0f546673927a/bars.parquet": "7103608fa3a221a5593b9081c8644f76d3c85ec1cc548c0b5d3b66bb9b9532e5",
+    "data_research/asr_v8/raw/sh600373/767db7fb4b19/bars.parquet": "852cbab39fe623476ad403ed63d89f35fc887289c4abc1968b5b49ccb49d07e3",
+    "data_research/asr_v8/raw/sh600392/bec076143b25/bars.parquet": "0d7843d74613079223630e748bd0aa38c26651c389df4716a0d5f7a3fc175533",
+    "data_research/asr_v8/raw/sh600637/94008b86c97c/bars.parquet": "c523aff63cad8f132faccdebbfe50da3df0daa6483f3b15b7d753e154dde905b",
+    "data_research/asr_v8/raw/sh600691/c23b9eadef26/bars.parquet": "70741202850ee5e12c81b60d1023fead59f822366dd9af2aa8a7875f4751a779",
+    "data_research/asr_v8/raw/sh600704/a0b727db0c51/bars.parquet": "a43f10e6c531af131f5535e24cba609dafcdcbf5e61685462843922cba4fbdc3",
+    "data_research/asr_v8/raw/sh601965/50015b6db897/bars.parquet": "48122e283bdd00c1f8754a433bc9223f5c4ac828030136697a62c6fe03831b49",
+    "data_research/asr_v8/raw/sz000062/6928458b1fbc/bars.parquet": "8207ee09991638e73850bb20dc27dbe1da7d5819baafac8ef4ff5c28f0bead3b",
+    "data_research/asr_v8/raw/sz000629/067b6ef766fc/bars.parquet": "0cfdec686c1297b561e5549026b3f55b15ab24bdd5a354f6016e0ac53e0c4626",
+    "data_research/asr_v8/raw/sz000651/a17f921ad242/bars.parquet": "b6782091bf8542ec629d73e968e7e63f966ae1e6f97103062c7b58a33c8f4b8c",
+    "data_research/asr_v8/raw/sz000662/f6c2455dc206/bars.parquet": "644975e898794b94ea9a06b6d56b8984ab3beddcc46603c88a8d003fe2c40794",
+    "data_research/asr_v8/raw/sz000700/9263dc414600/bars.parquet": "95b6ccd6e7d09f90dd8dbdecd7e00778cb4a645454a4a2144ff346a323922fb9",
+    "data_research/asr_v8/raw/sz000851/a2f6e351aff4/bars.parquet": "939f1fe5ebd74d0c7dd2e2215a8b34d51fbe87ba4ba0df06e4e6d629c529d8c5",
+    "data_research/asr_v8/raw/sz002019/df5af65b8875/bars.parquet": "3115e6dce609460822d43c9f1e262bf69ff6ac606324a6f453f4a725bb1862fe",
+    "data_research/asr_v8/raw/sz002024/814042288eb2/bars.parquet": "f0d824e5b48343c0675861bce40e09f5492908b6bc2a019aaa3d34ec25e6a1b9",
+    "data_research/asr_v8/raw/sz002070/700b51f348f2/bars.parquet": "29d23db4c9cb9a0cc32987f82b4e76ff6cb428eff02550d6ffe3a7843517552f",
+    "data_research/asr_v8/raw/sz002148/c119454e64b3/bars.parquet": "28ab71d60393ae65292321aab5cdbd08ae47d2a052d28368a030ad0f370a124e",
+    "data_research/asr_v8/raw/sz002195/cae7eace8ba4/bars.parquet": "8905305392f59eebfdd13242509ddeec87096690060e14171e7639e86c1d6643",
+    "data_research/asr_v8/raw/sz002354/c00c899b605d/bars.parquet": "86774c05d5c48ad2dc8968f5d5a199ca5f0a5056222b07a4c3601f83914f7011",
+    "data_research/asr_v8/raw/sz002368/684667b3776d/bars.parquet": "082c6c460645a2ac364b30bcdf50e87ff590bca43a462372523928307882a155",
+    "data_research/asr_v8/raw/sz002405/72409490e3d9/bars.parquet": "c54ae1acf035674c675f35a4bafcf303efb0126d8f568d9a95ea034026b11d61",
+    "data_research/asr_v8/raw/sz002416/eedd6327ad8e/bars.parquet": "19842471f47aba0eb941389f1d347cd4a2fb2670d3491ccdd04881c08dec39bb",
+    "data_research/asr_v8/raw/sz002466/9f039b844fca/bars.parquet": "230de4ff8c6fe90e3973685965d0964f6c1777625090ca84545d6a5d795b811f",
+    "data_research/asr_v8/raw/sz002517/d5311c2a9ac5/bars.parquet": "97fc0faeea02447a624e07df19e4cbf1bf85a3c2e2e1b3f4e0b120adef58efbb",
+    "data_research/asr_v8/status/sz000690.json": "8d88964b7e3c6c12430b413cb92bc83782f124af7595a1b636c845214332a0a2",
+    "data_research/asr_v8/subset_input/sh600392/2ca0a0e5af25/bars.parquet": "b8db81e34a33feb47fed3e508213765b09eb127b8f26f3303eb4d60b0707d8a8",
+    "data_research/time_extension_v4/bars/sh000300.csv": "384a2f46495e7feaa60108621ae79b836f62f801f7286f6bc0b880120a64975e",
+    "docs/asr-v7-lifecycle-settlement-2026-11-05.md": "a1241070a9151d29b762dc3f6575a70f57642d360b342a24ed46eee6505d5b5a",
+    "fractional_settlement_v48.py": "4cb458e6197a3c36f5ec35d751c2002128c074e9d294fadde0d9cf0737edd175",
+    "holding_tax_v20.py": "c77a028b72258ff65ab14b1f2cde1ecd0677441dc7cf26cdb2c7196213c7b629",
+    "mixed_settlement_v37.py": "1acaecb427c5ae9f7dd66d9c5beb65f074ea930eb88bf5ab73e3262ebb1c62f1",
+    "physical_replay_v139.py": "d99877dde6e65762b3ce5b0488cf163dab1047b460cf9f5191b61960321352d8",
+    "physical_replay_v45.py": "6a34b6efb4e5f751edae5816a9e1951b4da63b9cdba96d1b257704a3f107fa68",
+    "reports_v3/asr_continuous_002140_2013/issuer_terms.json": "bdcf0701cea6f7e50017cd93a516f75a1e13cacfbbbb380492857a3224fe2950",
+    "reports_v3/asr_continuous_2013_june13_halts/verified.json": "353e6b941fe60bc6417e39e40d585ba23834fff74a616cb62bc42546ceebf5d7",
+    "reports_v3/asr_continuous_2013_june21_dividends/issuer_terms.json": "b4090111b93c2fd47816df74a19ae0431c89c61d71d5195e2218fc4a6da77e67",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/april_2014_halts.json": "b56845d8fcaa7f304bfd8f7e24949343a2a638032b169402330209348f87c78a",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/april_2014_issuer_followthrough.json": "aae47eb0601b37643b1cce828a3e7c54e8bd056b21836512e47a6ad6a14b6a4b",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/august_14_halts.json": "6ed3567930de9ff5ae5ab2128696dace6b427d23fb84b977ec10b9485771b8ef",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/august_8_halts.json": "7026788c85163670840499cdaf242587b205eabf3124baa76090b5e4bbc67cd3",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/beiwai_2014_halt_and_factor.json": "e6d14a8f02f73ddae45bef8fef203713884d4635e267d4692c1df504e6ac9196",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/evidence.json": "7c9ac1f9096f7b81750aa6fa28f287dbc2adb1a301929b114d1645fef477e5f9",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/exact_october_february_resumption.json": "4510ccc6b0ef5ac0bf3f0089ba27f623da19c6272fac62a92b49916835835206",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/extended_halt.json": "cc3d4251047ab381b3e1bb936f14b9607830098eb67356ece2773d63f534e663",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/january_2014_halts.json": "5c86d5e041371d692ca63cfc2d81da86e8e8810d80f23671162b43b92db747cb",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/july_11_halts.json": "07c1e7b8be3aa13bd960fb6b86cccff20ca4b1cde0335a56c59c75e57a984a81",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/july_11_halts_extended.json": "5b5eb7c55f3628916beb27b161cc5ecdcf0c41e3f30557ede39d282b539da386",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/july_18_halts.json": "98b220e52bfa3d1af93eaf285e655b51f3cbe045e5eea06c7ec7a8a0027d2e95",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/july_boundary_halts.json": "71fefc34b55d9cad53046f51098b1fbec4dde2a76a8b8c25304f0996fc55531c",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/kemian_june_2014_halt.json": "2a2e90ae9a0ee9a7e9b901bca2f467d9e0239ec109daa53bbc9f0375d990cae7",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/late_may_june_2014_issuer_halts.json": "6afff4ed495d522ba7da12bfea43e423914cfeb7c471e150a32ccc2363e18972",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/march_2014_halts.json": "f39fafb46c5d6ffb5b89804c7cf1df4a9c0ec8a43eb5368683e89b1ee7828676",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/march_april_2014_opening_intervals.json": "5fccb83bfd35b90d3bdb77cb20dfd7137171fc3b7ddfa9d0882c10a64ab94930",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/may_2014_additional_opening.json": "185a1c547df46351ec4ed2528d848875cf41a3452ed42a0fa5b6233e96d1883a",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/may_2014_opening_and_factor.json": "92be7cfabed2465e87152dcd6d6892f1458062c8c628ac8193704fa4d0d69842",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/may_2014_secondary_factor.json": "09314e71bc57f0a55da4e62e79c02140bd460e6730495eb462f1441bc74bce1a",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/may_2014_two_opening_intervals.json": "456027de200e80063fd82a2279aa0ca10ee1e643f65d234cb5814e01fe35c840",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/may_26_2014_aishide_clarification.json": "7f7afde33640dcc896a29066bc0f176b77d5fd6bf613592bcfc2b81ef65c1e69",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/may_26_2014_factor_intervals.json": "aca9602915fad1df542bb42964d133c268179480fbc4a8618078dc04b8e677ef",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/october_resumption_halts.json": "a5b995c442125fe68696a342b3e4dd7368f4f70871b80245b7ad71aac0d0492e",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/quarter_four_halts.json": "1a5bfc94318085fa0e2b446d07e108782d61a536946e23e1240d450a34868244",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/september_2_halts.json": "bdbac95798c996c13a036a4be012ed127b314289bd57b6d3fe86e993f3126bc0",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/september_october_halts.json": "1d7dda0dcea574be74ee4139f5396939711de71d5555e0233def64d20984a502",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/spring_2014_openings.json": "1fcae757dfe67a23bdd7647366b5ca30d87df12e832797da043a6144852c4f8a",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/spring_2014_verified_resumptions.json": "73e6594ab4f2d45833f45650e20d8dfa7288eb486acdb3d74c63889012ee9b67",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/yangmei_2014_june_halt.json": "fb02b0c6e757ffe1369141df6fa8fd3b3a797ecb3df5e46926c7dd981980bc8c",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/year_end_opening_halts.json": "2fe19d87d460d9dd3dac05017c277d60267c4711b2417c4af1b3379bada3c576",
+    "reports_v3/asr_continuous_2013_vendor_no_trade/youngor_january_2014.json": "d8c04bbc991c93abbe74282378135cdd47fa841e5c3e2842701b28c6d7ac6ede",
+    "reports_v3/asr_continuous_accounts_2013_bonus/issuer_terms.json": "71315c57a2670b8200d74a35e9146b3f3ac76e5ba548884c201c9711d67b68c4",
+    "reports_v3/asr_continuous_accounts_2013_no_share_change/issuer_cash_terms.json": "cee4109da1ae827e21945c1509df183d19c37afcaa1d0cc78d303ba149bbd254",
+    "reports_v3/asr_continuous_accounts_2013_payouts/legacy_bonus_proofs.json": "eaf98adbb97c80f2064308ec026ed8b1135accc295df04244606bf5a9a11bd86",
+    "reports_v3/asr_continuous_accounts_2013_payouts/premium_transfer_proofs.json": "b3ca83e83ffa83a06f2d114e78dc81c83c86c11535665506b500b72804be288c",
+    "reports_v3/asr_continuous_accounts_2013_premium_credit/issuer_terms.json": "87f9570e01b7a6b48489391c326e32eaa1edc19e35e031dff250829e9663e19e",
+    "reports_v3/asr_continuous_accounts_2013_source_cash/issuer_terms.json": "17508ef4b4778df63de90d59732fb76b55fca4a9e654a6dd35b69050713e1560",
+    "reports_v3/asr_continuous_accounts_2013_summer_bonus/issuer_terms.json": "e9d3c52784932c7e34100d34b2da20db676a856149ea1109388c68c40ec85506",
+    "reports_v3/asr_continuous_cash_2013_end_june/issuer_terms.json": "2b536fc53bafecc27859c4dd86eaaf054f3ce6543adb6a9cc059a88b7dafe9ad",
+    "reports_v3/asr_continuous_cash_2013_july_boundary/issuer_terms.json": "195cde9ddde6f1c920f04fdb286520c9b3841544ebc5d9041a52fae6e59ff436",
+    "reports_v3/asr_continuous_cash_2013_july_eighteenth/bonus_terms.json": "d31f751129a645ed59dd94f0eb2bb962953ae4ed7780310a418f8e5e249c6d8a",
+    "reports_v3/asr_continuous_cash_2013_july_eighteenth/cash_terms.json": "0b8a1a152cf4a804b5328f1d5ac04d51020d5d2716fb031de24b22ae92bdd0d3",
+    "reports_v3/asr_continuous_cash_2013_july_eighth/issuer_terms.json": "31d1e0c62363b8014301784b290e3afd74ba832e55cdd2779b7826b92001ecbe",
+    "reports_v3/asr_continuous_cash_2013_july_eleventh/cash_terms.json": "f013f396a15ab3d88a8ba60fc886c15d0f34c2e0f0864b1dbea16a1730a0654c",
+    "reports_v3/asr_continuous_cash_2013_july_eleventh/mixed_terms.json": "b6db5be15bdc4a069a2438f70c7ea8fcdf4b33dc47e88fe62037223f6c831c5d",
+    "reports_v3/asr_continuous_cash_2013_july_fifteenth/cash_terms.json": "9cb486062a9fab7ee692710c63d54c4970707f4d070ff663f3dcfe2959f89be4",
+    "reports_v3/asr_continuous_cash_2013_july_fifth/issuer_terms.json": "8382e85be8f647ef84e3573e34bcebad07a747be1894681236bfa9b07a2ef8aa",
+    "reports_v3/asr_continuous_cash_2013_july_first/issuer_terms.json": "ace8de0b75f53b37dc6792723b1fad6cf68a82fbcadf9c60037a5b6b6974d06a",
+    "reports_v3/asr_continuous_cash_2013_july_fourteenth/cash_terms.json": "d140b1c92958cf5cc181293de86a2fbf8cb5ad461fbc4f2e3d06110d26c3ea6e",
+    "reports_v3/asr_continuous_cash_2013_july_fourth/issuer_terms.json": "74675871a8e249057f5b45a7669007c0277d946a80ed0d2b69fd599b801cb02a",
+    "reports_v3/asr_continuous_cash_2013_july_second/bonus_terms.json": "8dcdac063de8a0785d9ed5902b2dbb635c0e85c0f8b05617cc422601899693f3",
+    "reports_v3/asr_continuous_cash_2013_july_seventh/issuer_terms.json": "bf62236909ec5d2609b28d2e3fdc590fecb1a52807cf3ab8df32873cb1e7f76c",
+    "reports_v3/asr_continuous_cash_2013_july_sixteenth/cash_terms.json": "76e01378ff8b7eb76268692c90dd4529f9b42457880b4cf423129a22190c3c64",
+    "reports_v3/asr_continuous_cash_2013_july_sixth/transfer_terms.json": "90ffd8ae4f58d186800256886ea2fd7e96ab9190e55f6ee68036ac0eaef37045",
+    "reports_v3/asr_continuous_cash_2013_july_tenth/issuer_terms.json": "2d82dae4f15d82be80477a00238c34e9689b2faf6e9cb22423e7aa32b0260328",
+    "reports_v3/asr_continuous_cash_2013_july_third/issuer_terms.json": "412f74ec3da6f24ffd743dcd0e29b82a54991295095d149bc8814ccd6d607738",
+    "reports_v3/asr_continuous_cash_2013_july_thirteenth/cash_terms.json": "a95a4bffc8b14f3815d595ebe945bdfd054d653baaabd24c28b5c3e45f66655b",
+    "reports_v3/asr_continuous_cash_2013_july_twelfth/cash_terms.json": "b20f2c95fc7cf65b91cc3b5d8a9e5c5074ded44db9936e79854f2d4b00e9fe2a",
+    "reports_v3/asr_continuous_cash_2013_july_twentieth/bonus_terms.json": "65988efff53882cf8f86cd6e2c0ae79a2e8b1983ca4bcc37e6f86878cf636281",
+    "reports_v3/asr_continuous_cash_2013_late_june/issuer_terms.json": "fe332dfd0db23ce267332778a276758d7bf433fc23bed16c6d8cb4f10e22f2ae",
+    "reports_v3/asr_continuous_cash_2014_april_edge/cash_terms.json": "891c991714263d4db68e376d151b77fee6647686ebe5d32f78c712be56bc1b0e",
+    "reports_v3/asr_continuous_cash_2014_april_targeted/cash_terms.json": "5377deccc753abb29917457f813c69d5b8844798b4e4be7f6a90640f9553d79b",
+    "reports_v3/asr_continuous_cash_2014_april_targeted/mixed_terms.json": "ed922fea86ec407b73a2118c3fd5fc486a22f27132621f324efcd99532ad2248",
+    "reports_v3/asr_continuous_cash_2014_april_targeted/transfer_terms.json": "357a49a474461f1d00a8d04658355976fdd186a9c5d289e10e3cd8699193088f",
+    "reports_v3/asr_continuous_cash_2014_january/cash_terms.json": "73d456c4c5356b3635497eb48891751fd286cd8a2bb2f1e21ab49f6b78405aa0",
+    "reports_v3/asr_continuous_cash_2014_june_selected/beijing_bank_bonus_terms.json": "55bf4de89636b2be9b54b197371eb10f54a93b3e0bfb16dfd075231260bfd48f",
+    "reports_v3/asr_continuous_cash_2014_june_selected/beiwai_premium_terms.json": "0445e897bbeca846a689f24dc92f27e9060773f67a979360866ba39bdb8ad1a8",
+    "reports_v3/asr_continuous_cash_2014_june_selected/cash_terms.json": "b9e9468c3a83ca3c09c39d769866b506a75a39246e32139666b1f070c5b729be",
+    "reports_v3/asr_continuous_cash_2014_june_selected/cash_terms_without_existing_ledger_event.json": "1c8c5b6ba186dc69ab33d304553cc7372242488c42b0bfb050f399a57908b32f",
+    "reports_v3/asr_continuous_cash_2014_june_selected/china_state_construction_cash.json": "abe9c392ebab7522ca79a56b679747904638604c4f913416361b8b3d694186ee",
+    "reports_v3/asr_continuous_cash_2014_june_selected/huaxin_a_share_premium.json": "500a81f490181dbbdb35e8154dd387af023e789ce40d25e4b326c4ec4f7d05ac",
+    "reports_v3/asr_continuous_cash_2014_june_selected/international_medical_june_cash.json": "9e859e2459e8c10cb266d7b25e5ec42ef8c3aa9a67976d6439d25f8fdf273170",
+    "reports_v3/asr_continuous_cash_2014_june_selected/jiangnan_chemical_cash.json": "37c34c43c0179eeab30427d2860ea7dcdc2d7faa317ee462142146bd45dd8692",
+    "reports_v3/asr_continuous_cash_2014_june_selected/june12_13_cash.json": "a38705b6faa092b025ec66b9a14b9247562116276b34fbbc1d67c7a75ddb615c",
+    "reports_v3/asr_continuous_cash_2014_june_selected/june18_haier_shanmei_cash.json": "fd8468ea70ab58c3f81158af6a2acd3f221fa18e7796c1d3e9865673ff0de521",
+    "reports_v3/asr_continuous_cash_2014_june_selected/june_july_cash_evidence.json": "2a1b8f060cb3737892b834e41215630bc0d04946950a7dec9f1afc2af83f8993",
+    "reports_v3/asr_continuous_cash_2014_june_selected/premium_terms.json": "ba3eff0e3fd5ed62534149b36deca066f681cf1e156d81b372c753f0e84cf047",
+    "reports_v3/asr_continuous_cash_2014_june_selected/sichuan_meifeng_cash.json": "39096e7e44376a934d8b5aec3da2c70fd39263611d9b52015d96db4b088886d9",
+    "reports_v3/asr_continuous_cash_2014_june_selected/tcl_smart_home_cash.json": "a3c021ae1bb39e7cc6f9b9970a826108b94194097590de802423d2f3f51cf1a1",
+    "reports_v3/asr_continuous_cash_2014_june_selected/xinhua_medical_premium_terms.json": "bd06f2664544bee09e77872e01d7395cfd518209b93db23dea41caf321a9edc0",
+    "reports_v3/asr_continuous_cash_2014_june_selected/yangtze_investment_cash.json": "276a002ecea6d7fc25229c339e54fdfd89597ed8dbc6dc53a2d350253247d6e4",
+    "reports_v3/asr_continuous_cash_2014_june_selected/yangtze_power_published_net.json": "0d176b5cf86272446109edbe0350128771ea1b75068a44f342e825fbc0f94eae",
+    "reports_v3/asr_continuous_cash_2014_march/cash_terms.json": "be9a8cbeb12c2f2c3de2fd0ecc619ef63af3fd5bd880770939765511655d9275",
+    "reports_v3/asr_continuous_cash_2014_march/transfer_terms.json": "380cb983dfd23042fbbde6f6863ece98f091591e8250f932879344f2da28c305",
+    "reports_v3/asr_continuous_cash_2014_may_followthrough/cash_factor_and_a_share.json": "d518e5b7aa43fdd833807746d196851621ca8b413d24b0c8f871db5fc6746c8b",
+    "reports_v3/asr_continuous_cash_2014_may_followthrough/cash_late_terms.json": "cc3bddc058779e2e71c83bedb6eb53944a4642f71b797bd381c00206b04376a9",
+    "reports_v3/asr_continuous_cash_2014_may_followthrough/cash_terms.json": "e24448e266bcbc5c06d45379032ecc76f352372c010a7e58fd32c23f9ffb6bdc",
+    "reports_v3/asr_continuous_cash_2014_may_followthrough/change_electronics_cash.json": "5c0d2760852a41d8c69619b112b9dbb6c3bb8b633fa1cc297907be1f879202b2",
+    "reports_v3/asr_continuous_cash_2014_may_followthrough/china_software_transfer.json": "3f938d3b612aa0506587655d86d8ddb32e0ac66e729fb83c6411dacfe6a055d2",
+    "reports_v3/asr_continuous_cash_2014_may_followthrough/luthai_a_share_cash.json": "d9c63fc39ff09818709cc366115564447ca42b365726bd45216c0ebcbe5dac35",
+    "reports_v3/asr_continuous_cash_2014_may_followthrough/may_26_factors_cash.json": "0051a9b99b2f40d251b439bbe7fe26c6664bd162f3ade996ec04ea38e1f0bd1b",
+    "reports_v3/asr_continuous_cash_2014_may_followthrough/may_end_a_share_cash.json": "9eee63c31c5c9be08cd7b71f724349478afa858f3c133f9f5894f9cbb08e2240",
+    "reports_v3/asr_continuous_cash_2014_may_followthrough/sinopharm_a_share_cash.json": "09e341e9ec7cd1ba8feb9ffdf1d84263e529fc9a5a428206eec8b64f94bee7b6",
+    "reports_v3/asr_continuous_cash_2014_may_followthrough/souyute_premium_terms.json": "6482e1651dcc5f0f33cc2a44bbf7e31526a69cf459684429f9fc6d2895d4c0ce",
+    "reports_v3/asr_continuous_cash_2014_may_followthrough/transfer_terms.json": "ea6e60ce851d7d48bbfee0049ac6e08dbcdbacfb732caddccfeffc3968840f4b",
+    "reports_v3/asr_continuous_cash_2014_may_openings/cash_terms.json": "703a27a0af4755b342329be6d2dd21f90713391d2aa4a8a3a99327dfc3365a57",
+    "reports_v3/asr_continuous_cash_2014_spring_premium/transfer_terms.json": "a795c0c99714bc96430ec935b05aad93cdd6f63a408f8746450ce6f6ec73d490",
+    "reports_v3/asr_pit_20261124/shanghai_recovered_filter.json": "bf902ba5ca56dc1910143c2e42a548d9a130e1afd96ba9fff7494dfe1a41f32c",
+    "reports_v3/asr_public_distribution_2013_05_06_mixed/record_dates.json": "5d3f93183c84894479d0b2de961f7261f6fa795ac876a191f391482b7db7ef3d",
+    "reports_v3/asr_public_distribution_2013_august_01_15/record_dates.json": "2a43f764a4cbe27b411e74ca6bca1994f7d7a39ded4fd1b3187e16779772b322",
+    "reports_v3/asr_public_distribution_2013_august_16_31/record_dates.json": "249bf29698a08750b2b36003d26b7a1651d7666d3812790c4e95917fc8ed02e1",
+    "reports_v3/asr_public_distribution_2013_december/record_dates.json": "2be6be950c9070ad4e55b2d54459492c38d2ffdbdfba14529980c40345c1cda1",
+    "reports_v3/asr_public_distribution_2013_july_01_15/record_dates.json": "641227cec4abee8c9c6084ce6bf60a2230867456a43ff8a393e1d7e6a29486f9",
+    "reports_v3/asr_public_distribution_2013_july_16_31/record_dates.json": "566cfd1fa0ee61c6d493829e8e8ee74a7d86687f963e98dd87f2f9e93c89e57d",
+    "reports_v3/asr_public_distribution_2013_november/record_dates.json": "2d6d6568614e67e2a1f1c2a18bbb6082f7ccaceac60018f3ed5c88eff0353306",
+    "reports_v3/asr_public_distribution_2013_october/record_dates.json": "6097f990aa799b2447dd309f8ffedc631975636c59f1922e0ee5b2e7847d10e5",
+    "reports_v3/asr_public_distribution_2013_september/record_dates.json": "3c036e5d37ada0e3210f64a02cd964246a5c77f4a4bfb7ec22c0f4f8c1269410",
+    "reports_v3/asr_public_distribution_2014_05/record_dates.json": "d5bb81db1b6b2408a9e67c6eb270ca26a8f51f3cd38e817ebac5a270074d54f8",
+    "reports_v3/asr_public_distribution_2014_06_mixed_recovery/record_dates.json": "689df17085107b210a2ef74c520a65f06a40c51229ff87ae690732c8f8956ca7",
+    "reports_v3/asr_public_distribution_2014_07_mixed/record_dates.json": "6db31c6a436627d6bcabb4d24d783c06ec599fc7860724effec0c151bf2a4e91",
+    "reports_v3/asr_public_distribution_2014_april_recovered/record_dates.json": "47a3328bb0371ef5e2e169a8d4ba1a77d026720d61e6ed5ca8d19787b1ce429e",
+    "reports_v3/asr_public_distribution_2014_february/record_dates.json": "649bb0b576ef3acf2d1cbf550046e233c6807381fe87fe466805058f53afdce0",
+    "reports_v3/asr_public_distribution_2014_january/record_dates.json": "43ad58c6e1bbbb590848a5d4da6ce4bb859f7179591da4e5d36fc72d33bd866e",
+    "reports_v3/asr_public_distribution_2014_march/record_dates.json": "9c2ae53d5645eee2e737b8c335c45097afabcf15129b87837c5ceadeffa68112",
+    "reports_v3/asr_public_distribution_2016_06/record_dates.json": "4ef70ea963f3fb3425a88fae5c4fbcc621af7ffd53c7efc33dd004ebf0bc620f",
+    "reports_v3/asr_public_distribution_2016_08/record_dates.json": "94a6e2dce6a981ab44cdf929253ad188353d4e02dfd036b857e4c14e3d47394e",
+    "reports_v3/asr_public_distribution_2017_05/record_dates.json": "404f887d4ab6be8d5fbd79851a42256fcabf7c5da2f8af367221e3e6547741c9",
+    "reports_v3/asr_public_distribution_2017_06/record_dates.json": "64a4aa0b0dfc0f19ee9188cd622efcc060fa0be7d7c078d2c3f3130e0a8cdfd5",
+    "reports_v3/asr_public_distribution_2017_07/record_dates.json": "44a4c718f88dfc3fd7c11b312ca16531042805bfee4d34ad6454f88192f2d269",
+    "reports_v3/asr_public_distribution_2024_07/record_dates.json": "77aad1a229cb9bf24bfa5c8fb61ce4b3be211a61c9d25411fa33321962867c2d",
+    "reports_v3/asr_public_distribution_2024_08/record_dates.json": "317a1718453e1db6e2f9b8ae705e893072e82e17718d6c9843644a50648940b6",
+    "reports_v3/asr_public_distribution_2025_06_resumed/record_dates.json": "03e2ba897e624de64428b463b5cd20c92fe7de63d105b9cd1ac45fa3d7e2af1f",
+    "reports_v3/asr_public_distribution_2025_12/record_dates.json": "66965adb8ce9a276b333ec1d94a70090cba361e4e3a10f5d9cccffc9c25a346d",
+    "reports_v3/asr_v15/cash_cases.json": "2f52ade2400c007b8219139e561f45fdb83ed4882a1dfabd304b9a9564efc009",
+    "reports_v3/asr_v189/issuer_cash_source_audit_20261120/source_verification.json": "3c7dd951ccd955ac706207e54ebe4042a285a84212edf589a4877c758a74ca14",
+    "reports_v3/asr_v193/issuer_cash_source_audit_20261120/source_verification.json": "0f9c94e09b7744e5e28b1cf0c5c664b73d1f1de185aeb1a998b436d8ec0beac1",
+    "reports_v3/asr_v195/source_audit_20261120/source_verification.json": "4d8be901a7aef5e9a9f0ee18ed54d0944be9fbbd9132d724dce8ad5bc38641b0",
+    "reports_v3/asr_v197/source_audit_20261120/source_verification.json": "74205536b65a0272782130b67374775b0162d2baf4985e9ea226fcd3a8b2773d",
+    "reports_v3/asr_v202/source_audit_20261120/source_verification.json": "b481b6a12397e4c6ff21992acc9e9bfee6526400d43d7a6efbb3ede2a31ffd39",
+    "reports_v3/asr_v203/source_audit_20261120/source_verification.json": "3f311d58f9a37303f4ae877bca2dfa462c4ad87c5241f2e785d020930a85d1c6",
+    "reports_v3/asr_v206/source_audit_20261120/source_verification.json": "d9edbbe1583a21fd8f20a189a5cf3f168e7e7f2018a640a5890247a546b08f80",
+    "reports_v3/asr_v210/source_audit_20261120/source_verification.json": "aec8b5a61deb1ffbce9e2e1c2ce66fe90fe9be99cace841c2b1f4dd2422991a2",
+    "reports_v3/asr_v211/source_audit_20261120/source_verification.json": "3f6c8c92df5b7cc5694571d1dc0a75928eb77599151f09e515bd6fd9b63f7619",
+    "reports_v3/asr_v213/source_audit_20261120/cash_terms.json": "ffa5ed8e4febae60465fbd81ed4dd8e249c3bb7b7b9609719a604f26c4e22fe7",
+    "reports_v3/asr_v215/source_audit_20261120/source_verification.json": "d65c046cb7bfe3bae844fd2bcc08d8fcf779a8d8e2273442b1e38e3e2fd44902",
+    "reports_v3/asr_v218/source_audit_20261120/source_verification.json": "9b56733001f481519acd93dd20e25960ff2351389a78a439304026b61cb546a7",
+    "reports_v3/asr_v236/exchange_status_precheck_20261120/collection.json": "08dc7eb408bebe4b275ef4845e24ba5dee3f83c37b236306551c944a554c8789",
+    "reports_v3/asr_v241/historical_sse_status_batch1/collection.json": "2a812a125e4eecb0cb4f6b8bf0d61cd3ac88423af21d04a4aaf46ad0295d1b24",
+    "reports_v3/asr_v245/source_audit_20261120/source_verification.json": "1f70b4aee34efe9d1f057fccfeb7034bf43e8fb6fb990f5b7aa0d1c3daa67869",
+    "reports_v3/asr_v246/bonus_audit_20261123/source_verification.json": "a007136dbc440f5f6014dd93304a1c9cd2a6765154acc22221e21de70ecc9381",
+    "reports_v3/asr_v248/source_audit_20261123/source_verification.json": "78b9f832129eb2ea3bdc1c99affdf8582827511e16421295cbb1a8cd55b514f3",
+    "reports_v3/asr_v249/source_audit_20261123/verification.json": "db91d9055da9666c9e441477c9b5b8638b811f436f3f147c9aac99d7646cc7d4",
+    "reports_v3/asr_v250/shunxin_source_audit/verification.json": "46b040dff833e25cb65975e47a639b178bdb5005f7a62da3e8522f97c6bc9836",
+    "reports_v3/asr_v259/great_wall_cash/verification.json": "0f7353b8d1cf003592d978321067cf96f6629ab6df79bf83a6f8142c2db3f074",
+    "reports_v3/asr_v262/xinhua_cash/verification.json": "f55afeb2c0b1beaeb11aa2b4a8c4f8265fdd37b01109954c0dfac45a127c944e",
+    "reports_v3/asr_v264/yonyou_source/verification.json": "2f114a964f9956699d6d870e9a6ca9da25af3fff20d17868d5c1f513effa5f9c",
+    "reports_v3/asr_v270/issuer_cash/verification.json": "6096ea1ee380b6b668f3cc43ab11dc70ea8f89f992761824f5b15e19473c086e",
+    "reports_v3/asr_v277/cash_terms/verification.json": "cc0a4a207c214339379522983ee61fce2b8459c160ffca1e4b45d6edf97e9d52",
+    "reports_v3/asr_v285/cash_terms/verification.json": "cb25af76152276a990de3057e36f0c2e93f9e266841e644156fd9b4587b19703",
+    "reports_v3/asr_v286/cash_terms/verification.json": "af6b882dca5de00d94860633dcb9317aaf29b964032a90ba03ad5517daecd6aa",
+    "reports_v3/asr_v287/cash_terms/verification.json": "c73bc71ceeb63cf9eadc0f6ab82519bb2b0c1e41f319076f9cce3f39248134da",
+    "reports_v3/asr_v288/cash_terms/verification.json": "9dfa7abaaea5239f14d8cecb30db79fe8c26bf7955f5f5b55c3711917a6d9c71",
+    "reports_v3/asr_v293/cash_terms/verification_clock_bound.json": "d3e429bd66a86f6a75c46998a7db96a855108fb21dd6d37ba909f2ea9e4d2502",
+    "reports_v3/asr_v322/cash_terms_verified.json": "f9fc9e5a482a32612d6026ee1a13607e4ecb3c9f3d95ec879158fc295916658a",
+    "reports_v3/asr_v323/cash_terms_verified.json": "dee06b026ce941a10b6a4fc932106f0f5a9a5575ea09d3a175e102ded10b1755",
+    "reports_v3/asr_v324/cash_terms_verified.json": "429f011b3ffd4632391b5dc786b371c22f0d8b2cbd2ae975e68f86b1df85eaa4",
+    "reports_v3/asr_v326/cash_terms_verified.json": "9c0e6d8f8fc90588adce3f98ec1bdc13922ec62c7dd0edb4c802c7309ac5f2e0",
+    "reports_v3/asr_v328/cash_terms_verified.json": "59cd2030b8e14da9424dd3f45e11101b6f636383137d3520cabc1df6570e8165",
+    "reports_v3/asr_v342/combined_legacy_cash.json": "ecb987ff153146c5325744be43944dab0a12495d4f567e460966698393120249",
+    "reports_v3/asr_v342/transfer_terms.json": "af068178b1236c3c4ed1fb73cdd555b43930e91a06c55429d70497335cc02414",
+    "reports_v3/asr_v345/cash_terms_verified.json": "54d1212ffbffac599549c999aeec299ce5aa610bc02537caee173ccec575bd19",
+    "reports_v3/asr_v348/cash_terms_verified.json": "3f984dc3f517ca39c6af5abe0dfe259351f4ce682f458e48690de887394a7cb1",
+    "reports_v3/asr_v349/combined_halt_proof.json": "f37c58ecd54a09d9ba572fb473ccdaf91359e0ec182bd52ce0c5c57f5aeb20b6",
+    "reports_v3/asr_v35/factor_observations.csv": "c9e921bffe88d3a0350f71adde2708050343cc9f5f1d8f3e8dbffad46dc58009",
+    "reports_v3/asr_v350/combined_transfer_terms.json": "3d2d5882b9dfc25795166992fa2b12919c035030fc365d849d22708730c202a2",
+    "reports_v3/asr_v351/cash_terms_verified.json": "9b0840a8b9f8cd7059f1cd5b9b451fba0b3ab54371eb53cbecaddd25576672e5",
+    "reports_v3/asr_v352/cash_terms_verified.json": "e50c99b16d7f518cfd9c86797345d8618ca4c468b9bfc5414af8de923f35e574",
+    "reports_v3/asr_v353/cash_terms_verified.json": "c69cec23359d3457ff486cea9c1abb48ad38b032b33106f4d7c89491ea011e27",
+    "reports_v3/asr_v354/cash_terms_verified.json": "77654c7ca0b653020ddbf6e9b22baaacc12f1d95200b411443fc80ce42e0ef4a",
+    "reports_v3/asr_v355/cash_terms_verified.json": "6c24e8a23fe3eec02841a642befa8068a2772fe2bda9706ea0dfc6a7309a2515",
+    "reports_v3/asr_v92/source_review.json": "ccb690b60f90e95582ba8be989080282221c0bf29707153377e41969f54b50b0",
+    "research/asr_continuous_sse_2013_june13_14.json": "5a86839ec2aa9583c9c397e1cd74791d6bd4e11cd74b96e95a74ff2b5d234bd0",
+    "research/asr_continuous_sse_may.json": "0686d09e7c4592454db3b05d43b93b1e99e502514a48a88477bb543f2e65260b",
+    "research/asr_continuous_sse_may21.json": "1ba0c4eaed24cf2b6e34c3f4d393baf32d689ac2a2103216e30ea40281ed6a33",
+    "research/asr_v236_sse_status_precheck.json": "e55d748014328e588695785e85fc14319b222e70660f52316ce7479d1af84930",
+    "research/asr_v241_historical_sse_status_batch1.json": "ff8b5a5f3a69bd978316ed22ccdeb50b005ed40aa34f9500550104b1da9c67f1",
+    "research/asr_v355_four_model_h5_cash.json": "a2a0102c9c9e22f8070b9e12d6c52687e3b9517ad8d56e5c2c7a96ab42ca442d",
+    "research/asr_v94_net_reset_sleeves.json": "ae9f8c7009b7eeab30655fd819babd868364a45ed144c184a2f9fee6838682f5",
+    "research/asr_v96_source_bindings.json": "463c99327fa9a916a388202dd7a0ba69cee6a64eaa2d673a931824385f555d44",
+    "research/classify_exchange_full_day_pauses.py": "6387291caefa648764b809acadf7e81ab8849a00305cda31f43a8acba84c9c67",
+    "research/replay_china_medicine_bonus_v246.py": "8e10b570a2bf35bde5124a0bf340cd17f603f297ffc2b47fa7e191b7a6940009",
+    "research/replay_continuous_accounts.py": "022b33557c17fe652fab5a627ffa7527bb6f38853ff8eda245f6d27459894903",
+    "research/replay_modern_stock_and_cash.py": "4b2bfafbad8cb98239fb3b15cf71b330823087151372f8abf1275bd7dde93bcc",
+    "run_huatai_transfer_v186.py": "eb357058f0255e85ca27bc92137beb5f4ed0f1188a83bcdcefc5d1aeab7b323b",
+    "run_shanghai_cash_batch_v183.py": "7c51de18584af0cafda79560155008ae9e82c64bc4cb8b68897c5f5e917263a0",
+    "test_continuous_accounts.py": "3ef4cd110a1c1537d58833840c1a39e9d4c560f9b9b55c367b6418ff2cd434ef",
+    "test_continuous_reentry.py": "114d2c8ea12db3222c863d8c70b2ccb05224e083f8e7fd9c490c42dac3087b27",
+    "test_holding_tax_v20.py": "ae94b244d7d7556fbba4991243e9c4f305c8fa043c05715e70aab5ac0785fb6a"
+  },
+  "source_evidence": {
+    "announcements": [
+      {
+        "symbol": "sh600732",
+        "file": "data_research/asr_continuous_evidence_2013/http002.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-02-26/62152374.PDF",
+        "quotes": [
+          "股权登记日：2013年3月1日",
+          "除权除息日：2013年3月4日"
+        ],
+        "record_date": "2013-03-01",
+        "ex_date": "2013-03-04"
+      },
+      {
+        "symbol": "sh600499",
+        "file": "data_research/asr_continuous_evidence_2013/http009.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-04-12/62352205.PDF",
+        "quotes": [
+          "股权登记日：2013年4月17日",
+          "除权（除息）日：2013年4月18日"
+        ],
+        "record_date": "2013-04-17",
+        "ex_date": "2013-04-18"
+      },
+      {
+        "symbol": "sh600707",
+        "file": "data_research/asr_continuous_evidence_2013/http005.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-03-29/62295923.PDF",
+        "quotes": [
+          "公司股票将于2013年3月29日停牌一天"
+        ],
+        "day": "2013-03-29"
+      },
+      {
+        "symbol": "sh600980",
+        "file": "data_research/asr_continuous_evidence_2013_more/http005.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-04-02/62314392.PDF",
+        "quotes": [
+          "公司股票将于2013年4月2日停牌一天"
+        ],
+        "day": "2013-04-02"
+      },
+      {
+        "symbol": "sz000661",
+        "file": "data_research/asr_continuous_evidence_2013_more/http006.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-05-21/62510004.PDF",
+        "quotes": [
+          "自2013年5月20日开市起停牌"
+        ],
+        "day": "2013-05-20"
+      },
+      {
+        "symbol": "sz002022",
+        "file": "data_research/asr_continuous_evidence_2013_actions/http001.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-04-19/62381602.PDF",
+        "quotes": [
+          "股权登记日为：2013年4月25日",
+          "除权除息日为：2013年4月26日"
+        ],
+        "record_date": "2013-04-25",
+        "ex_date": "2013-04-26"
+      },
+      {
+        "symbol": "sh601788",
+        "file": "data_research/asr_continuous_evidence_2013_actions/http003.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-04-22/62399094.PDF",
+        "quotes": [
+          "股权登记日：2013年4月25日",
+          "除息日：2013年4月26日"
+        ],
+        "record_date": "2013-04-25",
+        "ex_date": "2013-04-26"
+      },
+      {
+        "symbol": "sz000895",
+        "file": "data_research/asr_continuous_evidence_2013_may/http001.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-04-23/62406714.PDF",
+        "quotes": [
+          "股权登记日为2013年5月2日",
+          "除权除息日为2013年5月3日"
+        ],
+        "record_date": "2013-05-02",
+        "ex_date": "2013-05-03"
+      },
+      {
+        "symbol": "sh600309",
+        "file": "data_research/asr_continuous_evidence_2013_may/http003.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-04-24/62414671.PDF",
+        "quotes": [
+          "股权登记日2013年5月2日",
+          "除权（除息）日：2013年5月3日"
+        ],
+        "record_date": "2013-05-02",
+        "ex_date": "2013-05-03"
+      },
+      {
+        "symbol": "sh601877",
+        "file": "data_research/asr_continuous_evidence_2013_midmay/http001.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-04-25/62423508.PDF",
+        "quotes": [
+          "股权登记日2013年5月3日",
+          "除权（除息）日：2013年5月6日"
+        ],
+        "record_date": "2013-05-03",
+        "ex_date": "2013-05-06"
+      },
+      {
+        "symbol": "sh600227",
+        "file": "data_research/asr_continuous_evidence_2013_midmay/http003.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-04-26/62429587.PDF",
+        "quotes": [
+          "股权登记日：2013年5月6日",
+          "除息日：2013年5月7日"
+        ],
+        "record_date": "2013-05-06",
+        "ex_date": "2013-05-07",
+        "review_note": "The record day agrees throughout the notice. The detailed section mistypes the ex-date year. The headline ex-date agrees with the frozen event. No cash terms are bound."
+      },
+      {
+        "symbol": "sz002331",
+        "file": "data_research/asr_continuous_evidence_2013_latemay/http001.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-04-27/62438457.PDF",
+        "quotes": [
+          "股权登记日：2013年05月08日",
+          "除权除息日为：2013年05月09日"
+        ],
+        "record_date": "2013-05-08",
+        "ex_date": "2013-05-09"
+      },
+      {
+        "symbol": "sh601933",
+        "file": "data_research/asr_continuous_evidence_2013_latemay/http003.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-05-06/62462717.PDF",
+        "quotes": [
+          "股权登记日：2013年5月9日",
+          "除权（息）日：2013年5月10日"
+        ],
+        "record_date": "2013-05-09",
+        "ex_date": "2013-05-10"
+      },
+      {
+        "symbol": "sz002044",
+        "quotes": [
+          "股权登记日为：2013年5月10日",
+          "除权除息日为：2013年5月13日"
+        ],
+        "file": "data_research/asr_continuous_evidence_followup/http001.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-05-04/62456215.PDF",
+        "record_date": "2013-05-10",
+        "ex_date": "2013-05-13"
+      },
+      {
+        "symbol": "sh600814",
+        "quotes": [
+          "股权登记日2013年5月16日",
+          "除权（除息）日：2013年5月17日"
+        ],
+        "file": "data_research/asr_continuous_evidence_followup/http003.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-05-13/62484312.PDF",
+        "record_date": "2013-05-16",
+        "ex_date": "2013-05-17"
+      },
+      {
+        "symbol": "sz002637",
+        "record_date": "2013-05-09",
+        "ex_date": "2013-05-10",
+        "factor_observed_date": "2013-05-14",
+        "cash_per_share": "0.10",
+        "quotes": [
+          "股权登记日为：2013年5月9日",
+          "除权除息日为：2013年5月10日",
+          "每10股派1.00元人民币现金"
+        ],
+        "file": "data_research/asr_continuous_evidence_calendar_gaps/http017.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-05-03/62451047.PDF",
+        "alignment_halt": {
+          "start_date": "2013-05-08",
+          "file": "data_research/asr_continuous_evidence_002637/http001.bin",
+          "url": "https://static.cninfo.com.cn/finalpage/2013-05-14/62486985.PDF",
+          "quotes": [
+            "股票自2013年5月8日开市时起停牌",
+            "股票于2013年5月14日开市起复牌"
+          ]
+        }
+      },
+      {
+        "symbol": "sh600795",
+        "record_date": "2013-05-22",
+        "ex_date": "2013-05-23",
+        "quotes": [
+          "股权登记日2013年5月22日",
+          "除权（除息）日：2013年5月23日"
+        ],
+        "file": "data_research/asr_continuous_evidence_calendar_gaps/http020.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-05-17/62499341.PDF"
+      },
+      {
+        "symbol": "sz002345",
+        "record_date": "2013-05-21",
+        "ex_date": "2013-05-22",
+        "file": "data_research/asr_continuous_evidence_2013_posthalt/http002.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-05-16/62495035.PDF",
+        "quotes": [
+          "股权登记日为：2013年5月21日",
+          "除权除息日为：2013年5月22日"
+        ]
+      },
+      {
+        "symbol": "sz000616",
+        "record_date": "2013-05-27",
+        "ex_date": "2013-05-28",
+        "file": "data_research/asr_continuous_evidence_2013_payment_terms/http003.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-05-22/62512232.PDF",
+        "quotes": [
+          "股权登记日为：2013年5月27日",
+          "除权除息日为：2013年5月28日"
+        ]
+      },
+      {
+        "symbol": "sz002398",
+        "record_date": "2013-05-27",
+        "ex_date": "2013-05-28",
+        "file": "data_research/asr_continuous_evidence_2013_closemay/http001.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-05-22/62512790.PDF",
+        "quotes": [
+          "股权登记日为：2013年5月27日",
+          "除权除息日为：2013年5月28日"
+        ]
+      },
+      {
+        "symbol": "sz002028",
+        "record_date": "2013-05-28",
+        "ex_date": "2013-05-29",
+        "file": "data_research/asr_continuous_evidence_2013_closemay/http004.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-05-22/62512459.PDF",
+        "quotes": [
+          "股权登记日为：2013年5月28日",
+          "除权除息日为：2012年5月29日"
+        ],
+        "vendor_date_table": "data_research/asr_continuous_evidence_2013_closemay/sina_002028.html",
+        "published": "2013-05-22",
+        "review_note": "The implementation text prints an impossible ex-date year. The live Sina distribution table and the frozen price factor independently corroborate the following session in 2013. Only the record-date eligibility is used."
+      },
+      {
+        "symbol": "sh600765",
+        "file": "data_research/asr_continuous_evidence_2013_june/http004.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-06-13/62575038.PDF",
+        "quotes": [
+          "股权登记日：2013年6月18日",
+          "除权及除息日：2013年6月19日"
+        ],
+        "record_date": "2013-06-18",
+        "ex_date": "2013-06-19"
+      },
+      {
+        "symbol": "sz002344",
+        "file": "data_research/asr_continuous_evidence_002344_gap/http001.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-06-04/62553870.PDF",
+        "quotes": [
+          "将于2013年6月4日开市起复牌"
+        ],
+        "day": "2013-06-03",
+        "baostock_status": "data_research/asr_continuous_evidence_002344_gap/baostock_original.json"
+      },
+      {
+        "symbol": "sz000960",
+        "day": "2013-07-05",
+        "file": "data_research/asr_2013_july5_8_issuer_pdfs/http002.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-07-05/62776458.PDF",
+        "quotes": [
+          "自2013年7月5日开市起停牌"
+        ]
+      },
+      {
+        "symbol": "sh600208",
+        "day": "2013-07-08",
+        "file": "data_research/asr_2013_july5_8_issuer_pdfs/http003.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-07-06/62792642.PDF",
+        "quotes": [
+          "本公司股票自2013年7月8日起停牌"
+        ]
+      },
+      {
+        "symbol": "sh600863",
+        "record_date": "2013-07-05",
+        "ex_date": "2013-07-08",
+        "file": "data_research/asr_2013_july_600863_public_pdfs/http000.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-07-02/62755151.PDF",
+        "quotes": [
+          "股权登记日:2013年7月5日",
+          "除权（除息）日:2013年7月8日"
+        ]
+      },
+      {
+        "symbol": "sz002415",
+        "file": "data_research/asr_public_distribution_2013_july_01_15/http/http163.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-07-03/62765441.PDF",
+        "record_date": "2013-07-09",
+        "ex_date": "2013-07-10",
+        "quotes": [
+          "股权登记日为：2013年7月9日",
+          "本次所送（转）股于2013年7月10日直接记入股东证券账户"
+        ]
+      },
+      {
+        "symbol": "sz002070",
+        "record_date": "2013-07-09",
+        "ex_date": "2013-07-10",
+        "quotes": [
+          "股权登记日：2013年7月9日",
+          "除权日：2013年7月10日"
+        ],
+        "file": "data_research/asr_public_distribution_2013_july_01_15/http/http160.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-07-03/62765870.PDF"
+      },
+      {
+        "symbol": "sz002154",
+        "record_date": "2013-07-12",
+        "ex_date": "2013-07-15",
+        "file": "data_research/asr_public_distribution_2013_july_01_15/http/http080.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-07-09/62815115.PDF",
+        "quotes": [
+          "股权登记日为：2013年7月12日",
+          "15日通过股东托管证券公司"
+        ]
+      },
+      {
+        "symbol": "sh600720",
+        "record_date": "2013-07-12",
+        "ex_date": "2013-07-15",
+        "file": "data_research/asr_public_distribution_2013_july_01_15/http/http065.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-07-09/62815435.PDF",
+        "quotes": [
+          "股权登记日：2013年7月12日",
+          "除息除权日：2013年7月15日"
+        ]
+      },
+      {
+        "symbol": "sh600983",
+        "file": "data_research/asr_public_distribution_2013_july_16_31/http/http023.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-07-25/62867157.PDF",
+        "record_date": "2013-07-31",
+        "ex_date": "2013-08-01",
+        "quotes": [
+          "股权登记日2013年7月31日",
+          "除权（除息）日：2013年8月1日"
+        ],
+        "factor_observed_date": "2013-08-14",
+        "cash_per_share": "0.05",
+        "alignment_halt": {
+          "start_date": "2013-05-14",
+          "file": "data_research/asr_2013_600983_may_halt/http001.bin",
+          "quotes": [
+            "公司股票自2013年5月14日开市起停牌"
+          ],
+          "additional_sources": [
+            {
+              "file": "data_research/asr_2013_august_open_gaps/600983/http001.bin",
+              "quotes": [
+                "公司股票于2013年8月14日起复牌"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "symbol": "sh600578",
+        "file": "data_research/asr_public_distribution_2013_october/http/http006.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-10-17/63163218.PDF",
+        "record_date": "2013-10-22",
+        "ex_date": "2013-10-23",
+        "quotes": [
+          "股权登记日：2013年10月22日",
+          "除权日及除息日：2013年10月23日"
+        ]
+      },
+      {
+        "symbol": "sh600074",
+        "record_date": "2013-12-27",
+        "ex_date": "2014-01-06",
+        "file": "data_research/asr_2013_autumn_halt_201311_batch/600074/http002.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2014-01-01/63439148.PDF",
+        "quotes": [
+          "股权登记日：2013年12月27日",
+          "除权日：2014年1月6日",
+          "本次转增的股份直接划转给了公司管理人证券账户"
+        ]
+      },
+      {
+        "symbol": "sh600871",
+        "record_date": "2013-11-20",
+        "ex_date": "2013-11-21",
+        "file": "data_research/asr_public_distribution_2013_november/http/http004.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-11-15/63269788.PDF",
+        "quotes": [
+          "股权登记日：2013年11月20日",
+          "除权日：2013年11月21日",
+          "每股转增0.5股"
+        ]
+      },
+      {
+        "symbol": "sz002642",
+        "record_date": "2014-05-05",
+        "ex_date": "2014-05-06",
+        "factor_observed_date": "2014-05-13",
+        "cash_per_share": "0.035",
+        "file": "data_research/asr_public_distribution_2014_april_recovered/http/http145.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2014-04-28/63926046.PDF",
+        "quotes": [
+          "股权登记日为：2014年5月5日",
+          "除权除息日为：2014年5月6日"
+        ],
+        "alignment_halt": {
+          "start_date": "2014-02-18",
+          "file": "data_research/asr_2014_002642_factor_alignment/64017666.bin",
+          "quotes": [
+            "公司股票自2014年2月18日开市起停牌",
+            "公司股票于2014年5月13日开市起复牌"
+          ]
+        }
+      },
+      {
+        "symbol": "sz002311",
+        "file": "data_research/asr_public_distribution_2014_05/http/http389.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2014-05-15/64026934.PDF",
+        "record_date": "2014-05-20",
+        "ex_date": "2014-05-21",
+        "published": "2014-05-15",
+        "vendor_date_table": "data_research/asr_2014_002311_corrected_dividend/sina_history.bin",
+        "quotes": [
+          "股权登记日为：2014年05月20日",
+          "除权除息日为：2013年05月21日"
+        ],
+        "review_note": "Issuer record date is literal. The published ex-date and cash payment date both print 2013. The matching Sina historical implementation and frozen factor verify the ex-date. No cash payment date is bound."
+      },
+      {
+        "symbol": "sz002405",
+        "record_date": "2014-04-30",
+        "ex_date": "2014-05-05",
+        "factor_observed_date": "2014-05-22",
+        "cash_per_share": "0.046",
+        "file": "data_research/asr_public_distribution_2014_april_recovered/http/http173.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2014-04-24/63904644.PDF",
+        "quotes": [
+          "股权登记日为：2014年4月30日",
+          "除权除息日为：2014年5月5日"
+        ],
+        "alignment_halt": {
+          "start_date": "2014-02-28",
+          "file": "data_research/asr_2014_002405_may_factor_alignment/H2_AN201402270005176548.bin",
+          "quotes": [
+            "本公司股票自2014年2月28日开市起停牌"
+          ],
+          "additional_sources": [
+            {
+              "file": "data_research/asr_2014_002405_may_factor_alignment/H2_AN201405210005869721.bin",
+              "quotes": [
+                "公司股票将于2014年5月22日开市起复牌"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "symbol": "sz000062",
+        "record_date": "2014-05-08",
+        "ex_date": "2014-05-09",
+        "factor_observed_date": "2014-05-26",
+        "cash_per_share": "0.30",
+        "file": "data_research/asr_public_distribution_2014_april_recovered/http/http096.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2014-04-30/63952638.PDF",
+        "quotes": [
+          "股权登记日为:2014年5月8日",
+          "除权除息日为:2014年5月9日"
+        ],
+        "alignment_halt": {
+          "start_date": "2014-04-08",
+          "file": "data_research/asr_2014_may26_factor_alignment/sz000062/AN201404080005393557.bin",
+          "quotes": [
+            "自2014年4月8日开市起停牌"
+          ],
+          "additional_sources": []
+        }
+      },
+      {
+        "symbol": "sh601965",
+        "record_date": "2014-05-22",
+        "ex_date": "2014-05-23",
+        "factor_observed_date": "2014-05-26",
+        "cash_per_share": "0.20",
+        "file": "data_research/asr_public_distribution_2014_05/http/http316.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2014-05-17/64035254.PDF",
+        "quotes": [
+          "股权登记日：2014年5月22日",
+          "除权（除息）日：2014年5月23日"
+        ],
+        "alignment_halt": {
+          "start_date": "2014-05-13",
+          "file": "data_research/asr_2014_may26_factor_alignment/sh601965/AN201405120005788533.bin",
+          "quotes": [
+            "本公司股票自2014年5月13日起停牌"
+          ],
+          "additional_sources": [
+            {
+              "file": "data_research/asr_2014_may26_factor_alignment/sh601965/AN201405230005890309.bin",
+              "quotes": [
+                "公司股票于2014年5月26日复牌"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "symbol": "sz000413",
+        "file": "data_research/asr_public_distribution_2014_05/http/http213.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2014-05-22/64052463.PDF",
+        "record_date": "2014-05-27",
+        "ex_date": "2014-05-28",
+        "quotes": [
+          "本次资本公积金转增股本A股股权登记日为：2014年5月27日，除权日为：2014年5月28日"
+        ],
+        "review_note": "Use the issuer-confirmed A-share record date only. Older positions cannot establish entitlement by themselves. The stock transfer still requires independently verified share accounting when a position is present at the record close."
+      },
+      {
+        "symbol": "sz000024",
+        "file": "data_research/asr_public_distribution_2014_05/http/http071.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2014-05-30/64083104.PDF",
+        "record_date": "2014-06-05",
+        "ex_date": "2014-06-06",
+        "quotes": [
+          "A股权益登记日为2014年6月5日（R日），除息日为2014年6月6日"
+        ],
+        "review_note": "Bind the published A-share registration date. Separate mixed entitlement settlement remains required for any record-day holdings."
+      },
+      {
+        "symbol": "sz002148",
+        "file": "data_research/asr_2014_002148_resume_factor/AN201403290005343220.bin",
+        "url": "https://pdf.dfcfw.com/pdf/H2_AN201403290005343220_1.pdf",
+        "record_date": "2014-04-03",
+        "ex_date": "2014-04-04",
+        "factor_observed_date": "2014-06-09",
+        "cash_per_share": "0.15",
+        "transfer_per_share": "1",
+        "quotes": [
+          "股权登记日为2014年4月3日",
+          "除权除息日为2014年4月4日"
+        ],
+        "alignment_halt": {
+          "start_date": "2014-03-11",
+          "file": "data_research/asr_2014_002148_resume_factor/AN201403100005230890.bin",
+          "quotes": [
+            "公司股票自2014年3月11日起按重大资产重组事项停牌"
+          ],
+          "additional_sources": [
+            {
+              "file": "data_research/asr_2014_002148_resume_factor/AN201406080006018452.bin",
+              "quotes": [
+                "公司股票将于2014年6月9日开市起复牌"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "exchange": {
+      "exchange_protocol": "research/asr_v236_sse_status_precheck.json",
+      "exchange_collection": "reports_v3/asr_v236/exchange_status_precheck_20261120/collection.json",
+      "calendar": "data_research/time_extension_v4/bars/sh000300.csv",
+      "exact_pause_leads": [
+        {
+          "symbol": "sh600418",
+          "day": "2013-03-18"
+        }
+      ]
+    },
+    "additional_exchange": [
+      {
+        "exchange_protocol": "research/asr_v241_historical_sse_status_batch1.json",
+        "exchange_collection": "reports_v3/asr_v241/historical_sse_status_batch1/collection.json",
+        "calendar": "data_research/time_extension_v4/bars/sh000300.csv",
+        "exact_pause_leads": [
+          {
+            "symbol": "sh600228",
+            "day": "2013-04-09"
+          }
+        ]
+      },
+      {
+        "exchange_protocol": "research/asr_continuous_sse_may.json",
+        "exchange_collection": "data_research/asr_continuous_sse_may/collection.json",
+        "calendar": "data_research/time_extension_v4/bars/sh000300.csv",
+        "exact_pause_leads": [
+          {
+            "symbol": "sh600462",
+            "day": "2013-05-02"
+          },
+          {
+            "symbol": "sh600315",
+            "day": "2013-05-14"
+          }
+        ]
+      },
+      {
+        "exchange_protocol": "research/asr_continuous_sse_may21.json",
+        "exchange_collection": "data_research/asr_continuous_sse_may21/collection.json",
+        "calendar": "data_research/time_extension_v4/bars/sh000300.csv",
+        "exact_pause_leads": [
+          {
+            "symbol": "sh600315",
+            "day": "2013-05-21"
+          }
+        ]
+      }
+    ]
+  },
+  "record_date_archives": [
+    "reports_v3/asr_public_distribution_2014_05/record_dates.json",
+    "reports_v3/asr_public_distribution_2014_06_mixed_recovery/record_dates.json",
+    "reports_v3/asr_public_distribution_2014_07_mixed/record_dates.json",
+    "reports_v3/asr_public_distribution_2016_06/record_dates.json",
+    "reports_v3/asr_public_distribution_2016_08/record_dates.json",
+    "reports_v3/asr_public_distribution_2017_05/record_dates.json",
+    "reports_v3/asr_public_distribution_2017_06/record_dates.json",
+    "reports_v3/asr_public_distribution_2017_07/record_dates.json",
+    "reports_v3/asr_public_distribution_2024_07/record_dates.json",
+    "reports_v3/asr_public_distribution_2024_08/record_dates.json",
+    "reports_v3/asr_public_distribution_2025_06_resumed/record_dates.json",
+    "reports_v3/asr_public_distribution_2025_12/record_dates.json",
+    "reports_v3/asr_public_distribution_2013_05_06_mixed/record_dates.json",
+    "reports_v3/asr_public_distribution_2013_july_01_15/record_dates.json",
+    "reports_v3/asr_public_distribution_2013_july_16_31/record_dates.json",
+    "reports_v3/asr_public_distribution_2013_august_01_15/record_dates.json",
+    "reports_v3/asr_public_distribution_2013_august_16_31/record_dates.json",
+    "reports_v3/asr_public_distribution_2013_september/record_dates.json",
+    "reports_v3/asr_public_distribution_2013_october/record_dates.json",
+    "reports_v3/asr_public_distribution_2013_november/record_dates.json",
+    "reports_v3/asr_public_distribution_2013_december/record_dates.json",
+    "reports_v3/asr_public_distribution_2014_january/record_dates.json",
+    "reports_v3/asr_public_distribution_2014_february/record_dates.json",
+    "reports_v3/asr_public_distribution_2014_march/record_dates.json",
+    "reports_v3/asr_public_distribution_2014_april_recovered/record_dates.json"
+  ],
+  "legacy_bonus_proofs": [
+    "reports_v3/asr_continuous_accounts_2013_bonus/issuer_terms.json",
+    "reports_v3/asr_continuous_accounts_2013_payouts/legacy_bonus_proofs.json",
+    "reports_v3/asr_continuous_accounts_2013_summer_bonus/issuer_terms.json",
+    "reports_v3/asr_continuous_cash_2013_july_second/bonus_terms.json",
+    "reports_v3/asr_continuous_cash_2013_july_eleventh/mixed_terms.json",
+    "reports_v3/asr_continuous_cash_2013_july_eighteenth/bonus_terms.json",
+    "reports_v3/asr_continuous_cash_2013_july_twentieth/bonus_terms.json",
+    "reports_v3/asr_continuous_cash_2014_april_targeted/mixed_terms.json",
+    "reports_v3/asr_continuous_cash_2014_june_selected/beijing_bank_bonus_terms.json"
+  ],
+  "premium_transfer_proofs": [
+    "reports_v3/asr_continuous_accounts_2013_payouts/premium_transfer_proofs.json",
+    "reports_v3/asr_continuous_accounts_2013_premium_credit/issuer_terms.json",
+    "reports_v3/asr_continuous_cash_2013_july_sixth/transfer_terms.json",
+    "reports_v3/asr_continuous_cash_2014_march/transfer_terms.json",
+    "reports_v3/asr_continuous_cash_2014_april_targeted/transfer_terms.json",
+    "reports_v3/asr_continuous_cash_2014_spring_premium/transfer_terms.json",
+    "reports_v3/asr_continuous_cash_2014_may_followthrough/transfer_terms.json",
+    "reports_v3/asr_continuous_cash_2014_may_followthrough/china_software_transfer.json",
+    "reports_v3/asr_continuous_cash_2014_june_selected/premium_terms.json",
+    "reports_v3/asr_continuous_cash_2014_may_followthrough/souyute_premium_terms.json",
+    "reports_v3/asr_continuous_cash_2014_june_selected/xinhua_medical_premium_terms.json",
+    "reports_v3/asr_continuous_cash_2014_june_selected/beiwai_premium_terms.json",
+    "reports_v3/asr_continuous_cash_2014_june_selected/huaxin_a_share_premium.json"
+  ],
+  "fractional_allocation": "ceiling",
+  "same_day_mixed_reentry": true,
+  "tax_clock_reference": "docs/asr-v7-lifecycle-settlement-2026-11-05.md",
+  "legacy_cash_proofs": [
+    "reports_v3/asr_continuous_accounts_2013_source_cash/issuer_terms.json",
+    "reports_v3/asr_continuous_accounts_2013_no_share_change/issuer_cash_terms.json",
+    "reports_v3/asr_continuous_002140_2013/issuer_terms.json",
+    "reports_v3/asr_continuous_2013_june21_dividends/issuer_terms.json",
+    "reports_v3/asr_continuous_cash_2013_late_june/issuer_terms.json",
+    "reports_v3/asr_continuous_cash_2013_end_june/issuer_terms.json",
+    "reports_v3/asr_continuous_cash_2013_july_boundary/issuer_terms.json",
+    "reports_v3/asr_continuous_cash_2013_july_first/issuer_terms.json",
+    "reports_v3/asr_continuous_cash_2013_july_third/issuer_terms.json",
+    "reports_v3/asr_continuous_cash_2013_july_fourth/issuer_terms.json",
+    "reports_v3/asr_continuous_cash_2013_july_fifth/issuer_terms.json",
+    "reports_v3/asr_continuous_cash_2013_july_seventh/issuer_terms.json",
+    "reports_v3/asr_continuous_cash_2013_july_eighth/issuer_terms.json",
+    "reports_v3/asr_continuous_cash_2013_july_tenth/issuer_terms.json",
+    "reports_v3/asr_continuous_cash_2013_july_eleventh/cash_terms.json",
+    "reports_v3/asr_continuous_cash_2013_july_twelfth/cash_terms.json",
+    "reports_v3/asr_continuous_cash_2013_july_thirteenth/cash_terms.json",
+    "reports_v3/asr_continuous_cash_2013_july_fourteenth/cash_terms.json",
+    "reports_v3/asr_continuous_cash_2013_july_fifteenth/cash_terms.json",
+    "reports_v3/asr_continuous_cash_2013_july_sixteenth/cash_terms.json",
+    "reports_v3/asr_continuous_cash_2013_july_eighteenth/cash_terms.json",
+    "reports_v3/asr_continuous_cash_2014_january/cash_terms.json",
+    "reports_v3/asr_continuous_cash_2014_march/cash_terms.json",
+    "reports_v3/asr_continuous_cash_2014_april_targeted/cash_terms.json",
+    "reports_v3/asr_continuous_cash_2014_april_edge/cash_terms.json",
+    "reports_v3/asr_continuous_cash_2014_may_openings/cash_terms.json",
+    "reports_v3/asr_continuous_cash_2014_may_followthrough/cash_terms.json",
+    "reports_v3/asr_continuous_cash_2014_may_followthrough/cash_late_terms.json",
+    "reports_v3/asr_continuous_cash_2014_may_followthrough/cash_factor_and_a_share.json",
+    "reports_v3/asr_continuous_cash_2014_may_followthrough/luthai_a_share_cash.json",
+    "reports_v3/asr_continuous_cash_2014_may_followthrough/may_26_factors_cash.json",
+    "reports_v3/asr_continuous_cash_2014_june_selected/cash_terms_without_existing_ledger_event.json",
+    "reports_v3/asr_continuous_cash_2014_may_followthrough/sinopharm_a_share_cash.json",
+    "reports_v3/asr_continuous_cash_2014_june_selected/yangtze_investment_cash.json",
+    "reports_v3/asr_continuous_cash_2014_may_followthrough/may_end_a_share_cash.json",
+    "reports_v3/asr_continuous_cash_2014_may_followthrough/change_electronics_cash.json",
+    "reports_v3/asr_continuous_cash_2014_june_selected/jiangnan_chemical_cash.json",
+    "reports_v3/asr_continuous_cash_2014_june_selected/june_july_cash_evidence.json",
+    "reports_v3/asr_continuous_cash_2014_june_selected/sichuan_meifeng_cash.json",
+    "reports_v3/asr_continuous_cash_2014_june_selected/yangtze_power_published_net.json",
+    "reports_v3/asr_continuous_cash_2014_june_selected/june12_13_cash.json",
+    "reports_v3/asr_continuous_cash_2014_june_selected/china_state_construction_cash.json",
+    "reports_v3/asr_continuous_cash_2014_june_selected/international_medical_june_cash.json",
+    "reports_v3/asr_continuous_cash_2014_june_selected/tcl_smart_home_cash.json",
+    "reports_v3/asr_continuous_cash_2014_june_selected/june18_haier_shanmei_cash.json"
+  ],
+  "legacy_whole_transfer_proofs": [
+    "reports_v3/asr_v342/transfer_terms.json"
+  ]
+}
