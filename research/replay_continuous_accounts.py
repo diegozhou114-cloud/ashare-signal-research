@@ -247,16 +247,27 @@ def verified_legacy_cash(path):
 
 def verified_legacy_bonus(path):
     report = read(path)
-    if report['status'] != 'PASS_LEGACY_A_SHARE_BONUS_AND_CASH':
+    with_transfer = report['status'] == 'PASS_LEGACY_A_SHARE_BONUS_CASH_AND_PREMIUM_TRANSFER'
+    if not with_transfer and report['status'] != 'PASS_LEGACY_A_SHARE_BONUS_AND_CASH':
         raise ValueError('Unverified legacy bonus archive')
     for event in report['accepted_events']:
-        if event['tax_regime'] != 'legacy' or event['transfer_per_share'] != '0' or not event['primary_verified']:
+        transfer = number(event['transfer_per_share'])
+        if (event['tax_regime'] != 'legacy' or not event['primary_verified'] or
+                (not with_transfer and transfer != 0) or
+                (with_transfer and (transfer <= 0 or not event.get('literal_mixed_coefficients') or
+                 'premium_origin' not in event['field_evidence']))):
             raise ValueError('Unexpected legacy bonus type')
         if sha(event['source_file']) != event['primary_sha256']:
             raise ValueError('Changed legacy bonus original')
-        pages = [page.extract_text() for page in PdfReader(ROOT / event['source_file']).pages]
+        readers = {event['source_file']: PdfReader(ROOT / event['source_file'])}
         for ref in event['field_evidence'].values():
-            if pages[ref['page'] - 1][ref['start']:ref['end']] != ref['quote']:
+            source = ref.get('source_file', event['source_file'])
+            if source != event['source_file'] and sha(source) != ref['source_sha256']:
+                raise ValueError('Changed legacy bonus evidence')
+            if source not in readers:
+                readers[source] = PdfReader(ROOT / source)
+            page = readers[source].pages[ref['page'] - 1].extract_text()
+            if page[ref['start']:ref['end']] != ref['quote']:
                 raise ValueError('Changed legacy bonus quote')
         base = ((number(event['cash_per_share']) - number(event['announced_net_cash_per_share']))
                 / Decimal('.05'))

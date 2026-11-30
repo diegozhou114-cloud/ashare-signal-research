@@ -1,0 +1,2344 @@
+{
+  "status": "CONTINUOUS_ACCOUNT_HISTORICAL_DIAGNOSTIC",
+  "protocol_sha256": "f62f43b1ac87f3ad68760d3832b4caabf648f9a3ea1b3e258421a25ad96a2fc8",
+  "principal_cny": 200000,
+  "exposure_cap": 1,
+  "scheduled_sessions": 3350,
+  "signal_days": 670,
+  "requested_start": "2013-01-04",
+  "historical_start": "2013-01-04",
+  "historical_end": "2026-10-23",
+  "latest_common_complete_session": "2013-07-10",
+  "accounts": {
+    "h1__5bps__asr": {
+      "model": "asr",
+      "horizon": 1,
+      "slippage_bps": 5,
+      "last_complete_session": "2013-07-10",
+      "complete_sessions": 121,
+      "first_account_interruption": {
+        "date": "2013-07-11",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sz000401",
+        "record_date": "2013-07-11",
+        "ex_date": "2013-07-12"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1933,
+        "verified_fills": 970,
+        "verified_closes": 121,
+        "min_cash_cny": "6988.09"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 196688.94,
+        "marked_return": -0.01655529999999994,
+        "max_drawdown": -0.09575010671881956
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 400,
+        "transfer_qty": 400,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "f62f43b1ac87f3ad68760d3832b4caabf648f9a3ea1b3e258421a25ad96a2fc8",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 1,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 3,
+        "MISSING_CURRENT_BAR": 4,
+        "MISSING_PREVIOUS_SESSION": 2
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__5bps__asr/equity.parquet": "23268e9a74a913d52c12093f64d641f45d7f3b63a6425bf16df744e74c57cb37",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__5bps__asr/orders.parquet": "3259f5b5a2b61cd23b7232d63fe604d9030767db31d7b4417b158b29aec9b7bf",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__5bps__asr/batches.parquet": "c889b554b9dacaa4d6c460cae82eced778ffb633958d5b8d8e5f3e867413ba8f",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__5bps__asr/candidates.parquet": "309303321573e4827a6306477fc31b57dac853640d9adb67651291b6250d0bd2",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__5bps__asr/journal.json": "4ce83abbd5d20b338f3a50d65f7f7f04d2ab628bbdf407ccd063407462c00ae0"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 196688.94,
+        "marked_return": -0.01655529999999994,
+        "max_drawdown": -0.09575010671881956
+      }
+    },
+    "h1__5bps__ridge": {
+      "model": "ridge",
+      "horizon": 1,
+      "slippage_bps": 5,
+      "last_complete_session": "2013-07-12",
+      "complete_sessions": 123,
+      "first_account_interruption": {
+        "date": "2013-07-15",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002154",
+        "ex_date": "2013-07-15",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-01-04"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1960,
+        "verified_fills": 976,
+        "verified_closes": 123,
+        "min_cash_cny": "10547.63"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 195924.84,
+        "marked_return": -0.020375800000000055,
+        "max_drawdown": -0.11209123380584463
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 1,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 9,
+        "MISSING_CURRENT_BAR": 2,
+        "DIRECTIONAL_OPENING_GAP": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__5bps__ridge/equity.parquet": "47518ff6020e5e5d13a2d6070cac049587b788bcaad34abe31dc396803f9742e",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__5bps__ridge/orders.parquet": "8f863ac5b37ebb739e7b9590757ec2266be5de04001d5315da05939938143a26",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__5bps__ridge/batches.parquet": "cfb871ab03ac55e32eb560e6899b7ccfaa9653d66a1b810c52c6d7cef365bd60",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__5bps__ridge/candidates.parquet": "40938bef83c39144d317ccd07f3a3d6b37b31b4231727848fc48834ad109f608",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__5bps__ridge/journal.json": "50212eea39873b475a6e55e0b5ad4eef7b14cbce4f9483b54e6896b5fb9fc8d7"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 189014.19,
+        "marked_return": -0.054929050000000035,
+        "max_drawdown": -0.11209123380584463
+      }
+    },
+    "h1__5bps__asr_ranker_v58": {
+      "model": "asr_ranker_v58",
+      "horizon": 1,
+      "slippage_bps": 5,
+      "last_complete_session": "2013-07-10",
+      "complete_sessions": 121,
+      "first_account_interruption": {
+        "date": "2013-07-11",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sz000401",
+        "record_date": "2013-07-11",
+        "ex_date": "2013-07-12"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1920,
+        "verified_fills": 965,
+        "verified_closes": 121,
+        "min_cash_cny": "8922.89"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 191751.99,
+        "marked_return": -0.041240050000000084,
+        "max_drawdown": -0.12475660509297437
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 0,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 4,
+        "MISSING_CURRENT_BAR": 6,
+        "MISSING_PREVIOUS_SESSION": 3,
+        "DIRECTIONAL_OPENING_GAP": 2
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__5bps__asr_ranker_v58/equity.parquet": "a9f4a746accf3a4c7a18c0f72c1e12be79d894d6b442115b2318091df26951d2",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__5bps__asr_ranker_v58/orders.parquet": "e7bb201d3ed1bc7695015edc087bc1fef09b03f52e52e3323a00ed5254a0eb05",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__5bps__asr_ranker_v58/batches.parquet": "f347e560242e6be62735f07f90dcb1788b825a34ca2bc72582faf103fdce25e7",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__5bps__asr_ranker_v58/candidates.parquet": "5d5fadd0e0896ff741839a1255b850d98132bf92a7f981c1e7cb6397cb360d96",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__5bps__asr_ranker_v58/journal.json": "6f11d0cc4556f698af163a112ab017347c4b40b78bea17656d00a62b1b4805a8"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 191751.99,
+        "marked_return": -0.041240050000000084,
+        "max_drawdown": -0.12475660509297437
+      }
+    },
+    "h1__5bps__asr_no_upfrac_v85": {
+      "model": "asr_no_upfrac_v85",
+      "horizon": 1,
+      "slippage_bps": 5,
+      "last_complete_session": "2013-07-10",
+      "complete_sessions": 121,
+      "first_account_interruption": {
+        "date": "2013-07-11",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sz000401",
+        "record_date": "2013-07-11",
+        "ex_date": "2013-07-12"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1944,
+        "verified_fills": 974,
+        "verified_closes": 121,
+        "min_cash_cny": "5811.36"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 197881.46,
+        "marked_return": -0.01059270000000001,
+        "max_drawdown": -0.09879128013609295
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 400,
+        "transfer_qty": 400,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "f62f43b1ac87f3ad68760d3832b4caabf648f9a3ea1b3e258421a25ad96a2fc8",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 1,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 2,
+        "MISSING_CURRENT_BAR": 3,
+        "MISSING_PREVIOUS_SESSION": 2
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__5bps__asr_no_upfrac_v85/equity.parquet": "79395995c9d5ef6c7bff5b8d754c7eed6e06c1558ed74ac37f5e4317f3df3869",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__5bps__asr_no_upfrac_v85/orders.parquet": "64c2569bbc537ec4154e79c000605ca38b7649753e2593f544ef2c302f3cbf8f",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__5bps__asr_no_upfrac_v85/batches.parquet": "6caab431961365386b7b447356d9ea4020bb806f22edda6b442f47a680cf7253",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__5bps__asr_no_upfrac_v85/candidates.parquet": "4ff3b2bd0be422241c77b3168a748cd550113b12cf271240a8177d4fe9fe1978",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__5bps__asr_no_upfrac_v85/journal.json": "7725bbc0a8179a00d91cc5f4495d61330d29e2fcf651408e2bc92a39cece4484"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 197881.46,
+        "marked_return": -0.01059270000000001,
+        "max_drawdown": -0.09879128013609295
+      }
+    },
+    "h1__10bps__asr": {
+      "model": "asr",
+      "horizon": 1,
+      "slippage_bps": 10,
+      "last_complete_session": "2013-07-10",
+      "complete_sessions": 121,
+      "first_account_interruption": {
+        "date": "2013-07-11",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sz000401",
+        "record_date": "2013-07-11",
+        "ex_date": "2013-07-12"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1933,
+        "verified_fills": 970,
+        "verified_closes": 121,
+        "min_cash_cny": "7711.14"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 192393.4,
+        "marked_return": -0.038032999999999983,
+        "max_drawdown": -0.11196300727339115
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 400,
+        "transfer_qty": 400,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "f62f43b1ac87f3ad68760d3832b4caabf648f9a3ea1b3e258421a25ad96a2fc8",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 1,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 3,
+        "MISSING_CURRENT_BAR": 4,
+        "MISSING_PREVIOUS_SESSION": 2
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__10bps__asr/equity.parquet": "1a01dbefa3b89a00d7e75d5e9f0765be9650a7b49a136d3e1dd8e1c906496515",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__10bps__asr/orders.parquet": "4bbd047972f09b6b87a2d9da0d71b961b4f942966ef633996ab6798119b40548",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__10bps__asr/batches.parquet": "ee6049c5a75f2218832e37baf4c775b8480848ed93e352055c554197928a4bc2",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__10bps__asr/candidates.parquet": "b4c9a54165dcfd833143b8dfb33cbea203b090c7cddab189ddc72691f914809f",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__10bps__asr/journal.json": "67be611d42d69302a7c6040f0e04604d916c08d303946f996d84fcb40e664f2b"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 192393.4,
+        "marked_return": -0.038032999999999983,
+        "max_drawdown": -0.11196300727339115
+      }
+    },
+    "h1__10bps__ridge": {
+      "model": "ridge",
+      "horizon": 1,
+      "slippage_bps": 10,
+      "last_complete_session": "2013-07-12",
+      "complete_sessions": 123,
+      "first_account_interruption": {
+        "date": "2013-07-15",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002154",
+        "ex_date": "2013-07-15",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-01-04"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1960,
+        "verified_fills": 976,
+        "verified_closes": 123,
+        "min_cash_cny": "8782.15"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 191313.25,
+        "marked_return": -0.04343375000000005,
+        "max_drawdown": -0.12916674390150162
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 1,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 9,
+        "MISSING_CURRENT_BAR": 2,
+        "DIRECTIONAL_OPENING_GAP": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__10bps__ridge/equity.parquet": "35bc1fba640f18c36276376ef208e0852368a04e92678276c0d14382671b1769",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__10bps__ridge/orders.parquet": "39361bc27f2fce8a6a49654be9624fb581b0c882e534c6d91ff9059ae032295d",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__10bps__ridge/batches.parquet": "e8f74be319e93d8af150beadddc9957b967ed8780786d719523228535a6190fa",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__10bps__ridge/candidates.parquet": "de9e4ef12db57a4051a13cb4476892cb139054d1eebe146f26712aaafe94a9e6",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__10bps__ridge/journal.json": "6c741b995439d0a53828c7efd81bba428d698138d93f2be81b75304b0e27ce2e"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 184687.01,
+        "marked_return": -0.07656494999999996,
+        "max_drawdown": -0.12916674390150162
+      }
+    },
+    "h1__10bps__asr_ranker_v58": {
+      "model": "asr_ranker_v58",
+      "horizon": 1,
+      "slippage_bps": 10,
+      "last_complete_session": "2013-07-10",
+      "complete_sessions": 121,
+      "first_account_interruption": {
+        "date": "2013-07-11",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sz000401",
+        "record_date": "2013-07-11",
+        "ex_date": "2013-07-12"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1920,
+        "verified_fills": 965,
+        "verified_closes": 121,
+        "min_cash_cny": "8454.00"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 187379.64,
+        "marked_return": -0.06310179999999987,
+        "max_drawdown": -0.14095194683752088
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 0,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 4,
+        "MISSING_CURRENT_BAR": 6,
+        "MISSING_PREVIOUS_SESSION": 3,
+        "DIRECTIONAL_OPENING_GAP": 2
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__10bps__asr_ranker_v58/equity.parquet": "9d246b798c424f0912eb35ad541712330967b829ce9938f28dce32967a737ef2",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__10bps__asr_ranker_v58/orders.parquet": "30af94380cf3e74bfaf609b92996fcf95b2998465d5aeacd08047c3d36ca28c0",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__10bps__asr_ranker_v58/batches.parquet": "4ad631f6126722297f25f9a0ba5aef0dcfa1b06fdfaf4095f78f2b6122753bcf",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__10bps__asr_ranker_v58/candidates.parquet": "a649f75b8c92a252453f6c6aa38c6debf82ce4b294c48819f9bff68fa2000b80",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__10bps__asr_ranker_v58/journal.json": "546937c33b6ef138aeb2eda95b37714b13b1891d9d6d73bbc4e57a89c9ce75e7"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 187379.64,
+        "marked_return": -0.06310179999999987,
+        "max_drawdown": -0.14095194683752088
+      }
+    },
+    "h1__10bps__asr_no_upfrac_v85": {
+      "model": "asr_no_upfrac_v85",
+      "horizon": 1,
+      "slippage_bps": 10,
+      "last_complete_session": "2013-07-10",
+      "complete_sessions": 121,
+      "first_account_interruption": {
+        "date": "2013-07-11",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sz000401",
+        "record_date": "2013-07-11",
+        "ex_date": "2013-07-12"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1944,
+        "verified_fills": 974,
+        "verified_closes": 121,
+        "min_cash_cny": "6573.39"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 193256.47,
+        "marked_return": -0.03371765000000004,
+        "max_drawdown": -0.11446573832244777
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 400,
+        "transfer_qty": 400,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "f62f43b1ac87f3ad68760d3832b4caabf648f9a3ea1b3e258421a25ad96a2fc8",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 1,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 2,
+        "MISSING_CURRENT_BAR": 3,
+        "MISSING_PREVIOUS_SESSION": 2
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__10bps__asr_no_upfrac_v85/equity.parquet": "50bd05abf0d98e64835b1bc6e1138d55f3661284e11b822edd72fcae4ce77d14",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__10bps__asr_no_upfrac_v85/orders.parquet": "57a591fde22904bb0677a6c908cfcc3f5611e98925fd2c88750297d16fa832de",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__10bps__asr_no_upfrac_v85/batches.parquet": "cc349465a76169ce84ccd1113237a8064e7fab6ed2918ad625321f6f161a1ab2",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__10bps__asr_no_upfrac_v85/candidates.parquet": "901808612738ae9fb335799614e331e14c9553f522adea5c13db569deeef35a9",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__10bps__asr_no_upfrac_v85/journal.json": "1f1381c14f306136c87e44c9fdb861a825d73c1db68d6c1dccc1a51ad05f098f"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 193256.47,
+        "marked_return": -0.03371765000000004,
+        "max_drawdown": -0.11446573832244777
+      }
+    },
+    "h1__20bps__asr": {
+      "model": "asr",
+      "horizon": 1,
+      "slippage_bps": 20,
+      "last_complete_session": "2013-07-10",
+      "complete_sessions": 121,
+      "first_account_interruption": {
+        "date": "2013-07-11",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sz000401",
+        "record_date": "2013-07-11",
+        "ex_date": "2013-07-12"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1933,
+        "verified_fills": 970,
+        "verified_closes": 121,
+        "min_cash_cny": "7523.78"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 184510.03,
+        "marked_return": -0.07744985000000004,
+        "max_drawdown": -0.14106813442695731
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 400,
+        "transfer_qty": 400,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "f62f43b1ac87f3ad68760d3832b4caabf648f9a3ea1b3e258421a25ad96a2fc8",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 1,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 3,
+        "MISSING_CURRENT_BAR": 4,
+        "MISSING_PREVIOUS_SESSION": 2
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__20bps__asr/equity.parquet": "f5e0f1335291815591e78ec8055232e4908ef193ee9c54bead7db901e7acc174",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__20bps__asr/orders.parquet": "a948483bcbfb9df239bfe4ba6c0db06b1f84585d22d20d2d66f57f4aac307ecd",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__20bps__asr/batches.parquet": "62878366c506720833c112488ae0eab10a7362d702bc1fcd051734f03d31f19e",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__20bps__asr/candidates.parquet": "7cd0af9a1f7deb01cb8117c792e4b37f8ba0c76b8e5b63e937c34527412e6957",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__20bps__asr/journal.json": "b65266d083df3b62ecb2471a509c9d0cfeeddd8a066480ba24d227152fd1c875"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 184510.03,
+        "marked_return": -0.07744985000000004,
+        "max_drawdown": -0.14106813442695731
+      }
+    },
+    "h1__20bps__ridge": {
+      "model": "ridge",
+      "horizon": 1,
+      "slippage_bps": 20,
+      "last_complete_session": "2013-07-12",
+      "complete_sessions": 123,
+      "first_account_interruption": {
+        "date": "2013-07-15",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002154",
+        "ex_date": "2013-07-15",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-01-04"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1960,
+        "verified_fills": 976,
+        "verified_closes": 123,
+        "min_cash_cny": "7769.81"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 183176.37,
+        "marked_return": -0.08411815,
+        "max_drawdown": -0.1584409101626364
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 1,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 9,
+        "MISSING_CURRENT_BAR": 2,
+        "DIRECTIONAL_OPENING_GAP": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__20bps__ridge/equity.parquet": "6eaedb3e88ac19a27c752f0333bdf083c2702a703e5023612354d2fa6eba1649",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__20bps__ridge/orders.parquet": "ecb30df6bdd6a92a51dac6aed64339e781fa298a60a5dd47d4f38f44e7daa0ed",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__20bps__ridge/batches.parquet": "ecf9be57342a7b4be3ba3a330346ef063a3ea0af3470ebcf317cb01e3299107d",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__20bps__ridge/candidates.parquet": "f04f3640edfe534848c41d3d6ba4d79fef43fb70ed8252b28e80afbb82e1249e",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__20bps__ridge/journal.json": "80bb99a28e6c802e583cca614be861b16b00d57c3e7e7470fc39e04ddbb3f8f9"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 177128.45,
+        "marked_return": -0.11435774999999992,
+        "max_drawdown": -0.1584409101626364
+      }
+    },
+    "h1__20bps__asr_ranker_v58": {
+      "model": "asr_ranker_v58",
+      "horizon": 1,
+      "slippage_bps": 20,
+      "last_complete_session": "2013-07-10",
+      "complete_sessions": 121,
+      "first_account_interruption": {
+        "date": "2013-07-11",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sz000401",
+        "record_date": "2013-07-11",
+        "ex_date": "2013-07-12"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1920,
+        "verified_fills": 965,
+        "verified_closes": 121,
+        "min_cash_cny": "8987.79"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 179687.01,
+        "marked_return": -0.10156494999999999,
+        "max_drawdown": -0.16878883862049066
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 0,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 4,
+        "MISSING_CURRENT_BAR": 6,
+        "MISSING_PREVIOUS_SESSION": 3,
+        "DIRECTIONAL_OPENING_GAP": 2
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__20bps__asr_ranker_v58/equity.parquet": "08f3fb7dceadf36d4d214b59af36158494752e6e016845181789f6a26751a812",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__20bps__asr_ranker_v58/orders.parquet": "bd10eaf9ac015a44a40f946346aacaf2dac8b45df52203897ff8d774bb82acb6",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__20bps__asr_ranker_v58/batches.parquet": "ef2bbfbd022b5a22aa4702e82e629c73be580f74b039f6eb8caccec62a44f412",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__20bps__asr_ranker_v58/candidates.parquet": "c994a70dbb1336fb9aa47148ecc5cb3fafad9bc02cb95396345bedb3e444788c",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__20bps__asr_ranker_v58/journal.json": "227df6a25170db6a2b9007f3f943ba0a5b26d6a4023c106fb5ad4295b6529730"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 179687.01,
+        "marked_return": -0.10156494999999999,
+        "max_drawdown": -0.16878883862049066
+      }
+    },
+    "h1__20bps__asr_no_upfrac_v85": {
+      "model": "asr_no_upfrac_v85",
+      "horizon": 1,
+      "slippage_bps": 20,
+      "last_complete_session": "2013-07-10",
+      "complete_sessions": 121,
+      "first_account_interruption": {
+        "date": "2013-07-11",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sz000401",
+        "record_date": "2013-07-11",
+        "ex_date": "2013-07-12"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1940,
+        "verified_fills": 972,
+        "verified_closes": 121,
+        "min_cash_cny": "8404.96"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 185739.68,
+        "marked_return": -0.07130160000000008,
+        "max_drawdown": -0.14150180674935386
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 400,
+        "transfer_qty": 400,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "f62f43b1ac87f3ad68760d3832b4caabf648f9a3ea1b3e258421a25ad96a2fc8",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 1,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 3,
+        "MISSING_CURRENT_BAR": 3,
+        "MISSING_PREVIOUS_SESSION": 2
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__20bps__asr_no_upfrac_v85/equity.parquet": "cd9ee178ec31f8a5613cd20046d97ac8b8cabd7e63ab054da6b8478162da1561",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__20bps__asr_no_upfrac_v85/orders.parquet": "8168afe195a550553b90bf740f6aafd40c307e0061d9e949fe3a691e552a1dca",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__20bps__asr_no_upfrac_v85/batches.parquet": "420ea32d6df6f161f5927a5de2848aa98d401c347eec58c0b9da137e5a4eb1f2",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__20bps__asr_no_upfrac_v85/candidates.parquet": "426756a5a9ca1999071ff805084b590ec155a53a88864e769c2f11102a7d3071",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h1__20bps__asr_no_upfrac_v85/journal.json": "26c7c3fc7f47f44c28dcda73b0e3dd89874a6bfb8597604c98beb6b75fc3a7b0"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 185739.68,
+        "marked_return": -0.07130160000000008,
+        "max_drawdown": -0.14150180674935386
+      }
+    },
+    "h3__5bps__asr": {
+      "model": "asr",
+      "horizon": 3,
+      "slippage_bps": 5,
+      "last_complete_session": "2013-07-10",
+      "complete_sessions": 121,
+      "first_account_interruption": {
+        "date": "2013-07-11",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sz000401",
+        "record_date": "2013-07-11",
+        "ex_date": "2013-07-12"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1959,
+        "verified_fills": 972,
+        "verified_closes": 121,
+        "min_cash_cny": "6544.84"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 194369.38,
+        "marked_return": -0.02815309999999993,
+        "max_drawdown": -0.13856464743484054
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 400,
+        "transfer_qty": 400,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "f62f43b1ac87f3ad68760d3832b4caabf648f9a3ea1b3e258421a25ad96a2fc8",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 3,
+      "blocked_reasons": {
+        "MISSING_CURRENT_BAR": 2,
+        "CASH_LOT_OR_CAPACITY": 2,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__5bps__asr/equity.parquet": "3fac24f038a2a36c192493a6abf2599afcb28632ffdbd2407d293fae1fbeb509",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__5bps__asr/orders.parquet": "cfd26e2aec2a46d37d427d802b107a22326a425a5b79e26fbfb730ac06d8cf2f",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__5bps__asr/batches.parquet": "4bad2e59c875c4411e13f45cc7a66d9f883ac5b064248cfd431e7ec1439b7f10",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__5bps__asr/candidates.parquet": "47b9d1e9670d762a467f8942205f381436c2fa254d52d72f81e483f62ee3122b",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__5bps__asr/journal.json": "747cec78482328e4e5c475a0eb81c2a8020d5f381a8147145474c2cc065bb08d"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 194369.38,
+        "marked_return": -0.02815309999999993,
+        "max_drawdown": -0.13856464743484054
+      }
+    },
+    "h3__5bps__ridge": {
+      "model": "ridge",
+      "horizon": 3,
+      "slippage_bps": 5,
+      "last_complete_session": "2013-07-12",
+      "complete_sessions": 123,
+      "first_account_interruption": {
+        "date": "2013-07-15",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002154",
+        "ex_date": "2013-07-15",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-01-04"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1954,
+        "verified_fills": 958,
+        "verified_closes": 123,
+        "min_cash_cny": "7265.35"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 200404.6,
+        "marked_return": 0.002023000000000108,
+        "max_drawdown": -0.1411864399942755
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 3,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 8,
+        "MISSING_CURRENT_BAR": 7,
+        "MISSING_PREVIOUS_SESSION": 2,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 1,
+        "DIRECTIONAL_OPENING_GAP": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__5bps__ridge/equity.parquet": "e0671fca55d05abf130e644f98c2b21ef644e27720fd659bd7e2f26624812bd7",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__5bps__ridge/orders.parquet": "3ad4d4cda4beb22b83e9f7ffc7f4c84ebdb59bba2d1049a80ffefaf3f6cf85e9",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__5bps__ridge/batches.parquet": "008ded37c897702f4f800c2a470a965c5d9a6d3ff082f6e598eab2e411c4b45e",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__5bps__ridge/candidates.parquet": "7321aa9109ab5ac02323265e2b348b327a14c5e502b9b58e77a62da01051a195",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__5bps__ridge/journal.json": "e9f92250ffb7deecb5225fa86f8776f61c576c1ece920bd4744eac54e8c44334"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 195873.25,
+        "marked_return": -0.020633750000000006,
+        "max_drawdown": -0.1411864399942755
+      }
+    },
+    "h3__5bps__asr_ranker_v58": {
+      "model": "asr_ranker_v58",
+      "horizon": 3,
+      "slippage_bps": 5,
+      "last_complete_session": "2013-07-10",
+      "complete_sessions": 121,
+      "first_account_interruption": {
+        "date": "2013-07-11",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sz000401",
+        "record_date": "2013-07-11",
+        "ex_date": "2013-07-12"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1930,
+        "verified_fills": 960,
+        "verified_closes": 121,
+        "min_cash_cny": "8247.00"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 199017.78,
+        "marked_return": -0.004911100000000057,
+        "max_drawdown": -0.15712567134492827
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 1,
+      "blocked_reasons": {
+        "MISSING_CURRENT_BAR": 12,
+        "MAX20_HOLDINGS": 2,
+        "MISSING_PREVIOUS_SESSION": 3,
+        "CASH_LOT_OR_CAPACITY": 4,
+        "DIRECTIONAL_OPENING_GAP": 2,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__5bps__asr_ranker_v58/equity.parquet": "653d33002159607700cbae29b408e2c29dc908e556be7f30ea615de1a57947f2",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__5bps__asr_ranker_v58/orders.parquet": "7a1f9add892f8d23f931a337e12fac536860761cdbcfada6320dd0b44790ff5f",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__5bps__asr_ranker_v58/batches.parquet": "58b7e056d315b3866450f8cf104f94b2dbfe0e82f5407a8f0659c06819ec0682",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__5bps__asr_ranker_v58/candidates.parquet": "50f900a06d5700856ea3600f161dfaf0245d8371939d17ac8210b323a5a72e2b",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__5bps__asr_ranker_v58/journal.json": "dffff9283c0e83a3cda93c4171a42c4502f1f4a89e74ccc2008f065c18c2bc31"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 199017.78,
+        "marked_return": -0.004911100000000057,
+        "max_drawdown": -0.15712567134492827
+      }
+    },
+    "h3__5bps__asr_no_upfrac_v85": {
+      "model": "asr_no_upfrac_v85",
+      "horizon": 3,
+      "slippage_bps": 5,
+      "last_complete_session": "2013-07-10",
+      "complete_sessions": 121,
+      "first_account_interruption": {
+        "date": "2013-07-11",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sz000401",
+        "record_date": "2013-07-11",
+        "ex_date": "2013-07-12"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1964,
+        "verified_fills": 974,
+        "verified_closes": 121,
+        "min_cash_cny": "6094.16"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 197396.5,
+        "marked_return": -0.013017500000000015,
+        "max_drawdown": -0.15381952022087841
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 400,
+        "transfer_qty": 400,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "f62f43b1ac87f3ad68760d3832b4caabf648f9a3ea1b3e258421a25ad96a2fc8",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 2,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 2,
+        "MISSING_CURRENT_BAR": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__5bps__asr_no_upfrac_v85/equity.parquet": "5e4f99887e27a492c97924c9658393dd0a9fad6cdb5ba4a7fbc8cbaba1648d6f",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__5bps__asr_no_upfrac_v85/orders.parquet": "6af9197fb5b9c9555daa907e0a510db8c54b9eba43a847f157f559c2faa855e1",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__5bps__asr_no_upfrac_v85/batches.parquet": "213df8d5dd91f6d5b9ef1b00331f1e7932afb140415792d33e7ce67eb3cd059b",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__5bps__asr_no_upfrac_v85/candidates.parquet": "4ff3b2bd0be422241c77b3168a748cd550113b12cf271240a8177d4fe9fe1978",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__5bps__asr_no_upfrac_v85/journal.json": "da95b29f5eb150f263ecb333aa5200e6f7f5fbebb04f3675a76adfdfca2232cb"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 197396.5,
+        "marked_return": -0.013017500000000015,
+        "max_drawdown": -0.15381952022087841
+      }
+    },
+    "h3__10bps__asr": {
+      "model": "asr",
+      "horizon": 3,
+      "slippage_bps": 10,
+      "last_complete_session": "2013-07-10",
+      "complete_sessions": 121,
+      "first_account_interruption": {
+        "date": "2013-07-11",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sz000401",
+        "record_date": "2013-07-11",
+        "ex_date": "2013-07-12"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1959,
+        "verified_fills": 972,
+        "verified_closes": 121,
+        "min_cash_cny": "6478.54"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 191198.24,
+        "marked_return": -0.04400880000000007,
+        "max_drawdown": -0.14014443547803923
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 400,
+        "transfer_qty": 400,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "f62f43b1ac87f3ad68760d3832b4caabf648f9a3ea1b3e258421a25ad96a2fc8",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 3,
+      "blocked_reasons": {
+        "MISSING_CURRENT_BAR": 2,
+        "CASH_LOT_OR_CAPACITY": 2,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__10bps__asr/equity.parquet": "78f85a84cdc80387db0e1dae7b70c2b95b17438205c0b8db322ffaaeb2b15b3c",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__10bps__asr/orders.parquet": "9dba72f7c29eb3465aee615a9413c2cab7cf41974c2632c57c76163a35097d63",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__10bps__asr/batches.parquet": "aa3cea34daac394523af1a572c4e8529ec538185fdb951234b2628ac6268e199",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__10bps__asr/candidates.parquet": "de504f791ff9761cf01268fffa02ab562190e430c5c413db047d8b16a33cd8f7",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__10bps__asr/journal.json": "fcc9479d6a906cc3c6894cec02adb3a257719b4bbab353a928ead00e5906a803"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 191198.24,
+        "marked_return": -0.04400880000000007,
+        "max_drawdown": -0.14014443547803923
+      }
+    },
+    "h3__10bps__ridge": {
+      "model": "ridge",
+      "horizon": 3,
+      "slippage_bps": 10,
+      "last_complete_session": "2013-07-12",
+      "complete_sessions": 123,
+      "first_account_interruption": {
+        "date": "2013-07-15",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002154",
+        "ex_date": "2013-07-15",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-01-04"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1954,
+        "verified_fills": 958,
+        "verified_closes": 123,
+        "min_cash_cny": "6760.88"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 196059.63,
+        "marked_return": -0.01970185000000002,
+        "max_drawdown": -0.14510820095748078
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 3,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 8,
+        "MISSING_CURRENT_BAR": 7,
+        "MISSING_PREVIOUS_SESSION": 2,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 1,
+        "DIRECTIONAL_OPENING_GAP": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__10bps__ridge/equity.parquet": "a5fc66b1732d135ecda76ac852f5896aac283835a42247036f22543035a88445",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__10bps__ridge/orders.parquet": "a3a4cad04f8a09523c501931b5a2574bf2524dc9ca446929b96f87fb0d81e375",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__10bps__ridge/batches.parquet": "5e03f51bbcacc289470272d9a21987e1c7cf1cb51ecc525714f9d487afc6ce81",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__10bps__ridge/candidates.parquet": "5d03ce3ffc3390a6b44be32a2487bb0b2798cd917341135db1147c8b6e9dfaf5",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__10bps__ridge/journal.json": "a69c315abd26be13b0771c5d32bf278cca8b4d07bd18400258f2fbbdde68d317"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 191671.05,
+        "marked_return": -0.04164475000000001,
+        "max_drawdown": -0.14510820095748078
+      }
+    },
+    "h3__10bps__asr_ranker_v58": {
+      "model": "asr_ranker_v58",
+      "horizon": 3,
+      "slippage_bps": 10,
+      "last_complete_session": "2013-07-10",
+      "complete_sessions": 121,
+      "first_account_interruption": {
+        "date": "2013-07-11",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sz000401",
+        "record_date": "2013-07-11",
+        "ex_date": "2013-07-12"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1930,
+        "verified_fills": 960,
+        "verified_closes": 121,
+        "min_cash_cny": "9330.31"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 195695.26,
+        "marked_return": -0.021523699999999923,
+        "max_drawdown": -0.15750077888956804
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 1,
+      "blocked_reasons": {
+        "MISSING_CURRENT_BAR": 12,
+        "MAX20_HOLDINGS": 2,
+        "MISSING_PREVIOUS_SESSION": 3,
+        "CASH_LOT_OR_CAPACITY": 4,
+        "DIRECTIONAL_OPENING_GAP": 2,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__10bps__asr_ranker_v58/equity.parquet": "76c3ddb7082585f4cc00192594bafe1da06ef37a2a6843c7752596a8ec5fc2c0",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__10bps__asr_ranker_v58/orders.parquet": "64a01f0f0907e440aaf6f8199df374676819d3df71902e68c04f819f28182331",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__10bps__asr_ranker_v58/batches.parquet": "e803ce7991f697a63c2024de5df81d66a65d686a814feebc8f63fce616eefb19",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__10bps__asr_ranker_v58/candidates.parquet": "70b53f00f78a3222d8b61807dc873e6849fcfc8eb0965e635fdbc8937bbd9416",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__10bps__asr_ranker_v58/journal.json": "253063e52b6af2fa41fa700601ffb3cbe7e65bd82b20d15f6f72e9a04243fadd"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 195695.26,
+        "marked_return": -0.021523699999999923,
+        "max_drawdown": -0.15750077888956804
+      }
+    },
+    "h3__10bps__asr_no_upfrac_v85": {
+      "model": "asr_no_upfrac_v85",
+      "horizon": 3,
+      "slippage_bps": 10,
+      "last_complete_session": "2013-07-10",
+      "complete_sessions": 121,
+      "first_account_interruption": {
+        "date": "2013-07-11",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sz000401",
+        "record_date": "2013-07-11",
+        "ex_date": "2013-07-12"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1964,
+        "verified_fills": 974,
+        "verified_closes": 121,
+        "min_cash_cny": "6293.46"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 193629.04,
+        "marked_return": -0.03185479999999996,
+        "max_drawdown": -0.15709963699340568
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 400,
+        "transfer_qty": 400,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "f62f43b1ac87f3ad68760d3832b4caabf648f9a3ea1b3e258421a25ad96a2fc8",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 2,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 2,
+        "MISSING_CURRENT_BAR": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__10bps__asr_no_upfrac_v85/equity.parquet": "fa61b7f1c52944159d7761e9d6cad9869934d123411dfa022ca694e4ad043da0",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__10bps__asr_no_upfrac_v85/orders.parquet": "284863661538d7e1d86637587294cff70a0914c2a9bfec0b85fdf80d4553f200",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__10bps__asr_no_upfrac_v85/batches.parquet": "dfa89f3c0c6042807b30c1fb03f6c18ea883a7d6645a057b7c650d36c7cf7a88",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__10bps__asr_no_upfrac_v85/candidates.parquet": "901808612738ae9fb335799614e331e14c9553f522adea5c13db569deeef35a9",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__10bps__asr_no_upfrac_v85/journal.json": "842e54081b77d9d9a52d06eac5ecd0db7fe71979a831354ab175d92a2bfffab6"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 193629.04,
+        "marked_return": -0.03185479999999996,
+        "max_drawdown": -0.15709963699340568
+      }
+    },
+    "h3__20bps__asr": {
+      "model": "asr",
+      "horizon": 3,
+      "slippage_bps": 20,
+      "last_complete_session": "2013-07-10",
+      "complete_sessions": 121,
+      "first_account_interruption": {
+        "date": "2013-07-11",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sz000401",
+        "record_date": "2013-07-11",
+        "ex_date": "2013-07-12"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1959,
+        "verified_fills": 972,
+        "verified_closes": 121,
+        "min_cash_cny": "7137.46"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 182340.62,
+        "marked_return": -0.08829690000000001,
+        "max_drawdown": -0.16158540286249978
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 400,
+        "transfer_qty": 400,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "f62f43b1ac87f3ad68760d3832b4caabf648f9a3ea1b3e258421a25ad96a2fc8",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 3,
+      "blocked_reasons": {
+        "MISSING_CURRENT_BAR": 2,
+        "CASH_LOT_OR_CAPACITY": 2,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__20bps__asr/equity.parquet": "a248373a388e1a4226a86b98004c26f187707a33f785d9faa27a9537af0eb72f",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__20bps__asr/orders.parquet": "ca0c613b9b8b0aaaa92f52e8250dc3e40f1c197299abb96a13706d386d9d9a10",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__20bps__asr/batches.parquet": "51f57d49b1caf795de15b906d20aaeb53c157c3b4f52ee1c0b268c35a8c00226",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__20bps__asr/candidates.parquet": "fcbbe84fc915b630de9ff79553ffb97451db6de71ae70759230cdaddab06527d",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__20bps__asr/journal.json": "609b7e5580efbbe96b7cd630b76a99bda315509860d3967c8879d591e1abf07c"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 182340.62,
+        "marked_return": -0.08829690000000001,
+        "max_drawdown": -0.16158540286249978
+      }
+    },
+    "h3__20bps__ridge": {
+      "model": "ridge",
+      "horizon": 3,
+      "slippage_bps": 20,
+      "last_complete_session": "2013-07-12",
+      "complete_sessions": 123,
+      "first_account_interruption": {
+        "date": "2013-07-15",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002154",
+        "ex_date": "2013-07-15",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-01-04"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1949,
+        "verified_fills": 956,
+        "verified_closes": 123,
+        "min_cash_cny": "7936.65"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 186795.06,
+        "marked_return": -0.06602470000000005,
+        "max_drawdown": -0.16016132267605676
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 3,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 9,
+        "MISSING_CURRENT_BAR": 7,
+        "MISSING_PREVIOUS_SESSION": 2,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 1,
+        "DIRECTIONAL_OPENING_GAP": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__20bps__ridge/equity.parquet": "053b63ca87ed861663849d6f60fc41d4181031f378180b9add3c387b78f15270",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__20bps__ridge/orders.parquet": "2bd9811fa41ec46f78998727a2434607bcecd8a5790e2990adae20c8e33db33b",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__20bps__ridge/batches.parquet": "7d4d097937de800bee857103b3094693e1ec4c60099dad965e2a770866816941",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__20bps__ridge/candidates.parquet": "f04f3640edfe534848c41d3d6ba4d79fef43fb70ed8252b28e80afbb82e1249e",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__20bps__ridge/journal.json": "4c3476b010587cbebfb42629558a89561c7862536d9ac6decabe621c199c7733"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 182712.38,
+        "marked_return": -0.08643809999999996,
+        "max_drawdown": -0.16016132267605676
+      }
+    },
+    "h3__20bps__asr_ranker_v58": {
+      "model": "asr_ranker_v58",
+      "horizon": 3,
+      "slippage_bps": 20,
+      "last_complete_session": "2013-07-10",
+      "complete_sessions": 121,
+      "first_account_interruption": {
+        "date": "2013-07-11",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sz000401",
+        "record_date": "2013-07-11",
+        "ex_date": "2013-07-12"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1930,
+        "verified_fills": 960,
+        "verified_closes": 121,
+        "min_cash_cny": "8618.82"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 186469.0,
+        "marked_return": -0.06765500000000002,
+        "max_drawdown": -0.1642023395540667
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 1,
+      "blocked_reasons": {
+        "MISSING_CURRENT_BAR": 12,
+        "MAX20_HOLDINGS": 2,
+        "MISSING_PREVIOUS_SESSION": 3,
+        "CASH_LOT_OR_CAPACITY": 4,
+        "DIRECTIONAL_OPENING_GAP": 2,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__20bps__asr_ranker_v58/equity.parquet": "9f8f71c171fc20aab97fa074e63da3eab394b1717829cbe4fa6f3e9e5471ad03",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__20bps__asr_ranker_v58/orders.parquet": "151691eb4935fe77b9918f24f3fed544dda2468e41c241b849fb6f190bab9694",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__20bps__asr_ranker_v58/batches.parquet": "7672c6e6ed56ca0c56ddcb1cd7aefcb50441cca98efc7ecbe9be82a6ed543d7f",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__20bps__asr_ranker_v58/candidates.parquet": "9bc0ac2d1b129c0f9901529970f5b2894a5e94c559ec6dd79534b656b0d5bda3",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__20bps__asr_ranker_v58/journal.json": "c7002846f5bad1e363d69b4059bae301a634610533b55b3dc2e012fa8794ed80"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 186469.0,
+        "marked_return": -0.06765500000000002,
+        "max_drawdown": -0.1642023395540667
+      }
+    },
+    "h3__20bps__asr_no_upfrac_v85": {
+      "model": "asr_no_upfrac_v85",
+      "horizon": 3,
+      "slippage_bps": 20,
+      "last_complete_session": "2013-07-10",
+      "complete_sessions": 121,
+      "first_account_interruption": {
+        "date": "2013-07-11",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sz000401",
+        "record_date": "2013-07-11",
+        "ex_date": "2013-07-12"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1964,
+        "verified_fills": 974,
+        "verified_closes": 121,
+        "min_cash_cny": "7585.69"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 185199.38,
+        "marked_return": -0.07400309999999999,
+        "max_drawdown": -0.16493059273938993
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 400,
+        "transfer_qty": 400,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "f62f43b1ac87f3ad68760d3832b4caabf648f9a3ea1b3e258421a25ad96a2fc8",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 2,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 2,
+        "MISSING_CURRENT_BAR": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__20bps__asr_no_upfrac_v85/equity.parquet": "32418eb09d3ace09ed99ff2a7e6f1390730a3baffdd5d08c8b3f8dfc1af5471f",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__20bps__asr_no_upfrac_v85/orders.parquet": "6992bf58dfae8be1c9587dbc538743f9fff9e5743b68493df814a7133a91e4d9",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__20bps__asr_no_upfrac_v85/batches.parquet": "7d47109815855c34c58b7794f3045bec11f2d94a974d44a2d675a83d30e68b92",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__20bps__asr_no_upfrac_v85/candidates.parquet": "e125fe2cc9defa4d4df588ea49a49b09ec229ffdbcf90e50b1e5afad070675df",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h3__20bps__asr_no_upfrac_v85/journal.json": "34fd32e8dc56c5534b6c41a3e49828b0c3965508b174b168f43d293186cae56f"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 185199.38,
+        "marked_return": -0.07400309999999999,
+        "max_drawdown": -0.16493059273938993
+      }
+    },
+    "h5__5bps__asr": {
+      "model": "asr",
+      "horizon": 5,
+      "slippage_bps": 5,
+      "last_complete_session": "2013-07-10",
+      "complete_sessions": 121,
+      "first_account_interruption": {
+        "date": "2013-07-11",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sz000401",
+        "record_date": "2013-07-11",
+        "ex_date": "2013-07-12"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1796,
+        "verified_fills": 962,
+        "verified_closes": 121,
+        "min_cash_cny": "8472.75"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 217408.68,
+        "marked_return": 0.08704339999999999,
+        "max_drawdown": -0.175049907040551
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 500,
+        "transfer_qty": 500,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "f62f43b1ac87f3ad68760d3832b4caabf648f9a3ea1b3e258421a25ad96a2fc8",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 5,
+      "blocked_reasons": {
+        "MISSING_PREVIOUS_SESSION": 4,
+        "MAX20_HOLDINGS": 6,
+        "DIRECTIONAL_OPENING_GAP": 1,
+        "MISSING_CURRENT_BAR": 12,
+        "CASH_LOT_OR_CAPACITY": 1,
+        "SUSPENDED_OR_UNKNOWN": 5,
+        "T1_OR_TRAILING_CAPACITY": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__5bps__asr/equity.parquet": "01ec6097a8bb182af2c977853d50035856234edb53afc03bcdc5cd7ec9871163",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__5bps__asr/orders.parquet": "8ca99f03bab07c4202ee1d8085d9c428f3d2838dd1d206d80af3975b5edf6515",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__5bps__asr/batches.parquet": "55e1cd2fade9162e2fd8aede950a74f8ab0bc974101c8a65aa4e1ea697746a08",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__5bps__asr/candidates.parquet": "89cc407c3012fa2d1f0f9e4a08528bd47b8d572d550d8b91098ff707637c0120",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__5bps__asr/journal.json": "31b67c3404e198fcb25c06cf7ab8d4d7feb047d4670cc2f2cccbff00d21b0616"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 217408.68,
+        "marked_return": 0.08704339999999999,
+        "max_drawdown": -0.175049907040551
+      }
+    },
+    "h5__5bps__ridge": {
+      "model": "ridge",
+      "horizon": 5,
+      "slippage_bps": 5,
+      "last_complete_session": "2013-07-11",
+      "complete_sessions": 122,
+      "first_account_interruption": {
+        "date": "2013-07-15",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002154",
+        "ex_date": "2013-07-15",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-01-04"
+      },
+      "first_unverified_opening": {
+        "date": "2013-07-12",
+        "check_date": "2013-07-12",
+        "symbol": "sh600433",
+        "side": "sell",
+        "reason": "MISSING_CURRENT_BAR"
+      },
+      "unverified_opening_count": 1,
+      "cash_audit": {
+        "journal_rows": 1752,
+        "verified_fills": 946,
+        "verified_closes": 123,
+        "min_cash_cny": "7193.32"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 208803.9,
+        "marked_return": 0.04401949999999988,
+        "max_drawdown": -0.18483801071837558
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 7,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 8,
+        "MISSING_CURRENT_BAR": 34,
+        "MISSING_PREVIOUS_SESSION": 2,
+        "DIRECTIONAL_OPENING_GAP": 1,
+        "EXISTING_BATCH": 1,
+        "MAX20_HOLDINGS": 6
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__5bps__ridge/equity.parquet": "5be786b57dec756d6c9e8f3c9077742daa4555cca30af2148d7bb4c771c13931",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__5bps__ridge/orders.parquet": "fa358ecf0ed38c83a4fc87a44ef9b3f3dacbe407321afd0dfbdb1e40bc450e2a",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__5bps__ridge/batches.parquet": "7173408e2f1958ead54433680b77688ac6d3c93515ed1423cd99a41952d9e1ad",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__5bps__ridge/candidates.parquet": "9d3f4a76cefd1d4449418cae15ae9d2afc6078014b4b8b3049e29c72a38a83a3",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__5bps__ridge/journal.json": "77a8fc6925b8afa4da727e609e38b8f963ca61548218ff3235f0c679b3d51fe1"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 200309.82,
+        "marked_return": 0.001549100000000081,
+        "max_drawdown": -0.18483801071837558
+      }
+    },
+    "h5__5bps__asr_ranker_v58": {
+      "model": "asr_ranker_v58",
+      "horizon": 5,
+      "slippage_bps": 5,
+      "last_complete_session": "2013-07-10",
+      "complete_sessions": 121,
+      "first_account_interruption": {
+        "date": "2013-07-11",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sz000401",
+        "record_date": "2013-07-11",
+        "ex_date": "2013-07-12"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1718,
+        "verified_fills": 956,
+        "verified_closes": 121,
+        "min_cash_cny": "11095.57"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 217496.61,
+        "marked_return": 0.0874830499999999,
+        "max_drawdown": -0.17154160275432562
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 2,
+      "blocked_reasons": {
+        "MISSING_CURRENT_BAR": 6,
+        "MAX20_HOLDINGS": 6,
+        "MISSING_PREVIOUS_SESSION": 4,
+        "CASH_LOT_OR_CAPACITY": 2,
+        "DIRECTIONAL_OPENING_GAP": 2,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 3
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__5bps__asr_ranker_v58/equity.parquet": "3b750d1acacc3c7c9772038ecf44800c853a889727e171aae51661ba7d22d3fe",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__5bps__asr_ranker_v58/orders.parquet": "44b93d8bc176f083e43341d6a2e56121f51e0dc50d511922e8b552c6824dad9d",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__5bps__asr_ranker_v58/batches.parquet": "dcab6fd5f0a09884d4b0e0b4a48ba35240625137c672137545b1337b6ed4ace2",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__5bps__asr_ranker_v58/candidates.parquet": "e691f7197c7328db585043b240192bc792811c64f4d02e26ac1eacf1a36c6181",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__5bps__asr_ranker_v58/journal.json": "2f02c03f5395438df5d56403e3529e0994c6298756b30f26beedf8daba2dd0a4"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 217496.61,
+        "marked_return": 0.0874830499999999,
+        "max_drawdown": -0.17154160275432562
+      }
+    },
+    "h5__5bps__asr_no_upfrac_v85": {
+      "model": "asr_no_upfrac_v85",
+      "horizon": 5,
+      "slippage_bps": 5,
+      "last_complete_session": "2013-07-10",
+      "complete_sessions": 121,
+      "first_account_interruption": {
+        "date": "2013-07-11",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sz000401",
+        "record_date": "2013-07-11",
+        "ex_date": "2013-07-12"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1798,
+        "verified_fills": 974,
+        "verified_closes": 121,
+        "min_cash_cny": "6065.84"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 229884.0,
+        "marked_return": 0.1494200000000001,
+        "max_drawdown": -0.18909028732394872
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 500,
+        "transfer_qty": 500,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "f62f43b1ac87f3ad68760d3832b4caabf648f9a3ea1b3e258421a25ad96a2fc8",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 4,
+      "blocked_reasons": {
+        "MISSING_PREVIOUS_SESSION": 1,
+        "MAX20_HOLDINGS": 1,
+        "CASH_LOT_OR_CAPACITY": 1,
+        "MISSING_CURRENT_BAR": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__5bps__asr_no_upfrac_v85/equity.parquet": "8d7bf4afba04cb17a445abaa488653e5ef08977e61c561dd64f5742eba3f65f2",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__5bps__asr_no_upfrac_v85/orders.parquet": "043fffb370dce4414a14bdc30a4df7e373e55bc83f946dcff22a0a48d9c90a37",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__5bps__asr_no_upfrac_v85/batches.parquet": "4f260012ecf5151ce6a18c096b1397ac2a8844dbc1b6129cdf50fb57ba8168a7",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__5bps__asr_no_upfrac_v85/candidates.parquet": "2e5aacb5e67505f66ca7319002dd806bce379137b6c7a10d2554d87a8925b589",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__5bps__asr_no_upfrac_v85/journal.json": "4d034cc1486ccf15244d9580d9e82e1c5fa24ef12f150c881996b88dcbca2f28"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 229884.0,
+        "marked_return": 0.1494200000000001,
+        "max_drawdown": -0.18909028732394872
+      }
+    },
+    "h5__10bps__asr": {
+      "model": "asr",
+      "horizon": 5,
+      "slippage_bps": 10,
+      "last_complete_session": "2013-07-10",
+      "complete_sessions": 121,
+      "first_account_interruption": {
+        "date": "2013-07-11",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sz000401",
+        "record_date": "2013-07-11",
+        "ex_date": "2013-07-12"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1786,
+        "verified_fills": 960,
+        "verified_closes": 121,
+        "min_cash_cny": "7585.44"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 212037.98,
+        "marked_return": 0.06018990000000013,
+        "max_drawdown": -0.18011415212559223
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 400,
+        "transfer_qty": 400,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "f62f43b1ac87f3ad68760d3832b4caabf648f9a3ea1b3e258421a25ad96a2fc8",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 5,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 2,
+        "MISSING_PREVIOUS_SESSION": 4,
+        "MAX20_HOLDINGS": 6,
+        "DIRECTIONAL_OPENING_GAP": 1,
+        "MISSING_CURRENT_BAR": 12,
+        "SUSPENDED_OR_UNKNOWN": 5,
+        "T1_OR_TRAILING_CAPACITY": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__10bps__asr/equity.parquet": "ef5085892bb0153bc1005c67264943a24b7ee002ada990b5afa88d1a60c5bb1c",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__10bps__asr/orders.parquet": "7e456f03a055a57236abbb45fc04f742cd5cccc02245b314fec19c6e9c21f84f",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__10bps__asr/batches.parquet": "85da1b121ba95459209b2f6cb6cdfab1e3b6e1805136c0e05319f438648afd24",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__10bps__asr/candidates.parquet": "a0cf39db4cf6d49590d457f41e7f9c646a5d85fd4596e49d1cf2d6603c5ae11c",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__10bps__asr/journal.json": "ea61712fe81c4a1c0226e75f6608a32efcd125e977b7895ba88c1b7bdcaf29f8"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 212037.98,
+        "marked_return": 0.06018990000000013,
+        "max_drawdown": -0.18011415212559223
+      }
+    },
+    "h5__10bps__ridge": {
+      "model": "ridge",
+      "horizon": 5,
+      "slippage_bps": 10,
+      "last_complete_session": "2013-07-11",
+      "complete_sessions": 122,
+      "first_account_interruption": {
+        "date": "2013-07-15",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002154",
+        "ex_date": "2013-07-15",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-01-04"
+      },
+      "first_unverified_opening": {
+        "date": "2013-07-12",
+        "check_date": "2013-07-12",
+        "symbol": "sh600433",
+        "side": "sell",
+        "reason": "MISSING_CURRENT_BAR"
+      },
+      "unverified_opening_count": 1,
+      "cash_audit": {
+        "journal_rows": 1755,
+        "verified_fills": 946,
+        "verified_closes": 123,
+        "min_cash_cny": "7475.83"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 203769.19,
+        "marked_return": 0.01884595,
+        "max_drawdown": -0.18821965166706756
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 8,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 8,
+        "MISSING_CURRENT_BAR": 34,
+        "MISSING_PREVIOUS_SESSION": 2,
+        "DIRECTIONAL_OPENING_GAP": 1,
+        "EXISTING_BATCH": 1,
+        "MAX20_HOLDINGS": 6
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__10bps__ridge/equity.parquet": "fe7be60254d9267d83a086dfde42349e3d77fdc8d9dcec117e8a37021c0c9262",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__10bps__ridge/orders.parquet": "16a1526c0757d96479a22cebafbe951e6e7446b6211c1ffede4f2abbdacc0c3e",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__10bps__ridge/batches.parquet": "71a99773c0d475c19eade3acf93b1e9d3bdcc8a01b4d5d348e0b5fd873d51b1c",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__10bps__ridge/candidates.parquet": "b08a9d5d872a50b0d96a661aca7ee7ce433c6105e42e270320b22cd80ffe51b1",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__10bps__ridge/journal.json": "7e5be3b3f4f3fafeeef5ca579a366bc8bde0d68d0f8f8dc40bedceb1bcaa3bf1"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 195794.93,
+        "marked_return": -0.021025350000000054,
+        "max_drawdown": -0.18821965166706756
+      }
+    },
+    "h5__10bps__asr_ranker_v58": {
+      "model": "asr_ranker_v58",
+      "horizon": 5,
+      "slippage_bps": 10,
+      "last_complete_session": "2013-07-10",
+      "complete_sessions": 121,
+      "first_account_interruption": {
+        "date": "2013-07-11",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sz000401",
+        "record_date": "2013-07-11",
+        "ex_date": "2013-07-12"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1714,
+        "verified_fills": 956,
+        "verified_closes": 121,
+        "min_cash_cny": "8824.04"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 211789.49,
+        "marked_return": 0.05894745000000001,
+        "max_drawdown": -0.17789399766785063
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 2,
+      "blocked_reasons": {
+        "MISSING_CURRENT_BAR": 6,
+        "MAX20_HOLDINGS": 6,
+        "MISSING_PREVIOUS_SESSION": 4,
+        "CASH_LOT_OR_CAPACITY": 2,
+        "DIRECTIONAL_OPENING_GAP": 2,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 3
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__10bps__asr_ranker_v58/equity.parquet": "bd234307bc4702699f3bb0ba96ab634db27fa850d645b8d086061b1342612bd7",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__10bps__asr_ranker_v58/orders.parquet": "349da8bc9c3a86661a695da412131f153d8fad2e63cea306dc03ebe026c4994c",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__10bps__asr_ranker_v58/batches.parquet": "3b9813b798b1b155b102ebdbb36154c495caf6afbc83e9715c73e78ab65971c9",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__10bps__asr_ranker_v58/candidates.parquet": "1c1faecc8c515a6bf44c6e6107dd9e43dd0db656cebae4326ae6fc59d8e6c771",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__10bps__asr_ranker_v58/journal.json": "20e25607d4c8ca26c6e51bea452e2055ab3d615b9568e383ecbcc29823e5a086"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 211789.49,
+        "marked_return": 0.05894745000000001,
+        "max_drawdown": -0.17789399766785063
+      }
+    },
+    "h5__10bps__asr_no_upfrac_v85": {
+      "model": "asr_no_upfrac_v85",
+      "horizon": 5,
+      "slippage_bps": 10,
+      "last_complete_session": "2013-07-10",
+      "complete_sessions": 121,
+      "first_account_interruption": {
+        "date": "2013-07-11",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sz000401",
+        "record_date": "2013-07-11",
+        "ex_date": "2013-07-12"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1803,
+        "verified_fills": 974,
+        "verified_closes": 121,
+        "min_cash_cny": "7157.77"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 224976.78,
+        "marked_return": 0.12488389999999994,
+        "max_drawdown": -0.1926922987128724
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 500,
+        "transfer_qty": 500,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "f62f43b1ac87f3ad68760d3832b4caabf648f9a3ea1b3e258421a25ad96a2fc8",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 4,
+      "blocked_reasons": {
+        "MISSING_PREVIOUS_SESSION": 1,
+        "MAX20_HOLDINGS": 1,
+        "CASH_LOT_OR_CAPACITY": 1,
+        "MISSING_CURRENT_BAR": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__10bps__asr_no_upfrac_v85/equity.parquet": "136d78c5a948beb28cd7bb8f4b5cb1748d76dca3aec2e1809b6622fd752ef070",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__10bps__asr_no_upfrac_v85/orders.parquet": "18576c4d0a5121b641bf70744cd2e4b803b0350f6b667fed0693fcc845be08cc",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__10bps__asr_no_upfrac_v85/batches.parquet": "62e6cb4e79822437561ac9285c601ef458218f02115500c8653aeb6ffd4dd142",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__10bps__asr_no_upfrac_v85/candidates.parquet": "23647ca6ebfe11cc4b965e6b5186a01d8b69c25316ff9613b564f6cf56b18d5a",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__10bps__asr_no_upfrac_v85/journal.json": "3c610d2c15600daf4863419eea201c006fe80290e8bac4d98331ec49f1018667"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 224976.78,
+        "marked_return": 0.12488389999999994,
+        "max_drawdown": -0.1926922987128724
+      }
+    },
+    "h5__20bps__asr": {
+      "model": "asr",
+      "horizon": 5,
+      "slippage_bps": 20,
+      "last_complete_session": "2013-07-10",
+      "complete_sessions": 121,
+      "first_account_interruption": {
+        "date": "2013-07-11",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sz000401",
+        "record_date": "2013-07-11",
+        "ex_date": "2013-07-12"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1778,
+        "verified_fills": 958,
+        "verified_closes": 121,
+        "min_cash_cny": "7207.27"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 202114.25,
+        "marked_return": 0.010571249999999921,
+        "max_drawdown": -0.186193623449333
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 400,
+        "transfer_qty": 400,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "f62f43b1ac87f3ad68760d3832b4caabf648f9a3ea1b3e258421a25ad96a2fc8",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 5,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 3,
+        "MISSING_PREVIOUS_SESSION": 4,
+        "MAX20_HOLDINGS": 6,
+        "DIRECTIONAL_OPENING_GAP": 1,
+        "MISSING_CURRENT_BAR": 12,
+        "SUSPENDED_OR_UNKNOWN": 5,
+        "T1_OR_TRAILING_CAPACITY": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__20bps__asr/equity.parquet": "39be5623a1cb9618a662d6e8c58016a78bb05b9b305017202fc2ffd377100c4f",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__20bps__asr/orders.parquet": "b841416f0935752b0563e71ce0dc444bb803337057b04c469c098fa479e86f83",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__20bps__asr/batches.parquet": "2d8625bcde4d35c2524aad953f23515b909181f41ed4ca47e4a547d11eaa6854",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__20bps__asr/candidates.parquet": "c9b8d97f0baacea9ec1d3ece639f6481e9d045682ec2df79574e5be0954b2e74",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__20bps__asr/journal.json": "04e0b0a1262bda6c7e0dfa008ddd362ca098556afc0fff25a3eafc23a72135c0"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 202114.25,
+        "marked_return": 0.010571249999999921,
+        "max_drawdown": -0.186193623449333
+      }
+    },
+    "h5__20bps__ridge": {
+      "model": "ridge",
+      "horizon": 5,
+      "slippage_bps": 20,
+      "last_complete_session": "2013-07-11",
+      "complete_sessions": 122,
+      "first_account_interruption": {
+        "date": "2013-07-15",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002154",
+        "ex_date": "2013-07-15",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-01-04"
+      },
+      "first_unverified_opening": {
+        "date": "2013-07-12",
+        "check_date": "2013-07-12",
+        "symbol": "sh600433",
+        "side": "sell",
+        "reason": "MISSING_CURRENT_BAR"
+      },
+      "unverified_opening_count": 1,
+      "cash_audit": {
+        "journal_rows": 1740,
+        "verified_fills": 946,
+        "verified_closes": 123,
+        "min_cash_cny": "7917.25"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 193238.34,
+        "marked_return": -0.03380830000000001,
+        "max_drawdown": -0.19570880108015287
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 8,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 9,
+        "MISSING_CURRENT_BAR": 34,
+        "MISSING_PREVIOUS_SESSION": 2,
+        "DIRECTIONAL_OPENING_GAP": 1,
+        "EXISTING_BATCH": 1,
+        "MAX20_HOLDINGS": 5
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__20bps__ridge/equity.parquet": "836853d6f503bfbe85ebe53e2d9ffc4b04bba2e1c72534bad736ee1de1cff5b7",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__20bps__ridge/orders.parquet": "65cbb0dd97e10e7f2434011e536f340dacf56bdbe87233d3a7c4b24fc337f309",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__20bps__ridge/batches.parquet": "8d626baf2579422bb0e4d21c340d0158c562f67db1bb22807d7d95c11e5e2a84",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__20bps__ridge/candidates.parquet": "732d6c58fbfe2663c2b8ae402ffc5030f204a501ef3b6d56f820266c6f44093f",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__20bps__ridge/journal.json": "e33c50f8602db2336d4b7d0871428a8eaf545b39133ad1f20b86f99e83abb75b"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 186034.46,
+        "marked_return": -0.06982770000000005,
+        "max_drawdown": -0.19570880108015287
+      }
+    },
+    "h5__20bps__asr_ranker_v58": {
+      "model": "asr_ranker_v58",
+      "horizon": 5,
+      "slippage_bps": 20,
+      "last_complete_session": "2013-07-10",
+      "complete_sessions": 121,
+      "first_account_interruption": {
+        "date": "2013-07-11",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sz000401",
+        "record_date": "2013-07-11",
+        "ex_date": "2013-07-12"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1699,
+        "verified_fills": 956,
+        "verified_closes": 121,
+        "min_cash_cny": "8947.78"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 203011.66,
+        "marked_return": 0.015058299999999969,
+        "max_drawdown": -0.18466425060061797
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 2,
+      "blocked_reasons": {
+        "MISSING_CURRENT_BAR": 6,
+        "MAX20_HOLDINGS": 5,
+        "MISSING_PREVIOUS_SESSION": 4,
+        "CASH_LOT_OR_CAPACITY": 3,
+        "DIRECTIONAL_OPENING_GAP": 2,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 3
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__20bps__asr_ranker_v58/equity.parquet": "dcd56d12f39a02e1ef26523ec83a40f066c1a6430e7afe725bf3e5fe49b1d078",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__20bps__asr_ranker_v58/orders.parquet": "c35426e2a1cd50db8c945bf2b9f626580e00219bbf5006d36867c880978e5126",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__20bps__asr_ranker_v58/batches.parquet": "e0bf2c5bdbabbea57fc6ef332b72fdf0cd72bbbca09f1b3b094416bd5d5ac4b1",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__20bps__asr_ranker_v58/candidates.parquet": "badda482e3429e5f64715092a6d8dee44f7d6d2ad303e8b08e470caf3f2ab830",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__20bps__asr_ranker_v58/journal.json": "9e4074c1f47113af54802c0ac3ce99c4bbedc18e3afa6e3dba393509af2b6f45"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 203011.66,
+        "marked_return": 0.015058299999999969,
+        "max_drawdown": -0.18466425060061797
+      }
+    },
+    "h5__20bps__asr_no_upfrac_v85": {
+      "model": "asr_no_upfrac_v85",
+      "horizon": 5,
+      "slippage_bps": 20,
+      "last_complete_session": "2013-07-10",
+      "complete_sessions": 121,
+      "first_account_interruption": {
+        "date": "2013-07-11",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sz000401",
+        "record_date": "2013-07-11",
+        "ex_date": "2013-07-12"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 1792,
+        "verified_fills": 974,
+        "verified_closes": 121,
+        "min_cash_cny": "8278.55"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 214486.77,
+        "marked_return": 0.07243384999999991,
+        "max_drawdown": -0.2008398439731076
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 500,
+        "transfer_qty": 500,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "f62f43b1ac87f3ad68760d3832b4caabf648f9a3ea1b3e258421a25ad96a2fc8",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 4,
+      "blocked_reasons": {
+        "MISSING_PREVIOUS_SESSION": 1,
+        "MAX20_HOLDINGS": 1,
+        "CASH_LOT_OR_CAPACITY": 1,
+        "MISSING_CURRENT_BAR": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__20bps__asr_no_upfrac_v85/equity.parquet": "ccb248c4e9bdff54545ae4628050b218efb0fa883c500b70495531937725f73a",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__20bps__asr_no_upfrac_v85/orders.parquet": "b29681707ac40db82b1e88274c077ecf37dc7ca470c80c62775c39df7c7ff0c2",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__20bps__asr_no_upfrac_v85/batches.parquet": "eb57c25ba8ba24d2415fa803ace63a805012281d1a59634a4dc009f1cb15ec74",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__20bps__asr_no_upfrac_v85/candidates.parquet": "8add90dad0410df189e73e5791037e5da9e8902913d368fdc78ec067847734d0",
+        "data_research/asr_continuous_accounts_2013_july_eleventh_ceiling/h5__20bps__asr_no_upfrac_v85/journal.json": "0d4551428c7e4da63ca61e7f610e74c07f3568d0e5b0925da2fd68aae3bc429d"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 214486.77,
+        "marked_return": 0.07243384999999991,
+        "max_drawdown": -0.2008398439731076
+      }
+    }
+  },
+  "source_evidence": {
+    "announcements": [
+      {
+        "symbol": "sh600732",
+        "file": "data_research/asr_continuous_evidence_2013/http002.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-02-26/62152374.PDF",
+        "quotes": [
+          "股权登记日：2013年3月1日",
+          "除权除息日：2013年3月4日"
+        ],
+        "record_date": "2013-03-01",
+        "ex_date": "2013-03-04"
+      },
+      {
+        "symbol": "sh600499",
+        "file": "data_research/asr_continuous_evidence_2013/http009.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-04-12/62352205.PDF",
+        "quotes": [
+          "股权登记日：2013年4月17日",
+          "除权（除息）日：2013年4月18日"
+        ],
+        "record_date": "2013-04-17",
+        "ex_date": "2013-04-18"
+      },
+      {
+        "symbol": "sh600707",
+        "file": "data_research/asr_continuous_evidence_2013/http005.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-03-29/62295923.PDF",
+        "quotes": [
+          "公司股票将于2013年3月29日停牌一天"
+        ],
+        "day": "2013-03-29"
+      },
+      {
+        "symbol": "sh600980",
+        "file": "data_research/asr_continuous_evidence_2013_more/http005.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-04-02/62314392.PDF",
+        "quotes": [
+          "公司股票将于2013年4月2日停牌一天"
+        ],
+        "day": "2013-04-02"
+      },
+      {
+        "symbol": "sz000661",
+        "file": "data_research/asr_continuous_evidence_2013_more/http006.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-05-21/62510004.PDF",
+        "quotes": [
+          "自2013年5月20日开市起停牌"
+        ],
+        "day": "2013-05-20"
+      },
+      {
+        "symbol": "sz002022",
+        "file": "data_research/asr_continuous_evidence_2013_actions/http001.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-04-19/62381602.PDF",
+        "quotes": [
+          "股权登记日为：2013年4月25日",
+          "除权除息日为：2013年4月26日"
+        ],
+        "record_date": "2013-04-25",
+        "ex_date": "2013-04-26"
+      },
+      {
+        "symbol": "sh601788",
+        "file": "data_research/asr_continuous_evidence_2013_actions/http003.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-04-22/62399094.PDF",
+        "quotes": [
+          "股权登记日：2013年4月25日",
+          "除息日：2013年4月26日"
+        ],
+        "record_date": "2013-04-25",
+        "ex_date": "2013-04-26"
+      },
+      {
+        "symbol": "sz000895",
+        "file": "data_research/asr_continuous_evidence_2013_may/http001.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-04-23/62406714.PDF",
+        "quotes": [
+          "股权登记日为2013年5月2日",
+          "除权除息日为2013年5月3日"
+        ],
+        "record_date": "2013-05-02",
+        "ex_date": "2013-05-03"
+      },
+      {
+        "symbol": "sh600309",
+        "file": "data_research/asr_continuous_evidence_2013_may/http003.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-04-24/62414671.PDF",
+        "quotes": [
+          "股权登记日2013年5月2日",
+          "除权（除息）日：2013年5月3日"
+        ],
+        "record_date": "2013-05-02",
+        "ex_date": "2013-05-03"
+      },
+      {
+        "symbol": "sh601877",
+        "file": "data_research/asr_continuous_evidence_2013_midmay/http001.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-04-25/62423508.PDF",
+        "quotes": [
+          "股权登记日2013年5月3日",
+          "除权（除息）日：2013年5月6日"
+        ],
+        "record_date": "2013-05-03",
+        "ex_date": "2013-05-06"
+      },
+      {
+        "symbol": "sh600227",
+        "file": "data_research/asr_continuous_evidence_2013_midmay/http003.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-04-26/62429587.PDF",
+        "quotes": [
+          "股权登记日：2013年5月6日",
+          "除息日：2013年5月7日"
+        ],
+        "record_date": "2013-05-06",
+        "ex_date": "2013-05-07",
+        "review_note": "The record day agrees throughout the notice. The detailed section mistypes the ex-date year. The headline ex-date agrees with the frozen event. No cash terms are bound."
+      },
+      {
+        "symbol": "sz002331",
+        "file": "data_research/asr_continuous_evidence_2013_latemay/http001.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-04-27/62438457.PDF",
+        "quotes": [
+          "股权登记日：2013年05月08日",
+          "除权除息日为：2013年05月09日"
+        ],
+        "record_date": "2013-05-08",
+        "ex_date": "2013-05-09"
+      },
+      {
+        "symbol": "sh601933",
+        "file": "data_research/asr_continuous_evidence_2013_latemay/http003.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-05-06/62462717.PDF",
+        "quotes": [
+          "股权登记日：2013年5月9日",
+          "除权（息）日：2013年5月10日"
+        ],
+        "record_date": "2013-05-09",
+        "ex_date": "2013-05-10"
+      },
+      {
+        "symbol": "sz002044",
+        "quotes": [
+          "股权登记日为：2013年5月10日",
+          "除权除息日为：2013年5月13日"
+        ],
+        "file": "data_research/asr_continuous_evidence_followup/http001.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-05-04/62456215.PDF",
+        "record_date": "2013-05-10",
+        "ex_date": "2013-05-13"
+      },
+      {
+        "symbol": "sh600814",
+        "quotes": [
+          "股权登记日2013年5月16日",
+          "除权（除息）日：2013年5月17日"
+        ],
+        "file": "data_research/asr_continuous_evidence_followup/http003.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-05-13/62484312.PDF",
+        "record_date": "2013-05-16",
+        "ex_date": "2013-05-17"
+      },
+      {
+        "symbol": "sz002637",
+        "record_date": "2013-05-09",
+        "ex_date": "2013-05-10",
+        "factor_observed_date": "2013-05-14",
+        "cash_per_share": "0.10",
+        "quotes": [
+          "股权登记日为：2013年5月9日",
+          "除权除息日为：2013年5月10日",
+          "每10股派1.00元人民币现金"
+        ],
+        "file": "data_research/asr_continuous_evidence_calendar_gaps/http017.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-05-03/62451047.PDF",
+        "alignment_halt": {
+          "start_date": "2013-05-08",
+          "file": "data_research/asr_continuous_evidence_002637/http001.bin",
+          "url": "https://static.cninfo.com.cn/finalpage/2013-05-14/62486985.PDF",
+          "quotes": [
+            "股票自2013年5月8日开市时起停牌",
+            "股票于2013年5月14日开市起复牌"
+          ]
+        }
+      },
+      {
+        "symbol": "sh600795",
+        "record_date": "2013-05-22",
+        "ex_date": "2013-05-23",
+        "quotes": [
+          "股权登记日2013年5月22日",
+          "除权（除息）日：2013年5月23日"
+        ],
+        "file": "data_research/asr_continuous_evidence_calendar_gaps/http020.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-05-17/62499341.PDF"
+      },
+      {
+        "symbol": "sz002345",
+        "record_date": "2013-05-21",
+        "ex_date": "2013-05-22",
+        "file": "data_research/asr_continuous_evidence_2013_posthalt/http002.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-05-16/62495035.PDF",
+        "quotes": [
+          "股权登记日为：2013年5月21日",
+          "除权除息日为：2013年5月22日"
+        ]
+      },
+      {
+        "symbol": "sz000616",
+        "record_date": "2013-05-27",
+        "ex_date": "2013-05-28",
+        "file": "data_research/asr_continuous_evidence_2013_payment_terms/http003.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-05-22/62512232.PDF",
+        "quotes": [
+          "股权登记日为：2013年5月27日",
+          "除权除息日为：2013年5月28日"
+        ]
+      },
+      {
+        "symbol": "sz002398",
+        "record_date": "2013-05-27",
+        "ex_date": "2013-05-28",
+        "file": "data_research/asr_continuous_evidence_2013_closemay/http001.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-05-22/62512790.PDF",
+        "quotes": [
+          "股权登记日为：2013年5月27日",
+          "除权除息日为：2013年5月28日"
+        ]
+      },
+      {
+        "symbol": "sz002028",
+        "record_date": "2013-05-28",
+        "ex_date": "2013-05-29",
+        "file": "data_research/asr_continuous_evidence_2013_closemay/http004.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-05-22/62512459.PDF",
+        "quotes": [
+          "股权登记日为：2013年5月28日",
+          "除权除息日为：2012年5月29日"
+        ],
+        "vendor_date_table": "data_research/asr_continuous_evidence_2013_closemay/sina_002028.html",
+        "published": "2013-05-22",
+        "review_note": "The implementation text prints an impossible ex-date year. The live Sina distribution table and the frozen price factor independently corroborate the following session in 2013. Only the record-date eligibility is used."
+      },
+      {
+        "symbol": "sh600765",
+        "file": "data_research/asr_continuous_evidence_2013_june/http004.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-06-13/62575038.PDF",
+        "quotes": [
+          "股权登记日：2013年6月18日",
+          "除权及除息日：2013年6月19日"
+        ],
+        "record_date": "2013-06-18",
+        "ex_date": "2013-06-19"
+      },
+      {
+        "symbol": "sz002344",
+        "file": "data_research/asr_continuous_evidence_002344_gap/http001.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-06-04/62553870.PDF",
+        "quotes": [
+          "将于2013年6月4日开市起复牌"
+        ],
+        "day": "2013-06-03",
+        "baostock_status": "data_research/asr_continuous_evidence_002344_gap/baostock_original.json"
+      },
+      {
+        "symbol": "sz000960",
+        "day": "2013-07-05",
+        "file": "data_research/asr_2013_july5_8_issuer_pdfs/http002.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-07-05/62776458.PDF",
+        "quotes": [
+          "自2013年7月5日开市起停牌"
+        ]
+      },
+      {
+        "symbol": "sh600208",
+        "day": "2013-07-08",
+        "file": "data_research/asr_2013_july5_8_issuer_pdfs/http003.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-07-06/62792642.PDF",
+        "quotes": [
+          "本公司股票自2013年7月8日起停牌"
+        ]
+      },
+      {
+        "symbol": "sh600863",
+        "record_date": "2013-07-05",
+        "ex_date": "2013-07-08",
+        "file": "data_research/asr_2013_july_600863_public_pdfs/http000.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-07-02/62755151.PDF",
+        "quotes": [
+          "股权登记日:2013年7月5日",
+          "除权（除息）日:2013年7月8日"
+        ]
+      },
+      {
+        "symbol": "sz002415",
+        "file": "data_research/asr_public_distribution_2013_july_01_15/http/http163.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-07-03/62765441.PDF",
+        "record_date": "2013-07-09",
+        "ex_date": "2013-07-10",
+        "quotes": [
+          "股权登记日为：2013年7月9日",
+          "本次所送（转）股于2013年7月10日直接记入股东证券账户"
+        ]
+      },
+      {
+        "symbol": "sz002070",
+        "record_date": "2013-07-09",
+        "ex_date": "2013-07-10",
+        "quotes": [
+          "股权登记日：2013年7月9日",
+          "除权日：2013年7月10日"
+        ],
+        "file": "data_research/asr_public_distribution_2013_july_01_15/http/http160.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-07-03/62765870.PDF"
+      }
+    ],
+    "exchange": {
+      "exchange_protocol": "research/asr_v236_sse_status_precheck.json",
+      "exchange_collection": "reports_v3/asr_v236/exchange_status_precheck_20261120/collection.json",
+      "calendar": "data_research/time_extension_v4/bars/sh000300.csv",
+      "exact_pause_leads": [
+        {
+          "symbol": "sh600418",
+          "day": "2013-03-18"
+        }
+      ]
+    },
+    "additional_exchange": [
+      {
+        "exchange_protocol": "research/asr_v241_historical_sse_status_batch1.json",
+        "exchange_collection": "reports_v3/asr_v241/historical_sse_status_batch1/collection.json",
+        "calendar": "data_research/time_extension_v4/bars/sh000300.csv",
+        "exact_pause_leads": [
+          {
+            "symbol": "sh600228",
+            "day": "2013-04-09"
+          }
+        ]
+      },
+      {
+        "exchange_protocol": "research/asr_continuous_sse_may.json",
+        "exchange_collection": "data_research/asr_continuous_sse_may/collection.json",
+        "calendar": "data_research/time_extension_v4/bars/sh000300.csv",
+        "exact_pause_leads": [
+          {
+            "symbol": "sh600462",
+            "day": "2013-05-02"
+          },
+          {
+            "symbol": "sh600315",
+            "day": "2013-05-14"
+          }
+        ]
+      },
+      {
+        "exchange_protocol": "research/asr_continuous_sse_may21.json",
+        "exchange_collection": "data_research/asr_continuous_sse_may21/collection.json",
+        "calendar": "data_research/time_extension_v4/bars/sh000300.csv",
+        "exact_pause_leads": [
+          {
+            "symbol": "sh600315",
+            "day": "2013-05-21"
+          }
+        ]
+      }
+    ]
+  },
+  "record_date_archives": {
+    "applied": 5423,
+    "withheld": {},
+    "archive_sha256": {
+      "reports_v3/asr_public_distribution_2014_05/record_dates.json": "d5bb81db1b6b2408a9e67c6eb270ca26a8f51f3cd38e817ebac5a270074d54f8",
+      "reports_v3/asr_public_distribution_2014_06_mixed_recovery/record_dates.json": "689df17085107b210a2ef74c520a65f06a40c51229ff87ae690732c8f8956ca7",
+      "reports_v3/asr_public_distribution_2014_07_mixed/record_dates.json": "6db31c6a436627d6bcabb4d24d783c06ec599fc7860724effec0c151bf2a4e91",
+      "reports_v3/asr_public_distribution_2016_06/record_dates.json": "4ef70ea963f3fb3425a88fae5c4fbcc621af7ffd53c7efc33dd004ebf0bc620f",
+      "reports_v3/asr_public_distribution_2016_08/record_dates.json": "94a6e2dce6a981ab44cdf929253ad188353d4e02dfd036b857e4c14e3d47394e",
+      "reports_v3/asr_public_distribution_2017_05/record_dates.json": "404f887d4ab6be8d5fbd79851a42256fcabf7c5da2f8af367221e3e6547741c9",
+      "reports_v3/asr_public_distribution_2017_06/record_dates.json": "64a4aa0b0dfc0f19ee9188cd622efcc060fa0be7d7c078d2c3f3130e0a8cdfd5",
+      "reports_v3/asr_public_distribution_2017_07/record_dates.json": "44a4c718f88dfc3fd7c11b312ca16531042805bfee4d34ad6454f88192f2d269",
+      "reports_v3/asr_public_distribution_2024_07/record_dates.json": "77aad1a229cb9bf24bfa5c8fb61ce4b3be211a61c9d25411fa33321962867c2d",
+      "reports_v3/asr_public_distribution_2024_08/record_dates.json": "317a1718453e1db6e2f9b8ae705e893072e82e17718d6c9843644a50648940b6",
+      "reports_v3/asr_public_distribution_2025_06_resumed/record_dates.json": "03e2ba897e624de64428b463b5cd20c92fe7de63d105b9cd1ac45fa3d7e2af1f",
+      "reports_v3/asr_public_distribution_2025_12/record_dates.json": "66965adb8ce9a276b333ec1d94a70090cba361e4e3a10f5d9cccffc9c25a346d",
+      "reports_v3/asr_public_distribution_2013_05_06_mixed/record_dates.json": "5d3f93183c84894479d0b2de961f7261f6fa795ac876a191f391482b7db7ef3d",
+      "reports_v3/asr_public_distribution_2013_july_01_15/record_dates.json": "641227cec4abee8c9c6084ce6bf60a2230867456a43ff8a393e1d7e6a29486f9",
+      "reports_v3/asr_public_distribution_2013_july_16_31/record_dates.json": "566cfd1fa0ee61c6d493829e8e8ee74a7d86687f963e98dd87f2f9e93c89e57d"
+    }
+  },
+  "fractional_allocation": "ceiling",
+  "historical_pit_complete": false,
+  "broker_reconciled": false,
+  "qualified_win_rate": null
+}

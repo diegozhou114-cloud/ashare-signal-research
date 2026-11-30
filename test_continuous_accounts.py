@@ -9,10 +9,39 @@ from unittest.mock import patch
 import pandas as pd
 
 from research.replay_continuous_accounts import ContinuousReplay, align_factor_date, physical, reconcile_cash
-from research.replay_continuous_accounts import load_account, save_account
+from research.replay_continuous_accounts import load_account, save_account, verified_legacy_bonus
 
 
 class ContinuousAccountTests(unittest.TestCase):
+    def test_legacy_bonus_and_premium_transfer_require_matching_independent_evidence(self):
+        notice = 'issuance.pdf'
+        statement = 'statement.pdf'
+        capital_quote = 'Verified capital premium'
+        event = dict(
+            tax_regime='legacy', primary_verified=True, literal_mixed_coefficients=True,
+            source_file=notice, primary_sha256='notice-hash',
+            cash_per_share='0.035', bonus_per_share='0.10', transfer_per_share='1',
+            stock_dividend_face_cny='1', announced_net_cash_per_share='0.02825',
+            announced_short_supplement_per_old_share='0.02025',
+            announced_medium_supplement_per_old_share='0.00675',
+            field_evidence=dict(premium_origin=dict(source_file=statement,
+                source_sha256='statement-hash', page=1, start=0, end=len(capital_quote), quote=capital_quote)),
+        )
+        report = dict(status='PASS_LEGACY_A_SHARE_BONUS_CASH_AND_PREMIUM_TRANSFER',
+                      accepted_events=[event])
+        hashes = {notice: 'notice-hash', statement: 'statement-hash'}
+        with (patch('research.replay_continuous_accounts.read', return_value=report),
+              patch('research.replay_continuous_accounts.sha', side_effect=hashes.__getitem__),
+              patch('research.replay_continuous_accounts.PdfReader',
+                    return_value=SimpleNamespace(pages=[SimpleNamespace(extract_text=lambda: capital_quote)]))):
+            self.assertEqual(verified_legacy_bonus('receipt.json'), [event])
+            event['announced_short_supplement_per_old_share'] = '0.03'
+            with self.assertRaisesRegex(ValueError, 'coefficients do not reconcile'):
+                verified_legacy_bonus('receipt.json')
+            hashes[statement] = 'different-hash'
+            with self.assertRaisesRegex(ValueError, 'Changed legacy bonus evidence'):
+                verified_legacy_bonus('receipt.json')
+
     def test_account_checkpoint_recovers_only_the_verified_prefix(self):
         dates = ['2026-09-01', '2026-09-02', '2026-09-03']
         equity = pd.DataFrame(dict(date=dates, nav_cny=[200000., 201000., None]))
