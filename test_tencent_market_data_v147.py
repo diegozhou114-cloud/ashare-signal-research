@@ -49,6 +49,37 @@ class ThirdSourceTests(unittest.TestCase):
             self.assertTrue(route['attempts'][0]['worker']['child_reaped'])
             self.assertEqual(route['unavailable_for_remainder_of_run'],{'akshare_eastmoney':'HARD_DEADLINE'})
 
+    def test_isolated_tencent_read_timeout_falls_back_and_reopens_on_next_stock(self):
+        day, start = '2026-11-30', '2025-01-01'
+        symbols = ('sh600000', 'sh600004', 'sh600006')
+        for recover in (True, False):
+            with self.subTest(recover=recover), TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                fresh = self.fixture(root, day)
+                calls = []
+
+                def worker(directory, provider, symbol, start_date, end_date):
+                    calls.append((symbol, provider))
+                    if provider == market.PROVIDERS[0]:
+                        return dict(provider=provider, ok=False, category='UNAVAILABLE', error_type='ConnectionError')
+                    if provider == market.TENCENT and (symbol == symbols[1] or symbol == symbols[2] and not recover):
+                        return dict(provider=provider, ok=False, category='UNAVAILABLE', error_type='ReadTimeout')
+                    return dict(provider=provider, symbol=symbol, ok=True, bars=str(fresh), bars_sha256=market.sha(fresh))
+
+                router = market.DataRouter(root/'live', minimum_rows=1)
+                with patch.object(market, 'run_provider', side_effect=worker):
+                    _, first = router.fetch(symbols[0], start, day)
+                    _, failed = router.fetch(symbols[1], start, day)
+                    _, following = router.fetch(symbols[2], start, day)
+                self.assertEqual(first['selected_provider'], market.TENCENT)
+                self.assertEqual(failed['selected_provider'], 'akshare_sina')
+                self.assertEqual([a['provider'] for a in failed['attempts'][-2:]],
+                                 [market.TENCENT, 'akshare_sina'])
+                self.assertNotIn(market.TENCENT, failed['unavailable_for_remainder_of_run'])
+                self.assertIn((symbols[2], market.TENCENT), calls)
+                self.assertEqual(following['selected_provider'], market.TENCENT if recover else 'akshare_sina')
+                self.assertEqual(market.TENCENT in following['unavailable_for_remainder_of_run'], not recover)
+
     def test_saved_wire_raw_turnover_both_exchanges_and_independent_parser(self):
         for symbol in ('sh600000','sz000001'):
             file = Path(f'data_research/asr_v144/tencent_raw_20261119/{symbol}.bin')

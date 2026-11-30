@@ -145,6 +145,7 @@ class DataRouter(PreviousRouter):
         super().__init__(directory, required_sessions, minimum_rows)
         self.providers = PROVIDERS
         self.invalid_counts[TENCENT] = 0
+        self.tencent_read_timeout_retry_available = False
 
     def fetch(self, symbol, start, end):
         start, end = iso_day(start), iso_day(end)
@@ -175,8 +176,18 @@ class DataRouter(PreviousRouter):
             if attempt['accepted']:
                 selected = result
                 self.invalid_counts[provider] = 0
+                if provider == TENCENT:
+                    self.tencent_read_timeout_retry_available = True
             elif not result['ok'] and result['category'] == 'UNAVAILABLE':
-                self.unavailable[provider] = result.get('error_type', 'UNAVAILABLE')
+                error = result.get('error_type', 'UNAVAILABLE')
+                # An isolated timeout after usable data should not remove Tencent
+                # for every remaining stock. The current stock still fails over.
+                retry_on_next_stock = (provider == TENCENT and error == 'ReadTimeout'
+                                       and self.tencent_read_timeout_retry_available)
+                if retry_on_next_stock:
+                    self.tencent_read_timeout_retry_available = False
+                else:
+                    self.unavailable[provider] = error
             elif not result['ok'] or 'validation_error' in attempt:
                 self.invalid_counts[provider] += 1
                 if self.invalid_counts[provider] >= 3:
