@@ -363,10 +363,12 @@ def align_factor_date(item, sessions, frame):
     transfer_per_share = number(item.get('transfer_per_share', '0'))
     if transfer_per_share < ZERO:
         raise ValueError('Negative share-transfer ratio')
-    implied_dividend = number(before.raw_close) * (1 - (1 + transfer_per_share) / factor_jump)
-    # Raw exchange quotes have a one-fen tick. Compare the implied dividend
-    # at that precision because the historical adjustment factors are rounded.
-    if money(implied_dividend) != number(item['cash_per_share']):
+    previous_close = number(before.raw_close)
+    observed_reference = previous_close / factor_jump
+    issuer_reference = (previous_close - number(item['cash_per_share'])) / (1 + transfer_per_share)
+    # Compare the ex-rights reference prices at the quote tick. The issuer's
+    # cash amount can have greater precision than the quoted reference price.
+    if money(observed_reference) != money(issuer_reference):
         raise ValueError('Frozen factor jump does not match the announced dividend at the quote tick')
 
 

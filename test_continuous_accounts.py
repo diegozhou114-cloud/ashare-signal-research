@@ -94,6 +94,26 @@ class ContinuousAccountTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'does not match the announced dividend'):
                 align_factor_date(dict(action, transfer_per_share='0'), sessions, prices)
 
+    def test_post_halt_factor_uses_quote_tick_for_fractional_cent_dividend(self):
+        sessions = pd.bdate_range('2014-05-02', '2014-05-13')
+        previous_close, resumed_close = Decimal('26.81'), Decimal('24.10')
+        factor_jump = previous_close / Decimal('26.78')
+        prices = pd.DataFrame(
+            {'raw_close': [previous_close, resumed_close],
+             'close': [previous_close, resumed_close * factor_jump]},
+            index=sessions[[0, -1]],
+        )
+        action = dict(
+            symbol='sz002642', record_date='2014-05-05', ex_date='2014-05-06',
+            factor_observed_date='2014-05-13', cash_per_share='0.035',
+            alignment_halt=dict(start_date='2014-05-05', file='pause.pdf', quotes=['halt', 'resume']),
+        )
+        issuer = SimpleNamespace(pages=[SimpleNamespace(extract_text=lambda: '002642 halt resume')])
+        with patch('research.replay_continuous_accounts.PdfReader', return_value=issuer):
+            align_factor_date(action, sessions, prices)
+            with self.assertRaisesRegex(ValueError, 'does not match the announced dividend'):
+                align_factor_date(dict(action, cash_per_share='0.06'), sessions, prices)
+
     def test_one_account_carries_halted_shares_to_next_rebalance(self):
         sessions = pd.bdate_range('2024-01-02', periods=14)
         first = [f'sh600{i:03}' for i in range(1, 21)]
