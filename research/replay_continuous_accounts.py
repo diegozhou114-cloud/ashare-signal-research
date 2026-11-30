@@ -173,7 +173,8 @@ def load_account(folder, protocol_digest, dates, model, horizon, bps):
     return summary, known
 
 
-def load_actions(spec, source, sessions, additional_cash=(), additional_shares=()):
+def load_actions(spec, source, sessions, additional_cash=(), additional_shares=(),
+                 legacy_whole_transfers=()):
     verified = spec['frozen_sha256']
     extras, legacy = spec['inherited_transfer_proof'], spec['preserved_legacy_cash_proof']
     inputs = [
@@ -201,6 +202,11 @@ def load_actions(spec, source, sessions, additional_cash=(), additional_shares=(
             raise ValueError('Competing terms for ' + str(key))
         events[key] = event
     records = [e for e in events.values() if sessions[0] <= pd.Timestamp(e['record_date']) <= sessions[-1]]
+    verified_transfer_ids = set()
+    for event in legacy_whole_transfers:
+        if event not in records:
+            raise ValueError('Premium transfer proof does not match the existing ledger event')
+        verified_transfer_ids.add(event['event_id'])
     approved = [e for e in records if e['event_id'].startswith(('v245_', 'v246_'))]
     added_shares = [e for e in read(extras)['accepted_events'] if e.get('literal_mixed_coefficients')]
     added_shares.extend(read(spec['legacy_transfer_source'])['accepted_events'])
@@ -221,6 +227,11 @@ def load_actions(spec, source, sessions, additional_cash=(), additional_shares=(
                 if any((e['symbol'], e['ex_date']) == (event['symbol'], event['ex_date']) for e in self.events):
                     raise ValueError('Share event collides with an existing event')
                 self.events.append(event)
+            self.events = [
+                dict(event, verified_legacy_whole_transfer=True)
+                if event['event_id'] in verified_transfer_ids else event
+                for event in self.events
+            ]
 
     return (Ledger, [e for e in records if not e.get('literal_mixed_coefficients')],
             [e for e in records if e.get('literal_mixed_coefficients')])
@@ -303,6 +314,32 @@ def verified_premium_transfer(path):
                   'announced_short_supplement_per_old_share', 'announced_medium_supplement_per_old_share')]
         if values != [cash * (1 - upfront), cash * (Decimal('.20') - upfront), cash * (Decimal('.10') - upfront)]:
             raise ValueError('Premium-transfer withholding does not reconcile')
+    return report['accepted_events']
+
+
+def verified_whole_legacy_transfer(path):
+    report = read(path)
+    if report['status'] != 'PASS_ADOPTED_LEGACY_CASH_AND_PREMIUM_TRANSFER':
+        raise ValueError('Unverified legacy whole-share transfer proof')
+    for event in report['accepted_events']:
+        if (event['tax_regime'] != 'legacy' or not event['literal_mixed_coefficients']
+                or number(event['bonus_per_share']) != ZERO
+                or number(event['transfer_per_share']) != 1):
+            raise ValueError('Only verified one-for-one legacy premium transfers are supported')
+        validate_legacy_event(dict(event, transfer_per_share='0'))
+        if number(event['announced_medium_supplement_per_old_share']) != number(event['cash_per_share']) * Decimal('.05'):
+            raise ValueError('Legacy medium withholding does not reconcile')
+        if sha(event['source_file']) != event['primary_sha256']:
+            raise ValueError('Changed legacy transfer original')
+        for ref in event['field_evidence'].values():
+            if sha(ref['source_file']) != ref['source_sha256']:
+                raise ValueError('Changed legacy transfer original')
+            page = PdfReader(ROOT / ref['source_file']).pages[ref['page'] - 1].extract_text()
+            if page[ref['start']:ref['end']] != ref['quote']:
+                raise ValueError('Changed legacy transfer quote')
+        rule = event['transfer_premium_tax_rule']
+        if sha(rule['source_file']) != rule['source_sha256']:
+            raise ValueError('Changed premium transfer tax rule')
     return report['accepted_events']
 
 
@@ -539,7 +576,9 @@ def replay_accounts(protocol, settings, output, details):
     extra_shares = [event for path in settings.get('legacy_bonus_proofs', []) for event in verified_legacy_bonus(path)]
     for path in settings.get('premium_transfer_proofs', []):
         extra_shares.extend(verified_premium_transfer(path))
-    ledger, cash, mixed = load_actions(spec, source, sessions, extra_cash, extra_shares)
+    legacy_whole = [event for path in settings.get('legacy_whole_transfer_proofs', [])
+                    for event in verified_whole_legacy_transfer(path)]
+    ledger, cash, mixed = load_actions(spec, source, sessions, extra_cash, extra_shares, legacy_whole)
     direction = settings.get('fractional_allocation')
     protocol_digest = sha(protocol)
     if direction:

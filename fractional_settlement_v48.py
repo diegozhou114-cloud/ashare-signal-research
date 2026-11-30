@@ -67,7 +67,7 @@ class FractionalScenarioLedger(TransferSimulationLedger):
             lots = [l for l in self.tax_lots if l['symbol'] == symbol and l['quantity']]
             if any(l.get('tax_age_unknown',False) for l in lots):
                 return dict(reason='NEW_SHARE_TAX_AGE_REQUIRED_FOR_ANOTHER_RECORD',symbol=symbol)
-            if not e.get('literal_mixed_coefficients'):
+            if not e.get('literal_mixed_coefficients') or e.get('verified_legacy_whole_transfer'):
                 continue
             physical = [l for l in self.physical_lots if l['symbol'] == symbol and l['quantity']]
             if len(physical) != 1 or len(lots) > 1:

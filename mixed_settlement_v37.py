@@ -54,7 +54,8 @@ class MixedSimulationLedger(CashSimulationLedger):
         day = pd.Timestamp(day)
         if clock == 'PRE_OPEN':
             for c in self.claims:
-                if not c['event'].get('literal_mixed_coefficients') or not c['remaining_qty']:
+                if (not c['event'].get('literal_mixed_coefficients') or not c['remaining_qty']
+                        or c['event'].get('verified_legacy_whole_transfer')):
                     continue
                 lot = self.tax_lots[c['lot_id']]
                 if holding_tier(lot['acquired'], day) != 'SHORT':
@@ -68,7 +69,7 @@ class MixedSimulationLedger(CashSimulationLedger):
                 lots = [l for l in self.tax_lots if l['symbol'] == symbol and l['quantity']]
                 if any(l.get('tax_age_unknown', False) for l in lots):
                     return dict(reason='NEW_SHARE_TAX_AGE_REQUIRED_FOR_ANOTHER_RECORD', symbol=symbol)
-                if not e.get('literal_mixed_coefficients'):
+                if not e.get('literal_mixed_coefficients') or e.get('verified_legacy_whole_transfer'):
                     continue
                 physical = [l for l in self.physical_lots if l['symbol'] == symbol and l['quantity']]
                 if len(physical) != 1 or len(lots) > 1:
@@ -145,7 +146,7 @@ class MixedSimulationLedger(CashSimulationLedger):
         if not quantity:
             return ZERO
         e = claim['event']
-        if e.get('literal_mixed_coefficients'):
+        if e.get('literal_mixed_coefficients') and not e.get('verified_legacy_whole_transfer'):
             if holding_tier(acquired, day) != 'SHORT':
                 raise ValueError('MIXED_ORIGINAL_LOT_LEFT_SHORT_DOMAIN')
             return money(number(e['announced_short_supplement_per_old_share'])*quantity)
@@ -180,7 +181,8 @@ class MixedSimulationLedger(CashSimulationLedger):
                         info = dict(event_id=c['event']['event_id'], acquired=str(lot['acquired'].date()),
                             disposal=str(self.day.date()), quantity=affected, tier=holding_tier(lot['acquired'], self.day),
                             tax_reserve_locked_cny=str(amount), actual_broker_debit=False)
-                        if c['event'].get('literal_mixed_coefficients'):
+                        if (c['event'].get('literal_mixed_coefficients') and
+                                not c['event'].get('verified_legacy_whole_transfer')):
                             info['announced_supplement_per_old_share'] = c['event']['announced_short_supplement_per_old_share']
                         else:
                             info['supplement_rate'] = str(supplement_rate(c['event'], lot['acquired'], self.day))
