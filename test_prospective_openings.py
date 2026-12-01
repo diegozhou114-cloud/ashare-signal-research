@@ -12,6 +12,7 @@ import pandas as pd
 
 from research.audit_public_paper_ledger import audit_scenario
 from research import collect_parallel_openings as parallel
+from research import run_prospective_sessions as session_runner
 from research.collect_prospective_ex_dates import inspect_page
 from research.paper_replay_verified_h3 import simulate
 from research.prospective_net_account_progress import summarize
@@ -19,6 +20,30 @@ from research.run_prospective_openings import due_windows
 
 
 class ProspectiveOpeningTests(unittest.TestCase):
+    def test_consecutive_sessions_route_only_due_openings_to_capture(self):
+        protocol = 'protocol.json'
+        day = '2026-12-04'
+        with (TemporaryDirectory() as work,
+              patch.object(session_runner, 'wait_for_session_clock') as wait,
+              patch.object(session_runner, 'path', side_effect=lambda p: Path(work) / p),
+              patch.object(session_runner.openings, 'plan', return_value={'cohorts': [{'hold_sessions': 1}]}) as plan,
+              patch.object(session_runner, 'collect_with_retry') as collect,
+              patch.object(session_runner, 'collect_close') as close,
+              patch.object(session_runner.openings, 'finish') as finish):
+            session_runner.run_session(protocol, day)
+            plan.assert_called_once_with(protocol, '2026-12-03', day)
+            collect.assert_called_once_with(protocol, day)
+            close.assert_called_once_with(day)
+            finish.assert_called_once_with(protocol, day)
+            self.assertEqual([(t.hour, t.minute) for _, t in (c.args for c in wait.call_args_list)],
+                             [(9, 32), (15, 10)])
+            collect.reset_mock()
+            plan.return_value = {'cohorts': []}
+            session_runner.run_session(protocol, day)
+            collect.assert_not_called()
+            self.assertEqual(close.call_count, 2)
+            self.assertEqual(finish.call_count, 2)
+
     def test_model_win_rates_use_common_cohorts_and_bound_missing_outcomes(self):
         sessions = pd.bdate_range('2026-11-25', periods=10).strftime('%Y-%m-%d').tolist()
         settings = dict(
