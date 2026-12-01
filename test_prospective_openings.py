@@ -1,7 +1,7 @@
 import json
 import subprocess
 import unittest
-from datetime import datetime
+from datetime import datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -18,6 +18,49 @@ from research.run_prospective_openings import due_windows
 
 
 class ProspectiveOpeningTests(unittest.TestCase):
+    def test_retry_waits_for_the_afternoon_and_keeps_the_registered_session(self):
+        day = '2026-12-01'
+        now = datetime(2026, 12, 1, 11, 29, tzinfo=parallel.LOCAL)
+        failure = parallel.OpeningSourcesUnavailable(day, {'Tencent': 'incomplete capture'}, True)
+
+        def advance(seconds):
+            nonlocal now
+            now += timedelta(seconds=seconds)
+
+        with (patch.object(parallel, 'collect', side_effect=[failure, None]) as collect,
+              patch.object(parallel, 'datetime', wraps=datetime) as clock,
+              patch.object(parallel, 'sleep', side_effect=advance) as delay):
+            clock.now.side_effect = lambda zone: now
+            parallel.collect_with_retry('protocol.json', day)
+        self.assertEqual(now.isoformat(), '2026-12-01T13:01:00+08:00')
+        self.assertEqual(collect.call_count, 2)
+        self.assertTrue(all(args == ('protocol.json', day) for args, _ in collect.call_args_list))
+        self.assertTrue(all(args[0] <= 30 for args, _ in delay.call_args_list))
+
+    def test_retry_surfaces_access_restrictions_and_respects_the_session_cutoff(self):
+        day = '2026-12-01'
+        for hour, minute, retryable in ((9, 50, False), (14, 49, True)):
+            failure = parallel.OpeningSourcesUnavailable(day, {'Sina': 'incomplete capture'}, retryable)
+            with (patch.object(parallel, 'collect', side_effect=failure) as collect,
+                  patch.object(parallel, 'datetime') as clock, patch.object(parallel, 'sleep') as delay):
+                clock.now.return_value = datetime(2026, 12, 1, hour, minute, tzinfo=parallel.LOCAL)
+                with self.assertRaises(parallel.OpeningSourcesUnavailable):
+                    parallel.collect_with_retry('protocol.json', day)
+            collect.assert_called_once_with('protocol.json', day)
+            delay.assert_not_called()
+
+    def test_transport_retry_rejects_a_batch_with_an_access_restriction(self):
+        with TemporaryDirectory() as tmp:
+            receipt = Path(tmp) / 'result.json'
+            bad_batches = [{'error': 'requests ConnectionError caused by NameResolutionError'}]
+            with (patch.object(parallel, 'path', side_effect=Path),
+                  patch.object(parallel, 'read', side_effect=lambda file: json.loads(Path(file).read_text()))):
+                receipt.write_text(json.dumps({'bad_batches': bad_batches}))
+                self.assertTrue(parallel.transient_failures(str(receipt), 'Tencent', 'incomplete capture'))
+                bad_batches.append({'error': 'ACCESS_RESTRICTED: HTTP 403'})
+                receipt.write_text(json.dumps({'bad_batches': bad_batches}))
+                self.assertFalse(parallel.transient_failures(str(receipt), 'Tencent', 'incomplete capture'))
+
     def test_parallel_capture_keeps_sina_through_a_tencent_timeout(self):
         day = '2026-11-27'
         plan = dict(cohorts=[dict(signal='signal.json', hold_sessions=1)], previous_audit='close.json',
