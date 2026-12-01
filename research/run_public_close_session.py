@@ -14,6 +14,7 @@ from asr_signal_audit_v87 import path
 from research.audit_completed_session_batch import verify_capture
 from research.capture_completed_session_batch import prepare as prepare_capture, run as capture
 from research.collect_sse_daily_market_halts import collect as collect_market_halts
+from research.collect_sse_opening_halts import collect as collect_opening_halts
 from research.verify_daily_issuer_halt import collect as collect_vendor_halts
 from run_cash_conservation_v139 import ROOT, read, sha, write
 
@@ -137,6 +138,16 @@ def seal_and_capture(day, context_rel, result, issuer_halt):
             inputs.extend([issuer_halt,rel,'research/verify_daily_issuer_halt.py'])
         except (OSError, ValueError, KeyError, requests.RequestException) as error:
             print('Issuer halt corroboration unavailable:', str(error), flush=True)
+    if halt_evidence:
+        manifest = read(capture_path / 'manifest.json')
+        proofs, evidence = collect_opening_halts(
+            day, read(raw_protocol)['registered_at'], read(halt_report)['rows'],
+            {row['symbol'] for row in manifest['records'] if not row['ok']},
+            f'data_research/asr_batch_status/{day}')
+        if proofs:
+            spec['sse_opening_halts'] = proofs
+            inputs.extend([*evidence, 'research/collect_sse_opening_halts.py',
+                           'research/verify_sse_opening_halt.py', 'research/verify_daily_issuer_halt.py'])
     spec['frozen_sha256'] = {file:sha(file) for file in inputs}
     write(audit_protocol, spec)
     commit(staged, f'Register {day} independent closing capture audit')
