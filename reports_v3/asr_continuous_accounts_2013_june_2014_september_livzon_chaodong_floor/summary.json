@@ -1,0 +1,3346 @@
+{
+  "status": "CONTINUOUS_ACCOUNT_HISTORICAL_DIAGNOSTIC",
+  "protocol_sha256": "924011360037606436837b249d4ed430056ef6293dc76fb2f0574c493acf11a6",
+  "principal_cny": 200000,
+  "exposure_cap": 1,
+  "scheduled_sessions": 3350,
+  "signal_days": 670,
+  "requested_start": "2013-01-04",
+  "historical_start": "2013-01-04",
+  "historical_end": "2026-10-23",
+  "latest_common_complete_session": "2014-10-13",
+  "accounts": {
+    "h1__5bps__asr": {
+      "model": "asr",
+      "horizon": 1,
+      "slippage_bps": 5,
+      "last_complete_session": "2014-11-19",
+      "complete_sessions": 453,
+      "first_account_interruption": {
+        "date": "2014-11-24",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sh600832",
+        "ex_date": "2014-11-24",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-08-19"
+      },
+      "first_unverified_opening": {
+        "date": "2014-11-20",
+        "check_date": "2014-11-20",
+        "symbol": "sh600250",
+        "side": "sell",
+        "reason": "MISSING_CURRENT_BAR"
+      },
+      "unverified_opening_count": 2,
+      "cash_audit": {
+        "journal_rows": 7032,
+        "verified_fills": 3503,
+        "verified_closes": 455,
+        "min_cash_cny": "6975.62"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 244800.95,
+        "marked_return": 0.22400474999999997,
+        "max_drawdown": -0.09580922638479872
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 400,
+        "transfer_qty": 399,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "924011360037606436837b249d4ed430056ef6293dc76fb2f0574c493acf11a6",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 1,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 10,
+        "MISSING_CURRENT_BAR": 268,
+        "MISSING_PREVIOUS_SESSION": 7,
+        "DIRECTIONAL_OPENING_GAP": 2,
+        "MAX20_HOLDINGS": 45
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__5bps__asr/equity.parquet": "d91383b5d4f5099ec0520ea2667c2a0611509a78f6782c804591748abc1a5c45",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__5bps__asr/orders.parquet": "652f1815678909f0c54e9bc1731445fedda1621e6ce09d7e4c20d3b7fe901eaa",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__5bps__asr/batches.parquet": "451859a7b46fc19332ddf7c031836fac8922560675518e607afadf99da25d6ee",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__5bps__asr/candidates.parquet": "9d6d8130426d3b2eca29bebe7f221a062801cdf6ed4bc28cdd3b7c789b524ade",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__5bps__asr/journal.json": "283c1f193b9cc4238a24c5a42c101e8d9c04408199f2815a16cfc1f6bc509763"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 249750.75,
+        "marked_return": 0.2487537500000001,
+        "max_drawdown": -0.09580922638479872
+      }
+    },
+    "h1__5bps__ridge": {
+      "model": "ridge",
+      "horizon": 1,
+      "slippage_bps": 5,
+      "last_complete_session": "2014-11-20",
+      "complete_sessions": 454,
+      "first_account_interruption": {
+        "date": "2014-11-21",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002519",
+        "ex_date": "2014-11-21",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-04-24"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 7047,
+        "verified_fills": 3515,
+        "verified_closes": 454,
+        "min_cash_cny": "8481.53"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 210975.27,
+        "marked_return": 0.05487635000000002,
+        "max_drawdown": -0.11209123380584463
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 1,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 26,
+        "MISSING_CURRENT_BAR": 102,
+        "DIRECTIONAL_OPENING_GAP": 23,
+        "MISSING_PREVIOUS_SESSION": 3,
+        "SUSPENDED_OR_UNKNOWN": 1,
+        "MAX20_HOLDINGS": 8
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__5bps__ridge/equity.parquet": "79035ff3c0387f00a8a581ce36c11fff86fbcec92a7c113d28a24dbe439325f2",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__5bps__ridge/orders.parquet": "eb8f9015c7e3cc2fd4c17e56322586013df7404ae199b3aca9a43afb1c166440",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__5bps__ridge/batches.parquet": "a65d66b64604b065027c86d0557adef64bcbc304ea2c7f6df2fd0a54cd88f964",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__5bps__ridge/candidates.parquet": "186ad0ac69d052ccac3fa1fe838f47203c92dcf8af7bc4b302598dd1c5e8f5a4",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__5bps__ridge/journal.json": "8443e9b314ec5cc1923a38bb8f24c86bc20bd30446b508e505b1496590c385fc"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 211377.82,
+        "marked_return": 0.056889100000000026,
+        "max_drawdown": -0.11209123380584463
+      }
+    },
+    "h1__5bps__asr_ranker_v58": {
+      "model": "asr_ranker_v58",
+      "horizon": 1,
+      "slippage_bps": 5,
+      "last_complete_session": "2014-12-01",
+      "complete_sessions": 461,
+      "first_account_interruption": {
+        "date": "2015-03-10",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002693",
+        "ex_date": "2015-03-10",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2014-05-22"
+      },
+      "first_unverified_opening": {
+        "date": "2014-12-02",
+        "check_date": "2014-12-02",
+        "symbol": "sz002491",
+        "side": "buy",
+        "reason": "MISSING_CURRENT_BAR"
+      },
+      "unverified_opening_count": 40,
+      "cash_audit": {
+        "journal_rows": 8152,
+        "verified_fills": 4067,
+        "verified_closes": 524,
+        "min_cash_cny": "8685.05"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 223936.4,
+        "marked_return": 0.11968200000000007,
+        "max_drawdown": -0.12475660509297437
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 0,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 13,
+        "MISSING_CURRENT_BAR": 146,
+        "MISSING_PREVIOUS_SESSION": 6,
+        "DIRECTIONAL_OPENING_GAP": 32,
+        "SUSPENDED_OR_UNKNOWN": 1,
+        "MAX20_HOLDINGS": 16
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__5bps__asr_ranker_v58/equity.parquet": "33e0caaa239f445c74794cb5af23f2e1001fbbdb3f76e3cd5f1c5a263fe6927b",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__5bps__asr_ranker_v58/orders.parquet": "f7f2ba391b92c58fc4ae85ba8724b63a3d20c6a54f1ec0cee9620a89e009ebc2",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__5bps__asr_ranker_v58/batches.parquet": "8506999b1ec1b15941772ce82291cc39f3e90033298d3fdad8dbd8be65b8e5e6",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__5bps__asr_ranker_v58/candidates.parquet": "c33c798f73de0843b6344b2b9a44a06035e7318158275232e2d290054eee8898",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__5bps__asr_ranker_v58/journal.json": "6950d95ea54b7a464ec6a3c1ea89c6de4790d811569f5ae92d541e1a40c2b6e4"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 223506.26,
+        "marked_return": 0.1175313,
+        "max_drawdown": -0.12475660509297437
+      }
+    },
+    "h1__5bps__asr_no_upfrac_v85": {
+      "model": "asr_no_upfrac_v85",
+      "horizon": 1,
+      "slippage_bps": 5,
+      "last_complete_session": "2014-11-20",
+      "complete_sessions": 454,
+      "first_account_interruption": {
+        "date": "2014-11-21",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002519",
+        "ex_date": "2014-11-21",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-04-24"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 7042,
+        "verified_fills": 3504,
+        "verified_closes": 454,
+        "min_cash_cny": "5798.89"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 245882.55,
+        "marked_return": 0.22941274999999983,
+        "max_drawdown": -0.09879704614837359
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 400,
+        "transfer_qty": 399,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "924011360037606436837b249d4ed430056ef6293dc76fb2f0574c493acf11a6",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 2,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 9,
+        "MISSING_CURRENT_BAR": 292,
+        "MISSING_PREVIOUS_SESSION": 11,
+        "MAX20_HOLDINGS": 51,
+        "DIRECTIONAL_OPENING_GAP": 2,
+        "EXISTING_BATCH": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__5bps__asr_no_upfrac_v85/equity.parquet": "eb4abee373fcf403cd2afad99b2a623296564b55fbf2a919650a7ed5e4350d89",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__5bps__asr_no_upfrac_v85/orders.parquet": "d1b0da40f1305e1f393da3ee2a4d6436da496596fe0ec85bb26d667d9adf1fb8",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__5bps__asr_no_upfrac_v85/batches.parquet": "1f693c3d5f25ca1e5a9bee4e11728f270db56fc9c3a3483fefd0bf0f50625210",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__5bps__asr_no_upfrac_v85/candidates.parquet": "8ccc0f735af8062cef520b89035d942d28a29d9ae5ceba41a9b456f9792ca4ee",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__5bps__asr_no_upfrac_v85/journal.json": "6d9ada1b093e9f9efd15057c58bb9fd5fa7a569192af37c6303d2f538a620db4"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 250185.75,
+        "marked_return": 0.2509287499999999,
+        "max_drawdown": -0.09879704614837359
+      }
+    },
+    "h1__10bps__asr": {
+      "model": "asr",
+      "horizon": 1,
+      "slippage_bps": 10,
+      "last_complete_session": "2014-11-19",
+      "complete_sessions": 453,
+      "first_account_interruption": {
+        "date": "2014-11-24",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sh600832",
+        "ex_date": "2014-11-24",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-08-19"
+      },
+      "first_unverified_opening": {
+        "date": "2014-11-20",
+        "check_date": "2014-11-20",
+        "symbol": "sh600250",
+        "side": "sell",
+        "reason": "MISSING_CURRENT_BAR"
+      },
+      "unverified_opening_count": 2,
+      "cash_audit": {
+        "journal_rows": 7020,
+        "verified_fills": 3497,
+        "verified_closes": 455,
+        "min_cash_cny": "5989.45"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 226224.65,
+        "marked_return": 0.1311232499999999,
+        "max_drawdown": -0.11202235084222212
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 400,
+        "transfer_qty": 399,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "924011360037606436837b249d4ed430056ef6293dc76fb2f0574c493acf11a6",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 1,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 13,
+        "MISSING_CURRENT_BAR": 268,
+        "MISSING_PREVIOUS_SESSION": 7,
+        "DIRECTIONAL_OPENING_GAP": 2,
+        "MAX20_HOLDINGS": 45
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__10bps__asr/equity.parquet": "e722dea5a9970994d0e91a9a5e727291b18057c697c4c21b0023a3ac0da125ee",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__10bps__asr/orders.parquet": "17d3c7f375e7931c786584abeb4f174c92c20d9eefe99279fc233a607ba88671",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__10bps__asr/batches.parquet": "f9cfa2c5189146e3b71d9ed045fe226570a75daa28938eb00b25f5c31c7fc0c7",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__10bps__asr/candidates.parquet": "77d72d4c4c246b537797dac47876a4b86d4fe8a18e3b3964d3b1ddddba186ac9",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__10bps__asr/journal.json": "4695cfc50cc9d48c9351087aa725b5dc1bc04e87dc8b5c4c9a715bdf1ff7bd96"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 231690.06,
+        "marked_return": 0.15845029999999993,
+        "max_drawdown": -0.11202235084222212
+      }
+    },
+    "h1__10bps__ridge": {
+      "model": "ridge",
+      "horizon": 1,
+      "slippage_bps": 10,
+      "last_complete_session": "2014-11-20",
+      "complete_sessions": 454,
+      "first_account_interruption": {
+        "date": "2014-11-21",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002519",
+        "ex_date": "2014-11-21",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-04-24"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 7007,
+        "verified_fills": 3495,
+        "verified_closes": 454,
+        "min_cash_cny": "7756.62"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 190324.45,
+        "marked_return": -0.04837775,
+        "max_drawdown": -0.16115726167160516
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 1,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 32,
+        "MISSING_CURRENT_BAR": 128,
+        "DIRECTIONAL_OPENING_GAP": 26,
+        "MISSING_PREVIOUS_SESSION": 4,
+        "SUSPENDED_OR_UNKNOWN": 1,
+        "MAX20_HOLDINGS": 11,
+        "EXISTING_BATCH": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__10bps__ridge/equity.parquet": "f3b580ed45dd60307b427e9ba0fb22a16ff12ac77a252c52575ad654b0abbf6b",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__10bps__ridge/orders.parquet": "4461b8c5d6b51d32a54f485f715e75875c031c20f5e5469f47cc688df99a8288",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__10bps__ridge/batches.parquet": "fb2f277d51a930599fa199604aaa8a6f9fea1dec66417e1acec040ddf49a26f9",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__10bps__ridge/candidates.parquet": "41dc1b862a74c90cd8c316e014c5c9537a5f38c36556fd4fd3e16d09dd59f367",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__10bps__ridge/journal.json": "95fd8b7cd26da496014fdbc95e9bb2cf57faea028c36cd71c89304e0f5ee24cd"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 191411.76,
+        "marked_return": -0.0429411999999999,
+        "max_drawdown": -0.16115726167160516
+      }
+    },
+    "h1__10bps__asr_ranker_v58": {
+      "model": "asr_ranker_v58",
+      "horizon": 1,
+      "slippage_bps": 10,
+      "last_complete_session": "2014-12-01",
+      "complete_sessions": 461,
+      "first_account_interruption": {
+        "date": "2015-03-10",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002693",
+        "ex_date": "2015-03-10",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2014-05-22"
+      },
+      "first_unverified_opening": {
+        "date": "2014-12-02",
+        "check_date": "2014-12-02",
+        "symbol": "sz002491",
+        "side": "buy",
+        "reason": "MISSING_CURRENT_BAR"
+      },
+      "unverified_opening_count": 40,
+      "cash_audit": {
+        "journal_rows": 8152,
+        "verified_fills": 4067,
+        "verified_closes": 524,
+        "min_cash_cny": "8454.00"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 205419.52,
+        "marked_return": 0.027097600000000055,
+        "max_drawdown": -0.14095194683752088
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 0,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 13,
+        "MISSING_CURRENT_BAR": 146,
+        "MISSING_PREVIOUS_SESSION": 6,
+        "DIRECTIONAL_OPENING_GAP": 32,
+        "SUSPENDED_OR_UNKNOWN": 1,
+        "MAX20_HOLDINGS": 16
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__10bps__asr_ranker_v58/equity.parquet": "a675042e3b4f68de7d2557c3711051f77d80c4733010197f8d3e73fa82bb08aa",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__10bps__asr_ranker_v58/orders.parquet": "762a7066ca317ee8b7bb5dc4f059ba7d9a751ce0deba99c017ad3444a05aab03",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__10bps__asr_ranker_v58/batches.parquet": "04def0a2137d1efc096da75e194289df9158d08c699efe86e8746124ff7b0ddf",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__10bps__asr_ranker_v58/candidates.parquet": "a382199bfb0834b3998ad70d969f3e8e36358f6ea788b7868053c49dfc0f0988",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__10bps__asr_ranker_v58/journal.json": "568fd1437aa1615036723fe15b7f5c906200a5d839eb2b38b77d82452cae8c46"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 206223.23,
+        "marked_return": 0.03111615000000012,
+        "max_drawdown": -0.14095194683752088
+      }
+    },
+    "h1__10bps__asr_no_upfrac_v85": {
+      "model": "asr_no_upfrac_v85",
+      "horizon": 1,
+      "slippage_bps": 10,
+      "last_complete_session": "2014-11-20",
+      "complete_sessions": 454,
+      "first_account_interruption": {
+        "date": "2014-11-21",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002519",
+        "ex_date": "2014-11-21",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-04-24"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 7034,
+        "verified_fills": 3500,
+        "verified_closes": 454,
+        "min_cash_cny": "6345.36"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 226579.37,
+        "marked_return": 0.13289685000000007,
+        "max_drawdown": -0.11452447601553617
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 400,
+        "transfer_qty": 399,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "924011360037606436837b249d4ed430056ef6293dc76fb2f0574c493acf11a6",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 2,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 12,
+        "MISSING_CURRENT_BAR": 292,
+        "MISSING_PREVIOUS_SESSION": 11,
+        "DIRECTIONAL_OPENING_GAP": 2,
+        "MAX20_HOLDINGS": 50,
+        "EXISTING_BATCH": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__10bps__asr_no_upfrac_v85/equity.parquet": "1fc3a0f021be8a0791dda03121a58c188a6a468df338d6c7881d5df1ed9ff662",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__10bps__asr_no_upfrac_v85/orders.parquet": "eed6e5d93dbf7b0700936da38d9fd7ae1b3551ea59c89661a3f46cfe5e2f049f",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__10bps__asr_no_upfrac_v85/batches.parquet": "a3172dbcd0c69a5b9ec3ed014eb51181fa99f93a767c8027c9bf23d7bc2ae9b8",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__10bps__asr_no_upfrac_v85/candidates.parquet": "5c9f8f0b73d7ba6d6cdfcd66faea4a3d96d8f562e7b3d034f35bf0c468c7230f",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__10bps__asr_no_upfrac_v85/journal.json": "ebf3da53ae438a8cb794ea128d5d6184a4de07355983fa9fa5e0ab3e1c676fb9"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 231606.71,
+        "marked_return": 0.15803354999999986,
+        "max_drawdown": -0.11452447601553617
+      }
+    },
+    "h1__20bps__asr": {
+      "model": "asr",
+      "horizon": 1,
+      "slippage_bps": 20,
+      "last_complete_session": "2014-11-19",
+      "complete_sessions": 453,
+      "first_account_interruption": {
+        "date": "2014-11-24",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sh600832",
+        "ex_date": "2014-11-24",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-08-19"
+      },
+      "first_unverified_opening": {
+        "date": "2014-11-20",
+        "check_date": "2014-11-20",
+        "symbol": "sh600250",
+        "side": "sell",
+        "reason": "MISSING_CURRENT_BAR"
+      },
+      "unverified_opening_count": 2,
+      "cash_audit": {
+        "journal_rows": 7020,
+        "verified_fills": 3497,
+        "verified_closes": 455,
+        "min_cash_cny": "6362.48"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 192038.03,
+        "marked_return": -0.039809850000000035,
+        "max_drawdown": -0.14112777898274242
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 400,
+        "transfer_qty": 399,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "924011360037606436837b249d4ed430056ef6293dc76fb2f0574c493acf11a6",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 1,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 13,
+        "MISSING_CURRENT_BAR": 268,
+        "MISSING_PREVIOUS_SESSION": 7,
+        "DIRECTIONAL_OPENING_GAP": 2,
+        "MAX20_HOLDINGS": 45
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__20bps__asr/equity.parquet": "c10f42177a5d309d8391701720758c7489eed0164e59534b05c8bd0d463016e3",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__20bps__asr/orders.parquet": "ae401daf1c929cfeaa2b1ee16d379454879dce7092d6c31f0fb58c3cb56976d8",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__20bps__asr/batches.parquet": "ed932273b222c3ec47e71332094bd36c61e61fff8f7376c4e301b2a2d9111537",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__20bps__asr/candidates.parquet": "bae194e900e8d834b4f72e1727ff65323472b6e8c41ac39a4a46002ad407f4a2",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__20bps__asr/journal.json": "864cd9fc809f5a561beda2f596447c9862151a1c87e599385ed2c2912a4101f3"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 198731.49,
+        "marked_return": -0.006342550000000058,
+        "max_drawdown": -0.14112777898274242
+      }
+    },
+    "h1__20bps__ridge": {
+      "model": "ridge",
+      "horizon": 1,
+      "slippage_bps": 20,
+      "last_complete_session": "2014-11-20",
+      "complete_sessions": 454,
+      "first_account_interruption": {
+        "date": "2014-11-21",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002519",
+        "ex_date": "2014-11-21",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-04-24"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 7007,
+        "verified_fills": 3495,
+        "verified_closes": 454,
+        "min_cash_cny": "7283.84"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 161448.86,
+        "marked_return": -0.19275570000000009,
+        "max_drawdown": -0.23855639922206984
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 1,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 33,
+        "MISSING_CURRENT_BAR": 128,
+        "DIRECTIONAL_OPENING_GAP": 26,
+        "MISSING_PREVIOUS_SESSION": 4,
+        "SUSPENDED_OR_UNKNOWN": 1,
+        "MAX20_HOLDINGS": 10,
+        "EXISTING_BATCH": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__20bps__ridge/equity.parquet": "6aa31db78737aec5344d4cad642148c8ef9da160dd2c387d10302d738d87d20b",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__20bps__ridge/orders.parquet": "9e6f18d9d08adcce28c344932c5391fd5a1787ef7750ecc425286f424deb038c",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__20bps__ridge/batches.parquet": "7cc360f39e67768bd0310057a17a0d42cc4b26098fcef8343da7807ba61157c1",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__20bps__ridge/candidates.parquet": "e3dfd0b7bde89f000d25f864ad3f27f141318190d9c1be54778f32a30ccab11a",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__20bps__ridge/journal.json": "bf145ae0117fe11cf4401f90db1a830e854720fbc99814397c7382710060668a"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 164185.84,
+        "marked_return": -0.17907079999999997,
+        "max_drawdown": -0.23855639922206984
+      }
+    },
+    "h1__20bps__asr_ranker_v58": {
+      "model": "asr_ranker_v58",
+      "horizon": 1,
+      "slippage_bps": 20,
+      "last_complete_session": "2014-12-01",
+      "complete_sessions": 461,
+      "first_account_interruption": {
+        "date": "2015-03-10",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002693",
+        "ex_date": "2015-03-10",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2014-05-22"
+      },
+      "first_unverified_opening": {
+        "date": "2014-12-02",
+        "check_date": "2014-12-02",
+        "symbol": "sz002491",
+        "side": "buy",
+        "reason": "MISSING_CURRENT_BAR"
+      },
+      "unverified_opening_count": 40,
+      "cash_audit": {
+        "journal_rows": 8152,
+        "verified_fills": 4067,
+        "verified_closes": 524,
+        "min_cash_cny": "6918.38"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 172770.01,
+        "marked_return": -0.13614994999999996,
+        "max_drawdown": -0.18747221876839126
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 0,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 13,
+        "MISSING_CURRENT_BAR": 146,
+        "MISSING_PREVIOUS_SESSION": 6,
+        "DIRECTIONAL_OPENING_GAP": 32,
+        "SUSPENDED_OR_UNKNOWN": 1,
+        "MAX20_HOLDINGS": 16
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__20bps__asr_ranker_v58/equity.parquet": "e7a574050fee72634adb0413673fdd930b5cef9ddebfa568f293a5301b164828",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__20bps__asr_ranker_v58/orders.parquet": "539d890694032df0135d66b94076c1c93c2773074da043236b419996c10f53af",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__20bps__asr_ranker_v58/batches.parquet": "6710700f87439b3ab58f858b716ed2eaf56b3ac59533c263b97cd898eed50e2f",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__20bps__asr_ranker_v58/candidates.parquet": "962c43063848ff1c2ad79e0cad735dcf9773e1b76543806b123681b1c0be29b8",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__20bps__asr_ranker_v58/journal.json": "25bc14c26f2fa06f4e4ccdf9810d5be46920e8cbc6e2777eee6c63772c457841"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 175859.29,
+        "marked_return": -0.12070354999999999,
+        "max_drawdown": -0.16960959276783205
+      }
+    },
+    "h1__20bps__asr_no_upfrac_v85": {
+      "model": "asr_no_upfrac_v85",
+      "horizon": 1,
+      "slippage_bps": 20,
+      "last_complete_session": "2014-11-20",
+      "complete_sessions": 454,
+      "first_account_interruption": {
+        "date": "2014-11-21",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002519",
+        "ex_date": "2014-11-21",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-04-24"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 7030,
+        "verified_fills": 3498,
+        "verified_closes": 454,
+        "min_cash_cny": "7042.11"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 192802.27,
+        "marked_return": -0.035988650000000066,
+        "max_drawdown": -0.14156083474492032
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 400,
+        "transfer_qty": 399,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "924011360037606436837b249d4ed430056ef6293dc76fb2f0574c493acf11a6",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 2,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 13,
+        "MISSING_CURRENT_BAR": 292,
+        "MISSING_PREVIOUS_SESSION": 11,
+        "DIRECTIONAL_OPENING_GAP": 2,
+        "MAX20_HOLDINGS": 50,
+        "EXISTING_BATCH": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__20bps__asr_no_upfrac_v85/equity.parquet": "28a3544269370b9941d872f26ca191a089c178f7f17195aec22bd1e467dd12a9",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__20bps__asr_no_upfrac_v85/orders.parquet": "3605b046ae5d8932ca42e90769a5991f46327802652a79bcd218f35ce61e4185",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__20bps__asr_no_upfrac_v85/batches.parquet": "e04044750246b1b45632b37356a81aa62589ebc20c411f33437fdf026d5beff6",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__20bps__asr_no_upfrac_v85/candidates.parquet": "7a524122fdd997c4de06eb496d80edd7afcf4a4e9c74e7866df711936dfed158",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h1__20bps__asr_no_upfrac_v85/journal.json": "e0abde781c5fa5f8b3ca9f30bde03d173f66f93abfa51f0e2541bfcee094443f"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 199032.84,
+        "marked_return": -0.004835800000000057,
+        "max_drawdown": -0.14156083474492032
+      }
+    },
+    "h3__5bps__asr": {
+      "model": "asr",
+      "horizon": 3,
+      "slippage_bps": 5,
+      "last_complete_session": "2014-11-06",
+      "complete_sessions": 444,
+      "first_account_interruption": {
+        "date": "2014-11-24",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sh600832",
+        "ex_date": "2014-11-24",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-08-19"
+      },
+      "first_unverified_opening": {
+        "date": "2014-11-07",
+        "check_date": "2014-11-07",
+        "symbol": "sh601318",
+        "side": "sell",
+        "reason": "MISSING_CURRENT_BAR"
+      },
+      "unverified_opening_count": 9,
+      "cash_audit": {
+        "journal_rows": 7022,
+        "verified_fills": 3471,
+        "verified_closes": 455,
+        "min_cash_cny": "6532.77"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 301345.0,
+        "marked_return": 0.5067250000000001,
+        "max_drawdown": -0.18393160636955108
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 400,
+        "transfer_qty": 399,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "924011360037606436837b249d4ed430056ef6293dc76fb2f0574c493acf11a6",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 6,
+      "blocked_reasons": {
+        "MISSING_CURRENT_BAR": 351,
+        "CASH_LOT_OR_CAPACITY": 7,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 5,
+        "MISSING_PREVIOUS_SESSION": 15,
+        "DIRECTIONAL_OPENING_GAP": 1,
+        "MAX20_HOLDINGS": 63
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__5bps__asr/equity.parquet": "f6172fbd796d16fee2b455e015c7388231064dba2280a0e7e40c040a6926e41e",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__5bps__asr/orders.parquet": "cf001b2b5886aa87132a4e820d6525810324494df5833b5ecabc1234f8e056b7",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__5bps__asr/batches.parquet": "599cbe982470615b41340f6fc31c3f73945ed2e0bc703d7f1dff868749a9577f",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__5bps__asr/candidates.parquet": "e043c5ed319a877e45aa1d6e9c1ece50f6afda70f1fcb18cc3c97cddbdff2657",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__5bps__asr/journal.json": "3607efb24ce22639d3cf848da9537e39215e8f2a83429acdb5f784ea022247a7"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 307744.67,
+        "marked_return": 0.5387233499999999,
+        "max_drawdown": -0.18393160636955108
+      }
+    },
+    "h3__5bps__ridge": {
+      "model": "ridge",
+      "horizon": 3,
+      "slippage_bps": 5,
+      "last_complete_session": "2014-11-20",
+      "complete_sessions": 454,
+      "first_account_interruption": {
+        "date": "2014-11-21",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002519",
+        "ex_date": "2014-11-21",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-04-24"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 7045,
+        "verified_fills": 3482,
+        "verified_closes": 454,
+        "min_cash_cny": "7119.81"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 266529.04,
+        "marked_return": 0.3326452,
+        "max_drawdown": -0.16703640007744835
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 7,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 22,
+        "MISSING_CURRENT_BAR": 186,
+        "MISSING_PREVIOUS_SESSION": 14,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 3,
+        "DIRECTIONAL_OPENING_GAP": 22,
+        "SUSPENDED_OR_UNKNOWN": 17,
+        "T1_OR_TRAILING_CAPACITY": 2,
+        "MAX20_HOLDINGS": 19
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__5bps__ridge/equity.parquet": "ff21dccc9bff15b0719a7c38e3b1a903c365df48340ab254251702cfa4883c32",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__5bps__ridge/orders.parquet": "2515b5f67ceea5b1c273461c986fe795d17a5631a318777381d80efde3c3791f",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__5bps__ridge/batches.parquet": "358032cec16e09ea50e661a87f6ecc905e5f44c66ce5f232f02a4964656b2390",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__5bps__ridge/candidates.parquet": "ce25000b3fe20c9dde37c49f7ca78a668bc7c2781622fe656e2ac75ecf276e40",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__5bps__ridge/journal.json": "5cc67b76785988b2ff3be2250c4d253d061aecad46bdbdd39605ba26e0d587e8"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 265983.1,
+        "marked_return": 0.3299154999999998,
+        "max_drawdown": -0.16703640007744835
+      }
+    },
+    "h3__5bps__asr_ranker_v58": {
+      "model": "asr_ranker_v58",
+      "horizon": 3,
+      "slippage_bps": 5,
+      "last_complete_session": "2014-11-13",
+      "complete_sessions": 449,
+      "first_account_interruption": {
+        "date": "2015-02-27",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sz002538",
+        "record_date": "2015-02-27",
+        "ex_date": "2015-03-02"
+      },
+      "first_unverified_opening": {
+        "date": "2014-11-14",
+        "check_date": "2014-11-14",
+        "symbol": "sh601700",
+        "side": "sell",
+        "reason": "MISSING_CURRENT_BAR"
+      },
+      "unverified_opening_count": 76,
+      "cash_audit": {
+        "journal_rows": 7983,
+        "verified_fills": 3964,
+        "verified_closes": 517,
+        "min_cash_cny": "8247.00"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 312182.67,
+        "marked_return": 0.5609133499999999,
+        "max_drawdown": -0.18924048074275723
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 2,
+      "blocked_reasons": {
+        "MISSING_CURRENT_BAR": 276,
+        "MAX20_HOLDINGS": 44,
+        "MISSING_PREVIOUS_SESSION": 20,
+        "CASH_LOT_OR_CAPACITY": 9,
+        "DIRECTIONAL_OPENING_GAP": 30,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 3,
+        "SUSPENDED_OR_UNKNOWN": 20,
+        "T1_OR_TRAILING_CAPACITY": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__5bps__asr_ranker_v58/equity.parquet": "b343309fd9719c66e99d9b371aac3a45632e8011ca44602edd502049ffcc6fbc",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__5bps__asr_ranker_v58/orders.parquet": "69c9fb9b6df618736fd9b32bee483bb7e85c993f179f54e4eabd8a5f251d8844",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__5bps__asr_ranker_v58/batches.parquet": "e442c455b0bbd5c6da27f9cfbcaa6a20cd4489862a4f69b111900982f85202a0",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__5bps__asr_ranker_v58/candidates.parquet": "b4b256fec7e810282490f4cf320caaaf9da384177e07e084e4fff91086dd41a4",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__5bps__asr_ranker_v58/journal.json": "d8c09284828c210db43a4c338a79053f4200c9f6ee0defdc705d2094c6a4e8fb"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 312273.92,
+        "marked_return": 0.5613695999999999,
+        "max_drawdown": -0.18924048074275723
+      }
+    },
+    "h3__5bps__asr_no_upfrac_v85": {
+      "model": "asr_no_upfrac_v85",
+      "horizon": 3,
+      "slippage_bps": 5,
+      "last_complete_session": "2014-11-06",
+      "complete_sessions": 444,
+      "first_account_interruption": {
+        "date": "2014-11-21",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002519",
+        "ex_date": "2014-11-21",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-04-24"
+      },
+      "first_unverified_opening": {
+        "date": "2014-11-07",
+        "check_date": "2014-11-07",
+        "symbol": "sh601318",
+        "side": "sell",
+        "reason": "MISSING_CURRENT_BAR"
+      },
+      "unverified_opening_count": 2,
+      "cash_audit": {
+        "journal_rows": 6970,
+        "verified_fills": 3439,
+        "verified_closes": 454,
+        "min_cash_cny": "6082.09"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 304940.47,
+        "marked_return": 0.5247023499999999,
+        "max_drawdown": -0.19853580842817697
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 400,
+        "transfer_qty": 399,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "924011360037606436837b249d4ed430056ef6293dc76fb2f0574c493acf11a6",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 7,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 8,
+        "MISSING_CURRENT_BAR": 395,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 5,
+        "MISSING_PREVIOUS_SESSION": 18,
+        "MAX20_HOLDINGS": 76,
+        "DIRECTIONAL_OPENING_GAP": 4,
+        "EXISTING_BATCH": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__5bps__asr_no_upfrac_v85/equity.parquet": "7ccb92f38f4b20ccc632838349b9c0461cb04c099571418d6892241f74cc646d",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__5bps__asr_no_upfrac_v85/orders.parquet": "62a8b49eefd3385cd7aa315bc5db2bb8a035fad04b9f9b9948ca5e863cbf1452",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__5bps__asr_no_upfrac_v85/batches.parquet": "e9fc10548f5f5377aaa17e9d5eda57e4016584fdb145b84abf33950853b5da2b",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__5bps__asr_no_upfrac_v85/candidates.parquet": "3d145252242fbf7367684e46c0ca97bb224a57acbe91edf5abb227aa17294fe9",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__5bps__asr_no_upfrac_v85/journal.json": "4d96a4b3835a30fc2c6e012d8ba5387ba1f8753e23f7187144576f2342dbeb49"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 306388.67,
+        "marked_return": 0.5319433499999999,
+        "max_drawdown": -0.19853580842817697
+      }
+    },
+    "h3__10bps__asr": {
+      "model": "asr",
+      "horizon": 3,
+      "slippage_bps": 10,
+      "last_complete_session": "2014-11-06",
+      "complete_sessions": 444,
+      "first_account_interruption": {
+        "date": "2014-11-24",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sh600832",
+        "ex_date": "2014-11-24",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-08-19"
+      },
+      "first_unverified_opening": {
+        "date": "2014-11-07",
+        "check_date": "2014-11-07",
+        "symbol": "sh601318",
+        "side": "sell",
+        "reason": "MISSING_CURRENT_BAR"
+      },
+      "unverified_opening_count": 9,
+      "cash_audit": {
+        "journal_rows": 7009,
+        "verified_fills": 3465,
+        "verified_closes": 455,
+        "min_cash_cny": "6466.46"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 280024.05,
+        "marked_return": 0.40012024999999984,
+        "max_drawdown": -0.18759017928322874
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 400,
+        "transfer_qty": 399,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "924011360037606436837b249d4ed430056ef6293dc76fb2f0574c493acf11a6",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 6,
+      "blocked_reasons": {
+        "MISSING_CURRENT_BAR": 351,
+        "CASH_LOT_OR_CAPACITY": 10,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 5,
+        "MISSING_PREVIOUS_SESSION": 15,
+        "DIRECTIONAL_OPENING_GAP": 1,
+        "MAX20_HOLDINGS": 63
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__10bps__asr/equity.parquet": "83e38ea39949137d3c0e1068d3b4cb44730606936712ec921f0b55f9fbe299b3",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__10bps__asr/orders.parquet": "9ea0eb3446b238a02fe1042eb44a75817a9c12c34e1cb7556c15a72dc0336c87",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__10bps__asr/batches.parquet": "4aa841fed0f54dc59996340694d38a8f2cef18307e2722654490b149ae826878",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__10bps__asr/candidates.parquet": "3d99d57956e6974dd9529c575f952040d91a2ee0b8f84c7364b98ede29b1fc41",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__10bps__asr/journal.json": "a721e22fa18195c14c734da836ee3e4e387e26f069dc0349bde5ccbf1777140c"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 286752.57,
+        "marked_return": 0.43376285000000014,
+        "max_drawdown": -0.18759017928322874
+      }
+    },
+    "h3__10bps__ridge": {
+      "model": "ridge",
+      "horizon": 3,
+      "slippage_bps": 10,
+      "last_complete_session": "2014-11-20",
+      "complete_sessions": 454,
+      "first_account_interruption": {
+        "date": "2014-11-21",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002519",
+        "ex_date": "2014-11-21",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-04-24"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 7040,
+        "verified_fills": 3480,
+        "verified_closes": 454,
+        "min_cash_cny": "6760.88"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 244576.79,
+        "marked_return": 0.22288394999999994,
+        "max_drawdown": -0.1719254839231089
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 7,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 24,
+        "MISSING_CURRENT_BAR": 186,
+        "MISSING_PREVIOUS_SESSION": 14,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 3,
+        "DIRECTIONAL_OPENING_GAP": 22,
+        "SUSPENDED_OR_UNKNOWN": 17,
+        "T1_OR_TRAILING_CAPACITY": 2,
+        "MAX20_HOLDINGS": 18
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__10bps__ridge/equity.parquet": "9e4a7619e06603e3bfa16155313d83becfb2060a6208b5ea14d213bb9d4ffd17",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__10bps__ridge/orders.parquet": "508966ff8925deb182102f1338226425bfa95820b29f6e017e8327bf4098c371",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__10bps__ridge/batches.parquet": "3c8656ad5a6694a7a2a053227cf4114920b387ef4dd5cfc8dbc395283ba04d94",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__10bps__ridge/candidates.parquet": "497a8049bec83a3d4c7d2037ebffc43ece7ecd6fb2eac567328270ac724259ff",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__10bps__ridge/journal.json": "743907d5df3c8779f75e980ae70f85caeef7037421a753a4d5fafe194f1d587b"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 245710.77,
+        "marked_return": 0.22855384999999995,
+        "max_drawdown": -0.1719254839231089
+      }
+    },
+    "h3__10bps__asr_ranker_v58": {
+      "model": "asr_ranker_v58",
+      "horizon": 3,
+      "slippage_bps": 10,
+      "last_complete_session": "2014-11-13",
+      "complete_sessions": 449,
+      "first_account_interruption": {
+        "date": "2015-02-27",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sz002538",
+        "record_date": "2015-02-27",
+        "ex_date": "2015-03-02"
+      },
+      "first_unverified_opening": {
+        "date": "2014-11-14",
+        "check_date": "2014-11-14",
+        "symbol": "sh601700",
+        "side": "sell",
+        "reason": "MISSING_CURRENT_BAR"
+      },
+      "unverified_opening_count": 76,
+      "cash_audit": {
+        "journal_rows": 7979,
+        "verified_fills": 3962,
+        "verified_closes": 517,
+        "min_cash_cny": "9330.31"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 287718.73,
+        "marked_return": 0.43859364999999984,
+        "max_drawdown": -0.192950113186811
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 2,
+      "blocked_reasons": {
+        "MISSING_CURRENT_BAR": 276,
+        "MAX20_HOLDINGS": 44,
+        "MISSING_PREVIOUS_SESSION": 20,
+        "CASH_LOT_OR_CAPACITY": 10,
+        "DIRECTIONAL_OPENING_GAP": 30,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 3,
+        "SUSPENDED_OR_UNKNOWN": 20,
+        "T1_OR_TRAILING_CAPACITY": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__10bps__asr_ranker_v58/equity.parquet": "6bd4981b30d7cd9cb4795c7d8b7515a640177171071a37a6b03dc74670751a12",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__10bps__asr_ranker_v58/orders.parquet": "ffbdc91ad0be8353457e0dbeaff32350753a50c171e8dd994301182d0002eb71",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__10bps__asr_ranker_v58/batches.parquet": "0496ed7703296255b2992b3ec077aced7c85c71aa547db70fe1fce520dd20e4d",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__10bps__asr_ranker_v58/candidates.parquet": "8854b1e654e370e04085db68709e38447d8d8f5a527c63d75f6730081f6dfb60",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__10bps__asr_ranker_v58/journal.json": "a36ef7824cc4eb63c69c9e89246a4a57f35675e350855b28db9fe724161fbab5"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 289177.49,
+        "marked_return": 0.44588744999999985,
+        "max_drawdown": -0.192950113186811
+      }
+    },
+    "h3__10bps__asr_no_upfrac_v85": {
+      "model": "asr_no_upfrac_v85",
+      "horizon": 3,
+      "slippage_bps": 10,
+      "last_complete_session": "2014-11-06",
+      "complete_sessions": 444,
+      "first_account_interruption": {
+        "date": "2014-11-21",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002519",
+        "ex_date": "2014-11-21",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-04-24"
+      },
+      "first_unverified_opening": {
+        "date": "2014-11-07",
+        "check_date": "2014-11-07",
+        "symbol": "sh601318",
+        "side": "sell",
+        "reason": "MISSING_CURRENT_BAR"
+      },
+      "unverified_opening_count": 2,
+      "cash_audit": {
+        "journal_rows": 6970,
+        "verified_fills": 3439,
+        "verified_closes": 454,
+        "min_cash_cny": "6306.77"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 282158.3,
+        "marked_return": 0.4107915,
+        "max_drawdown": -0.2037622529199895
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 400,
+        "transfer_qty": 399,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "924011360037606436837b249d4ed430056ef6293dc76fb2f0574c493acf11a6",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 7,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 8,
+        "MISSING_CURRENT_BAR": 395,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 5,
+        "MISSING_PREVIOUS_SESSION": 18,
+        "MAX20_HOLDINGS": 76,
+        "DIRECTIONAL_OPENING_GAP": 4,
+        "EXISTING_BATCH": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__10bps__asr_no_upfrac_v85/equity.parquet": "eaa44c1317f70fd27c8bab2fdc1ac8a34b081efd5ae12be2ccbbf122ffbfff9a",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__10bps__asr_no_upfrac_v85/orders.parquet": "bc4e711880bff7e113afaa0f441cb1d148df30dd8d45830ca20751f16c1f3e4b",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__10bps__asr_no_upfrac_v85/batches.parquet": "25e3c50862d595ce3ed360eb860165991d2ae2631bf0d3152c16e2526d69604c",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__10bps__asr_no_upfrac_v85/candidates.parquet": "00e7e96deca3c556a5402bc1dccfed194accbfb1b5f620fa6e8cb5631aff9af0",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__10bps__asr_no_upfrac_v85/journal.json": "c07b9ac31ace92cd338fb868cad46e4c5a418d9d1e8f3187c6814df2f6b3dd5f"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 284495.14,
+        "marked_return": 0.4224757000000001,
+        "max_drawdown": -0.2037622529199895
+      }
+    },
+    "h3__20bps__asr": {
+      "model": "asr",
+      "horizon": 3,
+      "slippage_bps": 20,
+      "last_complete_session": "2014-11-06",
+      "complete_sessions": 444,
+      "first_account_interruption": {
+        "date": "2014-11-24",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sh600832",
+        "ex_date": "2014-11-24",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-08-19"
+      },
+      "first_unverified_opening": {
+        "date": "2014-11-07",
+        "check_date": "2014-11-07",
+        "symbol": "sh601318",
+        "side": "sell",
+        "reason": "MISSING_CURRENT_BAR"
+      },
+      "unverified_opening_count": 9,
+      "cash_audit": {
+        "journal_rows": 7005,
+        "verified_fills": 3463,
+        "verified_closes": 455,
+        "min_cash_cny": "5129.91"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 240288.9,
+        "marked_return": 0.20144450000000003,
+        "max_drawdown": -0.21207508792425922
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 400,
+        "transfer_qty": 399,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "924011360037606436837b249d4ed430056ef6293dc76fb2f0574c493acf11a6",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 6,
+      "blocked_reasons": {
+        "MISSING_CURRENT_BAR": 351,
+        "CASH_LOT_OR_CAPACITY": 12,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 5,
+        "MISSING_PREVIOUS_SESSION": 15,
+        "DIRECTIONAL_OPENING_GAP": 1,
+        "MAX20_HOLDINGS": 62
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__20bps__asr/equity.parquet": "34a3b176392193293bf6fe96c430f3b6fdbeaf5ad3b212fbfa913fb86f4ee8e2",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__20bps__asr/orders.parquet": "ff6ba386a680592a424d8c194724acffd6a0a5540d29e918718455390e46fb6a",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__20bps__asr/batches.parquet": "f2a512d1d4cd5105ed9011d77b470786a30b2cbf14525c1eaf89bb2e133b32dd",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__20bps__asr/candidates.parquet": "9e65210d9ec8f485817344ee49b5e0b71d4ba4807553941a149dbf501cd10d50",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__20bps__asr/journal.json": "93104939698970503e1eef1135f3712e9506f3d5cb2af2f0b729c363377eecef"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 247246.5,
+        "marked_return": 0.23623250000000007,
+        "max_drawdown": -0.21207508792425922
+      }
+    },
+    "h3__20bps__ridge": {
+      "model": "ridge",
+      "horizon": 3,
+      "slippage_bps": 20,
+      "last_complete_session": "2014-11-20",
+      "complete_sessions": 454,
+      "first_account_interruption": {
+        "date": "2014-11-21",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002519",
+        "ex_date": "2014-11-21",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-04-24"
+      },
+      "first_unverified_opening": null,
+      "unverified_opening_count": 0,
+      "cash_audit": {
+        "journal_rows": 7035,
+        "verified_fills": 3478,
+        "verified_closes": 454,
+        "min_cash_cny": "6410.30"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 208558.46,
+        "marked_return": 0.042792299999999894,
+        "max_drawdown": -0.1956511347028349
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 7,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 27,
+        "MISSING_CURRENT_BAR": 186,
+        "MISSING_PREVIOUS_SESSION": 14,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 3,
+        "DIRECTIONAL_OPENING_GAP": 22,
+        "SUSPENDED_OR_UNKNOWN": 17,
+        "T1_OR_TRAILING_CAPACITY": 2,
+        "MAX20_HOLDINGS": 16
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__20bps__ridge/equity.parquet": "4ac661697d40db0f0fc673c88adaa3e5e3831cc40831c2b83578950d750e4229",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__20bps__ridge/orders.parquet": "9a38fb8ff35bf3ac9f6326aa1285d36c685e4a27d442d4ee02dbbdfdd18bf699",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__20bps__ridge/batches.parquet": "0d26fb0f3c07612432e862af302cf3e852839929362a5ad8a27b53c27c22c3fb",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__20bps__ridge/candidates.parquet": "a58f18125f5c8fd9bedbf4f5732ed2444e5d9d29a1946c21e24b250db7fa8a63",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__20bps__ridge/journal.json": "c3cc3c281c904e7d96458b110f643a9d51e079eb5809cc430560e77f08254a69"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 211385.19,
+        "marked_return": 0.056925950000000114,
+        "max_drawdown": -0.1956511347028349
+      }
+    },
+    "h3__20bps__asr_ranker_v58": {
+      "model": "asr_ranker_v58",
+      "horizon": 3,
+      "slippage_bps": 20,
+      "last_complete_session": "2014-11-13",
+      "complete_sessions": 449,
+      "first_account_interruption": {
+        "date": "2015-02-27",
+        "clock": "RECORD_CLOSE",
+        "reason": "UNKNOWN_TERMS_FOR_PRIMARY_RECORD_DATE",
+        "symbol": "sz002538",
+        "record_date": "2015-02-27",
+        "ex_date": "2015-03-02"
+      },
+      "first_unverified_opening": {
+        "date": "2014-11-14",
+        "check_date": "2014-11-14",
+        "symbol": "sh601700",
+        "side": "sell",
+        "reason": "MISSING_CURRENT_BAR"
+      },
+      "unverified_opening_count": 76,
+      "cash_audit": {
+        "journal_rows": 7975,
+        "verified_fills": 3960,
+        "verified_closes": 517,
+        "min_cash_cny": "7658.38"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 245370.84,
+        "marked_return": 0.2268542,
+        "max_drawdown": -0.2043238013331432
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 2,
+      "blocked_reasons": {
+        "MISSING_CURRENT_BAR": 276,
+        "MAX20_HOLDINGS": 42,
+        "MISSING_PREVIOUS_SESSION": 20,
+        "CASH_LOT_OR_CAPACITY": 13,
+        "DIRECTIONAL_OPENING_GAP": 30,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 3,
+        "SUSPENDED_OR_UNKNOWN": 20,
+        "T1_OR_TRAILING_CAPACITY": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__20bps__asr_ranker_v58/equity.parquet": "04b64bfc1e0cb1dcfb37555a444458727ba89deef8fc76d1d05f48f8c9fb4014",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__20bps__asr_ranker_v58/orders.parquet": "2ca18088cbf667803873488a8f7763fb87bfef23b8f5f1070974f8afee5c03df",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__20bps__asr_ranker_v58/batches.parquet": "61fefd7f53ebf6f20812a5635583315d24497f67aac140726cede8f5d33ef1d2",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__20bps__asr_ranker_v58/candidates.parquet": "30fb9e844d188c5260a3d22e8650c88449b37a3214938b56c8868df30a95e4b1",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__20bps__asr_ranker_v58/journal.json": "0310c160cf67ce0e6ef27b493ac641dd0774857b825bf93f878eb64da0bf83c7"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 248442.75,
+        "marked_return": 0.2422137499999999,
+        "max_drawdown": -0.2043238013331432
+      }
+    },
+    "h3__20bps__asr_no_upfrac_v85": {
+      "model": "asr_no_upfrac_v85",
+      "horizon": 3,
+      "slippage_bps": 20,
+      "last_complete_session": "2014-11-06",
+      "complete_sessions": 444,
+      "first_account_interruption": {
+        "date": "2014-11-21",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002519",
+        "ex_date": "2014-11-21",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-04-24"
+      },
+      "first_unverified_opening": {
+        "date": "2014-11-07",
+        "check_date": "2014-11-07",
+        "symbol": "sh601318",
+        "side": "sell",
+        "reason": "MISSING_CURRENT_BAR"
+      },
+      "unverified_opening_count": 2,
+      "cash_audit": {
+        "journal_rows": 6962,
+        "verified_fills": 3435,
+        "verified_closes": 454,
+        "min_cash_cny": "6669.93"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 242314.05,
+        "marked_return": 0.21157024999999985,
+        "max_drawdown": -0.21471607636711443
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 400,
+        "transfer_qty": 399,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "924011360037606436837b249d4ed430056ef6293dc76fb2f0574c493acf11a6",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 7,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 11,
+        "MISSING_CURRENT_BAR": 395,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 5,
+        "MISSING_PREVIOUS_SESSION": 18,
+        "DIRECTIONAL_OPENING_GAP": 4,
+        "MAX20_HOLDINGS": 75,
+        "EXISTING_BATCH": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__20bps__asr_no_upfrac_v85/equity.parquet": "1139b9ec8baa8d951dea89d611132c13447ebe2564a785271b320fdf6442f93e",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__20bps__asr_no_upfrac_v85/orders.parquet": "7205ffd6643ad3360ff3d3eb14591129f2cd5b57f04a2c1d1b847c03c84533ff",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__20bps__asr_no_upfrac_v85/batches.parquet": "f83b8e65a199a6ae45e9f9ee3f6b036bc02a59611a018dd41616a6f6ff8468fb",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__20bps__asr_no_upfrac_v85/candidates.parquet": "ffdd3036f72d6532045cb8fde607168a04b393d266f7260660afb16b365dab97",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h3__20bps__asr_no_upfrac_v85/journal.json": "7d174cbceccb176b5739b0ef46a4ff0ffb44eb6d2f7df6dfcd495a390b78bd38"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 245705.27,
+        "marked_return": 0.22852634999999988,
+        "max_drawdown": -0.21471607636711443
+      }
+    },
+    "h5__5bps__asr": {
+      "model": "asr",
+      "horizon": 5,
+      "slippage_bps": 5,
+      "last_complete_session": "2014-10-13",
+      "complete_sessions": 426,
+      "first_account_interruption": {
+        "date": "2014-11-24",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sh600832",
+        "ex_date": "2014-11-24",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-08-19"
+      },
+      "first_unverified_opening": {
+        "date": "2014-10-14",
+        "check_date": "2014-10-14",
+        "symbol": "sz002021",
+        "side": "sell",
+        "reason": "MISSING_CURRENT_BAR"
+      },
+      "unverified_opening_count": 38,
+      "cash_audit": {
+        "journal_rows": 6313,
+        "verified_fills": 3330,
+        "verified_closes": 455,
+        "min_cash_cny": "6007.03"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 392620.67,
+        "marked_return": 0.9631033499999999,
+        "max_drawdown": -0.17505704638599573
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 500,
+        "transfer_qty": 499,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "924011360037606436837b249d4ed430056ef6293dc76fb2f0574c493acf11a6",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 15,
+      "blocked_reasons": {
+        "MISSING_PREVIOUS_SESSION": 21,
+        "MAX20_HOLDINGS": 130,
+        "DIRECTIONAL_OPENING_GAP": 3,
+        "MISSING_CURRENT_BAR": 613,
+        "CASH_LOT_OR_CAPACITY": 3,
+        "SUSPENDED_OR_UNKNOWN": 5,
+        "T1_OR_TRAILING_CAPACITY": 1,
+        "EXISTING_BATCH": 2,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 3
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__5bps__asr/equity.parquet": "77d209be1902d7f66c93d24c91345c53655bf604d5eb313ad678e9f5d6a059bd",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__5bps__asr/orders.parquet": "908bf1189f546a7dbb617b4110a3deeb06871b972395033d682b38b99aefa890",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__5bps__asr/batches.parquet": "8d33d620ad98d9c98a0262d63e050490370dff5cf57142604036207aa2a0db61",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__5bps__asr/candidates.parquet": "0c10024c98a4c17edafa70b7b519a697708961c5546d341386cc6348b9b1308d",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__5bps__asr/journal.json": "a6e811643fafdd840e5e9ea64cc676e9afda139ff9063575759337b47d176690"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 392620.67,
+        "marked_return": 0.9631033499999999,
+        "max_drawdown": -0.17505704638599573
+      }
+    },
+    "h5__5bps__ridge": {
+      "model": "ridge",
+      "horizon": 5,
+      "slippage_bps": 5,
+      "last_complete_session": "2014-10-13",
+      "complete_sessions": 426,
+      "first_account_interruption": {
+        "date": "2014-11-21",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002519",
+        "ex_date": "2014-11-21",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-04-24"
+      },
+      "first_unverified_opening": {
+        "date": "2014-10-14",
+        "check_date": "2014-10-14",
+        "symbol": "sh600318",
+        "side": "sell",
+        "reason": "MISSING_CURRENT_BAR"
+      },
+      "unverified_opening_count": 37,
+      "cash_audit": {
+        "journal_rows": 6241,
+        "verified_fills": 3348,
+        "verified_closes": 454,
+        "min_cash_cny": "7193.32"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 322014.37,
+        "marked_return": 0.61007185,
+        "max_drawdown": -0.18483801071837558
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 15,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 20,
+        "MISSING_CURRENT_BAR": 469,
+        "MISSING_PREVIOUS_SESSION": 22,
+        "DIRECTIONAL_OPENING_GAP": 24,
+        "EXISTING_BATCH": 4,
+        "MAX20_HOLDINGS": 88,
+        "SUSPENDED_OR_UNKNOWN": 48,
+        "T1_OR_TRAILING_CAPACITY": 1,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 2
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__5bps__ridge/equity.parquet": "be8674c0e27984e5d8bc3877fe251ef388cbca38fbf810322a298cc350bf445d",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__5bps__ridge/orders.parquet": "0fe7a1b3e4959391d312322614dda9aa482a939b9b6edf7167bb5e0d798f49ab",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__5bps__ridge/batches.parquet": "579ff2bf290dd7caad543376909fd06eb1bad5543f24e3f91e12e3db6fb37a04",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__5bps__ridge/candidates.parquet": "e14a35a6ed78a36788ade8fa48c96d57d962d79ec8d4a30da27da5c7b133c10f",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__5bps__ridge/journal.json": "007c87a2e3261ad0892976ac2d0e0afe80be921f7a100e7b7e97cf4fe6dda2dd"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 322014.37,
+        "marked_return": 0.61007185,
+        "max_drawdown": -0.18483801071837558
+      }
+    },
+    "h5__5bps__asr_ranker_v58": {
+      "model": "asr_ranker_v58",
+      "horizon": 5,
+      "slippage_bps": 5,
+      "last_complete_session": "2014-10-27",
+      "complete_sessions": 436,
+      "first_account_interruption": {
+        "date": "2014-11-24",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sh600637",
+        "ex_date": "2014-11-24",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2014-07-24"
+      },
+      "first_unverified_opening": {
+        "date": "2014-10-28",
+        "check_date": "2014-10-28",
+        "symbol": "sz002050",
+        "side": "sell",
+        "reason": "MISSING_CURRENT_BAR"
+      },
+      "unverified_opening_count": 19,
+      "cash_audit": {
+        "journal_rows": 6236,
+        "verified_fills": 3395,
+        "verified_closes": 455,
+        "min_cash_cny": "5882.47"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 399969.82,
+        "marked_return": 0.9998491,
+        "max_drawdown": -0.17154160275432562
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 8,
+      "blocked_reasons": {
+        "MISSING_CURRENT_BAR": 362,
+        "MAX20_HOLDINGS": 94,
+        "MISSING_PREVIOUS_SESSION": 21,
+        "CASH_LOT_OR_CAPACITY": 3,
+        "DIRECTIONAL_OPENING_GAP": 15,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 6,
+        "SUSPENDED_OR_UNKNOWN": 52,
+        "EXISTING_BATCH": 3,
+        "T1_OR_TRAILING_CAPACITY": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__5bps__asr_ranker_v58/equity.parquet": "f14db90c2427c626b68085c2ccbacff17f04930d047c3fc7b8c1dd5afc17849c",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__5bps__asr_ranker_v58/orders.parquet": "f36a8b552d235a419da4adbe350c09249c77c1161024bc21e2fa82c8f585313f",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__5bps__asr_ranker_v58/batches.parquet": "dbd72d70688f46afd31d8fa4ebdb5557b9c941baa53f5ffaddc5dcde4d3cc1ea",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__5bps__asr_ranker_v58/candidates.parquet": "93162b536a3725238294fdabca91b5a47512312427abedb933d6d3469c24c889",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__5bps__asr_ranker_v58/journal.json": "1ce392891c8b188e1b935e267911941be517b1159baad93ee4bf5704b9cbffba"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 410927.38,
+        "marked_return": 1.0546369000000002,
+        "max_drawdown": -0.17154160275432562
+      }
+    },
+    "h5__5bps__asr_no_upfrac_v85": {
+      "model": "asr_no_upfrac_v85",
+      "horizon": 5,
+      "slippage_bps": 5,
+      "last_complete_session": "2014-10-13",
+      "complete_sessions": 426,
+      "first_account_interruption": {
+        "date": "2014-11-21",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002519",
+        "ex_date": "2014-11-21",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-04-24"
+      },
+      "first_unverified_opening": {
+        "date": "2014-10-14",
+        "check_date": "2014-10-14",
+        "symbol": "sz002021",
+        "side": "sell",
+        "reason": "MISSING_CURRENT_BAR"
+      },
+      "unverified_opening_count": 33,
+      "cash_audit": {
+        "journal_rows": 6347,
+        "verified_fills": 3350,
+        "verified_closes": 454,
+        "min_cash_cny": "6054.04"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 424636.27,
+        "marked_return": 1.1231813500000003,
+        "max_drawdown": -0.18909763327723939
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 500,
+        "transfer_qty": 499,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "924011360037606436837b249d4ed430056ef6293dc76fb2f0574c493acf11a6",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 15,
+      "blocked_reasons": {
+        "MISSING_PREVIOUS_SESSION": 18,
+        "MAX20_HOLDINGS": 126,
+        "CASH_LOT_OR_CAPACITY": 2,
+        "MISSING_CURRENT_BAR": 577,
+        "DIRECTIONAL_OPENING_GAP": 4,
+        "EXISTING_BATCH": 3,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 3
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__5bps__asr_no_upfrac_v85/equity.parquet": "89afbaf9bf296d3aa143010222f4a8c301cf426c672c0e958cf67ef508461f37",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__5bps__asr_no_upfrac_v85/orders.parquet": "343a691af91ffceb9bf0be5577ae5d2084217eb4e7eaf9b75726a8fb4c0f7f0c",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__5bps__asr_no_upfrac_v85/batches.parquet": "3c2c1c21f059e3df1ed4eef161ed5e1d55fb7e7109a1721805275d139fdbaace",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__5bps__asr_no_upfrac_v85/candidates.parquet": "fd747a0ff107a6fd524ed182c1ad6a6928ac525e157559d80a67f257dee4473f",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__5bps__asr_no_upfrac_v85/journal.json": "aede39826a7b30a764142d86166b65ed44cd6cf5bb4f8ff5bba82539ce5a1cc6"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 424636.27,
+        "marked_return": 1.1231813500000003,
+        "max_drawdown": -0.18909763327723939
+      }
+    },
+    "h5__10bps__asr": {
+      "model": "asr",
+      "horizon": 5,
+      "slippage_bps": 10,
+      "last_complete_session": "2014-10-13",
+      "complete_sessions": 426,
+      "first_account_interruption": {
+        "date": "2014-11-24",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sh600832",
+        "ex_date": "2014-11-24",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-08-19"
+      },
+      "first_unverified_opening": {
+        "date": "2014-10-14",
+        "check_date": "2014-10-14",
+        "symbol": "sz002021",
+        "side": "sell",
+        "reason": "MISSING_CURRENT_BAR"
+      },
+      "unverified_opening_count": 38,
+      "cash_audit": {
+        "journal_rows": 6291,
+        "verified_fills": 3326,
+        "verified_closes": 455,
+        "min_cash_cny": "7215.47"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 366431.42,
+        "marked_return": 0.8321570999999999,
+        "max_drawdown": -0.18012163989541985
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 400,
+        "transfer_qty": 399,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "924011360037606436837b249d4ed430056ef6293dc76fb2f0574c493acf11a6",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 15,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 5,
+        "MISSING_PREVIOUS_SESSION": 21,
+        "MAX20_HOLDINGS": 130,
+        "DIRECTIONAL_OPENING_GAP": 3,
+        "MISSING_CURRENT_BAR": 613,
+        "SUSPENDED_OR_UNKNOWN": 5,
+        "T1_OR_TRAILING_CAPACITY": 1,
+        "EXISTING_BATCH": 2,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 3
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__10bps__asr/equity.parquet": "e890964e1c4226750263e55bf1770c7c6d399682fc8bdc74070ec57f6f89422b",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__10bps__asr/orders.parquet": "bcc43b22af8e6fd63a17755000fcb7e29d0e8836aa76a23182319b7476ab2391",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__10bps__asr/batches.parquet": "f5daf8d01b24bcf4ac11b8a2edec17b045710708feb5340196f9f5c15bc14302",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__10bps__asr/candidates.parquet": "3ccb49a71595b86806ffec91adef3e2fa867e66d989a8e83dcebdf6405196fbd",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__10bps__asr/journal.json": "81ebcb0eb5c492cf39c1bc0edc5eb9442c129049d433ea4af4c7550b8841a734"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 366431.42,
+        "marked_return": 0.8321570999999999,
+        "max_drawdown": -0.18012163989541985
+      }
+    },
+    "h5__10bps__ridge": {
+      "model": "ridge",
+      "horizon": 5,
+      "slippage_bps": 10,
+      "last_complete_session": "2014-10-13",
+      "complete_sessions": 426,
+      "first_account_interruption": {
+        "date": "2014-11-21",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002519",
+        "ex_date": "2014-11-21",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-04-24"
+      },
+      "first_unverified_opening": {
+        "date": "2014-10-14",
+        "check_date": "2014-10-14",
+        "symbol": "sh600318",
+        "side": "sell",
+        "reason": "MISSING_CURRENT_BAR"
+      },
+      "unverified_opening_count": 37,
+      "cash_audit": {
+        "journal_rows": 6243,
+        "verified_fills": 3348,
+        "verified_closes": 454,
+        "min_cash_cny": "7475.83"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 297317.76,
+        "marked_return": 0.48658880000000004,
+        "max_drawdown": -0.18821965166706756
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 16,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 21,
+        "MISSING_CURRENT_BAR": 469,
+        "MISSING_PREVIOUS_SESSION": 22,
+        "DIRECTIONAL_OPENING_GAP": 24,
+        "EXISTING_BATCH": 4,
+        "MAX20_HOLDINGS": 87,
+        "SUSPENDED_OR_UNKNOWN": 48,
+        "T1_OR_TRAILING_CAPACITY": 1,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 2
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__10bps__ridge/equity.parquet": "02467ffc2e188e0083c3a5c64eabd0b63ae8e7a4f4b8dd302cde8129232611d5",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__10bps__ridge/orders.parquet": "96207f3b69e832d19efd39c6a00c72cb8be25ff480e2fd818386d7d516eb134f",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__10bps__ridge/batches.parquet": "21e8994e65c2e52f39ef4b2553e89cc302c3aa86f68929488804c6f120ebf38c",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__10bps__ridge/candidates.parquet": "ed44d3d9e777e2006a76803507168a045a148ee6ccc57b90c2675bf8ea46dcf8",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__10bps__ridge/journal.json": "b5e15d842a96b0b9a4ad69a6e0014ae5738f1a90426095ac96a49ab0a08418db"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 297317.76,
+        "marked_return": 0.48658880000000004,
+        "max_drawdown": -0.18821965166706756
+      }
+    },
+    "h5__10bps__asr_ranker_v58": {
+      "model": "asr_ranker_v58",
+      "horizon": 5,
+      "slippage_bps": 10,
+      "last_complete_session": "2014-10-27",
+      "complete_sessions": 436,
+      "first_account_interruption": {
+        "date": "2014-11-24",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sh600637",
+        "ex_date": "2014-11-24",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2014-07-24"
+      },
+      "first_unverified_opening": {
+        "date": "2014-10-28",
+        "check_date": "2014-10-28",
+        "symbol": "sz002050",
+        "side": "sell",
+        "reason": "MISSING_CURRENT_BAR"
+      },
+      "unverified_opening_count": 19,
+      "cash_audit": {
+        "journal_rows": 6212,
+        "verified_fills": 3393,
+        "verified_closes": 455,
+        "min_cash_cny": "4654.16"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 367060.44,
+        "marked_return": 0.8353022000000001,
+        "max_drawdown": -0.17789399766785063
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 8,
+      "blocked_reasons": {
+        "MISSING_CURRENT_BAR": 362,
+        "MAX20_HOLDINGS": 94,
+        "MISSING_PREVIOUS_SESSION": 21,
+        "CASH_LOT_OR_CAPACITY": 4,
+        "DIRECTIONAL_OPENING_GAP": 15,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 6,
+        "SUSPENDED_OR_UNKNOWN": 52,
+        "EXISTING_BATCH": 3,
+        "T1_OR_TRAILING_CAPACITY": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__10bps__asr_ranker_v58/equity.parquet": "259c359519bc19e854319e292deaf26d7dba9b4d535b866c6325f40405a1df89",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__10bps__asr_ranker_v58/orders.parquet": "8804664a7ad2e80ec65dfd89f956c26a42ecffb27d4dbfbebe0dff471795c344",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__10bps__asr_ranker_v58/batches.parquet": "aeec01b3436a82b935bdb00eafb684474a0010d2e6a986e1eb6e9fe17f024ddb",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__10bps__asr_ranker_v58/candidates.parquet": "a3053d87cd329353eb0614a81608c2a37973c8aec7c7163d18e819f29ef1a5a6",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__10bps__asr_ranker_v58/journal.json": "321c4d2023c4bd3cfc1ac996d91429bb03896d639bfeb55c8d24c78860fe20ae"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 377611.6,
+        "marked_return": 0.8880579999999998,
+        "max_drawdown": -0.17789399766785063
+      }
+    },
+    "h5__10bps__asr_no_upfrac_v85": {
+      "model": "asr_no_upfrac_v85",
+      "horizon": 5,
+      "slippage_bps": 10,
+      "last_complete_session": "2014-10-13",
+      "complete_sessions": 426,
+      "first_account_interruption": {
+        "date": "2014-11-21",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002519",
+        "ex_date": "2014-11-21",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-04-24"
+      },
+      "first_unverified_opening": {
+        "date": "2014-10-14",
+        "check_date": "2014-10-14",
+        "symbol": "sz002021",
+        "side": "sell",
+        "reason": "MISSING_CURRENT_BAR"
+      },
+      "unverified_opening_count": 33,
+      "cash_audit": {
+        "journal_rows": 6358,
+        "verified_fills": 3350,
+        "verified_closes": 454,
+        "min_cash_cny": "6768.72"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 390056.53,
+        "marked_return": 0.9502826500000001,
+        "max_drawdown": -0.19269990019372407
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 500,
+        "transfer_qty": 499,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "924011360037606436837b249d4ed430056ef6293dc76fb2f0574c493acf11a6",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 15,
+      "blocked_reasons": {
+        "MISSING_PREVIOUS_SESSION": 18,
+        "MAX20_HOLDINGS": 126,
+        "CASH_LOT_OR_CAPACITY": 2,
+        "MISSING_CURRENT_BAR": 577,
+        "DIRECTIONAL_OPENING_GAP": 4,
+        "EXISTING_BATCH": 3,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 3
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__10bps__asr_no_upfrac_v85/equity.parquet": "7c74abb7199209834fb31fa4c5c1e5a4c1f8a80f33ec5696b3a109eb6e47c22a",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__10bps__asr_no_upfrac_v85/orders.parquet": "5c069d872f8baacb9dad71185181d3c4e0d3b7e0a640dbbba3bd41639febbc60",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__10bps__asr_no_upfrac_v85/batches.parquet": "7c4cfb475451ed74c65b6df2c5120a3410c21b8b61bfa9c6a8ba05bca8ba7a5a",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__10bps__asr_no_upfrac_v85/candidates.parquet": "c9cfd1dd44127ff74db23f4dc0cb790babd5818110786aa639596f8b2ebf701e",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__10bps__asr_no_upfrac_v85/journal.json": "57b404a6eee96119de0d04dcea7ff079ec77b2e677e8d513fedf630bc55fa1d6"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 390056.53,
+        "marked_return": 0.9502826500000001,
+        "max_drawdown": -0.19269990019372407
+      }
+    },
+    "h5__20bps__asr": {
+      "model": "asr",
+      "horizon": 5,
+      "slippage_bps": 20,
+      "last_complete_session": "2014-10-13",
+      "complete_sessions": 426,
+      "first_account_interruption": {
+        "date": "2014-11-24",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sh600832",
+        "ex_date": "2014-11-24",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-08-19"
+      },
+      "first_unverified_opening": {
+        "date": "2014-10-14",
+        "check_date": "2014-10-14",
+        "symbol": "sz002021",
+        "side": "sell",
+        "reason": "MISSING_CURRENT_BAR"
+      },
+      "unverified_opening_count": 38,
+      "cash_audit": {
+        "journal_rows": 6278,
+        "verified_fills": 3317,
+        "verified_closes": 455,
+        "min_cash_cny": "6818.89"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 310158.38,
+        "marked_return": 0.5507919000000001,
+        "max_drawdown": -0.1862016508801001
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 400,
+        "transfer_qty": 399,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "924011360037606436837b249d4ed430056ef6293dc76fb2f0574c493acf11a6",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 15,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 9,
+        "MISSING_PREVIOUS_SESSION": 21,
+        "MAX20_HOLDINGS": 130,
+        "DIRECTIONAL_OPENING_GAP": 3,
+        "MISSING_CURRENT_BAR": 613,
+        "SUSPENDED_OR_UNKNOWN": 5,
+        "T1_OR_TRAILING_CAPACITY": 1,
+        "EXISTING_BATCH": 2,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 3
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__20bps__asr/equity.parquet": "f67db091183aff7e027eebc33c3aba8cec7db4c28ecdb9c4cfd6eeee3e42557d",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__20bps__asr/orders.parquet": "65f7064f696d091f47aa2007d4658ce7652891c2ffeacffaba315e80eb3b629c",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__20bps__asr/batches.parquet": "46bb8f918573fc995cb4b1f5a31a7a774b8234479a60df5df0f1d65b6ff650f0",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__20bps__asr/candidates.parquet": "c919cf742e341a63209d5f189c584ba79e2cebbe545aab641dbb5e28097488f9",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__20bps__asr/journal.json": "a418fc6f17fccbde4363c1c8b8720927349c0e6f3dd38af36a34c599c8e6968c"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 310158.38,
+        "marked_return": 0.5507919000000001,
+        "max_drawdown": -0.1862016508801001
+      }
+    },
+    "h5__20bps__ridge": {
+      "model": "ridge",
+      "horizon": 5,
+      "slippage_bps": 20,
+      "last_complete_session": "2014-10-13",
+      "complete_sessions": 426,
+      "first_account_interruption": {
+        "date": "2014-11-21",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002519",
+        "ex_date": "2014-11-21",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-04-24"
+      },
+      "first_unverified_opening": {
+        "date": "2014-10-14",
+        "check_date": "2014-10-14",
+        "symbol": "sh600318",
+        "side": "sell",
+        "reason": "MISSING_CURRENT_BAR"
+      },
+      "unverified_opening_count": 37,
+      "cash_audit": {
+        "journal_rows": 6226,
+        "verified_fills": 3346,
+        "verified_closes": 454,
+        "min_cash_cny": "6781.45"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 254782.15,
+        "marked_return": 0.27391075,
+        "max_drawdown": -0.19930300106635512
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 16,
+      "blocked_reasons": {
+        "CASH_LOT_OR_CAPACITY": 28,
+        "MISSING_CURRENT_BAR": 469,
+        "MISSING_PREVIOUS_SESSION": 22,
+        "DIRECTIONAL_OPENING_GAP": 24,
+        "EXISTING_BATCH": 4,
+        "MAX20_HOLDINGS": 81,
+        "SUSPENDED_OR_UNKNOWN": 48,
+        "T1_OR_TRAILING_CAPACITY": 1,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 2
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__20bps__ridge/equity.parquet": "786cd47b1d45254165c3f436c2c47463246edf3201409eb1f57169e0bb33d043",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__20bps__ridge/orders.parquet": "03bebbab0dec48af93007cfb774df69f06b2bf0d9baddec57348e77d479a80d0",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__20bps__ridge/batches.parquet": "d54ddbec29ac423a38e2c469aba3ba3d1febabd8f3aece1417dd617664bbdb81",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__20bps__ridge/candidates.parquet": "cc2b99da6f851e053036f0975d52ea1b3b2419a92b58540dd5126745e5d7e476",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__20bps__ridge/journal.json": "d03747e3cea4c0392142167d5625752397dd39c570e18a3a578176fee90610c8"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 254782.15,
+        "marked_return": 0.27391075,
+        "max_drawdown": -0.19930300106635512
+      }
+    },
+    "h5__20bps__asr_ranker_v58": {
+      "model": "asr_ranker_v58",
+      "horizon": 5,
+      "slippage_bps": 20,
+      "last_complete_session": "2014-10-27",
+      "complete_sessions": 436,
+      "first_account_interruption": {
+        "date": "2014-11-24",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sh600637",
+        "ex_date": "2014-11-24",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2014-07-24"
+      },
+      "first_unverified_opening": {
+        "date": "2014-10-28",
+        "check_date": "2014-10-28",
+        "symbol": "sz002050",
+        "side": "sell",
+        "reason": "MISSING_CURRENT_BAR"
+      },
+      "unverified_opening_count": 19,
+      "cash_audit": {
+        "journal_rows": 6186,
+        "verified_fills": 3391,
+        "verified_closes": 455,
+        "min_cash_cny": "6523.71"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 308660.21,
+        "marked_return": 0.5433010500000002,
+        "max_drawdown": -0.18466425060061797
+      },
+      "conditional_share_credit": null,
+      "mixed_sales_under_daily_net": 8,
+      "blocked_reasons": {
+        "MISSING_CURRENT_BAR": 362,
+        "MAX20_HOLDINGS": 92,
+        "MISSING_PREVIOUS_SESSION": 21,
+        "CASH_LOT_OR_CAPACITY": 7,
+        "DIRECTIONAL_OPENING_GAP": 15,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 6,
+        "SUSPENDED_OR_UNKNOWN": 52,
+        "EXISTING_BATCH": 3,
+        "T1_OR_TRAILING_CAPACITY": 1
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__20bps__asr_ranker_v58/equity.parquet": "1a02712bdfa751531f3c12ed73842be46ff3c11c9c00e9b0df248918c863da74",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__20bps__asr_ranker_v58/orders.parquet": "5800d944bf06520993d68380195a9651f20d96ddbb5dee6b747b1eda1722e0d9",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__20bps__asr_ranker_v58/batches.parquet": "fef7ae6b47292863a0d53de1dd6898179e09bfbf3e349b3a2250261a916bde99",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__20bps__asr_ranker_v58/candidates.parquet": "93909353739fdef4edd4bca06328c70063b546e8fc1374a0485b3a62da68b8e7",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__20bps__asr_ranker_v58/journal.json": "1d8bf8159ede39717915ceaa024abd46fd6f753c5d46f71fc5c0323e808ccf4a"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 318755.19,
+        "marked_return": 0.5937759499999999,
+        "max_drawdown": -0.18466425060061797
+      }
+    },
+    "h5__20bps__asr_no_upfrac_v85": {
+      "model": "asr_no_upfrac_v85",
+      "horizon": 5,
+      "slippage_bps": 20,
+      "last_complete_session": "2014-10-13",
+      "complete_sessions": 426,
+      "first_account_interruption": {
+        "date": "2014-11-21",
+        "clock": "PRE_OPEN",
+        "reason": "RECORD_DATE_AMBIGUOUS_POSSIBLE_ENTITLEMENT",
+        "symbol": "sz002519",
+        "ex_date": "2014-11-21",
+        "record_date": null,
+        "action_type": "unknown",
+        "possible_holding_since": "2013-04-24"
+      },
+      "first_unverified_opening": {
+        "date": "2014-10-14",
+        "check_date": "2014-10-14",
+        "symbol": "sz002021",
+        "side": "sell",
+        "reason": "MISSING_CURRENT_BAR"
+      },
+      "unverified_opening_count": 33,
+      "cash_audit": {
+        "journal_rows": 6339,
+        "verified_fills": 3348,
+        "verified_closes": 454,
+        "min_cash_cny": "6557.13"
+      },
+      "prefix_metrics": {
+        "last_nav_cny": 333926.35,
+        "marked_return": 0.66963175,
+        "max_drawdown": -0.2008480475668214
+      },
+      "conditional_share_credit": {
+        "event_id": "v46_sz002385_2013-05-28",
+        "original_qty": 500,
+        "transfer_qty": 499,
+        "primary_sha256": "01ae5bea8c7f27884f5ee02488aec7f0985d043fd28d08bf766896dee2d3cb9c",
+        "source_review_sha256": "5d63fb9869b80a90161f9b2ab9353097e24de745a3f2806e2e1744f5b849aaf4",
+        "protocol_sha256": "924011360037606436837b249d4ed430056ef6293dc76fb2f0574c493acf11a6",
+        "assumption_kind": "UNVERIFIED_CONSERVATIVE_INTEGER_ALLOCATION",
+        "actual_allocation_verified": false
+      },
+      "mixed_sales_under_daily_net": 15,
+      "blocked_reasons": {
+        "MISSING_PREVIOUS_SESSION": 18,
+        "MAX20_HOLDINGS": 126,
+        "CASH_LOT_OR_CAPACITY": 3,
+        "MISSING_CURRENT_BAR": 577,
+        "DIRECTIONAL_OPENING_GAP": 4,
+        "EXISTING_BATCH": 3,
+        "WHOLE_POSITION_AWAITS_SHARE_AVAILABILITY": 3
+      },
+      "output_sha256": {
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__20bps__asr_no_upfrac_v85/equity.parquet": "22aeee6bd12337a6450f5ddc13cbbff3b674861e4808508aee4370e4fdf11ab5",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__20bps__asr_no_upfrac_v85/orders.parquet": "6af9b1d783cc1e5e44f81f5e0a3eb060e148030a2c9df7da41b558b44fac0510",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__20bps__asr_no_upfrac_v85/batches.parquet": "2fe4bdb37adb526f27f0f784c81bb7f0a090f9f590c94e540643e9a675dc8a03",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__20bps__asr_no_upfrac_v85/candidates.parquet": "0a16773d37996adbbe0b24b4a944daa217e41548e8f1b418b16bdf683b28d472",
+        "data_research/asr_continuous_accounts_2013_june_2014_september_livzon_chaodong_floor/h5__20bps__asr_no_upfrac_v85/journal.json": "45a774932d77d10db17dcef28f9a7b624cbae9cbe6fb76a7e8fc0092a628ab79"
+      },
+      "matched_prefix_metrics": {
+        "last_nav_cny": 333926.35,
+        "marked_return": 0.66963175,
+        "max_drawdown": -0.2008480475668214
+      }
+    }
+  },
+  "source_evidence": {
+    "announcements": [
+      {
+        "symbol": "sh600732",
+        "file": "data_research/asr_continuous_evidence_2013/http002.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-02-26/62152374.PDF",
+        "quotes": [
+          "股权登记日：2013年3月1日",
+          "除权除息日：2013年3月4日"
+        ],
+        "record_date": "2013-03-01",
+        "ex_date": "2013-03-04"
+      },
+      {
+        "symbol": "sh600499",
+        "file": "data_research/asr_continuous_evidence_2013/http009.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-04-12/62352205.PDF",
+        "quotes": [
+          "股权登记日：2013年4月17日",
+          "除权（除息）日：2013年4月18日"
+        ],
+        "record_date": "2013-04-17",
+        "ex_date": "2013-04-18"
+      },
+      {
+        "symbol": "sh600707",
+        "file": "data_research/asr_continuous_evidence_2013/http005.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-03-29/62295923.PDF",
+        "quotes": [
+          "公司股票将于2013年3月29日停牌一天"
+        ],
+        "day": "2013-03-29"
+      },
+      {
+        "symbol": "sh600980",
+        "file": "data_research/asr_continuous_evidence_2013_more/http005.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-04-02/62314392.PDF",
+        "quotes": [
+          "公司股票将于2013年4月2日停牌一天"
+        ],
+        "day": "2013-04-02"
+      },
+      {
+        "symbol": "sz000661",
+        "file": "data_research/asr_continuous_evidence_2013_more/http006.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-05-21/62510004.PDF",
+        "quotes": [
+          "自2013年5月20日开市起停牌"
+        ],
+        "day": "2013-05-20"
+      },
+      {
+        "symbol": "sz002022",
+        "file": "data_research/asr_continuous_evidence_2013_actions/http001.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-04-19/62381602.PDF",
+        "quotes": [
+          "股权登记日为：2013年4月25日",
+          "除权除息日为：2013年4月26日"
+        ],
+        "record_date": "2013-04-25",
+        "ex_date": "2013-04-26"
+      },
+      {
+        "symbol": "sh601788",
+        "file": "data_research/asr_continuous_evidence_2013_actions/http003.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-04-22/62399094.PDF",
+        "quotes": [
+          "股权登记日：2013年4月25日",
+          "除息日：2013年4月26日"
+        ],
+        "record_date": "2013-04-25",
+        "ex_date": "2013-04-26"
+      },
+      {
+        "symbol": "sz000895",
+        "file": "data_research/asr_continuous_evidence_2013_may/http001.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-04-23/62406714.PDF",
+        "quotes": [
+          "股权登记日为2013年5月2日",
+          "除权除息日为2013年5月3日"
+        ],
+        "record_date": "2013-05-02",
+        "ex_date": "2013-05-03"
+      },
+      {
+        "symbol": "sh600309",
+        "file": "data_research/asr_continuous_evidence_2013_may/http003.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-04-24/62414671.PDF",
+        "quotes": [
+          "股权登记日2013年5月2日",
+          "除权（除息）日：2013年5月3日"
+        ],
+        "record_date": "2013-05-02",
+        "ex_date": "2013-05-03"
+      },
+      {
+        "symbol": "sh601877",
+        "file": "data_research/asr_continuous_evidence_2013_midmay/http001.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-04-25/62423508.PDF",
+        "quotes": [
+          "股权登记日2013年5月3日",
+          "除权（除息）日：2013年5月6日"
+        ],
+        "record_date": "2013-05-03",
+        "ex_date": "2013-05-06"
+      },
+      {
+        "symbol": "sh600227",
+        "file": "data_research/asr_continuous_evidence_2013_midmay/http003.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-04-26/62429587.PDF",
+        "quotes": [
+          "股权登记日：2013年5月6日",
+          "除息日：2013年5月7日"
+        ],
+        "record_date": "2013-05-06",
+        "ex_date": "2013-05-07",
+        "review_note": "The record day agrees throughout the notice. The detailed section mistypes the ex-date year. The headline ex-date agrees with the frozen event. No cash terms are bound."
+      },
+      {
+        "symbol": "sz002331",
+        "file": "data_research/asr_continuous_evidence_2013_latemay/http001.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-04-27/62438457.PDF",
+        "quotes": [
+          "股权登记日：2013年05月08日",
+          "除权除息日为：2013年05月09日"
+        ],
+        "record_date": "2013-05-08",
+        "ex_date": "2013-05-09"
+      },
+      {
+        "symbol": "sh601933",
+        "file": "data_research/asr_continuous_evidence_2013_latemay/http003.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-05-06/62462717.PDF",
+        "quotes": [
+          "股权登记日：2013年5月9日",
+          "除权（息）日：2013年5月10日"
+        ],
+        "record_date": "2013-05-09",
+        "ex_date": "2013-05-10"
+      },
+      {
+        "symbol": "sz002044",
+        "quotes": [
+          "股权登记日为：2013年5月10日",
+          "除权除息日为：2013年5月13日"
+        ],
+        "file": "data_research/asr_continuous_evidence_followup/http001.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-05-04/62456215.PDF",
+        "record_date": "2013-05-10",
+        "ex_date": "2013-05-13"
+      },
+      {
+        "symbol": "sh600814",
+        "quotes": [
+          "股权登记日2013年5月16日",
+          "除权（除息）日：2013年5月17日"
+        ],
+        "file": "data_research/asr_continuous_evidence_followup/http003.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-05-13/62484312.PDF",
+        "record_date": "2013-05-16",
+        "ex_date": "2013-05-17"
+      },
+      {
+        "symbol": "sz002637",
+        "record_date": "2013-05-09",
+        "ex_date": "2013-05-10",
+        "factor_observed_date": "2013-05-14",
+        "cash_per_share": "0.10",
+        "quotes": [
+          "股权登记日为：2013年5月9日",
+          "除权除息日为：2013年5月10日",
+          "每10股派1.00元人民币现金"
+        ],
+        "file": "data_research/asr_continuous_evidence_calendar_gaps/http017.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-05-03/62451047.PDF",
+        "alignment_halt": {
+          "start_date": "2013-05-08",
+          "file": "data_research/asr_continuous_evidence_002637/http001.bin",
+          "url": "https://static.cninfo.com.cn/finalpage/2013-05-14/62486985.PDF",
+          "quotes": [
+            "股票自2013年5月8日开市时起停牌",
+            "股票于2013年5月14日开市起复牌"
+          ]
+        }
+      },
+      {
+        "symbol": "sh600795",
+        "record_date": "2013-05-22",
+        "ex_date": "2013-05-23",
+        "quotes": [
+          "股权登记日2013年5月22日",
+          "除权（除息）日：2013年5月23日"
+        ],
+        "file": "data_research/asr_continuous_evidence_calendar_gaps/http020.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-05-17/62499341.PDF"
+      },
+      {
+        "symbol": "sz002345",
+        "record_date": "2013-05-21",
+        "ex_date": "2013-05-22",
+        "file": "data_research/asr_continuous_evidence_2013_posthalt/http002.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-05-16/62495035.PDF",
+        "quotes": [
+          "股权登记日为：2013年5月21日",
+          "除权除息日为：2013年5月22日"
+        ]
+      },
+      {
+        "symbol": "sz000616",
+        "record_date": "2013-05-27",
+        "ex_date": "2013-05-28",
+        "file": "data_research/asr_continuous_evidence_2013_payment_terms/http003.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-05-22/62512232.PDF",
+        "quotes": [
+          "股权登记日为：2013年5月27日",
+          "除权除息日为：2013年5月28日"
+        ]
+      },
+      {
+        "symbol": "sz002398",
+        "record_date": "2013-05-27",
+        "ex_date": "2013-05-28",
+        "file": "data_research/asr_continuous_evidence_2013_closemay/http001.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-05-22/62512790.PDF",
+        "quotes": [
+          "股权登记日为：2013年5月27日",
+          "除权除息日为：2013年5月28日"
+        ]
+      },
+      {
+        "symbol": "sz002028",
+        "record_date": "2013-05-28",
+        "ex_date": "2013-05-29",
+        "file": "data_research/asr_continuous_evidence_2013_closemay/http004.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-05-22/62512459.PDF",
+        "quotes": [
+          "股权登记日为：2013年5月28日",
+          "除权除息日为：2012年5月29日"
+        ],
+        "vendor_date_table": "data_research/asr_continuous_evidence_2013_closemay/sina_002028.html",
+        "published": "2013-05-22",
+        "review_note": "The implementation text prints an impossible ex-date year. The live Sina distribution table and the frozen price factor independently corroborate the following session in 2013. Only the record-date eligibility is used."
+      },
+      {
+        "symbol": "sh600765",
+        "file": "data_research/asr_continuous_evidence_2013_june/http004.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-06-13/62575038.PDF",
+        "quotes": [
+          "股权登记日：2013年6月18日",
+          "除权及除息日：2013年6月19日"
+        ],
+        "record_date": "2013-06-18",
+        "ex_date": "2013-06-19"
+      },
+      {
+        "symbol": "sz002344",
+        "file": "data_research/asr_continuous_evidence_002344_gap/http001.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-06-04/62553870.PDF",
+        "quotes": [
+          "将于2013年6月4日开市起复牌"
+        ],
+        "day": "2013-06-03",
+        "baostock_status": "data_research/asr_continuous_evidence_002344_gap/baostock_original.json"
+      },
+      {
+        "symbol": "sz000960",
+        "day": "2013-07-05",
+        "file": "data_research/asr_2013_july5_8_issuer_pdfs/http002.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-07-05/62776458.PDF",
+        "quotes": [
+          "自2013年7月5日开市起停牌"
+        ]
+      },
+      {
+        "symbol": "sh600208",
+        "day": "2013-07-08",
+        "file": "data_research/asr_2013_july5_8_issuer_pdfs/http003.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-07-06/62792642.PDF",
+        "quotes": [
+          "本公司股票自2013年7月8日起停牌"
+        ]
+      },
+      {
+        "symbol": "sh600863",
+        "record_date": "2013-07-05",
+        "ex_date": "2013-07-08",
+        "file": "data_research/asr_2013_july_600863_public_pdfs/http000.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-07-02/62755151.PDF",
+        "quotes": [
+          "股权登记日:2013年7月5日",
+          "除权（除息）日:2013年7月8日"
+        ]
+      },
+      {
+        "symbol": "sz002415",
+        "file": "data_research/asr_public_distribution_2013_july_01_15/http/http163.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-07-03/62765441.PDF",
+        "record_date": "2013-07-09",
+        "ex_date": "2013-07-10",
+        "quotes": [
+          "股权登记日为：2013年7月9日",
+          "本次所送（转）股于2013年7月10日直接记入股东证券账户"
+        ]
+      },
+      {
+        "symbol": "sz002070",
+        "record_date": "2013-07-09",
+        "ex_date": "2013-07-10",
+        "quotes": [
+          "股权登记日：2013年7月9日",
+          "除权日：2013年7月10日"
+        ],
+        "file": "data_research/asr_public_distribution_2013_july_01_15/http/http160.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-07-03/62765870.PDF"
+      },
+      {
+        "symbol": "sz002154",
+        "record_date": "2013-07-12",
+        "ex_date": "2013-07-15",
+        "file": "data_research/asr_public_distribution_2013_july_01_15/http/http080.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-07-09/62815115.PDF",
+        "quotes": [
+          "股权登记日为：2013年7月12日",
+          "15日通过股东托管证券公司"
+        ]
+      },
+      {
+        "symbol": "sh600720",
+        "record_date": "2013-07-12",
+        "ex_date": "2013-07-15",
+        "file": "data_research/asr_public_distribution_2013_july_01_15/http/http065.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-07-09/62815435.PDF",
+        "quotes": [
+          "股权登记日：2013年7月12日",
+          "除息除权日：2013年7月15日"
+        ]
+      },
+      {
+        "symbol": "sh600983",
+        "file": "data_research/asr_public_distribution_2013_july_16_31/http/http023.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-07-25/62867157.PDF",
+        "record_date": "2013-07-31",
+        "ex_date": "2013-08-01",
+        "quotes": [
+          "股权登记日2013年7月31日",
+          "除权（除息）日：2013年8月1日"
+        ],
+        "factor_observed_date": "2013-08-14",
+        "cash_per_share": "0.05",
+        "alignment_halt": {
+          "start_date": "2013-05-14",
+          "file": "data_research/asr_2013_600983_may_halt/http001.bin",
+          "quotes": [
+            "公司股票自2013年5月14日开市起停牌"
+          ],
+          "additional_sources": [
+            {
+              "file": "data_research/asr_2013_august_open_gaps/600983/http001.bin",
+              "quotes": [
+                "公司股票于2013年8月14日起复牌"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "symbol": "sh600578",
+        "file": "data_research/asr_public_distribution_2013_october/http/http006.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-10-17/63163218.PDF",
+        "record_date": "2013-10-22",
+        "ex_date": "2013-10-23",
+        "quotes": [
+          "股权登记日：2013年10月22日",
+          "除权日及除息日：2013年10月23日"
+        ]
+      },
+      {
+        "symbol": "sh600074",
+        "record_date": "2013-12-27",
+        "ex_date": "2014-01-06",
+        "file": "data_research/asr_2013_autumn_halt_201311_batch/600074/http002.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2014-01-01/63439148.PDF",
+        "quotes": [
+          "股权登记日：2013年12月27日",
+          "除权日：2014年1月6日",
+          "本次转增的股份直接划转给了公司管理人证券账户"
+        ]
+      },
+      {
+        "symbol": "sh600871",
+        "record_date": "2013-11-20",
+        "ex_date": "2013-11-21",
+        "file": "data_research/asr_public_distribution_2013_november/http/http004.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2013-11-15/63269788.PDF",
+        "quotes": [
+          "股权登记日：2013年11月20日",
+          "除权日：2013年11月21日",
+          "每股转增0.5股"
+        ]
+      },
+      {
+        "symbol": "sz002642",
+        "record_date": "2014-05-05",
+        "ex_date": "2014-05-06",
+        "factor_observed_date": "2014-05-13",
+        "cash_per_share": "0.035",
+        "file": "data_research/asr_public_distribution_2014_april_recovered/http/http145.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2014-04-28/63926046.PDF",
+        "quotes": [
+          "股权登记日为：2014年5月5日",
+          "除权除息日为：2014年5月6日"
+        ],
+        "alignment_halt": {
+          "start_date": "2014-02-18",
+          "file": "data_research/asr_2014_002642_factor_alignment/64017666.bin",
+          "quotes": [
+            "公司股票自2014年2月18日开市起停牌",
+            "公司股票于2014年5月13日开市起复牌"
+          ]
+        }
+      },
+      {
+        "symbol": "sz002311",
+        "file": "data_research/asr_public_distribution_2014_05/http/http389.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2014-05-15/64026934.PDF",
+        "record_date": "2014-05-20",
+        "ex_date": "2014-05-21",
+        "published": "2014-05-15",
+        "vendor_date_table": "data_research/asr_2014_002311_corrected_dividend/sina_history.bin",
+        "quotes": [
+          "股权登记日为：2014年05月20日",
+          "除权除息日为：2013年05月21日"
+        ],
+        "review_note": "Issuer record date is literal. The published ex-date and cash payment date both print 2013. The matching Sina historical implementation and frozen factor verify the ex-date. No cash payment date is bound."
+      },
+      {
+        "symbol": "sz002405",
+        "record_date": "2014-04-30",
+        "ex_date": "2014-05-05",
+        "factor_observed_date": "2014-05-22",
+        "cash_per_share": "0.046",
+        "file": "data_research/asr_public_distribution_2014_april_recovered/http/http173.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2014-04-24/63904644.PDF",
+        "quotes": [
+          "股权登记日为：2014年4月30日",
+          "除权除息日为：2014年5月5日"
+        ],
+        "alignment_halt": {
+          "start_date": "2014-02-28",
+          "file": "data_research/asr_2014_002405_may_factor_alignment/H2_AN201402270005176548.bin",
+          "quotes": [
+            "本公司股票自2014年2月28日开市起停牌"
+          ],
+          "additional_sources": [
+            {
+              "file": "data_research/asr_2014_002405_may_factor_alignment/H2_AN201405210005869721.bin",
+              "quotes": [
+                "公司股票将于2014年5月22日开市起复牌"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "symbol": "sz000062",
+        "record_date": "2014-05-08",
+        "ex_date": "2014-05-09",
+        "factor_observed_date": "2014-05-26",
+        "cash_per_share": "0.30",
+        "file": "data_research/asr_public_distribution_2014_april_recovered/http/http096.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2014-04-30/63952638.PDF",
+        "quotes": [
+          "股权登记日为:2014年5月8日",
+          "除权除息日为:2014年5月9日"
+        ],
+        "alignment_halt": {
+          "start_date": "2014-04-08",
+          "file": "data_research/asr_2014_may26_factor_alignment/sz000062/AN201404080005393557.bin",
+          "quotes": [
+            "自2014年4月8日开市起停牌"
+          ],
+          "additional_sources": []
+        }
+      },
+      {
+        "symbol": "sh601965",
+        "record_date": "2014-05-22",
+        "ex_date": "2014-05-23",
+        "factor_observed_date": "2014-05-26",
+        "cash_per_share": "0.20",
+        "file": "data_research/asr_public_distribution_2014_05/http/http316.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2014-05-17/64035254.PDF",
+        "quotes": [
+          "股权登记日：2014年5月22日",
+          "除权（除息）日：2014年5月23日"
+        ],
+        "alignment_halt": {
+          "start_date": "2014-05-13",
+          "file": "data_research/asr_2014_may26_factor_alignment/sh601965/AN201405120005788533.bin",
+          "quotes": [
+            "本公司股票自2014年5月13日起停牌"
+          ],
+          "additional_sources": [
+            {
+              "file": "data_research/asr_2014_may26_factor_alignment/sh601965/AN201405230005890309.bin",
+              "quotes": [
+                "公司股票于2014年5月26日复牌"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "symbol": "sz000413",
+        "file": "data_research/asr_public_distribution_2014_05/http/http213.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2014-05-22/64052463.PDF",
+        "record_date": "2014-05-27",
+        "ex_date": "2014-05-28",
+        "quotes": [
+          "本次资本公积金转增股本A股股权登记日为：2014年5月27日，除权日为：2014年5月28日"
+        ],
+        "review_note": "Use the issuer-confirmed A-share record date only. Older positions cannot establish entitlement by themselves. The stock transfer still requires independently verified share accounting when a position is present at the record close."
+      },
+      {
+        "symbol": "sz000024",
+        "file": "data_research/asr_public_distribution_2014_05/http/http071.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2014-05-30/64083104.PDF",
+        "record_date": "2014-06-05",
+        "ex_date": "2014-06-06",
+        "quotes": [
+          "A股权益登记日为2014年6月5日（R日），除息日为2014年6月6日"
+        ],
+        "review_note": "Bind the published A-share registration date. Separate mixed entitlement settlement remains required for any record-day holdings."
+      },
+      {
+        "symbol": "sz002148",
+        "file": "data_research/asr_2014_002148_resume_factor/AN201403290005343220.bin",
+        "url": "https://pdf.dfcfw.com/pdf/H2_AN201403290005343220_1.pdf",
+        "record_date": "2014-04-03",
+        "ex_date": "2014-04-04",
+        "factor_observed_date": "2014-06-09",
+        "cash_per_share": "0.15",
+        "transfer_per_share": "1",
+        "quotes": [
+          "股权登记日为2014年4月3日",
+          "除权除息日为2014年4月4日"
+        ],
+        "alignment_halt": {
+          "start_date": "2014-03-11",
+          "file": "data_research/asr_2014_002148_resume_factor/AN201403100005230890.bin",
+          "quotes": [
+            "公司股票自2014年3月11日起按重大资产重组事项停牌"
+          ],
+          "additional_sources": [
+            {
+              "file": "data_research/asr_2014_002148_resume_factor/AN201406080006018452.bin",
+              "quotes": [
+                "公司股票将于2014年6月9日开市起复牌"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "symbol": "sh600171",
+        "file": "data_research/asr_public_distribution_2014_06_mixed_recovery/http/http352.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2014-06-13/64131756.PDF",
+        "record_date": "2014-06-18",
+        "ex_date": "2014-06-19",
+        "factor_observed_date": "2014-06-23",
+        "cash_per_share": ".02",
+        "quotes": [
+          "股权登记日：2014年6月18日",
+          "除权（除息）日：2014年6月19日"
+        ],
+        "alignment_halt": {
+          "start_date": "2014-06-19",
+          "file": "data_research/asr_2014_600171_halt_factor/AN201406190006106585.bin",
+          "quotes": [
+            "因市场有关传闻于2014年6月19日临时停牌"
+          ],
+          "additional_sources": [
+            {
+              "file": "data_research/asr_2014_600171_halt_factor/AN201406200006116083.bin",
+              "quotes": [
+                "公司股票将于2014年6月23日起复牌交易"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "symbol": "sh600422",
+        "file": "data_research/asr_public_distribution_2014_06_mixed_recovery/http/http303.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2014-06-16/64137473.PDF",
+        "record_date": "2014-06-19",
+        "ex_date": "2014-06-20",
+        "factor_observed_date": "2014-06-23",
+        "cash_per_share": ".35",
+        "quotes": [
+          "股权登记日：2014年6月19日",
+          "除权（除息）日：2014年6月20日"
+        ],
+        "alignment_halt": {
+          "start_date": "2014-06-11",
+          "file": "data_research/asr_2014_600422_june_halt/AN201406100006035886.bin",
+          "quotes": [
+            "本公司股票自2014年6月11日起停牌"
+          ],
+          "additional_sources": []
+        }
+      },
+      {
+        "symbol": "sh600373",
+        "file": "data_research/asr_public_distribution_2014_06_mixed_recovery/http/http340.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2014-06-13/64132027.PDF",
+        "record_date": "2014-06-20",
+        "ex_date": "2014-06-23",
+        "factor_observed_date": "2014-06-24",
+        "cash_per_share": ".20",
+        "transfer_per_share": "0.8",
+        "quotes": [
+          "股权登记日：2014年6月20日",
+          "除权（除息）日：2014年6月23日"
+        ],
+        "alignment_halt": {
+          "start_date": "2014-03-17",
+          "file": "data_research/asr_2014_opening_missing_intervals/sh600373/1200002758.bin",
+          "quotes": [
+            "公司股票自2014年3月17日开市起停牌",
+            "本公司股票自2014年6月24日开市起复牌"
+          ]
+        }
+      },
+      {
+        "symbol": "sz002446",
+        "file": "data_research/asr_public_distribution_2014_06_mixed_recovery/http/http424.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2014-06-12/64128469.PDF",
+        "record_date": "2014-06-17",
+        "ex_date": "2014-06-18",
+        "factor_observed_date": "2014-06-26",
+        "cash_per_share": ".01",
+        "quotes": [
+          "股权登记日为：2014年6月17日",
+          "除权除息日为：2014年6月18日"
+        ],
+        "alignment_halt": {
+          "start_date": "2014-06-18",
+          "file": "data_research/asr_2014_002446_june_halt/AN201406170006086481.bin",
+          "quotes": [
+            "公司股票自2014年6月18日开市起停牌"
+          ],
+          "additional_sources": [
+            {
+              "file": "data_research/asr_2014_002446_june_halt/AN201406250006152811.bin",
+              "quotes": [
+                "公司股票自2014年6月26日开市起复牌"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "symbol": "sz002566",
+        "file": "data_research/asr_public_distribution_2014_05/http/http407.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2014-05-15/64026082.PDF",
+        "record_date": "2014-05-21",
+        "ex_date": "2014-05-22",
+        "factor_observed_date": "2014-06-27",
+        "cash_per_share": ".10",
+        "transfer_per_share": "0.5",
+        "quotes": [
+          "股权登记日为：2014年5月21日",
+          "除权除息日为：2014年5月22日"
+        ],
+        "alignment_halt": {
+          "start_date": "2014-03-31",
+          "file": "data_research/asr_2014_june27_source_batch/002566/AN201403310005354169.bin",
+          "quotes": [
+            "公司股票于2014年3月31日开市起临时停牌"
+          ],
+          "additional_sources": [
+            {
+              "file": "data_research/asr_2014_june27_source_batch/002566/AN201406260006164691.bin",
+              "quotes": [
+                "公司股票自2014年6月27日开市起复牌"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "symbol": "sh600675",
+        "file": "data_research/asr_public_distribution_2014_06_mixed_recovery/http/http466.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2014-06-11/64122314.PDF",
+        "record_date": "2014-06-16",
+        "ex_date": "2014-06-17",
+        "factor_observed_date": "2014-06-30",
+        "cash_per_share": "0.10",
+        "bonus_per_share": "0.20",
+        "quotes": [
+          "股权登记日：2014年6月16日",
+          "除权（除息）日：2014年6月17日",
+          "现金红利发放日：2014年6月17日",
+          "每股送红股0.2股，每股派发现金红利0.1元(含税)"
+        ],
+        "alignment_halt": {
+          "start_date": "2014-05-30",
+          "file": "data_research/asr_2014_600675_june_halt/AN201405290005938929.bin",
+          "quotes": [
+            "本公司股票自2014年5月30日起停牌"
+          ],
+          "additional_sources": [
+            {
+              "file": "data_research/asr_2014_600675_june_halt/AN201406270006172751.bin",
+              "quotes": [
+                "公司股票将于2014年6月30日起恢复交易"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "symbol": "sz002319",
+        "file": "data_research/asr_public_distribution_2014_06_mixed_recovery/http/http324.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2014-06-14/64135847.PDF",
+        "record_date": "2014-06-19",
+        "ex_date": "2014-06-20",
+        "factor_observed_date": "2014-07-10",
+        "cash_per_share": "0.03",
+        "quotes": [
+          "每10股派0.300000元人民币现金",
+          "本次权益分派股权登记日为：2014年6月19日",
+          "除权除息日为：2014年6月20日",
+          "现金红利将于2014年6月20日"
+        ],
+        "alignment_halt": {
+          "start_date": "2014-06-19",
+          "file": "data_research/asr_2014_002319_june_opening/AN201406200006115536.bin",
+          "quotes": [
+            "股票已于2014年6月18日13:00起停牌"
+          ],
+          "additional_sources": [
+            {
+              "file": "data_research/asr_2014_002319_june_opening/AN201407080006264255.bin",
+              "quotes": [
+                "公司股票将于2014年7月9日上午开市起继续停牌"
+              ]
+            },
+            {
+              "file": "data_research/asr_2014_002319_june_opening/AN201407090006276596.bin",
+              "quotes": [
+                "公司股票将于2014年7月10日开市起复牌"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "symbol": "sh600490",
+        "file": "data_research/asr_public_distribution_2014_06_mixed_recovery/http/http662.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2014-06-03/64094257.PDF",
+        "record_date": "2014-06-06",
+        "ex_date": "2014-06-09",
+        "factor_observed_date": "2014-07-15",
+        "cash_per_share": "0",
+        "transfer_per_share": ".7",
+        "quotes": [
+          "股权登记日2014年6月6日",
+          "除权（除息）日：2014年6月9日",
+          "公司2013年度不进行利润分配",
+          "向全体股东每10股转增7股"
+        ],
+        "alignment_halt": {
+          "start_date": "2014-04-01",
+          "file": "data_research/asr_2014_july_midmonth_halts/AN201404150005437805.bin",
+          "quotes": [
+            "公司股票已于2014年4月1日起停牌"
+          ]
+        }
+      },
+      {
+        "symbol": "sz002640",
+        "file": "data_research/asr_public_distribution_2014_06_mixed_recovery/http/http215.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2014-06-20/64155437.PDF",
+        "record_date": "2014-06-26",
+        "ex_date": "2014-06-27",
+        "factor_observed_date": "2014-07-17",
+        "cash_per_share": "0.045",
+        "quotes": [
+          "每10股派0.450000元人民币现金",
+          "本次权益分派股权登记日为：2014年6月26日",
+          "除权除息日为：2014年6月27日",
+          "现金红利将于2014年6月27日"
+        ],
+        "alignment_halt": {
+          "start_date": "2014-04-08",
+          "file": "data_research/asr_2014_july_midmonth_halts/AN201404080005393599.bin",
+          "quotes": [
+            "自2014年4月8日（星期二）开市起停牌"
+          ],
+          "additional_sources": [
+            {
+              "file": "data_research/asr_2014_july_midmonth_halts/AN201407160006357564.bin",
+              "quotes": [
+                "公司股票将于2014年7月17日开市起复牌交易"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "symbol": "sz000562",
+        "file": "data_research/asr_2014_late_july_issuer_terms/AN201407090006276302.bin",
+        "url": "https://pdf.dfcfw.com/pdf/H2_AN201407090006276302_1.pdf",
+        "record_date": "2014-07-16",
+        "ex_date": "2014-07-17",
+        "factor_observed_date": "2014-07-28",
+        "cash_per_share": "0.1",
+        "quotes": [
+          "股权登记日：2014年7月16日",
+          "除息日：2014年7月17日",
+          "现金红利将于2014年7月17日"
+        ],
+        "alignment_halt": {
+          "start_date": "2013-10-31",
+          "file": "data_research/asr_2014_late_july_issuer_terms/AN201310300004587194.bin",
+          "quotes": [
+            "自2013年10月30日13:00起停牌"
+          ]
+        }
+      },
+      {
+        "symbol": "sh600730",
+        "file": "data_research/asr_2014_late_july_issuer_terms/AN201406290006182254.bin",
+        "url": "https://pdf.dfcfw.com/pdf/H2_AN201406290006182254_1.pdf",
+        "record_date": "2014-07-03",
+        "ex_date": "2014-07-04",
+        "factor_observed_date": "2014-08-04",
+        "cash_per_share": "0.1",
+        "quotes": [
+          "股权登记日：2014年7月3日",
+          "除息日：2014年7月4日",
+          "现金红利发放日：2014年7月4日"
+        ],
+        "alignment_halt": {
+          "start_date": "2014-02-12",
+          "file": "data_research/asr_2014_late_july_issuer_terms/AN201402110005088889.bin",
+          "quotes": [
+            "本公司股票自2014年2月12日开市起停牌"
+          ]
+        }
+      },
+      {
+        "symbol": "sh600222",
+        "file": "data_research/asr_2014_late_july_issuer_terms/AN201406080006018516.bin",
+        "url": "https://pdf.dfcfw.com/pdf/H2_AN201406080006018516_1.pdf",
+        "record_date": "2014-06-12",
+        "ex_date": "2014-06-13",
+        "factor_observed_date": "2014-08-08",
+        "cash_per_share": "0.025",
+        "quotes": [
+          "股权登记日：2014年6月12日",
+          "除权（除息）日：2014年6月13日",
+          "现金红利发放日：2014年6月13日"
+        ],
+        "alignment_halt": {
+          "start_date": "2014-05-05",
+          "file": "data_research/asr_2014_late_july_issuer_terms/AN201404300005628822.bin",
+          "quotes": [
+            "本公司股票自2014年5月5日起停牌"
+          ]
+        }
+      },
+      {
+        "symbol": "sz002664",
+        "file": "data_research/asr_public_distribution_2014_08_mixed/http/http010.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2014-08-23/1200154272.PDF",
+        "record_date": "2014-08-29",
+        "ex_date": "2014-09-01",
+        "quotes": [
+          "股权登记日为：2014年8月29日",
+          "除权除息日为：2014年9月1日"
+        ]
+      },
+      {
+        "symbol": "sz002583",
+        "file": "data_research/asr_public_distribution_2014_09_mixed/http/http051.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2014-09-05/1200205292.PDF",
+        "record_date": "2014-09-12",
+        "ex_date": "2014-09-15",
+        "quotes": [
+          "股权登记日为：2014年9月12日",
+          "除权除息日为：2014年9月15日"
+        ]
+      },
+      {
+        "symbol": "sz002551",
+        "file": "data_research/asr_public_distribution_2014_08_mixed/http/http036.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2014-08-14/1200125646.PDF",
+        "record_date": "2014-08-19",
+        "ex_date": "2014-08-20",
+        "quotes": [
+          "股权登记日为：2014年8月19日",
+          "除权除息日为：2014年8月20日"
+        ],
+        "factor_observed_date": "2014-09-16",
+        "cash_per_share": ".1",
+        "transfer_per_share": ".3",
+        "alignment_halt": {
+          "start_date": "2014-06-12",
+          "file": "data_research/asr_2014_late_july_issuer_terms/AN201406110006045209.bin",
+          "quotes": [
+            "将于2014年6月12日（星期四）开市起停牌"
+          ]
+        }
+      },
+      {
+        "symbol": "sz000547",
+        "file": "data_research/asr_2014_late_july_issuer_terms/AN201405090005770916.bin",
+        "url": "https://pdf.dfcfw.com/pdf/H2_AN201405090005770916_1.pdf",
+        "record_date": "2014-05-16",
+        "ex_date": "2014-05-19",
+        "factor_observed_date": "2014-09-22",
+        "cash_per_share": ".05",
+        "quotes": [
+          "本次权益分派股权登记日为：2014年5月16日",
+          "除权除息日为：2014年5月19日"
+        ],
+        "alignment_halt": {
+          "start_date": "2014-04-17",
+          "file": "data_research/asr_2014_late_july_issuer_terms/AN201404160005445536.bin",
+          "quotes": [
+            "本公司股票自2014年4月17日开市起停牌"
+          ]
+        }
+      },
+      {
+        "symbol": "sz000536",
+        "file": "data_research/asr_public_distribution_2014_09_mixed/http/http022.bin",
+        "url": "https://static.cninfo.com.cn/finalpage/2014-09-19/1200246381.PDF",
+        "record_date": "2014-09-24",
+        "ex_date": "2014-09-25",
+        "quotes": [
+          "股权登记日：2014年9月24日",
+          "除权日：2014年9月25日"
+        ]
+      },
+      {
+        "symbol": "sz002312",
+        "file": "data_research/asr_2014_late_july_issuer_terms/AN201410230007403433.bin",
+        "url": "https://pdf.dfcfw.com/pdf/H2_AN201410230007403433_1.pdf",
+        "record_date": "2014-10-14",
+        "ex_date": "2014-10-23",
+        "quotes": [
+          "股权登记日2014年10月14日（R日）",
+          "（2014年10月23日，R+7日）即为发行成功的除权基准日"
+        ]
+      },
+      {
+        "symbol": "sz002296",
+        "file": "data_research/asr_2014_late_july_issuer_terms/AN201410200007363339.bin",
+        "url": "https://pdf.dfcfw.com/pdf/H2_AN201410200007363339_1.pdf",
+        "record_date": "2014-10-27",
+        "ex_date": "2014-10-28",
+        "quotes": [
+          "本次权益分派股权登记日：2014年10月27日",
+          "除权除息日：2014年10月28日"
+        ],
+        "factor_observed_date": "2014-10-30",
+        "cash_per_share": "0",
+        "transfer_per_share": ".7",
+        "alignment_halt": {
+          "start_date": "2014-09-29",
+          "file": "data_research/asr_2014_late_july_issuer_terms/AN201409260007135324.bin",
+          "quotes": [
+            "自2014年9月29日（星期一）开市起停牌"
+          ]
+        }
+      },
+      {
+        "symbol": "sh600180",
+        "file": "data_research/asr_2014_late_july_issuer_terms/AN201410230007402613.bin",
+        "url": "https://pdf.dfcfw.com/pdf/H2_AN201410230007402613_1.pdf",
+        "record_date": "2014-10-29",
+        "ex_date": "2014-10-30",
+        "quotes": [
+          "股权登记日：2014年10月29日",
+          "除息日：2014年10月30日"
+        ],
+        "factor_observed_date": "2014-11-13",
+        "cash_per_share": "0.17",
+        "alignment_halt": {
+          "start_date": "2014-10-23",
+          "file": "data_research/asr_2014_late_july_issuer_terms/AN201410230007402612.bin",
+          "quotes": [
+            "本公司股票自2014年10月23日起停牌"
+          ],
+          "additional_sources": [
+            {
+              "file": "data_research/asr_2014_late_july_issuer_terms/AN201411120007615004.bin",
+              "quotes": [
+                "公司股票将于2014年11月13日开市起复牌"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "exchange": {
+      "exchange_protocol": "research/asr_v236_sse_status_precheck.json",
+      "exchange_collection": "reports_v3/asr_v236/exchange_status_precheck_20261120/collection.json",
+      "calendar": "data_research/time_extension_v4/bars/sh000300.csv",
+      "exact_pause_leads": [
+        {
+          "symbol": "sh600418",
+          "day": "2013-03-18"
+        }
+      ]
+    },
+    "additional_exchange": [
+      {
+        "exchange_protocol": "research/asr_v241_historical_sse_status_batch1.json",
+        "exchange_collection": "reports_v3/asr_v241/historical_sse_status_batch1/collection.json",
+        "calendar": "data_research/time_extension_v4/bars/sh000300.csv",
+        "exact_pause_leads": [
+          {
+            "symbol": "sh600228",
+            "day": "2013-04-09"
+          }
+        ]
+      },
+      {
+        "exchange_protocol": "research/asr_continuous_sse_may.json",
+        "exchange_collection": "data_research/asr_continuous_sse_may/collection.json",
+        "calendar": "data_research/time_extension_v4/bars/sh000300.csv",
+        "exact_pause_leads": [
+          {
+            "symbol": "sh600462",
+            "day": "2013-05-02"
+          },
+          {
+            "symbol": "sh600315",
+            "day": "2013-05-14"
+          }
+        ]
+      },
+      {
+        "exchange_protocol": "research/asr_continuous_sse_may21.json",
+        "exchange_collection": "data_research/asr_continuous_sse_may21/collection.json",
+        "calendar": "data_research/time_extension_v4/bars/sh000300.csv",
+        "exact_pause_leads": [
+          {
+            "symbol": "sh600315",
+            "day": "2013-05-21"
+          }
+        ]
+      }
+    ]
+  },
+  "record_date_archives": {
+    "applied": 5816,
+    "withheld": {},
+    "archive_sha256": {
+      "reports_v3/asr_public_distribution_2014_05/record_dates.json": "d5bb81db1b6b2408a9e67c6eb270ca26a8f51f3cd38e817ebac5a270074d54f8",
+      "reports_v3/asr_public_distribution_2014_06_mixed_recovery/record_dates.json": "689df17085107b210a2ef74c520a65f06a40c51229ff87ae690732c8f8956ca7",
+      "reports_v3/asr_public_distribution_2014_07_mixed/record_dates.json": "6db31c6a436627d6bcabb4d24d783c06ec599fc7860724effec0c151bf2a4e91",
+      "reports_v3/asr_public_distribution_2016_06/record_dates.json": "4ef70ea963f3fb3425a88fae5c4fbcc621af7ffd53c7efc33dd004ebf0bc620f",
+      "reports_v3/asr_public_distribution_2016_08/record_dates.json": "94a6e2dce6a981ab44cdf929253ad188353d4e02dfd036b857e4c14e3d47394e",
+      "reports_v3/asr_public_distribution_2017_05/record_dates.json": "404f887d4ab6be8d5fbd79851a42256fcabf7c5da2f8af367221e3e6547741c9",
+      "reports_v3/asr_public_distribution_2017_06/record_dates.json": "64a4aa0b0dfc0f19ee9188cd622efcc060fa0be7d7c078d2c3f3130e0a8cdfd5",
+      "reports_v3/asr_public_distribution_2017_07/record_dates.json": "44a4c718f88dfc3fd7c11b312ca16531042805bfee4d34ad6454f88192f2d269",
+      "reports_v3/asr_public_distribution_2024_07/record_dates.json": "77aad1a229cb9bf24bfa5c8fb61ce4b3be211a61c9d25411fa33321962867c2d",
+      "reports_v3/asr_public_distribution_2024_08/record_dates.json": "317a1718453e1db6e2f9b8ae705e893072e82e17718d6c9843644a50648940b6",
+      "reports_v3/asr_public_distribution_2025_06_resumed/record_dates.json": "03e2ba897e624de64428b463b5cd20c92fe7de63d105b9cd1ac45fa3d7e2af1f",
+      "reports_v3/asr_public_distribution_2025_12/record_dates.json": "66965adb8ce9a276b333ec1d94a70090cba361e4e3a10f5d9cccffc9c25a346d",
+      "reports_v3/asr_public_distribution_2013_05_06_mixed/record_dates.json": "5d3f93183c84894479d0b2de961f7261f6fa795ac876a191f391482b7db7ef3d",
+      "reports_v3/asr_public_distribution_2013_july_01_15/record_dates.json": "641227cec4abee8c9c6084ce6bf60a2230867456a43ff8a393e1d7e6a29486f9",
+      "reports_v3/asr_public_distribution_2013_july_16_31/record_dates.json": "566cfd1fa0ee61c6d493829e8e8ee74a7d86687f963e98dd87f2f9e93c89e57d",
+      "reports_v3/asr_public_distribution_2013_august_01_15/record_dates.json": "2a43f764a4cbe27b411e74ca6bca1994f7d7a39ded4fd1b3187e16779772b322",
+      "reports_v3/asr_public_distribution_2013_august_16_31/record_dates.json": "249bf29698a08750b2b36003d26b7a1651d7666d3812790c4e95917fc8ed02e1",
+      "reports_v3/asr_public_distribution_2013_september/record_dates.json": "3c036e5d37ada0e3210f64a02cd964246a5c77f4a4bfb7ec22c0f4f8c1269410",
+      "reports_v3/asr_public_distribution_2013_october/record_dates.json": "6097f990aa799b2447dd309f8ffedc631975636c59f1922e0ee5b2e7847d10e5",
+      "reports_v3/asr_public_distribution_2013_november/record_dates.json": "2d6d6568614e67e2a1f1c2a18bbb6082f7ccaceac60018f3ed5c88eff0353306",
+      "reports_v3/asr_public_distribution_2013_december/record_dates.json": "2be6be950c9070ad4e55b2d54459492c38d2ffdbdfba14529980c40345c1cda1",
+      "reports_v3/asr_public_distribution_2014_january/record_dates.json": "43ad58c6e1bbbb590848a5d4da6ce4bb859f7179591da4e5d36fc72d33bd866e",
+      "reports_v3/asr_public_distribution_2014_february/record_dates.json": "649bb0b576ef3acf2d1cbf550046e233c6807381fe87fe466805058f53afdce0",
+      "reports_v3/asr_public_distribution_2014_march/record_dates.json": "9c2ae53d5645eee2e737b8c335c45097afabcf15129b87837c5ceadeffa68112",
+      "reports_v3/asr_public_distribution_2014_april_recovered/record_dates.json": "47a3328bb0371ef5e2e169a8d4ba1a77d026720d61e6ed5ca8d19787b1ce429e",
+      "reports_v3/asr_public_distribution_2014_08_mixed/record_dates.json": "92ba833c7113d3ced1c10ddb4d7b17b15ede0667e9c4f4398515bb8a05213048",
+      "reports_v3/asr_public_distribution_2014_09_mixed/record_dates.json": "55e46ff666debddcd312d8477804b648e6f11d4f27a94217b2c347b2d3ac6958",
+      "reports_v3/asr_continuous_cash_2014_june_selected/november_2014_zhefu_record_dates.json": "089ef7e8a95bb934abc3d20380a95602c0cbc2c53d77fbb0632ed64a1c52deaf"
+    }
+  },
+  "fractional_allocation": "floor",
+  "historical_pit_complete": false,
+  "broker_reconciled": false,
+  "qualified_win_rate": null
+}
