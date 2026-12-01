@@ -237,8 +237,10 @@ class MixedSimulationLedger(CashSimulationLedger):
         for c in self.claims:
             e = c['event']
             if c['active'] and not c['paid'] and self.day >= pd.Timestamp(e['pay_date']):
-                self.cash += c['net_cash']
                 c['paid'] = True
+                if e.get('pure_premium_transfer'):
+                    continue
+                self.cash += c['net_cash']
                 info = dict(event_id=e['event_id'], scheduled_date=e['pay_date'], credit_timing='conservative_session_close')
                 if regime_for(e['record_date']) == 'legacy':
                     info.update(gross=str(c['gross']), upfront_withholding=str(c['upfront_tax']), withholding_is_scenario_not_account_receipt=True)

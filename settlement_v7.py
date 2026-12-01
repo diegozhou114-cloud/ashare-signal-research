@@ -95,7 +95,8 @@ class DailyNetCashLedger:
         for claim in self.claims:
             if not claim['active'] and day >= pd.Timestamp(claim['event']['ex_date']):
                 claim['active'] = True
-                self._record('dividend_receivable', event_id=claim['event']['event_id'], gross=str(claim['gross']))
+                if not claim['event'].get('pure_premium_transfer'):
+                    self._record('dividend_receivable', event_id=claim['event']['event_id'], gross=str(claim['gross']))
 
     def _trading(self):
         if self.day is None or self.closed: raise ValueError('Not in open session')

@@ -48,6 +48,31 @@ def prepare(allocated=499,q=500,extra=(),selected=True):
 
 
 class FractionalCases(unittest.TestCase):
+    def test_pure_premium_credit_changes_shares_without_booked_cash(self):
+        ledger, refusal = prepare()
+        self.assertIsNone(refusal)
+        ledger.events.append(dict(event_id='pure_premium', symbol='sz002664', tax_regime='legacy',
+            record_date='2013-05-30', ex_date='2013-05-31', pay_date='2013-05-31',
+            credit_date='2013-05-31', first_trading_date='2013-05-31',
+            cash_per_share='0', bonus_per_share='0', transfer_per_share='.5',
+            announced_net_cash_per_share='0', announced_short_supplement_per_old_share='0',
+            announced_medium_supplement_per_old_share='0', literal_mixed_coefficients=True,
+            verified_legacy_whole_transfer=True, pure_premium_transfer=True))
+        for day in pd.bdate_range('2013-05-28', '2013-05-30'):
+            ledger.on_open(day)
+            if day == pd.Timestamp('2013-05-29'):
+                ledger.buy('sz002664', 200, 10)
+            self.assertIsNone(ledger.scope_guard(day, 'RECORD_CLOSE'))
+            ledger.on_close()
+        cash = ledger.cash
+        ledger.on_open('2013-05-31')
+        self.assertEqual(ledger.quantities(ledger.physical_lots)['sz002664'], 300)
+        self.assertEqual(ledger.new_credits[0]['transfer_qty'], 100)
+        ledger.on_close()
+        self.assertEqual(ledger.cash, cash)
+        kinds = {row['kind'] for row in ledger.receipts if row.get('event_id') == 'pure_premium'}
+        self.assertEqual(kinds, {'MIXED_SHARE_CREDIT'})
+
     def test_verified_premium_checks_each_original_tax_lot_before_credit(self):
         dates = pd.bdate_range('2013-05-20', '2014-06-23')
         for allocation_case in (None, case()):

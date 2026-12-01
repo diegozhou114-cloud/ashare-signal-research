@@ -324,17 +324,28 @@ def verified_whole_legacy_transfer(path):
         raise ValueError('Unverified legacy whole-share transfer proof')
     for event in report['accepted_events']:
         transfer = number(event['transfer_per_share'])
+        pure = event.get('pure_premium_transfer') is True
         if (event['tax_regime'] != 'legacy' or not event['literal_mixed_coefficients']
                 or number(event['bonus_per_share']) != ZERO
                 or transfer <= ZERO):
             raise ValueError('Only verified legacy premium transfers are supported')
-        validate_legacy_event(dict(event, transfer_per_share='0'))
-        if number(event['announced_medium_supplement_per_old_share']) != number(event['cash_per_share']) * Decimal('.05'):
-            raise ValueError('Legacy medium withholding does not reconcile')
+        if pure:
+            if (event.get('primary_verified') is not True or event.get('tax_conflict') is not False
+                    or any(number(event[k]) != ZERO for k in ('cash_per_share', 'announced_net_cash_per_share',
+                        'announced_short_supplement_per_old_share', 'announced_medium_supplement_per_old_share'))):
+                raise ValueError('Unverified or nonzero cash on a pure premium transfer')
+            a, r, x, p, c, t = pd.to_datetime([event[k] for k in ('announcement_date', 'record_date',
+                'ex_date', 'pay_date', 'credit_date', 'first_trading_date')])
+            if not (a <= r < x == p == c <= t and pd.Timestamp('2013-01-01') <= x < pd.Timestamp('2015-09-08')):
+                raise ValueError('Invalid pure premium transfer clocks')
+        else:
+            validate_legacy_event(dict(event, transfer_per_share='0'))
+            if number(event['announced_medium_supplement_per_old_share']) != number(event['cash_per_share']) * Decimal('.05'):
+                raise ValueError('Legacy medium withholding does not reconcile')
         if sha(event['source_file']) != event['primary_sha256']:
             raise ValueError('Changed legacy transfer original')
         refs = list(event['field_evidence'].values())
-        if transfer != 1:
+        if pure or transfer != 1:
             refs.append(report['capital_origin'][event['symbol']])
         for ref in refs:
             if sha(ref['source_file']) != ref['source_sha256']:
