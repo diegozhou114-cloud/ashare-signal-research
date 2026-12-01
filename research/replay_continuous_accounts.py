@@ -5,6 +5,7 @@ from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR
 from fcntl import LOCK_EX, LOCK_NB, flock
 from itertools import product
 from pathlib import Path
+import re
 import socket
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -384,7 +385,8 @@ def apply_source_evidence(catalog, overlay, sessions, frames):
         path = ROOT / item['file']
         pages = [''.join((page.extract_text() or '').split()) for page in PdfReader(path).pages]
         heading = pages[0][:250].replace('：', ':')
-        if not any(f'{label}:{item["symbol"][2:]}' in heading for label in ('证券代码', '股票代码')):
+        code = re.escape(item['symbol'][2:])
+        if not re.search(rf'(?:证券代码|股票代码):?{code}(?![0-9])', heading):
             raise ValueError('Unexpected issuer in ' + str(path))
         for quote in item['quotes']:
             if not any(quote in page for page in pages):

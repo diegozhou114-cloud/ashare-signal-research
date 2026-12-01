@@ -9,10 +9,27 @@ from unittest.mock import patch
 import pandas as pd
 
 from research.replay_continuous_accounts import ContinuousReplay, align_factor_date, physical, reconcile_cash
-from research.replay_continuous_accounts import load_account, save_account, verified_legacy_bonus
+from research.replay_continuous_accounts import apply_source_evidence, load_account, save_account, verified_legacy_bonus
 
 
 class ContinuousAccountTests(unittest.TestCase):
+    def test_issuer_heading_allows_a_missing_colon_without_accepting_another_code(self):
+        catalog = pd.DataFrame([dict(symbol='sh600730', ex_date='2014-07-04', record_date=None)])
+        item = dict(symbol='sh600730', file='distribution.pdf', record_date='2014-07-03',
+                    ex_date='2014-07-04', quotes=['除息日：2014年7月4日'])
+        with patch('research.replay_continuous_accounts.PdfReader') as pdf:
+            for heading in ('证券代码600730证券简称中国高科', '股票代码：600730'):
+                pdf.return_value.pages = [
+                    SimpleNamespace(extract_text=lambda: heading + '除息日：2014年7月4日')
+                ]
+                result, _ = apply_source_evidence(catalog, {'announcements': [item]}, None, {})
+                self.assertEqual(result.loc[0, 'record_date'], item['record_date'])
+            pdf.return_value.pages = [
+                SimpleNamespace(extract_text=lambda: '证券代码6007301除息日：2014年7月4日')
+            ]
+            with self.assertRaisesRegex(ValueError, 'Unexpected issuer'):
+                apply_source_evidence(catalog, {'announcements': [item]}, None, {})
+
     def test_legacy_bonus_and_premium_transfer_require_matching_independent_evidence(self):
         notice = 'issuance.pdf'
         statement = 'statement.pdf'
