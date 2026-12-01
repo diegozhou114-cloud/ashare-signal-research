@@ -2,7 +2,7 @@
 
 ## 最新进展（2026-12-01）
 
-asr 可用于盘后筛股和模拟盘。12 月 1 日盘后审计覆盖 3,054 只沪深主板候选，其中 3,053 只有有效日线，另 1 只经上交所记录和发行人公告证实自开盘起停牌。四个模型在同一批 2,817 只股票上完成评分。按预注册计划已观察 5 个交易日，门槛为 120 个交易日。 [收盘审计](reports_v3/asr_batch_current/2026-12-01/audit/verification.json) · [前瞻进度](reports_v3/asr_forward_afterclose/2026-12-01/prospective_net_progress.json)
+asr 可用于盘后筛股和模拟盘。12 月 1 日盘后审计覆盖 3,054 只沪深主板候选，其中 3,053 只有有效日线，另 1 只经上交所记录和发行人公告证实自开盘起停牌。四个模型在同一批 2,817 只股票上完成评分。按预注册计划已观察 5 个交易日，门槛为 120 个交易日。 [收盘审计](reports_v3/asr_batch_current/2026-12-01/audit/verification.json) · [前瞻进度](reports_v3/asr_forward_afterclose/2026-12-01/prospective_net_progress_with_model_metrics.json)
 
 首批 3 日模拟组合在 11 月 26 日买入，12 月 1 日开盘退出。四个模型和三档滑点的 12 组组合全部结清，独立审计核对了 231 笔买入和 231 笔卖出。按 20 万元本金和单边 10 个基点滑点，原版 asr、Ridge、v58 排序模型和去上涨日比例候选的扣费后收益分别为 +12.854%、+13.096%、+10.339%、+10.040%。同一信号日的 1 日组合已于 11 月 27 日结清，原版 asr 扣费后收益为 −0.584%。 [开盘核查](reports_v3/asr_forward_opening/2026-12-01/prospective_open_pair.json) · [3 日结算](reports_v3/asr_forward_afterclose/2026-12-01/prospective_open_pair_paper.json) · [独立审计](reports_v3/asr_forward_afterclose/2026-12-01/prospective_open_pair_accounting.json) · [1 日结算](reports_v3/asr_forward_afterclose/2026-11-27/prospective_open_pair_paper.json)
 

@@ -112,7 +112,26 @@ def summarize(settings, calendar, observations):
                 pending_cohorts_with_close_mark=len(marks),
                 largest_pending_cohort_close_mark_cny=str(max(marks)) if marks else None,
             )
+        paired_model_metrics = {}
+        for model in settings['models']:
+            profits = [Decimal(outcome[model]) for outcome in paired]
+            wins = sum(value > 0 for value in profits)
+            known = [Decimal(row['outcome']['net_pnl_cny'][model]) for row in observed_cases
+                     if row['outcome']['net_pnl_cny'][model] is not None]
+            known_wins = sum(value > 0 for value in known)
+            paired_model_metrics[model] = dict(
+                settled_cohorts=len(profits),
+                positive_cohorts=wins,
+                positive_frequency=wins / len(profits) if profits else None,
+                mean_net_return=float(sum(profits) / (principal * len(profits))) if profits else None,
+                mature_known_cohorts=len(known),
+                mature_positive_frequency_bounds=[
+                    known_wins / len(mature),
+                    (known_wins + len(mature) - len(known)) / len(mature),
+                ] if mature else None,
+            )
         by_horizon[str(horizon)] = dict(rows=rows,mature=len(mature),fully_settled=len(paired),
+            paired_model_metrics=paired_model_metrics,
             risk_diagnostics=risk,
             paired_mean_net_difference=float(sum(differences)/len(paired)) if paired else None,
             paired_positive_frequency_difference=sum(signs)/len(paired) if paired else None,

@@ -14,10 +14,35 @@ from research.audit_public_paper_ledger import audit_scenario
 from research import collect_parallel_openings as parallel
 from research.collect_prospective_ex_dates import inspect_page
 from research.paper_replay_verified_h3 import simulate
+from research.prospective_net_account_progress import summarize
 from research.run_prospective_openings import due_windows
 
 
 class ProspectiveOpeningTests(unittest.TestCase):
+    def test_model_win_rates_use_common_cohorts_and_bound_missing_outcomes(self):
+        sessions = pd.bdate_range('2026-11-25', periods=10).strftime('%Y-%m-%d').tolist()
+        settings = dict(
+            fixed_first_signal_date=sessions[0], independent_cohort_spacing_benchmark_sessions=5,
+            initial_cash_cny=200000, minimum_observed_benchmark_sessions=120,
+            comparison={'primary_contrast': ['candidate', 'asr']},
+            primary_hold_sessions=5, secondary_hold_sessions=[1, 3],
+            models=['asr', 'ridge', 'ranker', 'candidate'])
+        complete = dict(net_pnl_cny=dict(asr='2000', ridge='0', ranker='-1000', candidate='3000'),
+                        unresolved=dict.fromkeys(settings['models'], 0))
+        pending = dict(net_pnl_cny=dict(asr='2000', ridge=None, ranker='4000', candidate='5000'),
+                       unresolved=dict(asr=0, ridge=1, ranker=0, candidate=0))
+        result = summarize(settings, sessions, {(sessions[0], 1): complete, (sessions[5], 1): pending})
+        h1 = result['horizons']['1']['paired_model_metrics']
+        self.assertEqual(h1['asr'], dict(settled_cohorts=1, positive_cohorts=1, positive_frequency=1.0,
+                                        mean_net_return=0.01, mature_known_cohorts=2, mature_positive_frequency_bounds=[1.0, 1.0]))
+        self.assertEqual(h1['ridge']['positive_cohorts'], 0)
+        self.assertEqual(h1['ridge']['mature_positive_frequency_bounds'], [0.0, 0.5])
+        self.assertEqual(h1['ranker']['mean_net_return'], -0.005)
+        immature = summarize(settings, sessions[:2], {})['horizons']['5']['paired_model_metrics']['asr']
+        self.assertEqual(immature, dict(settled_cohorts=0, positive_cohorts=0, positive_frequency=None,
+                                        mean_net_return=None, mature_known_cohorts=0, mature_positive_frequency_bounds=None))
+        self.assertIsNone(result['qualified_win_rate'])
+
     def test_retry_waits_for_the_afternoon_and_keeps_the_registered_session(self):
         day = '2026-12-01'
         now = datetime(2026, 12, 1, 11, 29, tzinfo=parallel.LOCAL)
