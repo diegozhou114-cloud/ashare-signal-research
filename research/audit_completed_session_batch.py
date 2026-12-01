@@ -20,6 +20,7 @@ from asr_signal_audit_v87 import add, canonical, clock, committed, factors, path
 from research.collect_sse_stock_suspensions import URL as SSE_URL, parameters as sse_parameters, rows_from_response
 from research.collect_sse_daily_market_halts import parameters as market_halt_parameters, parse_page, whole_day_halts
 from research.verify_daily_issuer_halt import verify as verify_issuer_day_halt
+from research.verify_sse_opening_halt import verify_opening_halt
 
 
 def verify_capture(protocol, expected, capture, report):
@@ -136,6 +137,7 @@ def verify_capture(protocol, expected, capture, report):
                                       rebuilt, check_dtype=False, check_exact=True)
 
     excluded = {}
+    halt_rows = []
     if 'market_halts' in expected:
         item = expected['market_halts']
         committed(item['protocol'])
@@ -144,7 +146,7 @@ def verify_capture(protocol, expected, capture, report):
         require(plan['day'] == observed['day'] == day and observed['protocol_sha256'] == sha(item['protocol'])
                 and observed['status'] == 'COMPLETE_OFFICIAL_SSE_DAILY_DIRECTORY'
                 and 0 < len(observed['pages']) <= plan['maximum_pages'], 'Invalid official market halt directory')
-        halt_rows, expected_total = [], None
+        expected_total = None
         for n, packet in enumerate(observed['pages'], 1):
             require(packet['page'] == n and packet['params'] == market_halt_parameters(day, n)
                     and packet['url'] == SSE_URL and packet['http_status'] == 200, 'Changed market halt request')
@@ -160,6 +162,10 @@ def verify_capture(protocol, expected, capture, report):
         active = whole_day_halts(halt_rows, day)
         require(len(active) == observed['whole_day_main_board_count'], 'Changed whole-day halt count')
         excluded.update({symbol: row for symbol, row in active.items() if symbol in missing})
+    for proof in expected.get('sse_opening_halts', []):
+        symbol = proof['symbol']
+        require(symbol in missing and symbol not in excluded, 'Unexpected SSE opening halt proof')
+        excluded[symbol] = verify_opening_halt(proof, halt_rows, day, registration, now, evidence)
     for lookup in expected.get('halt_collections', []):
         protocol, collection = lookup['protocol'], lookup['collection']
         committed(protocol)
