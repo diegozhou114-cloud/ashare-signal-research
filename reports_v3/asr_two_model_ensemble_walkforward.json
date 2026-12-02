@@ -1,0 +1,579 @@
+{
+  "status": "HISTORICAL_TWO_MODEL_WALKFORWARD_WEIGHT_DIAGNOSTIC",
+  "generated_at": "2026-12-02T10:29:12.439443+00:00",
+  "inputs": {
+    "h1": {
+      "file": "reports_v3/asr_v352/four_model_h1/case_results.json",
+      "sha256": "6f9f4caa40d6ab07179a41c9fda66a88826d5cab6f7b2742a6db7284ecca501b"
+    },
+    "h3": {
+      "file": "reports_v3/asr_v353/four_model_h3/case_results.json",
+      "sha256": "e95acf4dee77686e8168677492121f03527a44e475fa4eb69d396edecfed1537"
+    },
+    "h5": {
+      "file": "reports_v3/asr_v355/four_model_h5/case_results.json",
+      "sha256": "b43ff0f8bd210ed3ea4f7e8e17097ba492dc7511a3ccbfd3846c150f11956164"
+    }
+  },
+  "horizons": {
+    "h1": {
+      "5": {
+        "scheduled_pair_count": 595,
+        "dynamic_weight_decisions": 595,
+        "post_warmup_count": 574,
+        "policy": {
+          "lookback_signal_count": 60,
+          "minimum_mature_history": 20,
+          "maturity_rule": "case end_date < current signal_date",
+          "weight_rule": "50% inverse-volatility weight + 50% equal weight",
+          "default_weight": {
+            "asr": 0.5,
+            "ridge": 0.5
+          }
+        },
+        "all_settled_pairs": {
+          "equal_50_50": {
+            "count": 595,
+            "first_signal_date": "2013-01-04",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": -0.0002879494957983195,
+            "positive_frequency": 0.5008403361344538,
+            "compounded_return": -0.24018511128752562,
+            "max_drawdown": -0.48412537884502027
+          },
+          "walkforward_inverse_volatility": {
+            "count": 595,
+            "first_signal_date": "2013-01-04",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": -0.0002953369904319365,
+            "positive_frequency": 0.4991596638655462,
+            "compounded_return": -0.2435811964726169,
+            "max_drawdown": -0.483221050006332
+          }
+        },
+        "post_warmup_pairs": {
+          "equal_50_50": {
+            "count": 574,
+            "first_signal_date": "2013-07-24",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": -0.00029126206445993037,
+            "positive_frequency": 0.5034843205574913,
+            "compounded_return": -0.23513013298325558,
+            "max_drawdown": -0.4841253788450206
+          },
+          "walkforward_inverse_volatility": {
+            "count": 574,
+            "first_signal_date": "2013-07-24",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": -0.00029891983328746033,
+            "positive_frequency": 0.5017421602787456,
+            "compounded_return": -0.23854881200953815,
+            "max_drawdown": -0.4832210500063322
+          }
+        },
+        "weight_summary": {
+          "mean_asr_weight": 0.5018474448091472,
+          "post_warmup_mean_asr_weight": 0.5019150342533845,
+          "post_warmup_min_asr_weight": 0.47528563093655607,
+          "post_warmup_max_asr_weight": 0.5494044677200118
+        }
+      },
+      "10": {
+        "scheduled_pair_count": 595,
+        "dynamic_weight_decisions": 595,
+        "post_warmup_count": 574,
+        "policy": {
+          "lookback_signal_count": 60,
+          "minimum_mature_history": 20,
+          "maturity_rule": "case end_date < current signal_date",
+          "weight_rule": "50% inverse-volatility weight + 50% equal weight",
+          "default_weight": {
+            "asr": 0.5,
+            "ridge": 0.5
+          }
+        },
+        "all_settled_pairs": {
+          "equal_50_50": {
+            "count": 595,
+            "first_signal_date": "2013-01-04",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": -0.0011536873529411763,
+            "positive_frequency": 0.4672268907563025,
+            "compounded_return": -0.5462433277339432,
+            "max_drawdown": -0.6392909968740847
+          },
+          "walkforward_inverse_volatility": {
+            "count": 595,
+            "first_signal_date": "2013-01-04",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": -0.0011610179018627343,
+            "positive_frequency": 0.4672268907563025,
+            "compounded_return": -0.548258125079626,
+            "max_drawdown": -0.638668139861404
+          }
+        },
+        "post_warmup_pairs": {
+          "equal_50_50": {
+            "count": 574,
+            "first_signal_date": "2013-07-24",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": -0.0011558601480836236,
+            "positive_frequency": 0.4686411149825784,
+            "compounded_return": -0.5345362766315852,
+            "max_drawdown": -0.6392909968740845
+          },
+          "walkforward_inverse_volatility": {
+            "count": 574,
+            "first_signal_date": "2013-07-24",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": -0.0011634588878193849,
+            "positive_frequency": 0.4686411149825784,
+            "compounded_return": -0.5366030563213928,
+            "max_drawdown": -0.6386681398614031
+          }
+        },
+        "weight_summary": {
+          "mean_asr_weight": 0.5018092054883928,
+          "post_warmup_mean_asr_weight": 0.5018753959330902,
+          "post_warmup_min_asr_weight": 0.4751462320525204,
+          "post_warmup_max_asr_weight": 0.5493712906431631
+        }
+      },
+      "20": {
+        "scheduled_pair_count": 595,
+        "dynamic_weight_decisions": 595,
+        "post_warmup_count": 574,
+        "policy": {
+          "lookback_signal_count": 60,
+          "minimum_mature_history": 20,
+          "maturity_rule": "case end_date < current signal_date",
+          "weight_rule": "50% inverse-volatility weight + 50% equal weight",
+          "default_weight": {
+            "asr": 0.5,
+            "ridge": 0.5
+          }
+        },
+        "all_settled_pairs": {
+          "equal_50_50": {
+            "count": 595,
+            "first_signal_date": "2013-01-04",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": -0.002880388991596639,
+            "positive_frequency": 0.4235294117647059,
+            "compounded_return": -0.8378880466114046,
+            "max_drawdown": -0.8555259781635189
+          },
+          "walkforward_inverse_volatility": {
+            "count": 595,
+            "first_signal_date": "2013-01-04",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": -0.0028876794803816266,
+            "positive_frequency": 0.4235294117647059,
+            "compounded_return": -0.8386059603920935,
+            "max_drawdown": -0.856168434082225
+          }
+        },
+        "post_warmup_pairs": {
+          "equal_50_50": {
+            "count": 574,
+            "first_signal_date": "2013-07-24",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": -0.002880788763066202,
+            "positive_frequency": 0.4250871080139373,
+            "compounded_return": -0.8273763259652036,
+            "max_drawdown": -0.8449877910053125
+          },
+          "walkforward_inverse_volatility": {
+            "count": 574,
+            "first_signal_date": "2013-07-24",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": -0.00288834597705064,
+            "positive_frequency": 0.4250871080139373,
+            "compounded_return": -0.8281407909652991,
+            "max_drawdown": -0.845626978903259
+          }
+        },
+        "weight_summary": {
+          "mean_asr_weight": 0.5017900499067207,
+          "post_warmup_mean_asr_weight": 0.5018555395374545,
+          "post_warmup_min_asr_weight": 0.4751227962987973,
+          "post_warmup_max_asr_weight": 0.5493683918601712
+        }
+      }
+    },
+    "h3": {
+      "5": {
+        "scheduled_pair_count": 523,
+        "dynamic_weight_decisions": 523,
+        "post_warmup_count": 503,
+        "policy": {
+          "lookback_signal_count": 60,
+          "minimum_mature_history": 20,
+          "maturity_rule": "case end_date < current signal_date",
+          "weight_rule": "50% inverse-volatility weight + 50% equal weight",
+          "default_weight": {
+            "asr": 0.5,
+            "ridge": 0.5
+          }
+        },
+        "all_settled_pairs": {
+          "equal_50_50": {
+            "count": 523,
+            "first_signal_date": "2013-01-04",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": 0.00137049913957935,
+            "positive_frequency": 0.5181644359464627,
+            "compounded_return": 0.6092311561565182,
+            "max_drawdown": -0.5255956674338231
+          },
+          "walkforward_inverse_volatility": {
+            "count": 523,
+            "first_signal_date": "2013-01-04",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": 0.001353767280851375,
+            "positive_frequency": 0.5162523900573613,
+            "compounded_return": 0.5949076624946785,
+            "max_drawdown": -0.527400443712194
+          }
+        },
+        "post_warmup_pairs": {
+          "equal_50_50": {
+            "count": 503,
+            "first_signal_date": "2013-08-28",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": 0.0011584084493041756,
+            "positive_frequency": 0.5188866799204771,
+            "compounded_return": 0.417571528131252,
+            "max_drawdown": -0.525595667433823
+          },
+          "walkforward_inverse_volatility": {
+            "count": 503,
+            "first_signal_date": "2013-08-28",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": 0.0011410113079230002,
+            "positive_frequency": 0.5168986083499006,
+            "compounded_return": 0.4049539643209108,
+            "max_drawdown": -0.5274004437121942
+          }
+        },
+        "weight_summary": {
+          "mean_asr_weight": 0.4997354805336763,
+          "post_warmup_mean_asr_weight": 0.49972496286105894,
+          "post_warmup_min_asr_weight": 0.4732070353425607,
+          "post_warmup_max_asr_weight": 0.5267203689057921
+        }
+      },
+      "10": {
+        "scheduled_pair_count": 523,
+        "dynamic_weight_decisions": 523,
+        "post_warmup_count": 503,
+        "policy": {
+          "lookback_signal_count": 60,
+          "minimum_mature_history": 20,
+          "maturity_rule": "case end_date < current signal_date",
+          "weight_rule": "50% inverse-volatility weight + 50% equal weight",
+          "default_weight": {
+            "asr": 0.5,
+            "ridge": 0.5
+          }
+        },
+        "all_settled_pairs": {
+          "equal_50_50": {
+            "count": 523,
+            "first_signal_date": "2013-01-04",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": 0.0005066123326959846,
+            "positive_frequency": 0.5066921606118547,
+            "compounded_return": 0.024563244145791696,
+            "max_drawdown": -0.6300888090387742
+          },
+          "walkforward_inverse_volatility": {
+            "count": 523,
+            "first_signal_date": "2013-01-04",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": 0.0004898447826919032,
+            "positive_frequency": 0.5047801147227533,
+            "compounded_return": 0.015416401121078671,
+            "max_drawdown": -0.6312743137101067
+          }
+        },
+        "post_warmup_pairs": {
+          "equal_50_50": {
+            "count": 503,
+            "first_signal_date": "2013-08-28",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": 0.0002958019880715707,
+            "positive_frequency": 0.5069582504970179,
+            "compounded_return": -0.08123479983232385,
+            "max_drawdown": -0.6300888090387735
+          },
+          "walkforward_inverse_volatility": {
+            "count": 503,
+            "first_signal_date": "2013-08-28",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": 0.00027836773627806197,
+            "positive_frequency": 0.5049701789264414,
+            "compounded_return": -0.08943712517487568,
+            "max_drawdown": -0.631274313710107
+          }
+        },
+        "weight_summary": {
+          "mean_asr_weight": 0.49972869829431565,
+          "post_warmup_mean_asr_weight": 0.4997179109501533,
+          "post_warmup_min_asr_weight": 0.4732090477826355,
+          "post_warmup_max_asr_weight": 0.5267034819345635
+        }
+      },
+      "20": {
+        "scheduled_pair_count": 523,
+        "dynamic_weight_decisions": 523,
+        "post_warmup_count": 503,
+        "policy": {
+          "lookback_signal_count": 60,
+          "minimum_mature_history": 20,
+          "maturity_rule": "case end_date < current signal_date",
+          "weight_rule": "50% inverse-volatility weight + 50% equal weight",
+          "default_weight": {
+            "asr": 0.5,
+            "ridge": 0.5
+          }
+        },
+        "all_settled_pairs": {
+          "equal_50_50": {
+            "count": 523,
+            "first_signal_date": "2013-01-04",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": -0.001222996462715105,
+            "positive_frequency": 0.47418738049713194,
+            "compounded_return": -0.5854147830492114,
+            "max_drawdown": -0.7989677453657333
+          },
+          "walkforward_inverse_volatility": {
+            "count": 523,
+            "first_signal_date": "2013-01-04",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": -0.0012398960689910116,
+            "positive_frequency": 0.47609942638623326,
+            "compounded_return": -0.5891505657114118,
+            "max_drawdown": -0.800182874773258
+          }
+        },
+        "post_warmup_pairs": {
+          "equal_50_50": {
+            "count": 503,
+            "first_signal_date": "2013-08-28",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": -0.0014321884194831013,
+            "positive_frequency": 0.4731610337972167,
+            "compounded_return": -0.6148916431316063,
+            "max_drawdown": -0.7989677453657333
+          },
+          "walkforward_inverse_volatility": {
+            "count": 503,
+            "first_signal_date": "2013-08-28",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": -0.0014497599782948292,
+            "positive_frequency": 0.47514910536779326,
+            "compounded_return": -0.6183618129877313,
+            "max_drawdown": -0.8001828747732582
+          }
+        },
+        "weight_summary": {
+          "mean_asr_weight": 0.49975036687420243,
+          "post_warmup_mean_asr_weight": 0.499740441103793,
+          "post_warmup_min_asr_weight": 0.4733284595857815,
+          "post_warmup_max_asr_weight": 0.5268218488460926
+        }
+      }
+    },
+    "h5": {
+      "5": {
+        "scheduled_pair_count": 522,
+        "dynamic_weight_decisions": 522,
+        "post_warmup_count": 502,
+        "policy": {
+          "lookback_signal_count": 60,
+          "minimum_mature_history": 20,
+          "maturity_rule": "case end_date < current signal_date",
+          "weight_rule": "50% inverse-volatility weight + 50% equal weight",
+          "default_weight": {
+            "asr": 0.5,
+            "ridge": 0.5
+          }
+        },
+        "all_settled_pairs": {
+          "equal_50_50": {
+            "count": 522,
+            "first_signal_date": "2013-01-04",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": 0.002781105172413793,
+            "positive_frequency": 0.5287356321839081,
+            "compounded_return": 1.9296666748594968,
+            "max_drawdown": -0.4813772818644173
+          },
+          "walkforward_inverse_volatility": {
+            "count": 522,
+            "first_signal_date": "2013-01-04",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": 0.002752873246258418,
+            "positive_frequency": 0.524904214559387,
+            "compounded_return": 1.8862530693961972,
+            "max_drawdown": -0.48292336528435187
+          }
+        },
+        "post_warmup_pairs": {
+          "equal_50_50": {
+            "count": 502,
+            "first_signal_date": "2013-08-28",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": 0.002335093774900398,
+            "positive_frequency": 0.5219123505976095,
+            "compounded_return": 1.2384506375956845,
+            "max_drawdown": -0.48137728186441753
+          },
+          "walkforward_inverse_volatility": {
+            "count": 502,
+            "first_signal_date": "2013-08-28",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": 0.002305737070810547,
+            "positive_frequency": 0.5179282868525896,
+            "compounded_return": 1.2052798971617777,
+            "max_drawdown": -0.4829233652843524
+          }
+        },
+        "weight_summary": {
+          "mean_asr_weight": 0.50242348434894,
+          "post_warmup_mean_asr_weight": 0.5025200375102524,
+          "post_warmup_min_asr_weight": 0.47838502173758124,
+          "post_warmup_max_asr_weight": 0.5512881914511206
+        }
+      },
+      "10": {
+        "scheduled_pair_count": 522,
+        "dynamic_weight_decisions": 522,
+        "post_warmup_count": 502,
+        "policy": {
+          "lookback_signal_count": 60,
+          "minimum_mature_history": 20,
+          "maturity_rule": "case end_date < current signal_date",
+          "weight_rule": "50% inverse-volatility weight + 50% equal weight",
+          "default_weight": {
+            "asr": 0.5,
+            "ridge": 0.5
+          }
+        },
+        "all_settled_pairs": {
+          "equal_50_50": {
+            "count": 522,
+            "first_signal_date": "2013-01-04",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": 0.0019114608716475096,
+            "positive_frequency": 0.5191570881226054,
+            "compounded_return": 0.8628058703867365,
+            "max_drawdown": -0.5766243990862224
+          },
+          "walkforward_inverse_volatility": {
+            "count": 522,
+            "first_signal_date": "2013-01-04",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": 0.00188327541235965,
+            "positive_frequency": 0.5210727969348659,
+            "compounded_return": 0.8352145492579395,
+            "max_drawdown": -0.5779092620882478
+          }
+        },
+        "post_warmup_pairs": {
+          "equal_50_50": {
+            "count": 502,
+            "first_signal_date": "2013-08-28",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": 0.0014669284362549798,
+            "positive_frequency": 0.5119521912350598,
+            "compounded_return": 0.44900229510168876,
+            "max_drawdown": -0.5766243990862225
+          },
+          "walkforward_inverse_volatility": {
+            "count": 502,
+            "first_signal_date": "2013-08-28",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": 0.0014376200503022655,
+            "positive_frequency": 0.5139442231075697,
+            "compounded_return": 0.427540108259747,
+            "max_drawdown": -0.5779092620882473
+          }
+        },
+        "weight_summary": {
+          "mean_asr_weight": 0.5023969306475403,
+          "post_warmup_mean_asr_weight": 0.5024924258924622,
+          "post_warmup_min_asr_weight": 0.4783194099374014,
+          "post_warmup_max_asr_weight": 0.5513114015715777
+        }
+      },
+      "20": {
+        "scheduled_pair_count": 522,
+        "dynamic_weight_decisions": 522,
+        "post_warmup_count": 502,
+        "policy": {
+          "lookback_signal_count": 60,
+          "minimum_mature_history": 20,
+          "maturity_rule": "case end_date < current signal_date",
+          "weight_rule": "50% inverse-volatility weight + 50% equal weight",
+          "default_weight": {
+            "asr": 0.5,
+            "ridge": 0.5
+          }
+        },
+        "all_settled_pairs": {
+          "equal_50_50": {
+            "count": 522,
+            "first_signal_date": "2013-01-04",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": 0.00017356551724137919,
+            "positive_frequency": 0.4885057471264368,
+            "compounded_return": -0.24686981238507932,
+            "max_drawdown": -0.7599970437626294
+          },
+          "walkforward_inverse_volatility": {
+            "count": 522,
+            "first_signal_date": "2013-01-04",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": 0.00014530564100187843,
+            "positive_frequency": 0.4885057471264368,
+            "compounded_return": -0.2580487861846943,
+            "max_drawdown": -0.7630407246994577
+          }
+        },
+        "post_warmup_pairs": {
+          "equal_50_50": {
+            "count": 502,
+            "first_signal_date": "2013-08-28",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": -0.00026885229083665406,
+            "positive_frequency": 0.4820717131474104,
+            "compounded_return": -0.3930605967215568,
+            "max_drawdown": -0.7599970437626296
+          },
+          "walkforward_inverse_volatility": {
+            "count": 502,
+            "first_signal_date": "2013-08-28",
+            "last_signal_date": "2026-09-28",
+            "mean_net_return": -0.0002982380585598002,
+            "positive_frequency": 0.4820717131474104,
+            "compounded_return": -0.4020696097697405,
+            "max_drawdown": -0.763040724699458
+          }
+        },
+        "weight_summary": {
+          "mean_asr_weight": 0.5023587142818823,
+          "post_warmup_mean_asr_weight": 0.5024526869624353,
+          "post_warmup_min_asr_weight": 0.4777443154684739,
+          "post_warmup_max_asr_weight": 0.5516826227359231
+        }
+      }
+    }
+  },
+  "qualified_win_rate": null,
+  "model_promoted": false,
+  "untouched_holdout": false,
+  "continuous_account": false
+}
