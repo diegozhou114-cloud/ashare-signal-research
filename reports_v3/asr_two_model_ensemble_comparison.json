@@ -1,0 +1,414 @@
+{
+  "status": "HISTORICAL_TWO_MODEL_ENSEMBLE_MULTI_HORIZON_DIAGNOSTIC",
+  "definition": "每个信号日各投入50%资金到asr和Ridge，组合净收益为两者净收益的算术平均",
+  "primary_cost_bps": 10,
+  "sources": {
+    "h1": {
+      "file": "reports_v3/asr_v352/two_model_ensemble_h1/summary.json",
+      "sha256": "da0a0ba94c219eafbb1425a5e677d4feba95afe4bd106a943f0f6b78a47266b4",
+      "status": "HISTORICAL_TWO_MODEL_EQUAL_WEIGHT_DIAGNOSTIC",
+      "scheduled": 670
+    },
+    "h3": {
+      "file": "reports_v3/asr_v353/two_model_ensemble_h3/summary.json",
+      "sha256": "b921e9e1989caecfa8fa444b0ef24e37e6e6b530ce5818d931be26c3683590fe",
+      "status": "HISTORICAL_TWO_MODEL_EQUAL_WEIGHT_DIAGNOSTIC",
+      "scheduled": 670
+    },
+    "h5": {
+      "file": "reports_v3/asr_v355/two_model_ensemble_h5/summary.json",
+      "sha256": "2aafdeb18538180995d9707c4e5ca1fb50a2b66ea5f00bc99826589641df1d7a",
+      "status": "HISTORICAL_TWO_MODEL_EQUAL_WEIGHT_DIAGNOSTIC",
+      "scheduled": 670
+    }
+  },
+  "horizons": {
+    "h1": {
+      "source_report": "reports_v3/asr_v352/two_model_ensemble_h1/summary.json",
+      "overall": {
+        "5": {
+          "scheduled": 670,
+          "pairwise_resolved": 595,
+          "model_resolved": {
+            "asr": 626,
+            "ridge": 623
+          },
+          "mean_net_return": {
+            "asr": 0.0005457960063897764,
+            "ridge": -0.0008961520866773675
+          },
+          "positive_frequency": {
+            "asr": 0.5239616613418531,
+            "ridge": 0.492776886035313
+          },
+          "pairwise_mean_net_return": {
+            "asr": 0.0003457751260504202,
+            "ridge": -0.0009216741176470587
+          },
+          "pairwise_positive_frequency": {
+            "asr": 0.5243697478991597,
+            "ridge": 0.4907563025210084
+          },
+          "ensemble_50_50_mean_net_return": -0.00028794949579831936,
+          "ensemble_50_50_positive_frequency": 0.5008403361344538,
+          "both_models_positive_frequency": 0.42016806722689076,
+          "either_model_positive_frequency": 0.5949579831932773,
+          "positive_disagreement_frequency": 0.17478991596638654,
+          "cohort_compounded_return": -0.24018511128752562,
+          "cohort_max_drawdown": -0.48412537884502027
+        },
+        "10": {
+          "scheduled": 670,
+          "pairwise_resolved": 595,
+          "model_resolved": {
+            "asr": 626,
+            "ridge": 623
+          },
+          "mean_net_return": {
+            "asr": -0.000322713338658147,
+            "ridge": -0.0017596394863563403
+          },
+          "positive_frequency": {
+            "asr": 0.49201277955271566,
+            "ridge": 0.47030497592295345
+          },
+          "pairwise_mean_net_return": {
+            "asr": -0.0005223156302521009,
+            "ridge": -0.0017850590756302521
+          },
+          "pairwise_positive_frequency": {
+            "asr": 0.492436974789916,
+            "ridge": 0.4689075630252101
+          },
+          "ensemble_50_50_mean_net_return": -0.0011536873529411765,
+          "ensemble_50_50_positive_frequency": 0.4672268907563025,
+          "both_models_positive_frequency": 0.39327731092436974,
+          "either_model_positive_frequency": 0.5680672268907563,
+          "positive_disagreement_frequency": 0.17478991596638654,
+          "cohort_compounded_return": -0.5462433277339432,
+          "cohort_max_drawdown": -0.6392909968740847
+        },
+        "20": {
+          "scheduled": 670,
+          "pairwise_resolved": 595,
+          "model_resolved": {
+            "asr": 626,
+            "ridge": 623
+          },
+          "mean_net_return": {
+            "asr": -0.0020550462460063898,
+            "ridge": -0.0034810333065810593
+          },
+          "positive_frequency": {
+            "asr": 0.43929712460063897,
+            "ridge": 0.406099518459069
+          },
+          "pairwise_mean_net_return": {
+            "asr": -0.0022544910924369747,
+            "ridge": -0.0035062868907563024
+          },
+          "pairwise_positive_frequency": {
+            "asr": 0.4403361344537815,
+            "ridge": 0.40336134453781514
+          },
+          "ensemble_50_50_mean_net_return": -0.002880388991596639,
+          "ensemble_50_50_positive_frequency": 0.4235294117647059,
+          "both_models_positive_frequency": 0.3378151260504202,
+          "either_model_positive_frequency": 0.5058823529411764,
+          "positive_disagreement_frequency": 0.16806722689075632,
+          "cohort_compounded_return": -0.8378880466114046,
+          "cohort_max_drawdown": -0.8555259781635189
+        }
+      },
+      "primary_10bps": {
+        "scheduled": 670,
+        "pairwise_resolved": 595,
+        "model_resolved": {
+          "asr": 626,
+          "ridge": 623
+        },
+        "mean_net_return": {
+          "asr": -0.000322713338658147,
+          "ridge": -0.0017596394863563403
+        },
+        "positive_frequency": {
+          "asr": 0.49201277955271566,
+          "ridge": 0.47030497592295345
+        },
+        "pairwise_mean_net_return": {
+          "asr": -0.0005223156302521009,
+          "ridge": -0.0017850590756302521
+        },
+        "pairwise_positive_frequency": {
+          "asr": 0.492436974789916,
+          "ridge": 0.4689075630252101
+        },
+        "ensemble_50_50_mean_net_return": -0.0011536873529411765,
+        "ensemble_50_50_positive_frequency": 0.4672268907563025,
+        "both_models_positive_frequency": 0.39327731092436974,
+        "either_model_positive_frequency": 0.5680672268907563,
+        "positive_disagreement_frequency": 0.17478991596638654,
+        "cohort_compounded_return": -0.5462433277339432,
+        "cohort_max_drawdown": -0.6392909968740847
+      }
+    },
+    "h3": {
+      "source_report": "reports_v3/asr_v353/two_model_ensemble_h3/summary.json",
+      "overall": {
+        "5": {
+          "scheduled": 670,
+          "pairwise_resolved": 523,
+          "model_resolved": {
+            "asr": 581,
+            "ridge": 564
+          },
+          "mean_net_return": {
+            "asr": 0.0015857636833046473,
+            "ridge": 0.0010467836879432624
+          },
+          "positive_frequency": {
+            "asr": 0.5301204819277109,
+            "ridge": 0.5177304964539007
+          },
+          "pairwise_mean_net_return": {
+            "asr": 0.002020640917782027,
+            "ridge": 0.0007203573613766731
+          },
+          "pairwise_positive_frequency": {
+            "asr": 0.5315487571701721,
+            "ridge": 0.5124282982791587
+          },
+          "ensemble_50_50_mean_net_return": 0.00137049913957935,
+          "ensemble_50_50_positive_frequency": 0.5181644359464627,
+          "both_models_positive_frequency": 0.4397705544933078,
+          "either_model_positive_frequency": 0.6042065009560229,
+          "positive_disagreement_frequency": 0.16443594646271512,
+          "cohort_compounded_return": 0.6092311561565182,
+          "cohort_max_drawdown": -0.5255956674338231
+        },
+        "10": {
+          "scheduled": 670,
+          "pairwise_resolved": 523,
+          "model_resolved": {
+            "asr": 581,
+            "ridge": 564
+          },
+          "mean_net_return": {
+            "asr": 0.0007175416523235802,
+            "ridge": 0.00018564237588652478
+          },
+          "positive_frequency": {
+            "asr": 0.5146299483648882,
+            "ridge": 0.49822695035460995
+          },
+          "pairwise_mean_net_return": {
+            "asr": 0.0011525538240917783,
+            "ridge": -0.00013932915869980885
+          },
+          "pairwise_positive_frequency": {
+            "asr": 0.5219885277246654,
+            "ridge": 0.491395793499044
+          },
+          "ensemble_50_50_mean_net_return": 0.0005066123326959847,
+          "ensemble_50_50_positive_frequency": 0.5066921606118547,
+          "both_models_positive_frequency": 0.4187380497131931,
+          "either_model_positive_frequency": 0.5946462715105163,
+          "positive_disagreement_frequency": 0.17590822179732313,
+          "cohort_compounded_return": 0.024563244145791696,
+          "cohort_max_drawdown": -0.6300888090387742
+        },
+        "20": {
+          "scheduled": 670,
+          "pairwise_resolved": 523,
+          "model_resolved": {
+            "asr": 581,
+            "ridge": 564
+          },
+          "mean_net_return": {
+            "asr": -0.0010213626506024097,
+            "ridge": -0.0015348635638297871
+          },
+          "positive_frequency": {
+            "asr": 0.4974182444061962,
+            "ridge": 0.4734042553191489
+          },
+          "pairwise_mean_net_return": {
+            "asr": -0.0005883165391969406,
+            "ridge": -0.0018576763862332695
+          },
+          "pairwise_positive_frequency": {
+            "asr": 0.5047801147227533,
+            "ridge": 0.4665391969407266
+          },
+          "ensemble_50_50_mean_net_return": -0.0012229964627151052,
+          "ensemble_50_50_positive_frequency": 0.47418738049713194,
+          "both_models_positive_frequency": 0.3938814531548757,
+          "either_model_positive_frequency": 0.5774378585086042,
+          "positive_disagreement_frequency": 0.1835564053537285,
+          "cohort_compounded_return": -0.5854147830492114,
+          "cohort_max_drawdown": -0.7989677453657333
+        }
+      },
+      "primary_10bps": {
+        "scheduled": 670,
+        "pairwise_resolved": 523,
+        "model_resolved": {
+          "asr": 581,
+          "ridge": 564
+        },
+        "mean_net_return": {
+          "asr": 0.0007175416523235802,
+          "ridge": 0.00018564237588652478
+        },
+        "positive_frequency": {
+          "asr": 0.5146299483648882,
+          "ridge": 0.49822695035460995
+        },
+        "pairwise_mean_net_return": {
+          "asr": 0.0011525538240917783,
+          "ridge": -0.00013932915869980885
+        },
+        "pairwise_positive_frequency": {
+          "asr": 0.5219885277246654,
+          "ridge": 0.491395793499044
+        },
+        "ensemble_50_50_mean_net_return": 0.0005066123326959847,
+        "ensemble_50_50_positive_frequency": 0.5066921606118547,
+        "both_models_positive_frequency": 0.4187380497131931,
+        "either_model_positive_frequency": 0.5946462715105163,
+        "positive_disagreement_frequency": 0.17590822179732313,
+        "cohort_compounded_return": 0.024563244145791696,
+        "cohort_max_drawdown": -0.6300888090387742
+      }
+    },
+    "h5": {
+      "source_report": "reports_v3/asr_v355/two_model_ensemble_h5/summary.json",
+      "overall": {
+        "5": {
+          "scheduled": 670,
+          "pairwise_resolved": 522,
+          "model_resolved": {
+            "asr": 578,
+            "ridge": 559
+          },
+          "mean_net_return": {
+            "asr": 0.002085350605536332,
+            "ridge": 0.0030094433810375675
+          },
+          "positive_frequency": {
+            "asr": 0.532871972318339,
+            "ridge": 0.5491949910554562
+          },
+          "pairwise_mean_net_return": {
+            "asr": 0.0030502507662835245,
+            "ridge": 0.0025119595785440614
+          },
+          "pairwise_positive_frequency": {
+            "asr": 0.5383141762452107,
+            "ridge": 0.5402298850574713
+          },
+          "ensemble_50_50_mean_net_return": 0.002781105172413793,
+          "ensemble_50_50_positive_frequency": 0.5287356321839081,
+          "both_models_positive_frequency": 0.4521072796934866,
+          "either_model_positive_frequency": 0.6264367816091954,
+          "positive_disagreement_frequency": 0.1743295019157088,
+          "cohort_compounded_return": 1.9296666748594968,
+          "cohort_max_drawdown": -0.4813772818644173
+        },
+        "10": {
+          "scheduled": 670,
+          "pairwise_resolved": 522,
+          "model_resolved": {
+            "asr": 578,
+            "ridge": 559
+          },
+          "mean_net_return": {
+            "asr": 0.001212211678200692,
+            "ridge": 0.0021443151162790696
+          },
+          "positive_frequency": {
+            "asr": 0.5224913494809689,
+            "ridge": 0.5384615384615384
+          },
+          "pairwise_mean_net_return": {
+            "asr": 0.0021751954980842913,
+            "ridge": 0.001647726245210728
+          },
+          "pairwise_positive_frequency": {
+            "asr": 0.5306513409961686,
+            "ridge": 0.5287356321839081
+          },
+          "ensemble_50_50_mean_net_return": 0.0019114608716475094,
+          "ensemble_50_50_positive_frequency": 0.5191570881226054,
+          "both_models_positive_frequency": 0.4444444444444444,
+          "either_model_positive_frequency": 0.6149425287356322,
+          "positive_disagreement_frequency": 0.17049808429118773,
+          "cohort_compounded_return": 0.8628058703867365,
+          "cohort_max_drawdown": -0.5766243990862224
+        },
+        "20": {
+          "scheduled": 670,
+          "pairwise_resolved": 522,
+          "model_resolved": {
+            "asr": 578,
+            "ridge": 559
+          },
+          "mean_net_return": {
+            "asr": -0.0005361483564013842,
+            "ridge": 0.0004190474060822898
+          },
+          "positive_frequency": {
+            "asr": 0.49480968858131485,
+            "ridge": 0.5223613595706619
+          },
+          "pairwise_mean_net_return": {
+            "asr": 0.00042333400383141753,
+            "ridge": -7.620296934865904e-05
+          },
+          "pairwise_positive_frequency": {
+            "asr": 0.5,
+            "ridge": 0.5134099616858238
+          },
+          "ensemble_50_50_mean_net_return": 0.00017356551724137924,
+          "ensemble_50_50_positive_frequency": 0.4885057471264368,
+          "both_models_positive_frequency": 0.4099616858237548,
+          "either_model_positive_frequency": 0.603448275862069,
+          "positive_disagreement_frequency": 0.19348659003831417,
+          "cohort_compounded_return": -0.24686981238507932,
+          "cohort_max_drawdown": -0.7599970437626294
+        }
+      },
+      "primary_10bps": {
+        "scheduled": 670,
+        "pairwise_resolved": 522,
+        "model_resolved": {
+          "asr": 578,
+          "ridge": 559
+        },
+        "mean_net_return": {
+          "asr": 0.001212211678200692,
+          "ridge": 0.0021443151162790696
+        },
+        "positive_frequency": {
+          "asr": 0.5224913494809689,
+          "ridge": 0.5384615384615384
+        },
+        "pairwise_mean_net_return": {
+          "asr": 0.0021751954980842913,
+          "ridge": 0.001647726245210728
+        },
+        "pairwise_positive_frequency": {
+          "asr": 0.5306513409961686,
+          "ridge": 0.5287356321839081
+        },
+        "ensemble_50_50_mean_net_return": 0.0019114608716475094,
+        "ensemble_50_50_positive_frequency": 0.5191570881226054,
+        "both_models_positive_frequency": 0.4444444444444444,
+        "either_model_positive_frequency": 0.6149425287356322,
+        "positive_disagreement_frequency": 0.17049808429118773,
+        "cohort_compounded_return": 0.8628058703867365,
+        "cohort_max_drawdown": -0.5766243990862224
+      }
+    }
+  }
+}
