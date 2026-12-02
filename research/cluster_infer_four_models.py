@@ -23,6 +23,11 @@ ENSEMBLES = {
     "asr_ridge_50_50": ("asr", "ridge"),
     "four_model_equal": MODELS,
 }
+PAIRS = {
+    "asr_no_upfrac_v85_minus_asr": ("asr_no_upfrac_v85", "asr"),
+    "asr_no_upfrac_v85_minus_ridge": ("asr_no_upfrac_v85", "ridge"),
+    "asr_minus_ridge": ("asr", "ridge"),
+}
 BOOTSTRAP_DRAWS = 20_000
 
 
@@ -90,6 +95,7 @@ def build_report(path: Path) -> dict[str, Any]:
         section: dict[str, Any] = {
             "individual": {},
             "ensembles": {},
+            "paired_differences": {},
             "common_date_count": len([date for date, cases in grouped.items() if set(cases) == set(MODELS)]),
         }
         for index, model in enumerate(MODELS):
@@ -113,6 +119,22 @@ def build_report(path: Path) -> dict[str, Any]:
                 "positive_frequency": cluster_bootstrap(
                     [(date, float(value > 0)) for date, value in returns],
                     source_digest + slippage * 100 + index + 70,
+                ),
+            }
+        for index, (name, (new_model, base_model)) in enumerate(PAIRS.items()):
+            differences = [
+                (date, float(cases[new_model]["net_return"]) - float(cases[base_model]["net_return"]))
+                for date, cases in common.items()
+            ]
+            section["paired_differences"][name] = {
+                "new_model": new_model,
+                "base_model": base_model,
+                "mean_net_return_difference": cluster_bootstrap(
+                    differences, source_digest + slippage * 100 + index + 90
+                ),
+                "positive_difference_frequency": cluster_bootstrap(
+                    [(date, float(value > 0)) for date, value in differences],
+                    source_digest + slippage * 100 + index + 110,
                 ),
             }
         report["slippage"][str(slippage)] = section
