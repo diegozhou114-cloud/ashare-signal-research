@@ -72,6 +72,20 @@ def cluster_bootstrap(rows: list[tuple[str, float]], seed: int) -> dict[str, Any
     }
 
 
+def observed_by_year(rows: list[tuple[str, float]]) -> dict[str, dict[str, Any]]:
+    grouped: dict[str, list[float]] = defaultdict(list)
+    for date, value in rows:
+        grouped[date[:4]].append(value)
+    return {
+        year: {
+            "settled_case_count": len(values),
+            "mean_net_return_difference": float(np.mean(values)),
+            "positive_difference_frequency": float(np.mean(np.asarray(values) > 0)),
+        }
+        for year, values in sorted(grouped.items())
+    }
+
+
 def build_report(path: Path) -> dict[str, Any]:
     report = {
         "status": "HISTORICAL_FOUR_MODEL_YEAR_CLUSTER_INFERENCE",
@@ -136,6 +150,7 @@ def build_report(path: Path) -> dict[str, Any]:
                     [(date, float(value > 0)) for date, value in differences],
                     source_digest + slippage * 100 + index + 110,
                 ),
+                "by_year_observed": observed_by_year(differences),
             }
         report["slippage"][str(slippage)] = section
     return report
