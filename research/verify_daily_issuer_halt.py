@@ -62,7 +62,8 @@ def verify(protocol, market_receipt, day, registered, now, evidence):
     full_day, = re.finditer(spec['halt_clause'],cover)
     observed = datetime.fromisoformat(day)
     require(f'{observed.year}年{observed.month}月{observed.day}日' in full_day[0]
-            and '开市起停牌一天' in full_day[0], 'Publication lacks exact whole-day halt')
+            and re.search(r'开市起停牌(?:一天|1天)', full_day[0]),
+            'Publication lacks exact whole-day halt')
     market_path = add(evidence,market_receipt)
     market = read(market_path)
     require(market['day']==day and market['url']==URL and market['params']==parameters(day)
