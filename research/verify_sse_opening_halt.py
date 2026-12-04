@@ -39,7 +39,7 @@ def verify_opening_halt(proof, rows, day, registration, now, evidence):
             'Incomplete or mismatched issuer notice directory')
     notice_id = proof['notice_id']
     halt_notice, = [n for n in notices if n['art_code'] == notice_id]
-    require(re.fullmatch(r'AN[0-9]+', notice_id) and halt_notice['notice_date'][:10] == day
+    require(re.fullmatch(r'AN[0-9]+', notice_id) and halt_notice['notice_date'][:10] <= day
             and '停牌' in halt_notice['title']
             and not any(n['art_code'] != notice_id and n['notice_date'] >= halt_notice['notice_date']
                         and any(word in n['title'] for word in ('停牌', '复牌', '更正', '澄清')) for n in notices),
@@ -55,7 +55,7 @@ def verify_opening_halt(proof, rows, day, registration, now, evidence):
     cover = ''.join(unicodedata.normalize('NFKC', cover).split())
     session = date.fromisoformat(day)
     calendar_day = f'{session.year}年{session.month}月{session.day}日'
-    clause = rf'本公司股票将于{calendar_day}(?:\(星期[一二三四五六日]\))?开市起停牌,自披露核查公告后复牌。'
+    clause = rf'(?:本公司股票将于{calendar_day}(?:\(星期[一二三四五六日]\))?开市起停牌,自披露核查公告后复牌。|公司A股股票将自{calendar_day}(?:\(即[^)]+\))?开市时起连续停牌)'
     require('证券代码:' + code + '证券简称:' + row['productName'] in cover and re.search(clause, cover),
             'Issuer original lacks an affirmative halt from the opening')
 
