@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASR 收盘排名与盘中行情</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0b1118; --panel:#111a24; --line:#233142; --text:#e7edf4; --muted:#8fa2b5; --accent:#5eead4; --warn:#fbbf24; --bad:#fb7185; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:linear-gradient(150deg,#0b1118,#101b27 60%,#0b1118); color:var(--text); font:14px/1.45 Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    .wrap { max-width:1440px; margin:0 auto; padding:28px 24px 48px; }
+    header { display:flex; justify-content:space-between; gap:20px; align-items:flex-end; margin-bottom:22px; }
+    h1 { margin:0; font-size:30px; letter-spacing:-.02em; }
+    .subtitle { color:var(--muted); margin-top:5px; }
+    .pill { border:1px solid #1d5d59; color:var(--accent); background:#0d2929; border-radius:999px; padding:7px 12px; white-space:nowrap; }
+    .grid { display:grid; gap:14px; grid-template-columns:repeat(4,minmax(0,1fr)); margin-bottom:16px; }
+    .card, .controls, .table-card { background:rgba(17,26,36,.88); border:1px solid var(--line); border-radius:14px; box-shadow:0 12px 32px rgba(0,0,0,.16); }
+    .card { padding:16px; min-height:92px; }
+    .label { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.08em; }
+    .value { font-size:22px; font-weight:700; margin-top:8px; }
+    .controls { padding:16px; display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin-bottom:16px; }
+    label { display:grid; gap:5px; color:var(--muted); font-size:12px; }
+    select, input, button { border:1px solid #33465c; background:#0d1621; color:var(--text); border-radius:8px; padding:9px 10px; font:inherit; }
+    input { width:132px; }
+    button { cursor:pointer; background:#153a45; border-color:#2b7c83; color:#d9fffb; font-weight:650; }
+    button:hover { background:#1a4e58; }
+    .check { display:flex; align-items:center; gap:7px; padding-bottom:9px; }
+    .check input { width:auto; }
+    .meta { color:var(--muted); margin:0 0 12px; }
+    .table-card { overflow:auto; }
+    table { width:100%; border-collapse:collapse; min-width:980px; }
+    th, td { padding:11px 12px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }
+    th { color:var(--muted); font-size:12px; font-weight:600; position:sticky; top:0; background:#121d29; }
+    th:first-child, td:first-child, th:nth-child(2), td:nth-child(2), th:nth-child(3), td:nth-child(3) { text-align:left; }
+    tbody tr:hover { background:#162330; }
+    .up { color:var(--bad); } .down { color:var(--accent); } .muted { color:var(--muted); }
+    .foot { color:var(--muted); font-size:12px; margin-top:14px; }
+    .error { color:var(--bad); padding:18px; }
+    @media (max-width: 900px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } header { align-items:flex-start; flex-direction:column; } }
+    @media (max-width: 520px) { .wrap { padding:20px 14px 36px; } .grid { grid-template-columns:1fr 1fr; gap:8px; } .value { font-size:18px; } .controls > * { width:calc(50% - 6px); } .controls button { width:100%; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div><h1>ASR 收盘排名与盘中行情</h1><div class="subtitle">A 股主板 · 排除创业板、科创板、ST</div></div>
+      <div id="statusPill" class="pill">正在读取数据</div>
+    </header>
+    <section class="grid">
+      <div class="card"><div class="label">排名数据日期</div><div id="modelAsOf" class="value">—</div></div>
+      <div class="card"><div class="label">模型候选</div><div id="candidateCount" class="value">—</div></div>
+      <div class="card"><div class="label">报价覆盖</div><div id="quoteCount" class="value">—</div></div>
+      <div class="card"><div class="label">报价来源</div><div id="quoteSource" class="value">—</div></div>
+      <div class="card"><div class="label">前瞻验证</div><div id="forwardStatus" class="value">—</div></div>
+    </section>
+    <p id="rankingStatus" class="meta" role="status">正在核对收盘排名</p>
+    <section class="controls">
+      <label>模型<select id="model"></select></label>
+      <label>最低排名百分位<input id="minRank" type="number" value="95" min="0" max="100" step="0.5"></label>
+      <label>最低20日成交额<input id="minTurnover" type="number" value="0" min="0" step="1000000"></label>
+      <label>最多显示<input id="limit" type="number" value="50" min="1" max="200"></label>
+      <label class="check"><input id="intersection" type="checkbox"> 与 Ridge 交集</label>
+      <button id="refresh">应用筛选并更新行情</button>
+    </section>
+    <p id="meta" class="meta">—</p>
+    <section class="table-card"><table><thead><tr><th>排名</th><th>代码</th><th>名称</th><th>分数</th><th>排名%</th><th>20日成交额</th><th>现价</th><th>涨跌幅</th><th>成交额</th><th>报价时间</th><th>来源</th></tr></thead><tbody id="rows"><tr><td colspan="11" class="muted">正在读取…</td></tr></tbody></table></section>
+    <p class="foot">行情每 30 秒查询一次。名单按所选模型的收盘分数排序，盘中价格和涨跌幅仅供查看。</p>
+  </main>
+  <script>
+    const $ = id => document.getElementById(id);
+    const fmt = (v, digits=2) => v == null || Number.isNaN(Number(v)) ? '—' : Number(v).toLocaleString('zh-CN',{maximumFractionDigits:digits});
+    const money = v => v == null ? '—' : (Number(v) / 1e8).toLocaleString('zh-CN',{maximumFractionDigits:2}) + ' 亿';
+    const esc = v => String(v ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+    const quoteLabel = {LIVE:'盘中报价', SAME_DAY_SNAPSHOT:'当日快照', STALE:'旧报价', UNVERIFIED_TIME:'时点未核实', NO_QUOTE:'暂无报价'};
+    const quoteClock = value => String(value || '—').replace(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})$/, '$1-$2-$3 $4:$5:$6');
+    let modelData = [];
+    function sourceLabel(status) { const ok=(status||[]).filter(x=>x.ok&&x.rows>0).map(x=>x.source); return ok.length ? ok.join(' → ') : '无可用来源'; }
+    async function loadModels() {
+      const data = await fetch('/api/models',{cache:'no-store'}).then(r=>r.json());
+      modelData = data.models || [];
+      $('model').innerHTML = modelData.map(x=>`<option value="${esc(x.model)}">${esc(x.label)}</option>`).join('');
+    }
+    async function loadStatus() {
+      const data = await fetch('/api/status',{cache:'no-store'}).then(r=>r.json());
+      $('modelAsOf').textContent = data.model_asof || '—';
+      $('candidateCount').textContent = fmt(data.candidate_count,0);
+      const expected = data.expected_ranking_date;
+      const attempt = data.latest_ranking_attempt;
+      const lag = expected && data.model_asof < expected;
+      let rankingStatus = lag ? `排名待更新：${expected} 应有的收盘排名尚未加载。` : '使用最近一次通过核验的收盘排名。';
+      if (attempt?.status === 'INCOMPLETE_SOURCE_EVIDENCE') {
+        rankingStatus += ` ${attempt.date} 有 ${fmt(attempt.unknown_count,0)} 只股票的行情未核实，未生成排名。`;
+      } else if (attempt) {
+        rankingStatus += ` ${attempt.date} 的排名暂不可用。`;
+      }
+      $('rankingStatus').textContent = rankingStatus;
+      const forward = data.prospective || {};
+      $('forwardStatus').textContent = forward.minimum_session_gate_passed ? '门槛已满足' : `${fmt(forward.observed_benchmark_sessions,0)} / ${fmt(forward.minimum_sessions,0)} 日`;
+      $('statusPill').textContent = data.status === 'RESEARCH_ONLY_NO_AUTO_ORDER' ? '研究模式 · 不自动下单' : data.status;
+    }
+    async function screen() {
+      const params = new URLSearchParams({model:$('model').value || 'asr', min_rank_pct:$('minRank').value, min_turnover20:$('minTurnover').value, limit:$('limit').value, force:'1'});
+      if ($('intersection').checked) params.set('intersection_models','ridge');
+      $('rows').innerHTML = '<tr><td colspan="11" class="muted">正在刷新行情…</td></tr>';
+      const response = await fetch('/api/screen?' + params,{cache:'no-store'});
+      const data = await response.json();
+      if (!response.ok) { $('rows').innerHTML = `<tr><td colspan="11" class="error">${esc(data.error)}</td></tr>`; return; }
+      $('modelAsOf').textContent = data.model_asof;
+      $('candidateCount').textContent = fmt(data.candidate_count,0);
+      $('quoteCount').textContent = `${fmt(data.quote_count,0)} / ${fmt(data.returned,0)}`;
+      $('quoteSource').textContent = sourceLabel(data.source_status);
+      $('meta').textContent = `${data.model_label} · 收盘排名 ${data.model_asof} · ${fmt(data.matched_before_limit,0)} 只符合排名和流动性条件 · 显示 ${fmt(data.returned,0)} 只（上限 ${data.filters.limit}）`;
+      $('rows').innerHTML = data.rows.length ? data.rows.map(row => {
+        const cls = row.change_pct > 0 ? 'up' : row.change_pct < 0 ? 'down' : '';
+        return `<tr><td>${fmt(row.rank,0)}</td><td>${esc(row.symbol)}</td><td>${esc(row.name)}</td><td>${fmt(row.score,6)}</td><td>${fmt(row.rank_pct,2)}</td><td>${money(row.turnover20_cny)}</td><td>${fmt(row.price,2)}</td><td class="${cls}">${row.change_pct == null ? '—' : fmt(row.change_pct,2)+'%'}</td><td>${money(row.amount_cny)}</td><td>${esc(quoteClock(row.quote_time))}</td><td>${esc(row.quote_source || '—')} · ${esc(quoteLabel[row.quote_state] || '')}</td></tr>`;
+      }).join('') : '<tr><td colspan="11" class="muted">没有符合条件的候选</td></tr>';
+    }
+    async function refresh() { try { await loadStatus(); await screen(); } catch (error) { $('rows').innerHTML = `<tr><td colspan="11" class="error">${esc(error.message)}</td></tr>`; } }
+    $('refresh').addEventListener('click', refresh);
+    (async () => { try { await loadModels(); await refresh(); setInterval(refresh,30000); } catch (error) { $('rows').innerHTML = `<tr><td colspan="11" class="error">${esc(error.message)}</td></tr>`; } })();
+  </script>
+</body>
+</html>

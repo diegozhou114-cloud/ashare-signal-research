@@ -1,0 +1,109 @@
+{
+  "phase": "v80-current-exchange-risk-and-benchmark-context",
+  "registration_commit": "da985ed929367e956ff560bea2f6bf31d69d6415",
+  "spec_sha256": "59fe406341aa7113d83f2412f9447966708216d597d6fc780d6faeec246c1735",
+  "day": "2026-12-10",
+  "finished_at": "2026-12-10T08:10:01.124471+00:00",
+  "results": [
+    {
+      "job": "sse",
+      "ok": true,
+      "started_at": "2026-12-10T08:09:51.804342+00:00",
+      "rows": 1700,
+      "main_board_rows": 1700,
+      "roster": "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/data_research/asr_v88/current_context/2026-12-10_retry3/sse/roster.json",
+      "roster_sha256": "f3cc7be91f8307fae7847f0eab8be9c68e710f43c082591cff8e802836a5e863",
+      "http_requests": 1,
+      "finished_at": "2026-12-10T08:09:56.305116+00:00"
+    },
+    {
+      "job": "szse",
+      "ok": true,
+      "started_at": "2026-12-10T08:09:56.667021+00:00",
+      "rows": 2906,
+      "main_board_rows": 1494,
+      "roster": "/Users/diegozhou/Desktop/炒股致富/ashare-signal-research/data_research/asr_v88/current_context/2026-12-10_retry3/szse/roster.json",
+      "roster_sha256": "87ecb9c7013ec01228c9554d85b81ad00a3aad08e8833fb61ecd8498d832e4f2",
+      "http_requests": 1,
+      "finished_at": "2026-12-10T08:09:58.000678+00:00"
+    },
+    {
+      "job": "risk",
+      "ok": false,
+      "started_at": "2026-12-10T08:09:58.350439+00:00",
+      "error_type": "ConnectionError",
+      "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+      "finished_at": "2026-12-10T08:09:58.580911+00:00"
+    },
+    {
+      "job": "benchmark_eastmoney",
+      "ok": false,
+      "started_at": "2026-12-10T08:09:58.990802+00:00",
+      "error_type": "ConnectionError",
+      "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+      "finished_at": "2026-12-10T08:09:59.312618+00:00"
+    },
+    {
+      "job": "benchmark_sina",
+      "ok": false,
+      "started_at": "2026-12-10T08:09:59.713951+00:00",
+      "error_type": "ValueError",
+      "error": "Stale or weekend benchmark",
+      "finished_at": "2026-12-10T08:09:59.929098+00:00"
+    },
+    {
+      "job": "clocks",
+      "ok": true,
+      "started_at": "2026-12-10T08:10:00.254222+00:00",
+      "clocks": {
+        "sh000300": "2026-12-10T15:35:39+08:00",
+        "sz399001": "2026-12-10T15:00:03+08:00"
+      },
+      "http_requests": 1,
+      "finished_at": "2026-12-10T08:10:00.984312+00:00"
+    }
+  ],
+  "actual_http_requests": 6,
+  "new_training_runs": 0,
+  "new_account_replays": 0,
+  "new_full_pool_signal_days": 0,
+  "qualified_win_rate": null,
+  "source_files_sha256": {
+    "benchmark_eastmoney/http/01/receipt.json": "484a6afeb5ced1d4eb74c907e20e4621ce78aa351474dc6e667a2864d338c384",
+    "benchmark_eastmoney/http/01/request.json": "7189ef76992135491458f5f4e0ea8e2506dbdb91ae0b4906792226536e2ed239",
+    "benchmark_eastmoney/request.json": "e96acc29de06dd6c1b903255cdcc9c5542a77f5d3aa099842c095eac91ec5ad9",
+    "benchmark_eastmoney/result.json": "7e202c936853456b78918d0bd52f6b34d481919203e3ef5acafd305c590b1d97",
+    "benchmark_eastmoney/worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "benchmark_sina/http/01/receipt.json": "268e6cce405c31266b8443d5f4acc62e3ec6167537a1c3591705b54a5436ced0",
+    "benchmark_sina/http/01/request.json": "d5015c7edbb079e0d08f527450afac8a73646797c11b188e57eede7aff1eca05",
+    "benchmark_sina/http/01/response.bin": "9af402e35cfbd9447370bb4bd9d97b0310d957b4f6b9527316eacb4a541dbfa5",
+    "benchmark_sina/request.json": "48f93e2fec51cc9dcd2a81a875d0f2423793fcc5012154ca12501ceaf11098cf",
+    "benchmark_sina/result.json": "94c36fc622414745da3e573579cc2cb5dc9d7f18cf456931bb497e6ac0e6ac16",
+    "benchmark_sina/worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "clocks/http/01/receipt.json": "a36c36a83e52d60b0727cb86e9be89cff8ab7e1cc2ef8d32cda9e9f2f424644b",
+    "clocks/http/01/request.json": "9dd50e15d4e74dd1b359a278fda4c7259cec7528dbb1b21bf303bca6169e5a65",
+    "clocks/http/01/response.bin": "cbfcc7d59074cde59f38add6ab8ed6803d5766b47312cf68f5ddb2753ce1b48e",
+    "clocks/request.json": "bec3253c239251ae5dcf1f3dc8f578bb8289babe5efa9c511fbed01e141a5205",
+    "clocks/result.json": "02d238f61fdb0a3e257502da99811750d1e3bb0272188fbbe4c3ac86a6ee13ba",
+    "clocks/worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "risk/http/01/receipt.json": "b3a55cd89802b04c3140205a968bcf05a62daff255252c10a257d7d8705a38b3",
+    "risk/http/01/request.json": "349d22760f1fe3041581dec87afbc1cd8fff63c5759b52dfcdc6cd1a6ee28b36",
+    "risk/request.json": "4965bd29813795d9a736f8ecf5f06b216ec2da2f816774dbb5a8b5336feef4d9",
+    "risk/result.json": "5ade8aa7d529bc65301d5b62052100da7ad0407dc8184abcd6d031e937aca138",
+    "risk/worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sse/http/01/receipt.json": "79cffd720d16b72d9f7cfdd7d0909bc5115655fde0c47f3f99431fc7d27f8530",
+    "sse/http/01/request.json": "9aafe06f1a068f2f9489ec0202203e43d9a9cdbc4dc1443bdf7dc4ad02290a14",
+    "sse/http/01/response.bin": "17cba4469caeda2c8cf969d94f985abc9b721a0bbd4d6a0ff64485f36780d896",
+    "sse/request.json": "b5019fbde1f45ec65a2495cefd9288ca3886357c5578ca638b4402654dd656f9",
+    "sse/result.json": "f85f39fcf4e19ff4ea8f557f588e755c32d16bab093f255cfd771d6a8c78150a",
+    "sse/roster.json": "f3cc7be91f8307fae7847f0eab8be9c68e710f43c082591cff8e802836a5e863",
+    "sse/worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "szse/http/01/receipt.json": "4c0a7cce22d4edf8ab0139760fd7ef225f0cb64188c25fb46b1e688c781a15a9",
+    "szse/http/01/request.json": "d71a7c34450d7c100f1c327f083ca6dbb0f5561a0f5d4b4392a5f00525c03331",
+    "szse/http/01/response.bin": "f34b792a6dfe614f5091aeccf89b1b23561b0fbfd3cdc31de28a83125c76f74b",
+    "szse/request.json": "baefdf837ce3945ed4f3821eb22f91a090a35a7c40baee4e91be720cc8562f55",
+    "szse/result.json": "5529f07d204562ff3606679820d327e1cdaaea26a62f94e11af1d03c05d58f9d",
+    "szse/roster.json": "87ecb9c7013ec01228c9554d85b81ad00a3aad08e8833fb61ecd8498d832e4f2",
+    "szse/worker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

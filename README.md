@@ -1,5 +1,25 @@
 # asr：A股主板短线量化研究
 
+## 研究已结束（2026-12-18）
+
+ASR 的 A 股主板短线量化研究已结束。此仓库公开保存源码、模型、验证记录和本地筛股客户端，供查阅和复现。前瞻模拟最后记录了 8 个交易日，预注册观察门槛为 120 个交易日。
+
+- [2026 年 12 月 10 日四模型收盘审计](reports_v3/asr_batch_current/2026-12-10/audit/verification.json)
+- [2026 年 12 月 14 日筛股报告](reports_v3/asr_screen/2026-12-14/筛股结果.md)，于 12 月 15 日补采重算
+- [最后一份前瞻进度报告](reports_v3/asr_forward_afterclose/2026-12-04/prospective_net_progress.json)
+
+在仓库根目录使用 Python 3.12 启动本地客户端。
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements-data.txt
+.venv/bin/python -m webapp --host 127.0.0.1 --port 18765
+```
+
+打开 <http://127.0.0.1:18765/> 查看最近封存的收盘排名。客户端使用仓库内的排名快照。完整复现需另行准备原始行情缓存和各研究阶段引用的证据文件。
+
+以下为研究期间的历史记录。
+
 ## 最新进展（2026-12-01）
 
 asr 可用于盘后筛股和模拟盘。12 月 1 日盘后审计覆盖 3,054 只沪深主板候选，其中 3,053 只有有效日线，另 1 只经上交所记录和发行人公告证实自开盘起停牌。四个模型在同一批 2,817 只股票上完成评分。按预注册计划已观察 5 个交易日，门槛为 120 个交易日。 [收盘审计](reports_v3/asr_batch_current/2026-12-01/audit/verification.json) · [前瞻进度](reports_v3/asr_forward_afterclose/2026-12-01/prospective_net_progress_with_model_metrics.json)

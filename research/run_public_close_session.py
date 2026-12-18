@@ -4,9 +4,11 @@ from datetime import datetime, time
 from pathlib import Path
 import subprocess
 from time import sleep
+from unittest.mock import patch
 
 import requests
 
+import asr_context_audit_v88 as context_audit
 from asr_context_audit_v88 import collect as collect_context, prepare as prepare_context, verify as verify_context
 from asr_eastmoney_pairs_v78 import utcnow
 from asr_forward_v53 import LOCAL, current_session
@@ -66,14 +68,29 @@ def retry_transient_capture(raw_protocol, capture_path):
     return capture(raw_protocol, previous=str(raw_root), output=str(output))
 
 
+def retry_context(day, number):
+    directory, report, protocol = context_audit.paths(day)
+    suffix = f'_retry{number}'
+    retry_paths = (directory.with_name(day + suffix), report.with_name(day + suffix),
+                   protocol.with_name(protocol.stem + suffix + protocol.suffix))
+    with patch.object(context_audit, 'paths', return_value=retry_paths):
+        attempt = prepare_context(day)
+        commit([attempt], f'Register {day} closing context retry')
+        relative = str(attempt.relative_to(ROOT))
+        collect_context(relative)
+        return relative, verify_context(relative)
+
+
 def run(day, wait=False, issuer_halt=None):
     if wait:
         wait_for_close(day)
     current_session(day, datetime.now(LOCAL))
-    context = prepare_context(day)
-    commit([context], f'Register {day} public market context')
+    _, _, context = context_audit.paths(day)
     context_rel = str(context.relative_to(ROOT))
-    collect_context(context_rel)
+    if not context.exists():
+        context = prepare_context(day)
+        commit([context], f'Register {day} public market context')
+        collect_context(context_rel)
     try:
         result = verify_context(context_rel)
     except ValueError:
@@ -84,6 +101,24 @@ def run(day, wait=False, issuer_halt=None):
         benchmark_ready = any(jobs.get(name, {}).get('ok') for name in ('benchmark_eastmoney','benchmark_sina'))
         if summary['spec_sha256'] != sha(context_rel) or (roster_ready and benchmark_ready):
             raise
+        transient = {'ConnectionError', 'ConnectTimeout', 'ReadTimeout', 'Timeout', 'HARD_DEADLINE'}
+        if any(row.get('error_type') in transient for row in jobs.values()):
+            for number in (1, 2, 3):
+                if context.with_name(f'current_context_v88_retry{number}.json').exists():
+                    continue
+                try:
+                    retry_rel, result = retry_context(day, number)
+                except (OSError, ValueError) as error:
+                    print('Closing context retry failed:', str(error), flush=True)
+                else:
+                    return seal_and_capture(day, retry_rel, result, issuer_halt)
+        from research.recover_same_day_close_context import recover
+
+        attempts = [context, *sorted(context.parent.glob('current_context_v88_retry*.json'))]
+        recovered = recover(day, [file.relative_to(ROOT) for file in attempts], commit)
+        if recovered:
+            retry_rel, result = recovered
+            return seal_and_capture(day, retry_rel, result, issuer_halt)
         from research.recover_public_close_context import recover_from_failed_context, use_recovered_context
 
         context_rel, result = recover_from_failed_context(context_rel)
@@ -114,6 +149,12 @@ def seal_and_capture(day, context_rel, result, issuer_halt):
         print('Official halt directory unavailable:', str(error), flush=True)
     initial_capture = capture(raw_protocol)
     capture_path = retry_transient_capture(raw_protocol, initial_capture)
+    seal_ranking(day, raw_protocol, halt_rel, halt_evidence, initial_capture, capture_path, issuer_halt)
+
+
+def seal_ranking(day, raw_protocol, halt_rel, halt_evidence, initial_capture, capture_path, issuer_halt=None):
+    registered = path(raw_protocol)
+    halt_sources = ['research/collect_sse_daily_market_halts.py','research/collect_sse_stock_suspensions.py']
     audit_protocol = registered.with_name('four_model_public_capture_audit.json')
     audit_rel = str(audit_protocol.relative_to(ROOT))
     report = f'reports_v3/asr_batch_current/{day}/audit'
@@ -127,6 +168,7 @@ def seal_and_capture(day, context_rel, result, issuer_halt):
         inputs.append(spec['initial_capture_manifest'])
     staged = [audit_protocol]
     if halt_evidence:
+        halt_report = halt_evidence['report']
         spec['market_halts'] = halt_evidence
         inputs.append(halt_report)
         staged.append(ROOT / halt_report)
